@@ -14,8 +14,8 @@
 <text font-family="Inter,Arial,sans-serif" x="382" y="464" fill="#3f7550" font-size="26" font-weight="700">Reinforcement Learning</text>
 <text font-family="Inter,Arial,sans-serif" x="664" y="290" fill="#b6472f" font-size="26" font-weight="700">Agentic Coding</text>
 <text font-family="Inter,Arial,sans-serif" x="268" y="295" fill="#137f72" font-size="25" font-weight="700">Post-training</text>
-<text font-family="Inter,Arial,sans-serif" x="322" y="373" fill="#7545b7" font-size="25" font-weight="700">Tool Use</text>
-<text font-family="Inter,Arial,sans-serif" x="394" y="211" fill="#2555bd" font-size="25" font-weight="700">Supervised Fine-tuning</text>
+<text font-family="Inter,Arial,sans-serif" x="394" y="211" fill="#7545b7" font-size="25" font-weight="700">Supervised Fine-tuning</text>
+<text font-family="Inter,Arial,sans-serif" x="322" y="373" fill="#2555bd" font-size="25" font-weight="700">Tool Use</text>
 <text font-family="Inter,Arial,sans-serif" x="682" y="378" fill="#946410" font-size="24" font-weight="700">Instruction Tuning</text>
 <text font-family="Inter,Arial,sans-serif" x="256" y="336" fill="#c23966" font-size="24" font-weight="700">Retrieval</text>
 <text font-family="Inter,Arial,sans-serif" x="658" y="419" fill="#086f96" font-size="23" font-weight="700">Distillation</text>

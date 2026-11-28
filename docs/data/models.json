@@ -47,7 +47,7 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Vision & Multimodal": 136,
+      "Vision & Multimodal": 135,
       "Medical & Science": 52,
       "MoE": 68,
       "Open Weights": 13,
@@ -658,14 +658,13 @@
       "month": 11,
       "org": "Alibaba",
       "model": "Qwen4-Max Preview",
-      "highlights": "qwen4-max-preview,Alibaba Cloud Model Studio:Explore Qwen4-Max-Preview's multimodal understanding, deep reasoning, tool calling, and Token Plan access",
+      "highlights": "Returns a chain-of-thought summary and ciphertext: the summary is for display, and the ciphertext is used to restore historical reasoning in subsequent turns. In multi-turn conversations, the historical ciphertext must be passed back as-is. For how to enable it in each protocol, streaming responses, and complete examples, see Chain-of-thought summary and encryption.",
       "link": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max-preview",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
       "tags": [
-        "Reasoning / CoT",
-        "Vision & Multimodal"
+        "Reasoning / CoT"
       ],
       "released_on": "2026-11-11",
       "report_kind": "official technical page"

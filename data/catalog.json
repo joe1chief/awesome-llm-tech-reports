@@ -2573,10 +2573,10 @@
       "release_url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max-preview",
       "released_on": "2026-11-11",
       "report": {
-        "highlights": "qwen4-max-preview,Alibaba Cloud Model Studio:Explore Qwen4-Max-Preview's multimodal understanding, deep reasoning, tool calling, and Token Plan access",
+        "highlights": "Returns a chain-of-thought summary and ciphertext: the summary is for display, and the ciphertext is used to restore historical reasoning in subsequent turns. In multi-turn conversations, the historical ciphertext must be passed back as-is. For how to enable it in each protocol, streaming responses, and complete examples, see Chain-of-thought summary and encryption.",
         "id": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max-preview",
         "kind": "official technical page",
-        "revision": "8e006f5e010ac398d0bdbfeb098986f5cdb69efd3b336743b916f55a1f41ec78",
+        "revision": "cf208d256ac61d9204cba8b7e440347d1f9dd654707066328e8a1e1a108eb52f",
         "url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max-preview"
       }
     },

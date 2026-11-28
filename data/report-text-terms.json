@@ -2704,15 +2704,19 @@
       ]
     },
     "a0221fd5163fc01f23225052f3130ac4ce2582b125d1b06b68bfb633a90265af": {
-      "check_on": "2026-12-19",
-      "revision": "2be738c22829801645d8eb2acc4d21f1bbb625f5db295411880dd789ba969e06",
+      "check_on": "2026-12-28",
+      "revision": "a7dea7c70a69a265765b81c56962717a06446eb2b8041c04544b024e2706de1f",
       "source": "source page",
       "terms": [
+        "Chain of Thought",
+        "Fine-tuning",
         "Function Calling",
+        "Long Context",
+        "Model Fine Tuning",
         "Multimodal",
+        "Prompt Cache",
         "Reasoning",
         "Text Generation",
-        "Tool Use",
         "Video Understanding"
       ]
     },
