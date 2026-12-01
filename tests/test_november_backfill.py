@@ -46,3 +46,40 @@ def test_november_evidence_replays_without_extra_packages_or_shifted_dates(tmp_p
         "preferred_networks/plamo-3-translate-8b", "preferred_networks/plamo-3-translate-31b", "nous/arete-27b",
     }
     assert {data[key]["id"] for key in expected} <= portal_ids
+
+
+def test_november_followup_keeps_distinct_releases_and_preserves_the_catalog(tmp_path):
+    config = json.loads(SOURCES.read_text())
+    configure_parameters(config, SOURCES.with_name("report-parameters.json"))
+    aliases = json.loads(ALIASES.read_text())
+    backfill = json.loads(SOURCES.with_name("report-backfill.json").read_text())
+    vendors = ["beipo", "inclusionai", "krafton"]
+    baseline = read_catalog()
+    snapshots = []
+    for _ in range(2):
+        with Store(str(tmp_path / "followup.sqlite")).lock() as store:
+            rows, _ = scan_reports(
+                store, baseline, config, aliases, vendors, "2026-11-01", "2026-12-01", 12,
+                backfill=backfill, backfill_only=True,
+            )
+            snapshots.append({row["key"]: row for row in project(rows, config)})
+    actual = snapshots[0]
+    assert actual == snapshots[1]
+    validate(list(actual.values()))
+    assert {row["key"] for row in baseline} <= actual.keys()
+    expected = {
+        "beipo/northcua-pro": ("2026-11-03", "https://arxiv.org/abs/2611.02102v3"),
+        "krafton/raon-1-mini": ("2026-11-25", "https://huggingface.co/KRAFTON/Raon-1-mini"),
+        "inclusionai/duo-1-2-causal-base": ("2026-11-12", "https://huggingface.co/inclusionAI/Duo-1.2-causal-base"),
+    }
+    visible_ids = {row["id"] for row in portal_models(list(actual.values()))["models"]}
+    for key, (released_on, report_url) in expected.items():
+        row = actual[key]
+        assert row["released_on"] == released_on
+        assert row["report"]["url"] == report_url
+        assert "Open weights" in row["forms"]
+        assert row["id"] in visible_ids
+    assert actual["inclusionai/duo-1-0-causal-base"]["report"]["url"].endswith("/Duo-1.0-causal-base")
+    assert actual["inclusionai/duo-1-0-distill"]["report"] is None
+    assert actual["inclusionai/duo-1-0-distill-quant"]["report"] is None
+    assert "krafton/raon-1-mini-dflash2" not in actual

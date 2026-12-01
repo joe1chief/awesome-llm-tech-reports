@@ -143,6 +143,21 @@
       }
     }
   ],
+  "beipo": [
+    {
+      "model": "NorthCUA-Pro",
+      "released_on": "2026-11-03",
+      "release_url": "https://huggingface.co/beipo-ai/NorthCUA-Pro",
+      "forms": [
+        "Open weights"
+      ],
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2611.02102v3",
+        "highlights": "Beipo documents staged GUI grounding, long-horizon supervised training, and joint desktop and web reinforcement learning. The public Pro checkpoint is a 397B-A17B MoE; reported research results are not a validation of the downloaded checkpoint."
+      }
+    }
+  ],
   "bytedance": [
     {
       "model": "Doubao Seed 2.1",
@@ -221,6 +236,21 @@
       "report": {
         "kind": "model card",
         "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/"
+      }
+    }
+  ],
+  "krafton": [
+    {
+      "model": "Raon-1 mini",
+      "released_on": "2026-11-25",
+      "release_url": "https://huggingface.co/KRAFTON/Raon-1-mini",
+      "forms": [
+        "Open weights"
+      ],
+      "report": {
+        "kind": "model card",
+        "url": "https://huggingface.co/KRAFTON/Raon-1-mini",
+        "highlights": "The final KRAFTON release is a from-scratch 28.8B-A4.3B MoE with hybrid attention, 256K context and six selectable reasoning levels. Apache-2.0 applies to downloadable weights, not the hosted service."
       }
     }
   ],
@@ -335,6 +365,19 @@
         "kind": "model card",
         "url": "https://huggingface.co/inclusionAI/Duo-1.0-causal-base",
         "highlights": "The full Duo 1.0 causal-base bundle provides shared components for real-time, full-duplex audio-visual interaction. The distilled Realization weights are separate overlays, not standalone models."
+      }
+    },
+    {
+      "model": "Duo-1.2-causal-base",
+      "released_on": "2026-11-12",
+      "release_url": "https://huggingface.co/inclusionAI/Duo-1.2-causal-base",
+      "forms": [
+        "Open weights"
+      ],
+      "report": {
+        "kind": "model card",
+        "url": "https://huggingface.co/inclusionAI/Duo-1.2-causal-base",
+        "highlights": "A separate, complete causal checkpoint with improved audio-visual generation, initialized from MiniMax H3. The weights use the MiniMax H3 Community License, not the repository code license."
       }
     }
   ],

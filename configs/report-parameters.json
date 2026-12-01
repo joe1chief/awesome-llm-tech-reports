@@ -9,6 +9,10 @@
       "total_parameters": 280000000000,
       "source": "https://ernie.baidu.com/release/ernie-5-5-flash-preview/"
     },
+    "beipo/northcua-pro": {
+      "total_parameters": 397000000000,
+      "source": "https://huggingface.co/beipo-ai/NorthCUA-Pro"
+    },
     "bytedance/cola2": {
       "total_parameters": 9000000000,
       "source": "https://huggingface.co/ByteDance-Seed/Cola2"
@@ -28,6 +32,10 @@
     "inclusionai/ming-3-0-audio-tiny": {
       "total_parameters": 9300000000,
       "source": "https://huggingface.co/inclusionAI/Ming-3.0-audio-tiny"
+    },
+    "krafton/raon-1-mini": {
+      "total_parameters": 28800000000,
+      "source": "https://huggingface.co/KRAFTON/Raon-1-mini"
     },
     "nous/arete-27b": {
       "total_parameters": 27000000000,
