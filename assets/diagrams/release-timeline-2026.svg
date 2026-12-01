@@ -482,41 +482,40 @@
 <circle cx="1636" cy="335" r="3.5" fill="#7545b7" stroke="#f8f7f2" stroke-width="1"/>
 <text font-family="Inter,Arial,sans-serif" x="1646" y="338" fill="#7545b7" font-size="9" font-weight="600">11.09  Meta</text>
 <text font-family="Inter,Arial,sans-serif" x="1646" y="352" fill="#201f1b" font-size="13" font-weight="600">Muse Ember</text>
-<path d="M1636 364H1636V390" stroke="#dcd6c8" fill="none"/>
-<circle cx="1636" cy="364" r="3.5" fill="#1984bf" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="367" fill="#1984bf" font-size="9" font-weight="600">11.09  ByteDance</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="381" fill="#201f1b" font-size="13" font-weight="600">Seedream 5.5</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="392" fill="#716b60" font-size="8" font-weight="400">Image</text>
-<path d="M1636 402H1636V441" stroke="#dcd6c8" fill="none"/>
-<circle cx="1636" cy="402" r="3.5" fill="#453eb4" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="405" fill="#453eb4" font-size="9" font-weight="600">11.11  Baidu</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="419" fill="#201f1b" font-size="13" font-weight="600">ERNIE 5.5 Flash</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="432" fill="#201f1b" font-size="13" font-weight="600">Preview</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="443" fill="#716b60" font-size="8" font-weight="400">Preview</text>
+<path d="M1636 364H1636V403" stroke="#dcd6c8" fill="none"/>
+<circle cx="1636" cy="364" r="3.5" fill="#453eb4" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="367" fill="#453eb4" font-size="9" font-weight="600">11.11  Baidu</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="381" fill="#201f1b" font-size="13" font-weight="600">ERNIE 5.5 Flash</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="394" fill="#201f1b" font-size="13" font-weight="600">Preview</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="405" fill="#716b60" font-size="8" font-weight="400">Preview</text>
+<path d="M1636 415H1636V441" stroke="#dcd6c8" fill="none"/>
+<circle cx="1636" cy="415" r="3.5" fill="#c23966" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="418" fill="#c23966" font-size="9" font-weight="600">11.11  MiniMax</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="432" fill="#201f1b" font-size="13" font-weight="600">MiniMax-H3-Image</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="443" fill="#716b60" font-size="8" font-weight="400">Image</text>
 <path d="M1636 453H1636V479" stroke="#dcd6c8" fill="none"/>
-<circle cx="1636" cy="453" r="3.5" fill="#c23966" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="456" fill="#c23966" font-size="9" font-weight="600">11.11  MiniMax</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="470" fill="#201f1b" font-size="13" font-weight="600">MiniMax-H3-Image</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="481" fill="#716b60" font-size="8" font-weight="400">Image</text>
+<circle cx="1636" cy="453" r="3.5" fill="#c35216" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="456" fill="#c35216" font-size="9" font-weight="600">11.11  Alibaba</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="470" fill="#201f1b" font-size="13" font-weight="600">Qwen4-Max Preview</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="481" fill="#716b60" font-size="8" font-weight="400">Preview</text>
 <path d="M1636 491H1636V517" stroke="#dcd6c8" fill="none"/>
-<circle cx="1636" cy="491" r="3.5" fill="#c35216" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="494" fill="#c35216" font-size="9" font-weight="600">11.11  Alibaba</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="508" fill="#201f1b" font-size="13" font-weight="600">Qwen4-Max Preview</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="519" fill="#716b60" font-size="8" font-weight="400">Preview</text>
-<path d="M1636 529H1636V555" stroke="#dcd6c8" fill="none"/>
-<circle cx="1636" cy="529" r="3.5" fill="#2555bd" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="532" fill="#2555bd" font-size="9" font-weight="600">11.12  Google</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="546" fill="#201f1b" font-size="13" font-weight="600">Gemini 4 Hydrogen</text>
-<path d="M1636 558H1636V584" stroke="#dcd6c8" fill="none"/>
-<circle cx="1636" cy="558" r="3.5" fill="#946410" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="561" fill="#946410" font-size="9" font-weight="600">11.16  InternLM</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="575" fill="#201f1b" font-size="13" font-weight="600">Sage-S2.1-Flash</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="586" fill="#716b60" font-size="8" font-weight="400">Open weights</text>
-<path d="M1636 596H1636V622" stroke="#dcd6c8" fill="none"/>
-<circle cx="1636" cy="596" r="3.5" fill="#893fbd" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="599" fill="#893fbd" font-size="9" font-weight="600">11.23  Zhipu AI</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="613" fill="#201f1b" font-size="13" font-weight="600">GLM-5.4</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="629" fill="#716b60" font-size="9" font-weight="400">+36 on the full timeline</text>
+<circle cx="1636" cy="491" r="3.5" fill="#137f72" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="494" fill="#137f72" font-size="9" font-weight="600">11.12  InclusionAI (Ant…</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="508" fill="#201f1b" font-size="13" font-weight="600">Duo-1.0-causal-base</text>
+<path d="M1636 520H1636V546" stroke="#dcd6c8" fill="none"/>
+<circle cx="1636" cy="520" r="3.5" fill="#2555bd" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="523" fill="#2555bd" font-size="9" font-weight="600">11.12  Google</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="537" fill="#201f1b" font-size="13" font-weight="600">Gemini 4 Hydrogen</text>
+<path d="M1636 549H1636V575" stroke="#dcd6c8" fill="none"/>
+<circle cx="1636" cy="549" r="3.5" fill="#946410" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="552" fill="#946410" font-size="9" font-weight="600">11.16  InternLM</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="566" fill="#201f1b" font-size="13" font-weight="600">Sage-S2.1-Flash</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="577" fill="#716b60" font-size="8" font-weight="400">Open weights</text>
+<path d="M1636 587H1636V613" stroke="#dcd6c8" fill="none"/>
+<circle cx="1636" cy="587" r="3.5" fill="#893fbd" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="590" fill="#893fbd" font-size="9" font-weight="600">11.23  Zhipu AI</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="604" fill="#201f1b" font-size="13" font-weight="600">GLM-5.4</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="620" fill="#716b60" font-size="9" font-weight="400">+36 on the full timeline</text>
 <text font-family="Georgia,serif" x="1792" y="239" fill="#201f1b" font-size="23" font-weight="400">12</text>
 <text font-family="Inter,Arial,sans-serif" x="1827" y="238" fill="#716b60" font-size="10" font-weight="400">0 releases</text>
 <text font-family="Inter,Arial,sans-serif" x="1792" y="273" fill="#716b60" font-size="10" font-weight="400">No releases</text>
