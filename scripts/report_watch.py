@@ -5,6 +5,7 @@ import json
 import os
 import re
 import sys
+from html import unescape
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -120,6 +121,20 @@ def auxiliary_purpose(model, description):
             if pattern.search(purpose):
                 return tag
     return ""
+
+
+def card_only_model(name, settings):
+    return any(re.fullmatch(pattern, name, re.I) for pattern in settings.get("untagged_model_candidates", []))
+
+
+def generative_card(name, card):
+    # Require a first-person model declaration, not a model mentioned in a benchmark or a dependency.
+    subject = r"[-_\s]+".join(re.escape(part) for part in re.split(r"[-_\s]+", name))
+    return bool(re.search(
+        rf"(?im)^\s*(?:the\s+)?{subject}\s+is\s+(?:an?\s+)?"
+        r"[^.\n]{0,140}\b(?:language|multimodal|vision-language|generative)\s+model\b",
+        re.sub(r"[*`]", "", card[:8000]),
+    ))
 
 
 def release_in_scope(row, settings):
@@ -306,7 +321,8 @@ def scan_hub(vendor, settings, aliases, existing, cursor, since, until, limit, a
                         changed[key] = updated
         if not model_in_scope(name, settings, task) or auxiliary:
             continue
-        if task not in GENERATIVE_HUB_TASKS and not official_model(name, settings):
+        needs_card = task not in GENERATIVE_HUB_TASKS and card_only_model(name, settings)
+        if task not in GENERATIVE_HUB_TASKS and not needs_card and not official_model(name, settings):
             continue
         revision = model.get("sha") or ""
         published = date_value(model.get("createdAt"))
@@ -359,6 +375,10 @@ def scan_hub(vendor, settings, aliases, existing, cursor, since, until, limit, a
             defer_source_item(seen, model_id, revision, until)
             continue
         if not card.strip():
+            if needs_card:
+                defer_source_item(seen, model_id, revision, until)
+                deferred += 1
+                continue
             if known or official_model(name, settings):
                 if parameters is not None:
                     row.setdefault("total_parameters", parameters)
@@ -370,6 +390,9 @@ def scan_hub(vendor, settings, aliases, existing, cursor, since, until, limit, a
             else:
                 defer_source_item(seen, model_id, revision, until)
                 deferred += 1
+            continue
+        if needs_card and not generative_card(name, card):
+            seen[model_id] = revision
             continue
         if not (matches_model(row["model"], card[:18000]) or official_model(name, settings)):
             seen[model_id] = revision
@@ -548,6 +571,67 @@ def scan_official(vendor, settings, aliases, existing, cursor, since, until, lim
     return list(changed.values()), seen, errors, deferred
 
 
+def scan_zcode(vendor, settings, aliases, existing, cursor, since, until, limit, arxiv):
+    """Read dated Coding Plan announcements, not incidental model mentions in app notes."""
+    url = settings["official"]
+    html = body_text(url, set(settings["hosts"]))
+    sections = re.split(r"<span\b[^>]*>\s*Released\s+([^<]+)</span>", html, flags=re.I)
+    releases = []
+    for day, section in zip(sections[1::2], sections[2::2]):
+        article = re.search(r"<article\b[^>]*>(.*?)</article>", section, re.I | re.S)
+        if not article or not (published := date_value(day)):
+            raise ValueError("ZCode release section changed format")
+        releases.append((published, article[1]))
+    if not releases:
+        raise ValueError("ZCode release sections not recognized")
+    launch = re.compile(
+        r"^(GLM[- ]\d+(?:\.\d+)+(?:[- ](?:Flash|Plus|Air|Pro|V))?) "
+        r"is now available (?:on|in) (?:the )?Coding Plan\b", re.I
+    )
+    # Keep the earliest dated announcement on the page for each model.
+    found = {}
+    for published, article in releases:
+        if published > until:
+            continue
+        for item in re.findall(r"<li\b[^>]*>(.*?)</li>", article, re.I | re.S):
+            if match := launch.search(clean(unescape(item))):
+                name = match[1]
+                if model_in_scope(name, settings):
+                    key = slug(name)
+                    if key not in found or published < found[key][0]:
+                        found[key] = (published, name)
+    seen = cursor.get("seen", {}).copy()
+    pending = [
+        (key, published, name) for key, (published, name) in found.items()
+        if since <= published and seen.get(key) != published
+    ]
+    changed = {}
+    for key, published, name in sorted(pending, key=lambda item: (item[1], item[0]))[:limit]:
+        row = record(vendor, name, published, url, settings, aliases, {**existing, **changed})
+        if not row.get("report"):
+            row.setdefault("first_seen", until)
+            row.setdefault("retry_on", until)
+        changed[row["key"]] = row
+        seen[key] = published
+    return list(changed.values()), seen, [], max(0, len(pending) - limit)
+
+
+def repair_misattributed_reports(store, rows, settings, repairs):
+    corrected = []
+    for key, repair in repairs.items():
+        row = rows.get(key)
+        current = (row or {}).get("report") or {}
+        if current.get("id") != repair["replaces"] or current.get("file") or current.get("kind") == "archive":
+            continue
+        document = repair["report"]
+        require_host(document["url"], set(settings[key.split("/", 1)[0]]["hosts"]))
+        corrected.append({**row, "report": {**document, "id": document["url"], "rank": 2}})
+    if corrected:
+        store.save(corrected)
+        rows.update((row["key"], row) for row in corrected)
+    return len(corrected)
+
+
 def verified_releases(vendor, settings, aliases, rows, entries, since, until):
     hosts = COMMON_HOSTS | set(settings["hosts"])
     changed = {}
@@ -599,7 +683,7 @@ def verified_releases(vendor, settings, aliases, rows, entries, since, until):
 
 def scan_reports(
     store, baseline, settings, aliases, vendors, since, until, limit,
-    replay=False, arxiv=None, backfill=None, backfill_only=False,
+    replay=False, arxiv=None, backfill=None, backfill_only=False, repairs=None,
 ):
     arxiv = arxiv or Arxiv()
     rows = {row["key"]: row for row in baseline}
@@ -624,6 +708,11 @@ def scan_reports(
                 saved["report"] = {**report, "file": published["file"]}
         rows[saved["key"]] = saved
     summaries = []
+    repair_count = repair_misattributed_reports(
+        store, rows, settings, {key: entry for key, entry in (repairs or {}).items() if key.split("/", 1)[0] in vendors}
+    )
+    if repair_count:
+        summaries.append({"source": "verified:document-repairs", "records": repair_count})
     for vendor in vendors:
         config = settings[vendor]
         entries = (backfill or {}).get(vendor, [])
@@ -641,6 +730,9 @@ def scan_reports(
             official = [official]
         for url in dict.fromkeys(official):
             scans.append((f"official:{url}", scan_official, {**config, "official": url}))
+        official_zcode = config.get("zcode_changelog")
+        if official_zcode and not backfill_only:
+            scans.append((f"official:{official_zcode}", scan_zcode, {**config, "official": official_zcode}))
         for label, scan, source_config in scans:
             name = f"{vendor}/{label}"
             cursor = store.source(name)
@@ -811,6 +903,8 @@ def main():
     aliases = json.loads(ALIASES.read_text())
     backfill_file = SOURCES.with_name("report-backfill.json")
     backfill = json.loads(backfill_file.read_text()) if args.since and backfill_file.is_file() else None
+    repair_file = SOURCES.with_name("report-document-repairs.json")
+    repairs = json.loads(repair_file.read_text()) if repair_file.is_file() else {}
     if args.backfill_only and not args.since:
         parser.error("--backfill-only requires --since")
     vendors = list(dict.fromkeys(args.vendor or settings))
@@ -836,6 +930,7 @@ def main():
             replay=bool(args.since),
             backfill=backfill,
             backfill_only=args.backfill_only,
+            repairs=repairs,
         )
         original = {row["key"]: row for row in baseline}
         manifest = set(args.pdf_manifest.read_text().splitlines()) if args.pdf_manifest else None

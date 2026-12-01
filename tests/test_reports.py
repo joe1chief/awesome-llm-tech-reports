@@ -2,10 +2,12 @@ from __future__ import annotations
 
 import json
 import xml.etree.ElementTree as ET
+from io import BytesIO
 from pathlib import Path
 from urllib.error import HTTPError
 
 import pytest
+from pypdf import PdfWriter
 
 import report_sources
 import report_watch
@@ -610,6 +612,15 @@ def test_cross_host_pagination_rejected():
         report_sources.require_host("https://huggingface.co.example.org/api/models", {"huggingface.co"})
 
 
+def titled_pdf(title):
+    pdf = PdfWriter()
+    pdf.add_blank_page(width=100, height=100)
+    pdf.add_metadata({"/Title": title})
+    payload = BytesIO()
+    pdf.write(payload)
+    return payload.getvalue()
+
+
 def test_hub_pdf_uses_pinned_resolve_url(monkeypatch):
     import report_resolution
 
@@ -618,7 +629,7 @@ def test_hub_pdf_uses_pinned_resolve_url(monkeypatch):
 
     def fetch_pdf(url, hosts, limit):
         requested.append(url)
-        return b"%PDF-1.7\n%%EOF", {}
+        return titled_pdf("Qwen3 Technical Report"), {}
 
     monkeypatch.setattr(report_resolution, "fetch", fetch_pdf)
     card = '<a href="https://qwen.ai">Home</a>\n[Technical Report](Qwen_Tech_Report.pdf)'
@@ -790,7 +801,7 @@ def test_official_system_card_can_redirect_to_pdf(monkeypatch):
     settings = {**SETTINGS, "hosts": ["www.anthropic.com"]}
     announcement = "https://www.anthropic.com/claude-sonnet"
     pdf = "https://www.anthropic.com/document/claude-sonnet-system-card"
-    monkeypatch.setattr(report_resolution, "fetch", lambda *_: (b"%PDF-1.7\n%%EOF", {}))
+    monkeypatch.setattr(report_resolution, "fetch", lambda *_: (titled_pdf("Claude Sonnet 5.5 System Card"), {}))
     row = {**release("Claude Sonnet 5.5"), "release_url": announcement}
     report, _ = resolve_report(
         row,

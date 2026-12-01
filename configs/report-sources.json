@@ -140,6 +140,9 @@
     "org": "InternLM",
     "hub": "internlm",
     "official": "https://internlm.readthedocs.io/en/latest/",
+    "untagged_model_candidates": [
+      "Sage[- ]S\\d+(?:\\.\\d+)+(?:[- ][A-Za-z0-9]+)*"
+    ],
     "model_pattern": "Intern(?:LM|VL|[- ]S)[- ]?\\d[\\w. -]*",
     "hosts": [
       "internlm.readthedocs.io"
@@ -315,9 +318,12 @@
     "org": "Zhipu AI",
     "hub": "zai-org",
     "official": "https://docs.z.ai/release-notes/new-released",
+    "zcode_changelog": "https://zcode.z.ai/en/changelog",
     "model_pattern": "GLM[- ]\\d[\\w. -]*",
     "hosts": [
-      "docs.z.ai"
+      "docs.z.ai",
+      "zcode.z.ai",
+      "z.ai"
     ]
   }
 }
