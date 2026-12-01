@@ -1,0 +1,48 @@
+import json
+
+from report_catalog import portal_models, read_catalog, validate
+from report_parameters import configure_parameters
+from report_store import Store
+from report_watch import ALIASES, SOURCES, project, scan_reports
+
+
+def test_november_evidence_replays_without_extra_packages_or_shifted_dates(tmp_path):
+    config = json.loads(SOURCES.read_text())
+    configure_parameters(config, SOURCES.with_name("report-parameters.json"))
+    aliases = json.loads(ALIASES.read_text())
+    backfill = json.loads(SOURCES.with_name("report-backfill.json").read_text())
+    vendors = ["ricursive", "sber", "sensetime", "thinking_machines", "inclusionai", "preferred_networks", "nous"]
+    dates = ("2026-11-01", "2026-12-01")
+    db = str(tmp_path / "backfill.sqlite")
+    baseline = read_catalog()
+    projections = []
+    for _ in range(2):
+        with Store(db).lock() as store:
+            rows, _ = scan_reports(
+                store, baseline, config, aliases, vendors, *dates, 12,
+                backfill=backfill, backfill_only=True,
+            )
+            projections.append({r["key"]: r for r in project(rows, config)})
+    assert projections[0] == projections[1]
+    data = projections[0]
+    validate(list(data.values()))
+    assert {row["key"] for row in baseline} <= data.keys()
+    duo = data["inclusionai/duo-1-0-causal-base"]
+    assert duo["report"]["kind"] == "model card" and duo["released_on"] == "2026-11-12"
+    assert data["inclusionai/duo-1-0-distill"]["report"] is None
+    inkling = data["thinking_machines/inkling-2-small"]
+    assert inkling["released_on"] == "2026-11-05" and inkling["forms"] == ["Announced"]
+    assert [(event["released_on"], event["forms"]) for event in inkling["release_events"]] == [
+        ("2026-11-12", ["Open weights"])
+    ]
+    assert {k for k in data if k.startswith("preferred_networks/")} == {
+        "preferred_networks/plamo-3-translate-8b", "preferred_networks/plamo-3-translate-31b",
+    }
+    portal_ids = {model["id"] for model in portal_models(list(data.values()))["models"]}
+    expected = {
+        "ricursive/ripple-65b-preview", "sber/gigachat4-708b-a41b", "sber/gigachat4-37b-a4b",
+        "sensetime/sensenova-loop-9b", "sensetime/sensenova-u1-6", "thinking_machines/inkling-2-small",
+        "thinking_machines/inkling-2-mini", "inclusionai/duo-1-0-causal-base",
+        "preferred_networks/plamo-3-translate-8b", "preferred_networks/plamo-3-translate-31b", "nous/arete-27b",
+    }
+    assert {data[key]["id"] for key in expected} <= portal_ids

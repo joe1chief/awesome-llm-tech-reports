@@ -275,6 +275,45 @@
       "www.snowflake.com"
     ]
   },
+  "nous": {
+    "org": "Nous Research",
+    "hosts": [
+      "nousresearch.com"
+    ]
+  },
+  "preferred_networks": {
+    "org": "Preferred Networks",
+    "hosts": [
+      "www.preferred.jp"
+    ]
+  },
+  "ricursive": {
+    "org": "Ricursive Intelligence",
+    "hosts": [
+      "ricursive-news.beehiiv.com",
+      "www.ricursive.com"
+    ]
+  },
+  "sber": {
+    "org": "Sber / Salute",
+    "hosts": [
+      "www.sberbank.com",
+      "www.sberbank.ru"
+    ]
+  },
+  "sensetime": {
+    "org": "SenseTime",
+    "hosts": [
+      "www.sensetime.com"
+    ]
+  },
+  "thinking_machines": {
+    "org": "Thinking Machines Lab",
+    "hosts": [
+      "thinkingmachines.ai",
+      "tinker-docs.thinkingmachines.ai"
+    ]
+  },
   "stepfun": {
     "org": "StepFun",
     "hub": "stepfun-ai",

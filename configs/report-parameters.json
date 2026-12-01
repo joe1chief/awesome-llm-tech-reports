@@ -29,9 +29,41 @@
       "total_parameters": 9300000000,
       "source": "https://huggingface.co/inclusionAI/Ming-3.0-audio-tiny"
     },
+    "nous/arete-27b": {
+      "total_parameters": 27000000000,
+      "source": "https://huggingface.co/NousResearch/Arete-27B"
+    },
     "openbmb/justrl-ii-base-model": {
       "total_parameters": 2000000000,
       "source": "https://panhaoxuan.notion.site/justrl-ii-scaling-small-llms-to-128k-reasoning-with-a-critic"
+    },
+    "preferred_networks/plamo-3-translate-31b": {
+      "total_parameters": 31000000000,
+      "source": "https://www.preferred.jp/en/blog/tech/plamo-3-translate-weight-release"
+    },
+    "preferred_networks/plamo-3-translate-8b": {
+      "total_parameters": 8000000000,
+      "source": "https://www.preferred.jp/en/blog/tech/plamo-3-translate-weight-release"
+    },
+    "ricursive/ripple-65b-preview": {
+      "total_parameters": 65000000000,
+      "source": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview"
+    },
+    "sber/gigachat4-37b-a4b": {
+      "total_parameters": 37000000000,
+      "source": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B"
+    },
+    "sber/gigachat4-708b-a41b": {
+      "total_parameters": 708000000000,
+      "source": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B"
+    },
+    "sensetime/sensenova-loop-9b": {
+      "total_parameters": 9000000000,
+      "source": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435"
+    },
+    "sensetime/sensenova-u1-6": {
+      "total_parameters": 8000000000,
+      "source": "https://www.sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152"
     },
     "tencent/auk": {
       "total_parameters": 1500000000,
@@ -40,6 +72,14 @@
     "tencent/auk-flash": {
       "total_parameters": 1500000000,
       "source": "https://huggingface.co/tencent/AuK-Flash"
+    },
+    "thinking_machines/inkling-2-mini": {
+      "total_parameters": 26400000000,
+      "source": "https://thinkingmachines.ai/model-card/inkling-2-mini/"
+    },
+    "thinking_machines/inkling-2-small": {
+      "total_parameters": 594000000000,
+      "source": "https://thinkingmachines.ai/model-card/inkling-2-small/"
     }
   }
 }
