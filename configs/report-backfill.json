@@ -323,6 +323,20 @@
       ]
     }
   ],
+  "internlm": [
+    {
+      "model": "Sage-S2.1-Flash",
+      "released_on": "2026-11-16",
+      "release_url": "https://huggingface.co/internlm/Sage-S2.1-Flash/commits/main",
+      "forms": ["Open weights"],
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2611.21072v2",
+        "published_on": "2026-11-16",
+        "highlights": "The authors describe a scientific multimodal model and evaluate its reasoning, tool use, and research workflows."
+      }
+    }
+  ],
   "openai": [
     {
       "model": "GPT-5.3-Codex",
@@ -449,6 +463,16 @@
       "report": {
         "kind": "official technical page",
         "url": "https://docs.z.ai/guides/llm/glm-5.3"
+      }
+    },
+    {
+      "model": "GLM-5.4",
+      "released_on": "2026-11-23",
+      "release_url": "https://zcode.z.ai/en/changelog",
+      "report": {
+        "kind": "official technical page",
+        "url": "https://z.ai/blog/glm-5.4?lang=en",
+        "highlights": "Z.ai documents its Loop Transformer, including repeated shared layers, gated updates, cross-loop KV reuse, and controlled architecture ablations."
       }
     }
   ]

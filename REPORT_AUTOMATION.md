@@ -6,6 +6,8 @@
 
 The refresh scans the Hugging Face organizations and vendor indexes in [configs/report-sources.json](configs/report-sources.json). Each source has its own cursor. Failed or deferred items can be retried without discarding work from other sources.
 
+ZCode is a separate dated release source. Only explicit Coding Plan availability notices count; app updates that merely mention a model do not. For configured Hugging Face families without a recognized task tag, the watcher requires the revision-pinned card to identify the model and its generative purpose. A missing card can be retried without treating the revision as collected.
+
 The resolver checks report links in revision-pinned Hugging Face model cards, then matches arXiv papers and checks official vendor sources. A model card or official technical page can serve as the source when a standalone report is unavailable. Releases that still need a stronger source are checked daily for their first 30 days and weekly through day 90.
 
 The public catalog covers language, vision-language, and generative multimodal models. Task metadata, tags, and known model families help exclude releases such as embeddings, classifiers, robot controllers, and standalone draft models. Quantized packages are grouped with the base model when their relationship is known.
@@ -13,6 +15,8 @@ The public catalog covers language, vision-language, and generative multimodal m
 The [parameter policy](configs/report-parameters.json) currently requires at least 3 billion total parameters when the count can be established. MoE models use total parameters. Models with an unknown count remain eligible. The same rules apply when previously collected releases are published again.
 
 Use [configs/report-backfill.json](configs/report-backfill.json) to add dated official evidence for missed releases or correct existing entries. Set `historical` to import an older release outside the replay window, or use `correction` to replace an incorrect date, source, or excerpt. Review redistribution rights before adding an exact PDF URL to a vendor's mirror list. Approved PDFs are stored under the release year and organization and in the flat `pdf/` archive.
+
+When adding a PDF, verify the specific model against the document title, cover, or an explicit model-specific link. Generic labels do not establish identity, and a readable cover takes precedence over a referring label. Use [configs/report-document-repairs.json](configs/report-document-repairs.json) only for verified misattributions: the repair applies to the exact release key and old document ID, including when that ID is still in stored state. It does not overwrite a different report or a local archive.
 
 ## Local commands
 

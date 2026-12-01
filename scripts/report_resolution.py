@@ -22,6 +22,7 @@ from report_sources import (
 
 MAX_PDF = 99 * 1024 * 1024
 SIZE_VARIANT = re.compile(r"[- ]\d+(?:\.\d+)?[BM](?=[- ]|$)", re.I)
+INCIDENT_DOCUMENT = re.compile(r"\bincident\b", re.I)
 CARD_KIND = re.compile(r"\b(system|model)[-_ ]+card\b", re.I)
 PAPER_CITATION = re.compile(r"\b(?:paper|report)\s+(?:of|for|on)\s+|(?:技术报告|论文)\s*[：:]", re.I)
 DIRECT_REPORT_LINK = re.compile(r"^\s*(?:read|see|view)\s+(?:the |our )?(?:technical report|system card)\s*:", re.I)
@@ -96,39 +97,77 @@ def technical_excerpt(body):
     return ""
 
 
-def pdf_excerpt(payload):
+def document_subject(model, text):
+    # Bare GPT family names must not bind to a single sibling or ChatGPT variant.
+    name, offered = words(model), words(text)
+    if len(name) == 2 and name[0] == "gpt":
+        variants = {
+            "astra", "sol", "terra", "luna", "chatgpt", "codex", "mini", "nano", "pro",
+            "flash", "thinking", "instant", "cyber",
+        }
+        return any(
+            offered[i:i + 2] == name and next(iter(offered[i + 2:i + 3]), "") not in variants
+            for i in range(len(offered))
+        )
+    return matches_model(model, text)
+
+
+def report_titles(fields):
+    return [
+        field for field in fields
+        if REPORT_WORDS.search(field)
+        and words(field) not in (["system", "card"], ["model", "card"], ["technical", "report"])
+    ]
+
+
+def pdf_evidence(payload):
     try:
         from pypdf import PdfReader
-        from pypdf.errors import PdfReadError
+        from pypdf.errors import PyPdfError
     except ImportError:
-        return ""
+        return [], ""
 
     try:
         document = PdfReader(BytesIO(payload))
-        text = "\n\n".join(
-            document.pages[index].extract_text() or "" for index in range(min(len(document.pages), 3))
-        )
-    except (PdfReadError, ValueError, OSError, KeyError):
-        return ""
+        title = (document.metadata or {}).get("/Title") or ""
+        first = (document.pages[0].extract_text() or "") if document.pages else ""
+        text = "\n\n".join([first, *(
+            document.pages[index].extract_text() or "" for index in range(1, min(len(document.pages), 3))
+        )])
+    except (PyPdfError, ValueError, OSError, KeyError):
+        return [], ""
+    # Do not use arbitrary body mentions as subject evidence.
+    cover = [clean(line, 160) for line in first.splitlines() if line.strip()][:3]
+    cover_titles = [clean(title, 200), " ".join(cover[:2]), *cover]
     abstract = re.search(
         r"\babstract\s+(.{100,1200}?)(?:\n\s*1[.\s]+introduction|\n\s*introduction|$)", text, re.I | re.S
     )
-    return clean(abstract[1]) if abstract else technical_excerpt(text)
+    return cover_titles, clean(abstract[1]) if abstract else technical_excerpt(text)
 
 
 def vendor_document(url, title, model, hosts, *, explicit=False, provided=None):
     if urlsplit(url).hostname not in hosts:
         return None
     path = unquote(urlsplit(url).path)
+    subject_fields = [title, path.rsplit("/", 1)[-1]]
+    if any(INCIDENT_DOCUMENT.search(field) for field in subject_fields):
+        return None
     body = provided
     if body is None:
         if path.lower().endswith(".pdf") and not explicit:
             return None
         payload, _ = fetch(url, hosts, MAX_PDF if explicit else 2_000_000)
         if payload.startswith(b"%PDF-"):
-            card = CARD_KIND.search(f"{title} {path}")
             if b"%%EOF" not in payload[-4096:]:
                 raise ValueError("Source returned an incomplete PDF")
+            cover, highlights = pdf_evidence(payload)
+            if any(INCIDENT_DOCUMENT.search(field) for field in cover):
+                return None
+            # A readable, document-type-bearing cover takes precedence over a referring link.
+            evidence = report_titles(cover) or [*subject_fields, *cover]
+            if not any(document_subject(model, field) for field in evidence):
+                return None
+            card = CARD_KIND.search(" ".join([*cover, title, path]))
             return {
                 "id": url,
                 "revision": hashlib.sha256(payload).hexdigest(),
@@ -136,7 +175,7 @@ def vendor_document(url, title, model, hosts, *, explicit=False, provided=None):
                 "kind": f"{card[1].lower()} card" if card else "technical report",
                 "url": url,
                 "pdf": url,
-                "highlights": pdf_excerpt(payload),
+                "highlights": highlights,
             }
         if path.lower().endswith(".pdf"):
             raise ValueError("Official report did not return a PDF")
@@ -145,7 +184,10 @@ def vendor_document(url, title, model, hosts, *, explicit=False, provided=None):
     if ACCESS_CHALLENGE.search(" ".join((page.title, page.heading, page.summary))):
         raise ValueError("Source returned an access challenge")
     summary = clean(page.summary)
-    if not matches_model(model, f"{page.heading} {page.title} {path}"):
+    headings = [page.heading, page.title]
+    if any(INCIDENT_DOCUMENT.search(field) for field in headings):
+        return None
+    if not any(document_subject(model, field) for field in (report_titles(headings) or [*headings, subject_fields[1]])):
         return None
     excerpt = technical_excerpt("\n\n".join(page.paragraphs))
     if not explicit and not (TECHNICAL_WORDS.search(summary) or excerpt):
@@ -171,6 +213,8 @@ def report_links(links, model, hosts, hub_url=""):
         if not link.startswith("https://") or host not in hosts or arxiv_key(link):
             continue
         label_and_path = f"{label} {path}"
+        if INCIDENT_DOCUMENT.search(label_and_path):
+            continue
         pdf = path.lower().endswith(".pdf")
         named = matches_model(model, label_and_path)
         explicit = bool(REPORT_WORDS.search(label_and_path)) or (
