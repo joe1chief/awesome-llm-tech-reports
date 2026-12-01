@@ -87,6 +87,18 @@
       "^Cross[- ]Layer[- ]TopK[- ]CLT\\b"
     ]
   },
+  "cloudflare": {
+    "org": "Cloudflare",
+    "hosts": [
+      "blog.cloudflare.com"
+    ]
+  },
+  "deep_principle": {
+    "org": "Deep Principle",
+    "hosts": [
+      "blog.deepprinciple.com"
+    ]
+  },
   "deepseek": {
     "org": "DeepSeek",
     "hub": "deepseek-ai",
@@ -136,7 +148,8 @@
     "model_pattern": "(?:Ling|Ring)[- ](?:v)?\\d[\\w. -]*",
     "hosts": [
       "github.com",
-      "www.inclusionai.com"
+      "www.inclusionai.com",
+      "www.inclusion-ai.org"
     ],
     "exclude_models": [
       "^LemonDecider\\b"
@@ -227,6 +240,12 @@
     "hosts": [
       "github.com",
       "www.kimi.com"
+    ]
+  },
+  "nex_agi": {
+    "org": "Nex-AGI",
+    "hosts": [
+      "www.sii.edu.cn"
     ]
   },
   "nvidia": {

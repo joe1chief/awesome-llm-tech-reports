@@ -21,6 +21,18 @@
       "total_parameters": 400000000,
       "source": "https://huggingface.co/ByteDance-Seed/PAR"
     },
+    "cloudflare/clairic": {
+      "total_parameters": 27000000000,
+      "source": "https://blog.cloudflare.com/open-clairic/"
+    },
+    "cloudflare/clairic-flash": {
+      "total_parameters": 9000000000,
+      "source": "https://blog.cloudflare.com/open-clairic/"
+    },
+    "deep_principle/hydrogen-1-0": {
+      "total_parameters": 753000000000,
+      "source": "https://huggingface.co/deep-principle/Hydrogen-1.0"
+    },
     "google/gemma-3-270m": {
       "total_parameters": 270000000,
       "source": "https://developers.googleblog.com/en/introducing-gemma-3-270m/"
@@ -28,6 +40,10 @@
     "huggingface/smollm3": {
       "total_parameters": 3000000000,
       "source": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B"
+    },
+    "inclusionai/invoker-render-1-0": {
+      "total_parameters": 33120000000,
+      "source": "https://huggingface.co/inclusionAI/invoker-render-1.0"
     },
     "inclusionai/ming-3-0-audio-tiny": {
       "total_parameters": 9300000000,
@@ -40,6 +56,10 @@
     "nous/arete-27b": {
       "total_parameters": 27000000000,
       "source": "https://huggingface.co/NousResearch/Arete-27B"
+    },
+    "nex_agi/nex-n2-6": {
+      "total_parameters": 321000000000,
+      "source": "https://www.sii.edu.cn/2026/1112/c27a1274/page.htm"
     },
     "openbmb/justrl-ii-base-model": {
       "total_parameters": 2000000000,

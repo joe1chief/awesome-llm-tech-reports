@@ -194,6 +194,49 @@
       }
     }
   ],
+  "cloudflare": [
+    {
+      "model": "Clairic",
+      "released_on": "2026-11-18",
+      "release_url": "https://blog.cloudflare.com/open-clairic/",
+      "forms": [
+        "Open weights"
+      ],
+      "report": {
+        "kind": "model card",
+        "url": "https://huggingface.co/Cloudflare/clairic",
+        "highlights": "The 27B release generates structured field values from text, images or PDF pages. It replaced the October preview at the original Workers AI endpoint."
+      }
+    },
+    {
+      "model": "Clairic-flash",
+      "released_on": "2026-11-18",
+      "release_url": "https://blog.cloudflare.com/open-clairic/",
+      "forms": [
+        "Open weights"
+      ],
+      "report": {
+        "kind": "model card",
+        "url": "https://huggingface.co/Cloudflare/clairic-flash",
+        "highlights": "The 9B release answers structured extraction queries over text, images and PDFs. Its dedicated endpoint is distinct from the 27B release."
+      }
+    }
+  ],
+  "deep_principle": [
+    {
+      "model": "Hydrogen-1.0",
+      "released_on": "2026-11-02",
+      "release_url": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
+      "forms": [
+        "Open weights"
+      ],
+      "report": {
+        "kind": "official technical page",
+        "url": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
+        "highlights": "Deep Principle describes a scientific reasoning checkpoint produced by post-training GLM-5.3. The official release describes methodology, evaluations and availability."
+      }
+    }
+  ],
   "google": [
     {
       "model": "Gemini 4 Argon",
@@ -355,6 +398,19 @@
   ],
   "inclusionai": [
     {
+      "model": "Invoker-Render 1.0",
+      "released_on": "2026-11-18",
+      "release_url": "https://www.inclusion-ai.org/CodeWorldModel/",
+      "forms": [
+        "Open weights"
+      ],
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2611.22925v2",
+        "highlights": "Code World Model 2.0 documents a 33.12B causal video renderer conditioned on structural proxies, an appearance reference and text. The published weights and code have different terms."
+      }
+    },
+    {
       "model": "Duo-1.0-causal-base",
       "released_on": "2026-11-12",
       "release_url": "https://huggingface.co/inclusionAI/Duo-1.0-causal-base",
@@ -392,6 +448,22 @@
         "url": "https://arxiv.org/abs/2611.21072v2",
         "published_on": "2026-11-16",
         "highlights": "The authors describe a scientific multimodal model and evaluate its reasoning, tool use, and research workflows."
+      }
+    }
+  ],
+  "nex_agi": [
+    {
+      "model": "Nex-N2.6",
+      "released_on": "2026-11-11",
+      "release_url": "https://www.sii.edu.cn/2026/1112/c27a1274/page.htm",
+      "forms": [
+        "Open weights",
+        "General availability"
+      ],
+      "report": {
+        "kind": "model card",
+        "url": "https://huggingface.co/nex-agi/Nex-N2.6",
+        "highlights": "Nex-AGI post-trains GLM-5.3-Flash for multimodal agent workloads and releases a 321B FP8 checkpoint. The launch documents tool use and reduced repetition on long tasks."
       }
     }
   ],
