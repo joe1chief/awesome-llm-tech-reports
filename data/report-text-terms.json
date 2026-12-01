@@ -226,6 +226,14 @@
         "Retrieval"
       ]
     },
+    "0a0a79ce14b72253dd9af66f7f3f302937d5867d5d6131b97ab1fdc27276e6ee": {
+      "check_on": "2026-12-31",
+      "revision": "4016f76ac603e783ca27b947c57e94fa3fd858dba0e6f4274f9d33a012d6f575",
+      "source": "model card",
+      "terms": [
+        "Multimodal"
+      ]
+    },
     "0a8d69ae034f989ee7d61449616d7fe3ee432c41d8dd222654917d531624517e": {
       "check_on": "2036-11-10",
       "revision": "c09295286d6f4c9f44fb81383857303f685b9b938dc62d0991c6a9fb990bab07",
@@ -282,6 +290,20 @@
         "Training Data"
       ]
     },
+    "0b21bb8c1f873f3bdfab1a1576979e1111f6ff2bb148cec9bb6cf979deab456e": {
+      "check_on": "2026-12-31",
+      "revision": "9c19c22b2e050d9052e49ea3f83eea636740ac1f67e934d3bc63c8b3384b6ff0",
+      "source": "model card",
+      "terms": [
+        "Computer Use",
+        "FP8",
+        "Multimodal",
+        "Quantization",
+        "Reasoning",
+        "Tokenizer",
+        "Tool Use"
+      ]
+    },
     "0bfd583a8c5d25acdac2e665aa010c42b2ab0827fa747e4e5d28a56954eec0a0": {
       "check_on": "2036-11-10",
       "revision": "64560a43f7ec970735140dec7f7a5c0aa498d295e921535634fa3a3a70442d55",
@@ -318,6 +340,15 @@
         "Reasoning",
         "Reinforcement Learning",
         "Tool Use"
+      ]
+    },
+    "0ec7aca0ae677dfdad04e17e590e138bb53c7e8ddaf5fb877697f0b3d8a6d4e5": {
+      "check_on": "2026-12-31",
+      "revision": "2b682ec5b1df4719443da603ef2aba18b2bdc5cd32071bff16bbe3bcdc41dce7",
+      "source": "model card",
+      "terms": [
+        "Multimodal",
+        "Tokenizer"
       ]
     },
     "0efbb984fb739dea5acd21cab78e2bc9e7186b76fb46e98d05087748d4005332": {
@@ -688,6 +719,27 @@
         "Tensor Parallelism",
         "Tool Use",
         "Training Data"
+      ]
+    },
+    "271e1bbd8b3863824869c783305839d9b319677ba793e17cc1d51e6fb32655fb": {
+      "check_on": "2026-12-31",
+      "revision": "8eeb7cfa52019980703761a61562d912f6e317d309cc8a2f8e32241b3ddf3796",
+      "source": "model card",
+      "terms": [
+        "Instruction Tuning",
+        "KV Cache",
+        "Linear Attention",
+        "Long Context",
+        "LoRA",
+        "MLA",
+        "MoE",
+        "Multi-token Prediction",
+        "Position Encoding",
+        "Positional Encoding",
+        "Quantization",
+        "Reasoning",
+        "Speculative Decoding",
+        "Tool Use"
       ]
     },
     "287149b5b46712d8f580993b98272437b4f171ec4f7379d9ad44169fca390f81": {
@@ -1128,6 +1180,40 @@
         "MoE",
         "Multimodal",
         "Reinforcement Learning"
+      ]
+    },
+    "4439555695d0cfb965f233d205889b361319a4994377f7e0f640e88dcf17fb8f": {
+      "check_on": "2036-11-28",
+      "revision": "72bfdd210a99b0a14ae343d2eb02acb7c13560d43f88fa8d79d95618c7773980",
+      "source": "source PDF",
+      "terms": [
+        "AdamW",
+        "Context Parallelism",
+        "Context Retrieval",
+        "Continuous Generation",
+        "Diffusion",
+        "Diffusion Distillation",
+        "Distillation",
+        "Flow Matching",
+        "Inference Context",
+        "KV Cache",
+        "Long Sequence Tuning",
+        "LoRA",
+        "Memory Compression",
+        "MoE",
+        "Positional Embedding",
+        "Pre-training",
+        "Retrieval",
+        "Rotary Positional Embedding",
+        "Sequence Tuning",
+        "Streaming Generation",
+        "Streaming Inference",
+        "Streaming Tuning",
+        "Training Data",
+        "Video Decoding",
+        "Video Generation",
+        "Video Training",
+        "Vision-Language"
       ]
     },
     "45e40aaafa12cf5799a60cce88c1b284e9a283680b36cf97ba56d5b6b15ff6ce": {
@@ -3324,6 +3410,34 @@
         "Multimodal"
       ]
     },
+    "b93467bf2dd4ffea71a431e094eccda65d57cecf6d22c8943eb6f490a1c9cbf0": {
+      "check_on": "2026-12-31",
+      "revision": "c15665f611c0a2ba197be1c25b5065a2ee425f864134e86d54180fc115259e3d",
+      "source": "source page",
+      "terms": [
+        "Blockwise FP8 Inference",
+        "Context Parallelism",
+        "Diffusion",
+        "Dynamic Sparse Attention",
+        "Expert Parallelism",
+        "Fine-tuning",
+        "FP8",
+        "FP8 Inference",
+        "Long Sequence Training",
+        "MoE",
+        "Pipeline Context",
+        "Policy Optimization",
+        "Post-training",
+        "Quantization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Sequence Training",
+        "Sparse Attention",
+        "Supervised Fine-tuning",
+        "Tensor Pipeline Context",
+        "Tokenizer"
+      ]
+    },
     "b9a7c1ea2f9a1800780ab28785b51bc43cffe4c49dfde026f20505060c8170df": {
       "check_on": "2036-11-21",
       "revision": "0d951ba70458f729975955ebb3d05c6c4e70ef61313a3572dccc790f9991ba55",
@@ -4331,6 +4445,20 @@
         "Tool Use"
       ]
     },
+    "ec28daef7d46d3d9d5ca5e61d64ee4f517e26e77e0e5ea316d612d6ee6371fb0": {
+      "check_on": "2036-11-28",
+      "revision": "cfaee766f04e6b2794fcb9c43b1ad55500c1e4083660aa505b4c079282f14664",
+      "source": "source PDF",
+      "terms": [
+        "Computer Use",
+        "Fine-tuning",
+        "GRPO",
+        "LoRA",
+        "Policy Optimization",
+        "Reinforcement Learning",
+        "Supervised Fine-tuning"
+      ]
+    },
     "ed9360912d3a94a35b3550362c9c140d98f6afb32a714afad87a3e9104df2f1c": {
       "check_on": "2036-11-10",
       "revision": "165eb74e8df85ad13c8311b541b8614c52e442f6095d7cf465e55fcfa40b8eb2",
@@ -4397,6 +4525,15 @@
         "Reasoning",
         "Reinforcement Learning",
         "Sparse Attention"
+      ]
+    },
+    "f21e605388ab16d94a54a913008dafb60df58239c594acaabdc5727f8bcea8d3": {
+      "check_on": "2026-12-31",
+      "revision": "759b68130dc86f4767a7617ce1d38648689e6acf9a9f7a819cdd663d9f5f622f",
+      "source": "model card",
+      "terms": [
+        "Multimodal",
+        "Tokenizer"
       ]
     },
     "f241b85782fd5cbd51be793c6ee5b674058429c1eeeaf91c1f2e698194e69d5f": {

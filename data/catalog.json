@@ -4620,6 +4620,9 @@
       "report": null
     },
     {
+      "forms": [
+        "Open weights"
+      ],
       "hub_task": "any-to-any",
       "id": "inclusionai--duo-1-2-causal-base",
       "key": "inclusionai/duo-1-2-causal-base",
@@ -4627,7 +4630,12 @@
       "org": "InclusionAI (Ant Group)",
       "release_url": "https://huggingface.co/inclusionAI/Duo-1.2-causal-base",
       "released_on": "2026-11-12",
-      "report": null
+      "report": {
+        "highlights": "A separate, complete causal checkpoint with improved audio-visual generation, initialized from MiniMax H3. The weights use the MiniMax H3 Community License, not the repository code license.",
+        "id": "https://huggingface.co/inclusionAI/Duo-1.2-causal-base",
+        "kind": "model card",
+        "url": "https://huggingface.co/inclusionAI/Duo-1.2-causal-base"
+      }
     },
     {
       "hub_task": "any-to-any",
@@ -5218,6 +5226,135 @@
         "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/"
       },
       "total_parameters": 26400000000
+    },
+    {
+      "forms": [
+        "Open weights"
+      ],
+      "id": "beipo--northcua-pro",
+      "key": "beipo/northcua-pro",
+      "model": "NorthCUA-Pro",
+      "org": "Beipo",
+      "release_url": "https://huggingface.co/beipo-ai/NorthCUA-Pro",
+      "released_on": "2026-11-03",
+      "report": {
+        "highlights": "Beipo documents staged GUI grounding, long-horizon supervised training, and joint desktop and web reinforcement learning. The public Pro checkpoint is a 397B-A17B MoE; reported research results are not a validation of the downloaded checkpoint.",
+        "id": "arxiv:2611.02102",
+        "kind": "technical report",
+        "revision": "3",
+        "url": "https://arxiv.org/abs/2611.02102v3"
+      },
+      "total_parameters": 397000000000
+    },
+    {
+      "forms": [
+        "Open weights"
+      ],
+      "id": "cloudflare--clairic",
+      "key": "cloudflare/clairic",
+      "model": "Clairic",
+      "org": "Cloudflare",
+      "release_url": "https://blog.cloudflare.com/open-clairic/",
+      "released_on": "2026-11-18",
+      "report": {
+        "highlights": "The 27B release generates structured field values from text, images or PDF pages. It replaced the October preview at the original Workers AI endpoint.",
+        "id": "https://huggingface.co/Cloudflare/clairic",
+        "kind": "model card",
+        "url": "https://huggingface.co/Cloudflare/clairic"
+      },
+      "total_parameters": 27000000000
+    },
+    {
+      "forms": [
+        "Open weights"
+      ],
+      "id": "cloudflare--clairic-flash",
+      "key": "cloudflare/clairic-flash",
+      "model": "Clairic-flash",
+      "org": "Cloudflare",
+      "release_url": "https://blog.cloudflare.com/open-clairic/",
+      "released_on": "2026-11-18",
+      "report": {
+        "highlights": "The 9B release answers structured extraction queries over text, images and PDFs. Its dedicated endpoint is distinct from the 27B release.",
+        "id": "https://huggingface.co/Cloudflare/clairic-flash",
+        "kind": "model card",
+        "url": "https://huggingface.co/Cloudflare/clairic-flash"
+      },
+      "total_parameters": 9000000000
+    },
+    {
+      "forms": [
+        "Open weights"
+      ],
+      "id": "deep_principle--hydrogen-1-0",
+      "key": "deep_principle/hydrogen-1-0",
+      "model": "Hydrogen-1.0",
+      "org": "Deep Principle",
+      "release_url": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
+      "released_on": "2026-11-02",
+      "report": {
+        "highlights": "Deep Principle describes a scientific reasoning checkpoint produced by post-training GLM-5.3. The official release describes methodology, evaluations and availability.",
+        "id": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
+        "kind": "official technical page",
+        "url": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/"
+      },
+      "total_parameters": 753000000000
+    },
+    {
+      "forms": [
+        "Open weights"
+      ],
+      "id": "inclusionai--invoker-render-1-0",
+      "key": "inclusionai/invoker-render-1-0",
+      "model": "Invoker-Render 1.0",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://www.inclusion-ai.org/CodeWorldModel/",
+      "released_on": "2026-11-18",
+      "report": {
+        "highlights": "Code World Model 2.0 documents a 33.12B causal video renderer conditioned on structural proxies, an appearance reference and text. The published weights and code have different terms.",
+        "id": "arxiv:2611.22925",
+        "kind": "technical report",
+        "revision": "2",
+        "url": "https://arxiv.org/abs/2611.22925v2"
+      },
+      "total_parameters": 33120000000
+    },
+    {
+      "forms": [
+        "Open weights"
+      ],
+      "id": "krafton--raon-1-mini",
+      "key": "krafton/raon-1-mini",
+      "model": "Raon-1 mini",
+      "org": "KRAFTON",
+      "release_url": "https://huggingface.co/KRAFTON/Raon-1-mini",
+      "released_on": "2026-11-25",
+      "report": {
+        "highlights": "The final KRAFTON release is a from-scratch 28.8B-A4.3B MoE with hybrid attention, 256K context and six selectable reasoning levels. Apache-2.0 applies to downloadable weights, not the hosted service.",
+        "id": "https://huggingface.co/KRAFTON/Raon-1-mini",
+        "kind": "model card",
+        "url": "https://huggingface.co/KRAFTON/Raon-1-mini"
+      },
+      "total_parameters": 28800000000
+    },
+    {
+      "forms": [
+        "Open weights",
+        "General availability"
+      ],
+      "id": "nex_agi--nex-n2-6",
+      "key": "nex_agi/nex-n2-6",
+      "model": "Nex-N2.6",
+      "org": "Nex-AGI",
+      "release_url": "https://www.sii.edu.cn/2026/1112/c27a1274/page.htm",
+      "released_on": "2026-11-11",
+      "report": {
+        "highlights": "Nex-AGI post-trains GLM-5.3-Flash for multimodal agent workloads and releases a 321B FP8 checkpoint. The launch documents tool use and reduced repetition on long tasks.",
+        "id": "https://huggingface.co/nex-agi/Nex-N2.6",
+        "kind": "model card",
+        "url": "https://huggingface.co/nex-agi/Nex-N2.6"
+      },
+      "total_parameters": 321000000000
     }
   ],
   "version": 1

@@ -11,63 +11,63 @@
 <text font-family="Inter,Arial,sans-serif" x="472" y="423" fill="#946410" font-size="27" font-weight="700">Fine-tuning</text>
 <text font-family="Inter,Arial,sans-serif" x="394" y="333" fill="#c23966" font-size="27" font-weight="700">MoE</text>
 <text font-family="Inter,Arial,sans-serif" x="670" y="333" fill="#086f96" font-size="27" font-weight="700">Pre-training</text>
-<text font-family="Inter,Arial,sans-serif" x="382" y="464" fill="#3f7550" font-size="26" font-weight="700">Reinforcement Learning</text>
+<text font-family="Inter,Arial,sans-serif" x="376" y="207" fill="#3f7550" font-size="27" font-weight="700">Reinforcement Learning</text>
 <text font-family="Inter,Arial,sans-serif" x="664" y="290" fill="#b6472f" font-size="26" font-weight="700">Agentic Coding</text>
-<text font-family="Inter,Arial,sans-serif" x="334" y="295" fill="#137f72" font-size="25" font-weight="700">Tool Use</text>
-<text font-family="Inter,Arial,sans-serif" x="256" y="373" fill="#7545b7" font-size="25" font-weight="700">Post-training</text>
-<text font-family="Inter,Arial,sans-serif" x="394" y="211" fill="#2555bd" font-size="25" font-weight="700">Supervised Fine-tuning</text>
+<text font-family="Inter,Arial,sans-serif" x="328" y="290" fill="#137f72" font-size="26" font-weight="700">Tool Use</text>
+<text font-family="Inter,Arial,sans-serif" x="394" y="463" fill="#7545b7" font-size="25" font-weight="700">Supervised Fine-tuning</text>
+<text font-family="Inter,Arial,sans-serif" x="256" y="373" fill="#2555bd" font-size="25" font-weight="700">Post-training</text>
 <text font-family="Inter,Arial,sans-serif" x="682" y="372" fill="#946410" font-size="24" font-weight="700">Instruction Tuning</text>
 <text font-family="Inter,Arial,sans-serif" x="256" y="336" fill="#c23966" font-size="24" font-weight="700">Retrieval</text>
 <text font-family="Inter,Arial,sans-serif" x="682" y="408" fill="#086f96" font-size="24" font-weight="700">Distillation</text>
 <text font-family="Inter,Arial,sans-serif" x="280" y="407" fill="#3f7550" font-size="23" font-weight="700">Quantization</text>
-<text font-family="Inter,Arial,sans-serif" x="232" y="256" fill="#b6472f" font-size="22" font-weight="700">Chain of Thought</text>
-<text font-family="Inter,Arial,sans-serif" x="682" y="250" fill="#137f72" font-size="22" font-weight="700">FP8</text>
-<text font-family="Inter,Arial,sans-serif" x="742" y="250" fill="#7545b7" font-size="22" font-weight="700">Computer Use</text>
-<text font-family="Inter,Arial,sans-serif" x="448" y="172" fill="#2555bd" font-size="22" font-weight="700">Safety Evaluation</text>
-<text font-family="Inter,Arial,sans-serif" x="118" y="298" fill="#946410" font-size="22" font-weight="700">Vision-Language</text>
-<text font-family="Inter,Arial,sans-serif" x="262" y="441" fill="#c23966" font-size="21" font-weight="700">KV Cache</text>
-<text font-family="Inter,Arial,sans-serif" x="436" y="500" fill="#086f96" font-size="20" font-weight="700">Multi-token Prediction</text>
-<text font-family="Inter,Arial,sans-serif" x="142" y="218" fill="#3f7550" font-size="20" font-weight="700">Speculative Decoding</text>
-<text font-family="Inter,Arial,sans-serif" x="754" y="440" fill="#b6472f" font-size="20" font-weight="700">Embeddings</text>
-<text font-family="Inter,Arial,sans-serif" x="736" y="212" fill="#137f72" font-size="20" font-weight="700">Synthetic Data</text>
-<text font-family="Inter,Arial,sans-serif" x="874" y="332" fill="#7545b7" font-size="20" font-weight="700">Tokenizer</text>
+<text font-family="Inter,Arial,sans-serif" x="394" y="250" fill="#b6472f" font-size="22" font-weight="700">FP8</text>
+<text font-family="Inter,Arial,sans-serif" x="682" y="250" fill="#137f72" font-size="22" font-weight="700">Chain of Thought</text>
+<text font-family="Inter,Arial,sans-serif" x="214" y="250" fill="#7545b7" font-size="22" font-weight="700">Computer Use</text>
+<text font-family="Inter,Arial,sans-serif" x="448" y="496" fill="#2555bd" font-size="22" font-weight="700">Safety Evaluation</text>
+<text font-family="Inter,Arial,sans-serif" x="112" y="298" fill="#946410" font-size="22" font-weight="700">Vision-Language</text>
+<text font-family="Inter,Arial,sans-serif" x="736" y="441" fill="#c23966" font-size="21" font-weight="700">KV Cache</text>
+<text font-family="Inter,Arial,sans-serif" x="268" y="440" fill="#086f96" font-size="20" font-weight="700">Tokenizer</text>
+<text font-family="Inter,Arial,sans-serif" x="436" y="164" fill="#3f7550" font-size="20" font-weight="700">Multi-token Prediction</text>
+<text font-family="Inter,Arial,sans-serif" x="124" y="212" fill="#b6472f" font-size="20" font-weight="700">Speculative Decoding</text>
+<text font-family="Inter,Arial,sans-serif" x="760" y="212" fill="#137f72" font-size="20" font-weight="700">Embeddings</text>
+<text font-family="Inter,Arial,sans-serif" x="874" y="332" fill="#7545b7" font-size="20" font-weight="700">Synthetic Data</text>
 <text font-family="Inter,Arial,sans-serif" x="196" y="332" fill="#2555bd" font-size="20" font-weight="700">MLA</text>
-<text font-family="Inter,Arial,sans-serif" x="190" y="368" fill="#946410" font-size="20" font-weight="700">GRPO</text>
-<text font-family="Inter,Arial,sans-serif" x="850" y="404" fill="#c23966" font-size="20" font-weight="700">Image Generation</text>
-<text font-family="Inter,Arial,sans-serif" x="154" y="404" fill="#086f96" font-size="20" font-weight="700">Diffusion</text>
-<text font-family="Inter,Arial,sans-serif" x="682" y="174" fill="#3f7550" font-size="18" font-weight="700">Text Generation</text>
-<text font-family="Inter,Arial,sans-serif" x="262" y="174" fill="#b6472f" font-size="18" font-weight="700">Token Prediction</text>
-<text font-family="Inter,Arial,sans-serif" x="202" y="474" fill="#137f72" font-size="18" font-weight="700">Code Generation</text>
-<text font-family="Inter,Arial,sans-serif" x="754" y="474" fill="#7545b7" font-size="18" font-weight="700">Sparse Attention</text>
-<text font-family="Inter,Arial,sans-serif" x="460" y="138" fill="#2555bd" font-size="18" font-weight="700">Speech Recognition</text>
-<text font-family="Inter,Arial,sans-serif" x="892" y="300" fill="#946410" font-size="18" font-weight="700">Linear Attention</text>
-<text font-family="Inter,Arial,sans-serif" x="700" y="504" fill="#c23966" font-size="18" font-weight="700">FlashAttention</text>
-<text font-family="Inter,Arial,sans-serif" x="454" y="534" fill="#086f96" font-size="18" font-weight="700">Video Understanding</text>
-<text font-family="Inter,Arial,sans-serif" x="148" y="264" fill="#3f7550" font-size="18" font-weight="700">AdamW</text>
-<text font-family="Inter,Arial,sans-serif" x="256" y="504" fill="#b6472f" font-size="18" font-weight="700">Function Calling</text>
-<text font-family="Inter,Arial,sans-serif" x="682" y="144" fill="#137f72" font-size="18" font-weight="700">Policy Optimization</text>
-<text font-family="Inter,Arial,sans-serif" x="226" y="143" fill="#7545b7" font-size="17" font-weight="700">Multimodal Reasoning</text>
-<text font-family="Inter,Arial,sans-serif" x="112" y="437" fill="#2555bd" font-size="17" font-weight="700">Reward Model</text>
-<text font-family="Inter,Arial,sans-serif" x="922" y="269" fill="#946410" font-size="17" font-weight="700">Video Generation</text>
-<text font-family="Inter,Arial,sans-serif" x="136" y="334" fill="#c23966" font-size="16" font-weight="700">LoRA</text>
-<text font-family="Inter,Arial,sans-serif" x="898" y="436" fill="#086f96" font-size="16" font-weight="700">Position Embedding</text>
-<text font-family="Inter,Arial,sans-serif" x="52" y="364" fill="#3f7550" font-size="16" font-weight="700">Text Training</text>
-<text font-family="Inter,Arial,sans-serif" x="676" y="531" fill="#b6472f" font-size="15" font-weight="700">Agentic Reasoning</text>
-<text font-family="Inter,Arial,sans-serif" x="268" y="531" fill="#137f72" font-size="15" font-weight="700">Audio Understanding</text>
-<text font-family="Inter,Arial,sans-serif" x="946" y="363" fill="#7545b7" font-size="15" font-weight="700">Flow Matching</text>
-<text font-family="Inter,Arial,sans-serif" x="922" y="237" fill="#2555bd" font-size="15" font-weight="700">FP8 Quantization</text>
-<text font-family="Inter,Arial,sans-serif" x="856" y="177" fill="#946410" font-size="15" font-weight="700">Latent Attention</text>
-<text font-family="Inter,Arial,sans-serif" x="910" y="207" fill="#c23966" font-size="15" font-weight="700">Policy Distillation</text>
-<text font-family="Inter,Arial,sans-serif" x="40" y="183" fill="#086f96" font-size="15" font-weight="700">Preference Optimization</text>
-<text font-family="Inter,Arial,sans-serif" x="862" y="500" fill="#3f7550" font-size="14" font-weight="700">Hybrid Linear Attention</text>
-<text font-family="Inter,Arial,sans-serif" x="70" y="464" fill="#b6472f" font-size="14" font-weight="700">Image Training</text>
-<text font-family="Inter,Arial,sans-serif" x="88" y="500" fill="#137f72" font-size="14" font-weight="700">Tensor Parallelism</text>
-<text font-family="Inter,Arial,sans-serif" x="934" y="464" fill="#7545b7" font-size="14" font-weight="700">Hybrid Attention</text>
-<text font-family="Inter,Arial,sans-serif" x="1000" y="332" fill="#2555bd" font-size="14" font-weight="700">RLHF</text>
-<text font-family="Inter,Arial,sans-serif" x="892" y="152" fill="#946410" font-size="14" font-weight="700">Self Attention</text>
-<text font-family="Inter,Arial,sans-serif" x="94" y="158" fill="#c23966" font-size="14" font-weight="700">Text Reasoning</text>
-<text font-family="Inter,Arial,sans-serif" x="844" y="530" fill="#086f96" font-size="14" font-weight="700">Token Embedding</text>
-<text font-family="Inter,Arial,sans-serif" x="94" y="524" fill="#3f7550" font-size="14" font-weight="700">Expert Parallelism</text>
+<text font-family="Inter,Arial,sans-serif" x="850" y="404" fill="#946410" font-size="20" font-weight="700">Diffusion</text>
+<text font-family="Inter,Arial,sans-serif" x="190" y="368" fill="#c23966" font-size="20" font-weight="700">GRPO</text>
+<text font-family="Inter,Arial,sans-serif" x="682" y="494" fill="#086f96" font-size="20" font-weight="700">Image Generation</text>
+<text font-family="Inter,Arial,sans-serif" x="100" y="402" fill="#3f7550" font-size="18" font-weight="700">Sparse Attention</text>
+<text font-family="Inter,Arial,sans-serif" x="220" y="474" fill="#b6472f" font-size="18" font-weight="700">Text Generation</text>
+<text font-family="Inter,Arial,sans-serif" x="892" y="300" fill="#137f72" font-size="18" font-weight="700">Token Prediction</text>
+<text font-family="Inter,Arial,sans-serif" x="256" y="168" fill="#7545b7" font-size="18" font-weight="700">Code Generation</text>
+<text font-family="Inter,Arial,sans-serif" x="460" y="528" fill="#2555bd" font-size="18" font-weight="700">Speech Recognition</text>
+<text font-family="Inter,Arial,sans-serif" x="700" y="168" fill="#946410" font-size="18" font-weight="700">Linear Attention</text>
+<text font-family="Inter,Arial,sans-serif" x="238" y="504" fill="#c23966" font-size="18" font-weight="700">Policy Optimization</text>
+<text font-family="Inter,Arial,sans-serif" x="904" y="270" fill="#086f96" font-size="18" font-weight="700">AdamW</text>
+<text font-family="Inter,Arial,sans-serif" x="856" y="438" fill="#3f7550" font-size="18" font-weight="700">FlashAttention</text>
+<text font-family="Inter,Arial,sans-serif" x="454" y="132" fill="#b6472f" font-size="18" font-weight="700">Video Understanding</text>
+<text font-family="Inter,Arial,sans-serif" x="88" y="432" fill="#137f72" font-size="18" font-weight="700">Function Calling</text>
+<text font-family="Inter,Arial,sans-serif" x="136" y="329" fill="#7545b7" font-size="17" font-weight="700">LoRA</text>
+<text font-family="Inter,Arial,sans-serif" x="670" y="527" fill="#2555bd" font-size="17" font-weight="700">Multimodal Reasoning</text>
+<text font-family="Inter,Arial,sans-serif" x="34" y="263" fill="#946410" font-size="17" font-weight="700">Video Generation</text>
+<text font-family="Inter,Arial,sans-serif" x="40" y="359" fill="#c23966" font-size="17" font-weight="700">Reward Model</text>
+<text font-family="Inter,Arial,sans-serif" x="946" y="364" fill="#086f96" font-size="16" font-weight="700">Flow Matching</text>
+<text font-family="Inter,Arial,sans-serif" x="904" y="238" fill="#3f7550" font-size="16" font-weight="700">Position Embedding</text>
+<text font-family="Inter,Arial,sans-serif" x="298" y="136" fill="#b6472f" font-size="16" font-weight="700">Text Training</text>
+<text font-family="Inter,Arial,sans-serif" x="292" y="531" fill="#137f72" font-size="15" font-weight="700">Agentic Reasoning</text>
+<text font-family="Inter,Arial,sans-serif" x="700" y="135" fill="#7545b7" font-size="15" font-weight="700">Audio Understanding</text>
+<text font-family="Inter,Arial,sans-serif" x="904" y="207" fill="#2555bd" font-size="15" font-weight="700">FP8 Quantization</text>
+<text font-family="Inter,Arial,sans-serif" x="892" y="465" fill="#946410" font-size="15" font-weight="700">Latent Attention</text>
+<text font-family="Inter,Arial,sans-serif" x="52" y="459" fill="#c23966" font-size="15" font-weight="700">Policy Distillation</text>
+<text font-family="Inter,Arial,sans-serif" x="34" y="177" fill="#086f96" font-size="15" font-weight="700">Preference Optimization</text>
+<text font-family="Inter,Arial,sans-serif" x="880" y="182" fill="#3f7550" font-size="14" font-weight="700">Hybrid Linear Attention</text>
+<text font-family="Inter,Arial,sans-serif" x="892" y="494" fill="#b6472f" font-size="14" font-weight="700">Image Training</text>
+<text font-family="Inter,Arial,sans-serif" x="130" y="140" fill="#137f72" font-size="14" font-weight="700">Tensor Parallelism</text>
+<text font-family="Inter,Arial,sans-serif" x="58" y="488" fill="#7545b7" font-size="14" font-weight="700">Expert Parallelism</text>
+<text font-family="Inter,Arial,sans-serif" x="886" y="158" fill="#2555bd" font-size="14" font-weight="700">Hybrid Attention</text>
+<text font-family="Inter,Arial,sans-serif" x="124" y="530" fill="#946410" font-size="14" font-weight="700">Positional Encoding</text>
+<text font-family="Inter,Arial,sans-serif" x="976" y="392" fill="#c23966" font-size="14" font-weight="700">RLHF</text>
+<text font-family="Inter,Arial,sans-serif" x="892" y="518" fill="#086f96" font-size="14" font-weight="700">Self Attention</text>
+<text font-family="Inter,Arial,sans-serif" x="886" y="134" fill="#3f7550" font-size="14" font-weight="700">Text Reasoning</text>
 <path d="M29 559H1091V559" stroke="#dcd6c8" fill="none"/>
-<text font-family="Inter,Arial,sans-serif" x="30" y="583" fill="#716b60" font-size="12" font-weight="400">236 of 242 documents with source text  ·  64 terms shown  ·  One count per document</text>
+<text font-family="Inter,Arial,sans-serif" x="30" y="583" fill="#716b60" font-size="12" font-weight="400">244 of 250 documents with source text  ·  64 terms shown  ·  One count per document</text>
 </svg>
