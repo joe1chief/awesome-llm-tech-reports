@@ -63,6 +63,12 @@
       "^ERNIE[- ]5\\.5$"
     ]
   },
+  "beipo": {
+    "org": "Beipo",
+    "hosts": [
+      "github.com"
+    ]
+  },
   "bytedance": {
     "org": "ByteDance",
     "hub": "ByteDance-Seed",
@@ -149,6 +155,12 @@
     ],
     "exclude_models": [
       "^(?:Intern[- ]Decision|Sage[- ]SciPerception)(?:[- ]|$)"
+    ]
+  },
+  "krafton": {
+    "org": "KRAFTON",
+    "hosts": [
+      "raon-mini.krafton.ai"
     ]
   },
   "meituan": {
