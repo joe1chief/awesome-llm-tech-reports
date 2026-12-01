@@ -6,24 +6,27 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 308,
-    "total_orgs": 24,
+    "total_models": 319,
+    "total_orgs": 30,
     "milestones_count": 57,
     "date_range": {
       "start": "2025-01",
       "end": "2026-11"
     },
     "camp_breakdown": {
-      "China-based Labs": 167,
-      "Other Global": 68,
+      "China-based Labs": 168,
+      "Other Global": 78,
       "OpenAI": 18,
       "Google": 38,
       "Anthropic": 17
     },
     "org_breakdown": {
       "InternLM": 13,
-      "InclusionAI (Ant Group)": 39,
+      "Sber / Salute": 2,
+      "InclusionAI (Ant Group)": 40,
+      "SenseTime": 2,
       "Zhipu AI": 14,
+      "Thinking Machines Lab": 2,
       "Tencent": 32,
       "NVIDIA": 44,
       "OpenAI": 18,
@@ -35,6 +38,9 @@
       "ByteDance": 8,
       "Meta": 4,
       "Anthropic": 17,
+      "Nous Research": 1,
+      "Preferred Networks": 2,
+      "Ricursive Intelligence": 1,
       "Microsoft": 8,
       "Moonshot AI": 3,
       "DeepSeek": 6,
@@ -47,14 +53,14 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Vision & Multimodal": 136,
+      "Vision & Multimodal": 141,
       "Medical & Science": 53,
-      "MoE": 68,
-      "Open Weights": 14,
-      "Reasoning / CoT": 126,
-      "Audio & Speech": 38,
+      "MoE": 72,
+      "Reasoning / CoT": 129,
+      "Open Weights": 25,
+      "Audio & Speech": 41,
       "Video": 36,
-      "Agent & Coding": 110
+      "Agent & Coding": 111
     },
     "monthly_trend": [
       {
@@ -147,7 +153,7 @@
       },
       {
         "month": "2026-11",
-        "count": 40
+        "count": 51
       }
     ]
   },
@@ -174,6 +180,47 @@
       "total_parameters": 35253613888
     },
     {
+      "id": "sber--gigachat4-708b-a41b",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Sber / Salute",
+      "model": "GigaChat4-708B-A41B",
+      "highlights": "The flagship checkpoint uses hybrid sparse and linear attention. The model card describes reasoning and instant modes, training, and evaluations; the checkpoint is MIT-licensed.",
+      "link": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Reasoning / CoT",
+        "MoE",
+        "Open Weights"
+      ],
+      "released_on": "2026-11-26",
+      "report_kind": "model card",
+      "total_parameters": 708000000000
+    },
+    {
+      "id": "sber--gigachat4-37b-a4b",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Sber / Salute",
+      "model": "GigaChat4-37B-A4B",
+      "highlights": "A separate 37B-total mixture-of-experts checkpoint with 4B active parameters. Its weights are licensed for individual noncommercial use.",
+      "link": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "MoE",
+        "Open Weights"
+      ],
+      "released_on": "2026-11-26",
+      "report_kind": "model card",
+      "total_parameters": 37000000000
+    },
+    {
       "id": "inclusionai--ming-image-0-2-design",
       "date": "2026-11",
       "year": 2026,
@@ -191,6 +238,26 @@
       ],
       "released_on": "2026-11-25",
       "report_kind": "model card"
+    },
+    {
+      "id": "sensetime--sensenova-u1-6",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "SenseTime",
+      "model": "SenseNova U1.6",
+      "highlights": "An 8B unified image understanding and generation model. It can assess and revise text rendered in its own images and uses multi-expert post-training.",
+      "link": "https://www.sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Vision & Multimodal",
+        "Open Weights"
+      ],
+      "released_on": "2026-11-24",
+      "report_kind": "official technical page",
+      "total_parameters": 8000000000
     },
     {
       "id": "internlm--sage-interaction",
@@ -247,6 +314,28 @@
       "tags": [],
       "released_on": "2026-11-23",
       "report_kind": "official technical page"
+    },
+    {
+      "id": "thinking_machines--inkling-2-mini",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Thinking Machines Lab",
+      "model": "Inkling 2 Mini",
+      "highlights": "A 26.4B-total looped mixture-of-experts model accepting image and text input. It uses low-precision weights and repeats middle layers during inference.",
+      "link": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Reasoning / CoT",
+        "Vision & Multimodal",
+        "MoE",
+        "Open Weights"
+      ],
+      "released_on": "2026-11-20",
+      "report_kind": "model card",
+      "total_parameters": 26400000000
     },
     {
       "id": "inclusionai--lingsante-3-1-flash",
@@ -478,6 +567,26 @@
       "report_kind": "model card"
     },
     {
+      "id": "sensetime--sensenova-loop-9b",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "SenseTime",
+      "model": "SenseNova-Loop-9B",
+      "highlights": "A roughly 9B vision-language model with repeated shared decoder layers, dual-stream connections, and hybrid attention.",
+      "link": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Vision & Multimodal",
+        "Open Weights"
+      ],
+      "released_on": "2026-11-17",
+      "report_kind": "official technical page",
+      "total_parameters": 9000000000
+    },
+    {
       "id": "nvidia--mimo-v2-6-flash-rl-nvfp4",
       "date": "2026-11",
       "year": 2026,
@@ -670,6 +779,26 @@
       "report_kind": "technical report"
     },
     {
+      "id": "inclusionai--duo-1-0-causal-base",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "InclusionAI (Ant Group)",
+      "model": "Duo-1.0-causal-base",
+      "highlights": "The full Duo 1.0 causal-base bundle provides shared components for real-time, full-duplex audio-visual interaction. The distilled Realization weights are separate overlays, not standalone models.",
+      "link": "https://huggingface.co/inclusionAI/Duo-1.0-causal-base",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Vision & Multimodal",
+        "Audio & Speech",
+        "Open Weights"
+      ],
+      "released_on": "2026-11-12",
+      "report_kind": "model card"
+    },
+    {
       "id": "inclusionai--singvl-s1-4b",
       "date": "2026-11",
       "year": 2026,
@@ -852,6 +981,87 @@
       "document_published_on": "2026-10-22"
     },
     {
+      "id": "nous--arete-27b",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Nous Research",
+      "model": "Arete-27B",
+      "highlights": "Nous Research documents supervised post-training of Qwen3.8-27B, its dataset design, and comparisons with the base model.",
+      "link": "https://nousresearch.com/arete",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Open Weights"
+      ],
+      "released_on": "2026-11-06",
+      "report_kind": "official technical page",
+      "total_parameters": 27000000000
+    },
+    {
+      "id": "preferred_networks--plamo-3-translate-8b",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Preferred Networks",
+      "model": "PLaMo 3 Translate 8B",
+      "highlights": "The publisher documents its 8B translation model in a technical overview of multilingual training, supervised tuning, and preference optimization.",
+      "link": "https://www.preferred.jp/en/blog/tech/plamo-3-translate-weight-release",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Audio & Speech",
+        "Open Weights"
+      ],
+      "released_on": "2026-11-05",
+      "report_kind": "official technical page",
+      "total_parameters": 8000000000
+    },
+    {
+      "id": "preferred_networks--plamo-3-translate-31b",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Preferred Networks",
+      "model": "PLaMo 3 Translate 31B",
+      "highlights": "The publisher documents its 31B translation model in a technical overview of multilingual training, supervised tuning, and preference optimization.",
+      "link": "https://www.preferred.jp/en/blog/tech/plamo-3-translate-weight-release",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Audio & Speech",
+        "Open Weights"
+      ],
+      "released_on": "2026-11-05",
+      "report_kind": "official technical page",
+      "total_parameters": 31000000000
+    },
+    {
+      "id": "thinking_machines--inkling-2-small",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Thinking Machines Lab",
+      "model": "Inkling 2 Small",
+      "highlights": "A 594B-total multimodal mixture-of-experts model. The card documents native image input, hybrid attention, and two released numerical formats.",
+      "link": "https://thinkingmachines.ai/model-card/inkling-2-small/",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Reasoning / CoT",
+        "Vision & Multimodal",
+        "MoE",
+        "Open Weights"
+      ],
+      "released_on": "2026-11-05",
+      "report_kind": "model card",
+      "total_parameters": 594000000000
+    },
+    {
       "id": "openai--gpt-6-cyber",
       "date": "2026-11",
       "year": 2026,
@@ -890,6 +1100,26 @@
       "released_on": "2026-11-05",
       "report_kind": "model card",
       "total_parameters": 280000000000
+    },
+    {
+      "id": "ricursive--ripple-65b-preview",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Ricursive Intelligence",
+      "model": "Ripple-65B Preview",
+      "highlights": "A 65B dense language model with a 1M-token context. The publisher discusses a thin-and-deep architecture and post-training for long coding tasks.",
+      "link": "https://www.ricursive.com/ripple",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Agent & Coding",
+        "Open Weights"
+      ],
+      "released_on": "2026-11-04",
+      "report_kind": "official technical page",
+      "total_parameters": 65000000000
     },
     {
       "id": "meituan--longcat-2-5",

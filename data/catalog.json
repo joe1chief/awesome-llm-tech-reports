@@ -4640,6 +4640,9 @@
       "report": null
     },
     {
+      "forms": [
+        "Open weights"
+      ],
       "hub_task": "any-to-any",
       "id": "inclusionai--duo-1-0-causal-base",
       "key": "inclusionai/duo-1-0-causal-base",
@@ -4647,7 +4650,12 @@
       "org": "InclusionAI (Ant Group)",
       "release_url": "https://huggingface.co/inclusionAI/Duo-1.0-causal-base",
       "released_on": "2026-11-12",
-      "report": null
+      "report": {
+        "highlights": "The full Duo 1.0 causal-base bundle provides shared components for real-time, full-duplex audio-visual interaction. The distilled Realization weights are separate overlays, not standalone models.",
+        "id": "https://huggingface.co/inclusionAI/Duo-1.0-causal-base",
+        "kind": "model card",
+        "url": "https://huggingface.co/inclusionAI/Duo-1.0-causal-base"
+      }
     },
     {
       "hub_task": "video-text-to-text",
@@ -5020,6 +5028,196 @@
         "kind": "official technical page",
         "url": "https://z.ai/blog/glm-5.4?lang=en"
       }
+    },
+    {
+      "forms": [
+        "Open weights"
+      ],
+      "id": "nous--arete-27b",
+      "key": "nous/arete-27b",
+      "model": "Arete-27B",
+      "org": "Nous Research",
+      "release_url": "https://nousresearch.com/releases",
+      "released_on": "2026-11-06",
+      "report": {
+        "highlights": "Nous Research documents supervised post-training of Qwen3.8-27B, its dataset design, and comparisons with the base model.",
+        "id": "https://nousresearch.com/arete",
+        "kind": "official technical page",
+        "url": "https://nousresearch.com/arete"
+      },
+      "total_parameters": 27000000000
+    },
+    {
+      "forms": [
+        "Open weights"
+      ],
+      "id": "preferred_networks--plamo-3-translate-8b",
+      "key": "preferred_networks/plamo-3-translate-8b",
+      "model": "PLaMo 3 Translate 8B",
+      "org": "Preferred Networks",
+      "release_url": "https://www.preferred.jp/en/news/1820",
+      "released_on": "2026-11-05",
+      "report": {
+        "highlights": "The publisher documents its 8B translation model in a technical overview of multilingual training, supervised tuning, and preference optimization.",
+        "id": "https://www.preferred.jp/en/blog/tech/plamo-3-translate-weight-release",
+        "kind": "official technical page",
+        "url": "https://www.preferred.jp/en/blog/tech/plamo-3-translate-weight-release"
+      },
+      "total_parameters": 8000000000
+    },
+    {
+      "forms": [
+        "Open weights"
+      ],
+      "id": "preferred_networks--plamo-3-translate-31b",
+      "key": "preferred_networks/plamo-3-translate-31b",
+      "model": "PLaMo 3 Translate 31B",
+      "org": "Preferred Networks",
+      "release_url": "https://www.preferred.jp/en/news/1820",
+      "released_on": "2026-11-05",
+      "report": {
+        "highlights": "The publisher documents its 31B translation model in a technical overview of multilingual training, supervised tuning, and preference optimization.",
+        "id": "https://www.preferred.jp/en/blog/tech/plamo-3-translate-weight-release",
+        "kind": "official technical page",
+        "url": "https://www.preferred.jp/en/blog/tech/plamo-3-translate-weight-release"
+      },
+      "total_parameters": 31000000000
+    },
+    {
+      "forms": [
+        "Preview",
+        "Open weights"
+      ],
+      "id": "ricursive--ripple-65b-preview",
+      "key": "ricursive/ripple-65b-preview",
+      "model": "Ripple-65B Preview",
+      "org": "Ricursive Intelligence",
+      "release_url": "https://ricursive-news.beehiiv.com/p/ripple-65b-preview",
+      "released_on": "2026-11-04",
+      "report": {
+        "highlights": "A 65B dense language model with a 1M-token context. The publisher discusses a thin-and-deep architecture and post-training for long coding tasks.",
+        "id": "https://www.ricursive.com/ripple",
+        "kind": "official technical page",
+        "url": "https://www.ricursive.com/ripple"
+      },
+      "total_parameters": 65000000000
+    },
+    {
+      "forms": [
+        "Open weights"
+      ],
+      "id": "sber--gigachat4-708b-a41b",
+      "key": "sber/gigachat4-708b-a41b",
+      "model": "GigaChat4-708B-A41B",
+      "org": "Sber / Salute",
+      "release_url": "https://www.sberbank.com/ru/news-and-media/press-releases/article?blockID=7&lang=ru&newsID=64476fc5-50de-4287-b772-bc5e9276a1b5&regionID=77&type=NEWS",
+      "released_on": "2026-11-26",
+      "report": {
+        "highlights": "The flagship checkpoint uses hybrid sparse and linear attention. The model card describes reasoning and instant modes, training, and evaluations; the checkpoint is MIT-licensed.",
+        "id": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
+        "kind": "model card",
+        "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B"
+      },
+      "total_parameters": 708000000000
+    },
+    {
+      "forms": [
+        "Open weights"
+      ],
+      "id": "sber--gigachat4-37b-a4b",
+      "key": "sber/gigachat4-37b-a4b",
+      "model": "GigaChat4-37B-A4B",
+      "org": "Sber / Salute",
+      "release_url": "https://www.sberbank.ru/ru/sberpress/all/article?blockID=1303&lang=ru&newsID=c2fa347a-81d3-4f70-a7f4-96d52478a7e8&regionID=77&type=NEWS",
+      "released_on": "2026-11-26",
+      "report": {
+        "highlights": "A separate 37B-total mixture-of-experts checkpoint with 4B active parameters. Its weights are licensed for individual noncommercial use.",
+        "id": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+        "kind": "model card",
+        "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B"
+      },
+      "total_parameters": 37000000000
+    },
+    {
+      "forms": [
+        "Open weights"
+      ],
+      "id": "sensetime--sensenova-loop-9b",
+      "key": "sensetime/sensenova-loop-9b",
+      "model": "SenseNova-Loop-9B",
+      "org": "SenseTime",
+      "release_url": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
+      "released_on": "2026-11-17",
+      "report": {
+        "highlights": "A roughly 9B vision-language model with repeated shared decoder layers, dual-stream connections, and hybrid attention.",
+        "id": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
+        "kind": "official technical page",
+        "url": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435"
+      },
+      "total_parameters": 9000000000
+    },
+    {
+      "forms": [
+        "Open weights"
+      ],
+      "id": "sensetime--sensenova-u1-6",
+      "key": "sensetime/sensenova-u1-6",
+      "model": "SenseNova U1.6",
+      "org": "SenseTime",
+      "release_url": "https://www.sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152",
+      "released_on": "2026-11-24",
+      "report": {
+        "highlights": "An 8B unified image understanding and generation model. It can assess and revise text rendered in its own images and uses multi-expert post-training.",
+        "id": "https://www.sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152",
+        "kind": "official technical page",
+        "url": "https://www.sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152"
+      },
+      "total_parameters": 8000000000
+    },
+    {
+      "forms": [
+        "Announced"
+      ],
+      "id": "thinking_machines--inkling-2-small",
+      "key": "thinking_machines/inkling-2-small",
+      "model": "Inkling 2 Small",
+      "org": "Thinking Machines Lab",
+      "release_events": [
+        {
+          "forms": [
+            "Open weights"
+          ],
+          "release_url": "https://tinker-docs.thinkingmachines.ai/changelog/",
+          "released_on": "2026-11-12"
+        }
+      ],
+      "release_url": "https://thinkingmachines.ai/news/inkling-2-small/",
+      "released_on": "2026-11-05",
+      "report": {
+        "highlights": "A 594B-total multimodal mixture-of-experts model. The card documents native image input, hybrid attention, and two released numerical formats.",
+        "id": "https://thinkingmachines.ai/model-card/inkling-2-small/",
+        "kind": "model card",
+        "url": "https://thinkingmachines.ai/model-card/inkling-2-small/"
+      },
+      "total_parameters": 594000000000
+    },
+    {
+      "forms": [
+        "Open weights"
+      ],
+      "id": "thinking_machines--inkling-2-mini",
+      "key": "thinking_machines/inkling-2-mini",
+      "model": "Inkling 2 Mini",
+      "org": "Thinking Machines Lab",
+      "release_url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "released_on": "2026-11-20",
+      "report": {
+        "highlights": "A 26.4B-total looped mixture-of-experts model accepting image and text input. It uses low-precision weights and repeats middle layers during inference.",
+        "id": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+        "kind": "model card",
+        "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/"
+      },
+      "total_parameters": 26400000000
     }
   ],
   "version": 1
