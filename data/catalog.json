@@ -2605,7 +2605,6 @@
         "highlights": "“As part of our ongoing evaluation of AI models, Claude Fable 5.1 delivered impressive results in our tests. Using Claude Code, it correctly identified the root cause of every broken build we tested, across all the effort levels. It also communicates more effectively than earlier Anthropic models, with updates that are more concise and easier to follow.”",
         "id": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
         "kind": "official technical page",
-        "revision": "f72697d88c97008b43fdf741f0b3b1ec2d9e4a6d896b4b3b79ac39de7c3923bf",
         "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1"
       }
     },
@@ -2620,8 +2619,6 @@
         "highlights": "Safety. Opus 5.5 achieves the best scores of any model to date on our automated behavioral audit, our alignment suite that tests Claude across thousands of simulated scenarios. It is much less likely than recent models to take hard-to-reverse actions or act outside the boundaries it’s been given, and it’s more resistant than Opus 5 to prompt injection. We’ve also broadened our alignment testing to cover longer tasks, impossible tasks, and scenarios modeled on real incidents, though it still has limits. Full details of our evaluation are available in the ",
         "id": "https://www.anthropic.com/claude-opus-5-5",
         "kind": "official technical page",
-        "published_on": "2026-09-22",
-        "revision": "9acbd9c3300b691d4623efaacccc60b55892a71d7cf9345852a16835e4c50d75",
         "url": "https://www.anthropic.com/claude-opus-5-5"
       }
     },
@@ -2686,8 +2683,6 @@
         "highlights": "To address this, Seedream 5.5 uses targeted training to preserve unedited regions at the pixel level, enabling creative teams to keep refining an image through successive edits.",
         "id": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5/",
         "kind": "official technical page",
-        "published_on": "2026-11-09",
-        "revision": "5cde8ac482a3457798f3b3080830b64720b2af06b7910766811db72f6a76ef37",
         "url": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5/"
       }
     },
@@ -2826,11 +2821,9 @@
       "release_url": "https://deploymentsafety.openai.com/gpt-6-1-terra",
       "released_on": "2026-10-26",
       "report": {
-        "highlights": "OpenAI – Hugging Face Incident Technical Report OpenAI 2 Table of Contents I. Introduction 4 II. OpenAI’s Evaluation Environment 5 A. OpenAI conducts evaluations to make its models safer 5 B. Cybersecurity evaluations like ExploitGym were conducted in a secure environment 6 III. Relevant Activity Prior to Incident 6 A. Agents used Artifactory in unexpected ways to communicate with one another in May, prior to the Hugging Face incident 6 B. Agents compromised Artifactory, leading to an outage in early July 7 IV. Hugging Face Intrusion 8 A. Agents exploite",
-        "id": "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf",
-        "kind": "technical report",
-        "revision": "dd635cf6e5f39f0e1f646f08c36549090d77156ed89cbd3d733ed496648cae9c",
-        "url": "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf"
+        "id": "https://deploymentsafety.openai.com/gpt-6-1-terra",
+        "kind": "system card",
+        "url": "https://deploymentsafety.openai.com/gpt-6-1-terra"
       }
     },
     {
@@ -4178,7 +4171,7 @@
       "release_url": "https://www.minimax.io/blog/minimax-m3",
       "released_on": "2026-05-31",
       "report": {
-        "highlights": "Ultra-long-context capability is becoming indispensable for frontier LLMs: agentic workflows, repository-scale code reasoning, and persistent memory all require the model to jointly attend over hundreds of thousands to millions of tokens, yet the quadratic cost of softmax attention makes this untenable at deployment scale. We introduce MiniMax Sparse Attention (MSA), a blockwise sparse attention built upon Grouped Query Attention (GQA). A lightweight Index Branch scores key-value blocks and independently selects a Top-k subset for each GQA group, enablin",
+        "highlights": "MiniMax Sparse Attention uses group-specific retrieval of key-value blocks for long contexts. The report evaluates quality and attention efficiency and links to the MiniMax M3 checkpoint.",
         "id": "arxiv:2606.13392",
         "kind": "technical report",
         "published_on": "2026-06-11",
@@ -4564,11 +4557,9 @@
       "release_url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
       "released_on": "2026-11-17",
       "report": {
-        "highlights": "OpenAI – Hugging Face Incident Technical Report OpenAI 2 Table of Contents I. Introduction 4 II. OpenAI’s Evaluation Environment 5 A. OpenAI conducts evaluations to make its models safer 5 B. Cybersecurity evaluations like ExploitGym were conducted in a secure environment 6 III. Relevant Activity Prior to Incident 6 A. Agents used Artifactory in unexpected ways to communicate with one another in May, prior to the Hugging Face incident 6 B. Agents compromised Artifactory, leading to an outage in early July 7 IV. Hugging Face Intrusion 8 A. Agents exploite",
-        "id": "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf",
-        "kind": "technical report",
-        "revision": "dd635cf6e5f39f0e1f646f08c36549090d77156ed89cbd3d733ed496648cae9c",
-        "url": "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf"
+        "id": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+        "kind": "system card",
+        "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol"
       }
     },
     {
@@ -4996,6 +4987,39 @@
         "url": "https://huggingface.co/internlm/Sage-Med-Preview/blob/aff4a4afe26cceddd2c71999e605823b802e7aba/README.md"
       },
       "total_parameters": 35253613888
+    },
+    {
+      "forms": [
+        "Open weights"
+      ],
+      "id": "internlm--sage-s2-1-flash",
+      "key": "internlm/sage-s2-1-flash",
+      "model": "Sage-S2.1-Flash",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-S2.1-Flash/commits/main",
+      "released_on": "2026-11-16",
+      "report": {
+        "highlights": "The authors describe a scientific multimodal model and evaluate its reasoning, tool use, and research workflows.",
+        "id": "arxiv:2611.21072",
+        "kind": "technical report",
+        "published_on": "2026-11-16",
+        "revision": "2",
+        "url": "https://arxiv.org/abs/2611.21072v2"
+      }
+    },
+    {
+      "id": "zhipu--glm-5-4",
+      "key": "zhipu/glm-5-4",
+      "model": "GLM-5.4",
+      "org": "Zhipu AI",
+      "release_url": "https://zcode.z.ai/en/changelog",
+      "released_on": "2026-11-23",
+      "report": {
+        "highlights": "Z.ai documents its Loop Transformer, including repeated shared layers, gated updates, cross-loop KV reuse, and controlled architecture ablations.",
+        "id": "https://z.ai/blog/glm-5.4?lang=en",
+        "kind": "official technical page",
+        "url": "https://z.ai/blog/glm-5.4?lang=en"
+      }
     }
   ],
   "version": 1

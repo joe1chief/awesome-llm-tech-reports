@@ -307,8 +307,8 @@
       ]
     },
     "0dd3bed5c7dd1c272c8dd6d9d053b51af44b0d51adc15317494c3f0ee0081a56": {
-      "check_on": "2026-12-23",
-      "revision": "9402a8dee30c139c39122d109a0fd537e28d30c6004205ab25f59a881af1db3d",
+      "check_on": "2026-12-31",
+      "revision": "d46acf592e6f4b3d4332b3b42bc453e22f24a6b3d68c57a7e29cab02cfe1a1f5",
       "source": "source page",
       "terms": [
         "Agentic Coding",
@@ -655,26 +655,6 @@
         "Training Data"
       ]
     },
-    "2869273e2d01cccce129403edc2026112f2fc3d4ee99280c27d7cb76aca77aff": {
-      "check_on": "2026-12-16",
-      "revision": "e7557c4c03a7cdb7a84ef5d8540abe9a8f77f35db8bcfda46d3e1020c04f7cca",
-      "source": "source PDF",
-      "terms": [
-        "Agentic Coding",
-        "Chain of Thought",
-        "Distillation",
-        "Image Cache",
-        "Post-training",
-        "Pre-training",
-        "Reasoning",
-        "Reinforcement Learning",
-        "Retrieval",
-        "Reward Model",
-        "Synthetic Data",
-        "Tool Use",
-        "Training Data"
-      ]
-    },
     "287149b5b46712d8f580993b98272437b4f171ec4f7379d9ad44169fca390f81": {
       "check_on": "2036-11-13",
       "revision": "b101db72e66a7cc08850b9b282e6565c212d0e3a091ab8f8ac3c4157d3014a64",
@@ -774,6 +754,32 @@
         "Multimodal",
         "Pre-training",
         "Reasoning",
+        "Training Data"
+      ]
+    },
+    "2dd83443e1808bff328649e95b210dec00fa2cb00c643cf307acd705ec7ce07a": {
+      "check_on": "2036-11-28",
+      "revision": "dcf96da491f30c70e7eedc634b0fd732b57bf4c279eae077934ced1fc0e58ae8",
+      "source": "source PDF",
+      "terms": [
+        "Agentic Coding",
+        "Computer Use",
+        "Embeddings",
+        "GRPO",
+        "Instruction Tuning",
+        "Model Post Training",
+        "MoE",
+        "Multimodal",
+        "Multimodal Evaluation",
+        "Multimodal Retrieval",
+        "Policy Optimization",
+        "Post-training",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Retrieval",
+        "Supervised Fine-tuning",
+        "Text Embedding",
+        "Tool Use",
         "Training Data"
       ]
     },
@@ -1065,6 +1071,19 @@
         "Reinforcement Learning"
       ]
     },
+    "45e40aaafa12cf5799a60cce88c1b284e9a283680b36cf97ba56d5b6b15ff6ce": {
+      "check_on": "2026-12-31",
+      "revision": "0caebf35bae5e31d00920a39dc6ddb4af795ce0998a68e6e991fd5d2b48751aa",
+      "source": "source page",
+      "terms": [
+        "Agentic Coding",
+        "Chain of Thought",
+        "Computer Use",
+        "Multimodal",
+        "Reasoning",
+        "Safety Evaluation"
+      ]
+    },
     "479d629d4e65050ee6fe3930f907982158f51cabd239c2735637515ff8e41358": {
       "check_on": "2036-11-11",
       "revision": "907c0ae05266b70f17637ecabb4c2b193e81dba7182d32a652cf24a559756e41",
@@ -1275,8 +1294,8 @@
       ]
     },
     "513a1ea67ff1f83ba8195a3e5198dff206b644ed0b332cc0aff4547e4b7bdfa8": {
-      "check_on": "2026-12-19",
-      "revision": "92874b283fcb674fd9ad94e6c0b248d5288eb63617b47d9dce0b8f2ecc01ed93",
+      "check_on": "2026-12-31",
+      "revision": "27055a6e4e57b82d2b64d507637b0c76543eee00659dda9cb63186a79d7ff442",
       "source": "source page",
       "terms": [
         "Image Generation"
@@ -1553,6 +1572,10 @@
         "Reasoning",
         "Supervised Fine-tuning"
       ]
+    },
+    "5dc391693b860e7324d27680c6bb843c1239e5e1ad4900de1c715652fde0e154": {
+      "check_on": "2026-12-08",
+      "revision": "795281430fba32dcfac0e3a20d9c15ddf350d006d62d50d9e3a408edd1510d61"
     },
     "5dd6d7a7c42fde1e28de0f7312920b712c407e9c1863d95715d4884f3f7fdb0d": {
       "check_on": "2036-11-10",
@@ -2208,6 +2231,30 @@
     "7d653e98ddfa60f99ec3a05c7f814a9cad20a584c0a8fda74845f9f4efcc1c17": {
       "check_on": "2026-12-04",
       "revision": "74147efbabab817c0c0f98db8c93228fe84c656ecbbce47c1304e02b3e6a1b59"
+    },
+    "7ebd05a029938b05305cdeae7e5195fca25e528b470a58166c4bedc70bda261d": {
+      "check_on": "2026-12-31",
+      "revision": "ea253496ccae03d31580dd5d99806b2e5954604668bb260466327f3ae105a046",
+      "source": "source page",
+      "terms": [
+        "Agentic Coding",
+        "Chain of Thought",
+        "Computer Use",
+        "Distillation",
+        "Embeddings",
+        "Fine-tuning",
+        "Inference Routing",
+        "Instruction Tuning",
+        "MoE",
+        "Post-training",
+        "Pre-training",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Safety Evaluation",
+        "Synthetic Data",
+        "Tool Use",
+        "Training Data"
+      ]
     },
     "826dbad86846bb80ae72b9cfbfc9cab8decbd2a0e78bdc26d236697fc1a78d5e": {
       "check_on": "2036-11-19",
@@ -3999,8 +4046,8 @@
       ]
     },
     "e7232d52f37fd859a2ad633164226f1c2f18c7af5a6da4e5e7f23ccb8f0263e9": {
-      "check_on": "2026-12-23",
-      "revision": "66fc8945af04f96014ef3b1fd059e0158e6aca1c56b1ba0a114adda803d79155",
+      "check_on": "2026-12-31",
+      "revision": "29d982a0b35194b6f4acb0aa0590e5a1447e0ea31a2457540657a90413905d16",
       "source": "source page",
       "terms": [
         "Agentic Coding",

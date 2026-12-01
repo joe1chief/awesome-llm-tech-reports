@@ -6,23 +6,24 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 306,
+    "total_models": 308,
     "total_orgs": 24,
-    "milestones_count": 56,
+    "milestones_count": 57,
     "date_range": {
       "start": "2025-01",
       "end": "2026-11"
     },
     "camp_breakdown": {
-      "China-based Labs": 165,
+      "China-based Labs": 167,
       "Other Global": 68,
       "OpenAI": 18,
       "Google": 38,
       "Anthropic": 17
     },
     "org_breakdown": {
-      "InternLM": 12,
+      "InternLM": 13,
       "InclusionAI (Ant Group)": 39,
+      "Zhipu AI": 14,
       "Tencent": 32,
       "NVIDIA": 44,
       "OpenAI": 18,
@@ -41,20 +42,19 @@
       "xAI": 5,
       "StepFun": 3,
       "Allen AI": 5,
-      "Zhipu AI": 13,
       "Snowflake": 1,
       "Hugging Face": 1,
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Vision & Multimodal": 135,
-      "Medical & Science": 52,
+      "Vision & Multimodal": 136,
+      "Medical & Science": 53,
       "MoE": 68,
-      "Open Weights": 13,
+      "Open Weights": 14,
       "Reasoning / CoT": 126,
       "Audio & Speech": 38,
       "Video": 36,
-      "Agent & Coding": 112
+      "Agent & Coding": 110
     },
     "monthly_trend": [
       {
@@ -147,7 +147,7 @@
       },
       {
         "month": "2026-11",
-        "count": 38
+        "count": 40
       }
     ]
   },
@@ -231,6 +231,22 @@
       "released_on": "2026-11-23",
       "report_kind": "model card",
       "total_parameters": 127920654544
+    },
+    {
+      "id": "zhipu--glm-5-4",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Zhipu AI",
+      "model": "GLM-5.4",
+      "highlights": "Z.ai documents its Loop Transformer, including repeated shared layers, gated updates, cross-loop KV reuse, and controlled architecture ablations.",
+      "link": "https://z.ai/blog/glm-5.4?lang=en",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": true,
+      "tags": [],
+      "released_on": "2026-11-23",
+      "report_kind": "official technical page"
     },
     {
       "id": "inclusionai--lingsante-3-1-flash",
@@ -583,16 +599,37 @@
       "month": 11,
       "org": "OpenAI",
       "model": "GPT-6.2",
-      "highlights": "OpenAI – Hugging Face Incident Technical Report OpenAI 2 Table of Contents I. Introduction 4 II. OpenAI’s Evaluation Environment 5 A. OpenAI conducts evaluations to make its models safer 5 B. Cybersecurity evaluations like ExploitGym were conducted in a secure environment 6 III. Relevant Activity Prior to Incident 6 A. Agents used Artifactory in unexpected ways to communicate with one another in May, prior to the Hugging Face incident 6 B. Agents compromised Artifactory, leading to an outage in early July 7 IV. Hugging Face Intrusion 8 A. Agents exploite",
-      "link": "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf",
+      "highlights": "",
+      "link": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
       "file": "",
       "camp": "OpenAI",
       "is_milestone": false,
-      "tags": [
-        "Agent & Coding"
-      ],
+      "tags": [],
       "released_on": "2026-11-17",
-      "report_kind": "technical report"
+      "report_kind": "system card"
+    },
+    {
+      "id": "internlm--sage-s2-1-flash",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "InternLM",
+      "model": "Sage-S2.1-Flash",
+      "highlights": "The authors describe a scientific multimodal model and evaluate its reasoning, tool use, and research workflows.",
+      "link": "https://arxiv.org/abs/2611.21072v2",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Reasoning / CoT",
+        "Agent & Coding",
+        "Vision & Multimodal",
+        "Medical & Science",
+        "Open Weights"
+      ],
+      "released_on": "2026-11-16",
+      "report_kind": "technical report",
+      "document_published_on": "2026-11-16"
     },
     {
       "id": "meituan--longcat-video-avatar-1-6",
@@ -757,8 +794,7 @@
         "Vision & Multimodal"
       ],
       "released_on": "2026-11-09",
-      "report_kind": "official technical page",
-      "document_published_on": "2026-11-09"
+      "report_kind": "official technical page"
     },
     {
       "id": "meta--muse-ember",
@@ -1033,16 +1069,14 @@
       "month": 10,
       "org": "OpenAI",
       "model": "GPT-6.1 Terra",
-      "highlights": "OpenAI – Hugging Face Incident Technical Report OpenAI 2 Table of Contents I. Introduction 4 II. OpenAI’s Evaluation Environment 5 A. OpenAI conducts evaluations to make its models safer 5 B. Cybersecurity evaluations like ExploitGym were conducted in a secure environment 6 III. Relevant Activity Prior to Incident 6 A. Agents used Artifactory in unexpected ways to communicate with one another in May, prior to the Hugging Face incident 6 B. Agents compromised Artifactory, leading to an outage in early July 7 IV. Hugging Face Intrusion 8 A. Agents exploite",
-      "link": "https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf",
+      "highlights": "",
+      "link": "https://deploymentsafety.openai.com/gpt-6-1-terra",
       "file": "",
       "camp": "OpenAI",
       "is_milestone": false,
-      "tags": [
-        "Agent & Coding"
-      ],
+      "tags": [],
       "released_on": "2026-10-26",
-      "report_kind": "technical report"
+      "report_kind": "system card"
     },
     {
       "id": "inclusionai--ling-3-1-flash-base",
@@ -1807,8 +1841,7 @@
       "is_milestone": false,
       "tags": [],
       "released_on": "2026-09-22",
-      "report_kind": "official technical page",
-      "document_published_on": "2026-09-22"
+      "report_kind": "official technical page"
     },
     {
       "id": "xai--grok-4-7",
@@ -3900,14 +3933,12 @@
       "month": 5,
       "org": "MiniMax",
       "model": "MiniMax M3",
-      "highlights": "Ultra-long-context capability is becoming indispensable for frontier LLMs: agentic workflows, repository-scale code reasoning, and persistent memory all require the model to jointly attend over hundreds of thousands to millions of tokens, yet the quadratic cost of softmax attention makes this untenable at deployment scale. We introduce MiniMax Sparse Attention (MSA), a blockwise sparse attention built upon Grouped Query Attention (GQA). A lightweight Index Branch scores key-value blocks and independently selects a Top-k subset for each GQA group, enablin",
+      "highlights": "MiniMax Sparse Attention uses group-specific retrieval of key-value blocks for long contexts. The report evaluates quality and attention efficiency and links to the MiniMax M3 checkpoint.",
       "link": "https://arxiv.org/abs/2606.13392v2",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
       "tags": [
-        "Reasoning / CoT",
-        "Agent & Coding",
         "MoE",
         "Open Weights"
       ],
