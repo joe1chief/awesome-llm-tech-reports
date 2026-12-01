@@ -330,7 +330,7 @@
     },
     "0dd3bed5c7dd1c272c8dd6d9d053b51af44b0d51adc15317494c3f0ee0081a56": {
       "check_on": "2026-12-31",
-      "revision": "d46acf592e6f4b3d4332b3b42bc453e22f24a6b3d68c57a7e29cab02cfe1a1f5",
+      "revision": "9402a8dee30c139c39122d109a0fd537e28d30c6004205ab25f59a881af1db3d",
       "source": "source page",
       "terms": [
         "Agentic Coding",
@@ -415,6 +415,20 @@
         "Training Data",
         "Video Understanding",
         "Vision-Language"
+      ]
+    },
+    "0faffb11441c7b79ac486160e0300b92239df22481f36f0a87018d716990f602": {
+      "check_on": "2036-11-28",
+      "revision": "62f8e8ad9216e6d8bb0ab93912b9cefd921c4ad80bb63920975e9399bd75a4ee",
+      "source": "model card",
+      "terms": [
+        "Fine-tuning",
+        "GRPO",
+        "Long Context",
+        "Multimodal",
+        "Reasoning",
+        "Retrieval",
+        "Supervised Fine-tuning"
       ]
     },
     "11feba227ecdaed6d7ffba2ec7c84d7cd3d05b77f7f72fb9a6a72299fa9255a2": {
@@ -905,29 +919,6 @@
         "Supervised Fine-tuning"
       ]
     },
-    "2fd2283faf294f311b04c5d540d375fb9cef51210d05660ceea8cc366b771e07": {
-      "check_on": "2036-11-20",
-      "revision": "87ae1b3aef8272f564e75e24bebaef21f91bcf782c718b6a9b062f422383c2a4",
-      "source": "model card",
-      "terms": [
-        "Distillation",
-        "Fine-tuning",
-        "FP8",
-        "Long Context",
-        "MLA",
-        "MoE",
-        "Multi-token Prediction",
-        "Policy Distillation",
-        "Post-training",
-        "Pre-training",
-        "Reasoning",
-        "Reinforcement Learning",
-        "Retrieval",
-        "Speculative Decoding",
-        "Supervised Fine-tuning",
-        "Tool Use"
-      ]
-    },
     "30fbd905f19a5e3e0a0adbd07665dfd662e1e3a72c352a31773821e1bddb9486": {
       "check_on": "2036-11-10",
       "revision": "0ae32452ff6e96bf4db0fd2b99991475a119a00c0c9e06aa0f435c92e34e58d4",
@@ -1055,7 +1046,7 @@
     },
     "3b9b77d8cfa4253c34ae979c60ebbb1a91a908249f597d9f6cf384b3126758e1": {
       "check_on": "2026-12-31",
-      "revision": "e8d70fbfe897286153bf3a152388f49219ff44f4826f50434cad37586daf9bd5",
+      "revision": "340e0e70ced9c9709aea53c2e8976166ba316fc09b38f50d03761e6933f36eda",
       "source": "source page",
       "terms": [
         "Cache Inference",
@@ -2009,7 +2000,7 @@
     },
     "6abdbaece9063d247d2715447f2ac6041d6be5ebb058119abf9f660eb139e0db": {
       "check_on": "2026-12-31",
-      "revision": "8ffce9ab6e5cf280445062c03b28acf2554f7a4a15827c9aca7bb169787ffd7f",
+      "revision": "e23098eff4321409b5abb99bada31d0b66dc935ac4263f57f88862d1e767a7a8",
       "source": "source page",
       "terms": [
         "Chain of Thought",
@@ -2277,20 +2268,6 @@
         "Token Latency"
       ]
     },
-    "759df2d31ae6afe0ba5999dccb7102876d45f43dbae7b3b6e82872d971cd7dc3": {
-      "check_on": "2036-11-10",
-      "revision": "5803cab5918696c09ccc9ebfd68f5c6d6b1ace92d12d760c091f01bfd5e6099c",
-      "source": "model card",
-      "terms": [
-        "Fine-tuning",
-        "GRPO",
-        "Long Context",
-        "Multimodal",
-        "Reasoning",
-        "Retrieval",
-        "Supervised Fine-tuning"
-      ]
-    },
     "761652b95fee53ae02acf4a8ae25be25236d2747f0967e835de86ea0096d3760": {
       "check_on": "2026-12-13",
       "revision": "d8b34e663c6aebc0d30c10ab6b7c70ccefc9bdde5bf4ef5e04e40715cd867667",
@@ -2395,6 +2372,20 @@
         "Training Data"
       ]
     },
+    "7b3eb9340efb5127256b79b49293aadc5b244cb7db5e1ab2ad438e5cf15ea605": {
+      "check_on": "2036-11-28",
+      "revision": "4b350e88cd1a3b24de80b3d9ebf81d8f529f25130250ba088f1fac83cde071ac",
+      "source": "model card",
+      "terms": [
+        "Fine-tuning",
+        "GRPO",
+        "Long Context",
+        "Multimodal",
+        "Reasoning",
+        "Retrieval",
+        "Supervised Fine-tuning"
+      ]
+    },
     "7d653e98ddfa60f99ec3a05c7f814a9cad20a584c0a8fda74845f9f4efcc1c17": {
       "check_on": "2026-12-04",
       "revision": "74147efbabab817c0c0f98db8c93228fe84c656ecbbce47c1304e02b3e6a1b59"
@@ -2474,6 +2465,20 @@
         "Fine-tuning",
         "Reasoning",
         "Reinforcement Learning",
+        "Supervised Fine-tuning"
+      ]
+    },
+    "899e23701d2b2c732fd495e42bde2e974d9945c90120e839884cc71ada2572b6": {
+      "check_on": "2036-11-28",
+      "revision": "591ebcc792fc613538fcbab763e753a365b9b66967424d743a0665fe804e3eb6",
+      "source": "model card",
+      "terms": [
+        "Fine-tuning",
+        "GRPO",
+        "Long Context",
+        "Multimodal",
+        "Reasoning",
+        "Retrieval",
         "Supervised Fine-tuning"
       ]
     },
@@ -2701,20 +2706,6 @@
         "Window Attention"
       ]
     },
-    "9236df6edb4b34b284ba5033667fdb1d40b5e010d2ce5429891285422d6e1dd9": {
-      "check_on": "2036-11-10",
-      "revision": "dfc81533f1cadd771476ecc8226205dcf73eb325387ac72fc993e0dc573ed023",
-      "source": "model card",
-      "terms": [
-        "Fine-tuning",
-        "GRPO",
-        "Long Context",
-        "Multimodal",
-        "Reasoning",
-        "Retrieval",
-        "Supervised Fine-tuning"
-      ]
-    },
     "92a99807f67b01b12ef70aa41b25805c3d707af568e91b940aa12220610b56c9": {
       "check_on": "2036-11-22",
       "revision": "f50ac6ff0062852e579dba131c998e05215e7d32f7606cc0c029583e3c178425",
@@ -2787,20 +2778,6 @@
         "Multimodal",
         "Quantization",
         "Tool Use"
-      ]
-    },
-    "966514d67a8b575da9471a30fd5c0785199a5279350f42adc7909c854842462a": {
-      "check_on": "2036-11-10",
-      "revision": "b1703c2bf04ff3f362b5425ac4fccdd12b514b533e88ae96f494561719458ee3",
-      "source": "model card",
-      "terms": [
-        "Fine-tuning",
-        "GRPO",
-        "Long Context",
-        "Multimodal",
-        "Reasoning",
-        "Retrieval",
-        "Supervised Fine-tuning"
       ]
     },
     "97f75489e3dc2eb5867e227d272f53b36a9fc54c38aa6e34468d83b2834e5dcc": {
@@ -2905,6 +2882,16 @@
         "Reinforcement Learning",
         "Rotary Position Embedding",
         "Tool Use"
+      ]
+    },
+    "9a4e789d755faa07d04e866ca7adc82b87c64f20cb889f4f33794a81deef7aae": {
+      "check_on": "2036-11-28",
+      "revision": "709ce8674791fd8802d3a285e82119d4e6ffd9a327d17aff419a3ed296160c65",
+      "source": "model card",
+      "terms": [
+        "Long Context",
+        "MoE",
+        "Multimodal"
       ]
     },
     "9bb7b529c61121d97840613ec5c16563ed1368da134b6a56e1210176209ad188": {
@@ -3849,6 +3836,15 @@
         "Vision-Language"
       ]
     },
+    "c9c3e0e49865b16acb45cb13aa8ea68becbdb7e633deb894ed9682616d6681f9": {
+      "check_on": "2036-11-28",
+      "revision": "ad09909bbf90d956e52786756956114732604f968376efffc0fb476df97db587",
+      "source": "model card",
+      "terms": [
+        "Multimodal",
+        "Vision Evaluation"
+      ]
+    },
     "ca9f74c6dd34a30076e8a42f4a36f2057b3d9834224d8177f8086497749960e1": {
       "check_on": "2026-12-13",
       "revision": "17e47b323a38942428a45da51bfdaeb3888eddd5486703760634348d98bbf147",
@@ -4097,6 +4093,29 @@
         "Token Prediction",
         "Tokenizer",
         "Training Data"
+      ]
+    },
+    "dae1d5bdccf3e90bcc2f3f934b5c0870026f172ffd7afb0f33410212945133f5": {
+      "check_on": "2036-11-28",
+      "revision": "1f2612b4abb073cf1dd39467ef2c23c151b88ba94b643957597ade7df8e41dd9",
+      "source": "model card",
+      "terms": [
+        "Distillation",
+        "Fine-tuning",
+        "FP8",
+        "Long Context",
+        "MLA",
+        "MoE",
+        "Multi-token Prediction",
+        "Policy Distillation",
+        "Post-training",
+        "Pre-training",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Retrieval",
+        "Speculative Decoding",
+        "Supervised Fine-tuning",
+        "Tool Use"
       ]
     },
     "dc37a18818462816a4cfe8e595c660cb652a71bad20e71a08aed483aeb598499": {
@@ -4485,6 +4504,19 @@
         "Supervised Fine-tuning",
         "Training Data",
         "Vision-Language"
+      ]
+    },
+    "ef7c909288c73895fb2465934e9433d4b41b04501f80f75b7c0940851bc043aa": {
+      "check_on": "2036-11-28",
+      "revision": "04bf0f1c34fb8311740382829b11f4a49effde4d07f70faf8603721107fa2899",
+      "source": "model card",
+      "terms": [
+        "Fine-tuning",
+        "GRPO",
+        "Long Context",
+        "Reasoning",
+        "Supervised Fine-tuning",
+        "Training Data"
       ]
     },
     "ef8acf6fd46913adb0c0e9ba47879aa48f66ad082c2a39c2eca634bb66f235b8": {

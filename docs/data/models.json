@@ -6,25 +6,26 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 327,
+    "total_models": 330,
     "total_orgs": 35,
-    "milestones_count": 57,
+    "milestones_count": 58,
     "date_range": {
       "start": "2025-01",
-      "end": "2026-11"
+      "end": "2026-12"
     },
     "camp_breakdown": {
-      "China-based Labs": 170,
+      "China-based Labs": 173,
       "Other Global": 84,
       "OpenAI": 18,
       "Google": 38,
       "Anthropic": 17
     },
     "org_breakdown": {
+      "InclusionAI (Ant Group)": 44,
       "InternLM": 13,
       "Sber / Salute": 2,
+      "Baidu": 4,
       "KRAFTON": 1,
-      "InclusionAI (Ant Group)": 42,
       "SenseTime": 2,
       "Zhipu AI": 14,
       "Thinking Machines Lab": 2,
@@ -37,7 +38,6 @@
       "Alibaba": 20,
       "Nex-AGI": 1,
       "MiniMax": 8,
-      "Baidu": 3,
       "ByteDance": 8,
       "Meta": 4,
       "Anthropic": 17,
@@ -58,14 +58,14 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Vision & Multimodal": 146,
-      "Medical & Science": 54,
+      "Vision & Multimodal": 148,
+      "Reasoning / CoT": 133,
+      "Medical & Science": 55,
       "MoE": 74,
-      "Reasoning / CoT": 131,
       "Open Weights": 33,
+      "Agent & Coding": 115,
       "Video": 37,
-      "Audio & Speech": 42,
-      "Agent & Coding": 112
+      "Audio & Speech": 42
     },
     "monthly_trend": [
       {
@@ -158,11 +158,54 @@
       },
       {
         "month": "2026-11",
-        "count": 59
+        "count": 61
+      },
+      {
+        "month": "2026-12",
+        "count": 1
       }
     ]
   },
   "models": [
+    {
+      "id": "inclusionai--singvl-s1-27b",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "InclusionAI (Ant Group)",
+      "model": "SingVL_S1_27B",
+      "highlights": "The full public runs used the Scheme1 v2 evaluation adapter with BF16 SDPA, one forward pass per question, the original candidate order, and temperature 1. The maximum prompt length was 65,536 tokens for Text and 10,000 for Vision. The Vision evaluation used an image area range of 65,536–1,806,336 pixels. The downloadable inference adapter uses the same attention and candidate readout with native Transformers preprocessing and text question batching.",
+      "link": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/d8282123fdb9a345767477a676bd1e53faded594/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Vision & Multimodal"
+      ],
+      "released_on": "2026-12-01",
+      "report_kind": "model card",
+      "total_parameters": 27781427952
+    },
+    {
+      "id": "inclusionai--zwz2-27b-qwen3-8",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "InclusionAI (Ant Group)",
+      "model": "ZwZ2-27B-Qwen3.8",
+      "highlights": "**ZwZ2-27B-Qwen3.8** is the **Qwen3.8-27B**-based model in **Zooming-without-Zooming-v2 (ZwZ2)**. It learns to connect visual evidence across regions through comparison, aggregation, matching, and multi-step reasoning. Training uses full images; inference requires no zooming tools.",
+      "link": "https://huggingface.co/inclusionAI/ZwZ2-27B-Qwen3.8/blob/9bc0f2dd8b14ed19f3192dd841b5e4306db8d8c0/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": true,
+      "tags": [
+        "Reasoning / CoT",
+        "Vision & Multimodal"
+      ],
+      "released_on": "2026-11-30",
+      "report_kind": "model card",
+      "total_parameters": 27356728560
+    },
     {
       "id": "internlm--sage-med-preview",
       "date": "2026-11",
@@ -224,6 +267,27 @@
       "released_on": "2026-11-26",
       "report_kind": "model card",
       "total_parameters": 37000000000
+    },
+    {
+      "id": "baidu--unlimited-svg",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Baidu",
+      "model": "Unlimited-SVG",
+      "highlights": "On the decoding side, its mixture-of-experts (MoE) architecture activates only ~0.5B parameters per token. Minimal visual prefix meets sparse active compute: Unlimited SVG sustains real-time generation well past 10,000 tokens—making long-horizon, complex SVG conversion practical on a compact, locally deployable model rather than relying on heavy frontier APIs like GPT-6.2 Astra and Claude Fable 5.2.",
+      "link": "https://huggingface.co/baidu/Unlimited-SVG/blob/b75458ab68df9088cbb3ad64db7ea59ac6d062d6/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Agent & Coding",
+        "Vision & Multimodal",
+        "MoE"
+      ],
+      "released_on": "2026-11-25",
+      "report_kind": "model card",
+      "total_parameters": 3336106240
     },
     {
       "id": "krafton--raon-1-mini",
@@ -348,20 +412,19 @@
       "month": 11,
       "org": "Thinking Machines Lab",
       "model": "Inkling 2 Mini",
-      "highlights": "A 26.4B-total looped mixture-of-experts model accepting image and text input. It uses low-precision weights and repeats middle layers during inference.",
+      "highlights": "Model card for Inkling 2 Mini, covering intended uses, model properties, distribution, training, evaluations, and safety.",
       "link": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
         "Reasoning / CoT",
-        "Vision & Multimodal",
-        "MoE",
         "Open Weights"
       ],
       "released_on": "2026-11-20",
       "report_kind": "model card",
-      "total_parameters": 26400000000
+      "total_parameters": 26400000000,
+      "document_published_on": "2026-11-20"
     },
     {
       "id": "inclusionai--lingsante-3-1-flash",
@@ -371,7 +434,7 @@
       "org": "InclusionAI (Ant Group)",
       "model": "LingSante-3.1-flash",
       "highlights": "**LingSante-3.1-flash** is an open-weight Mixture-of-Experts model that combines complex medical reasoning, professional healthcare communication, evidence-based deep research, and long-horizon medical tasks. Built on [Ling-3.1-flash](https://huggingface.co/inclusionAI/Ling-3.1-flash), it has **560 billion total parameters**, activates **25 billion parameters per token**, and supports a **1-million-token context window**.",
-      "link": "https://huggingface.co/inclusionAI/LingSante-3.1-flash/blob/9d92993a197c21d43e3866bccae22a44c3a8966f/README.md",
+      "link": "https://huggingface.co/inclusionAI/LingSante-3.1-flash/blob/fd356b3ba21ab6835db85b5d834d96e5f0ab6f5f/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -659,18 +722,21 @@
       "month": 11,
       "org": "SenseTime",
       "model": "SenseNova-Loop-9B",
-      "highlights": "A roughly 9B vision-language model with repeated shared decoder layers, dual-stream connections, and hybrid attention.",
+      "highlights": "SenseTime has officially released SenseNova Loop-9B. Building on the Preview version’s exploration of parameter efficiency, the model reuses layer parameters through a Loop structure and incorporates manifold-constrained hyper-connections (mHC) to extend computational depth with approximately 9B parameters, supporting complex reasoning, coding, tool use and multimodal tasks. Thanks to its efficient looping architecture, the official 4-bit quantized weights occupy only about 4.9GB, with deployment GPU memory requirements as low as under 10GB. This signifi",
       "link": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
+        "Reasoning / CoT",
+        "Agent & Coding",
         "Vision & Multimodal",
         "Open Weights"
       ],
       "released_on": "2026-11-17",
       "report_kind": "official technical page",
-      "total_parameters": 9000000000
+      "total_parameters": 9000000000,
+      "document_published_on": "2026-11-17"
     },
     {
       "id": "nvidia--mimo-v2-6-flash-rl-nvfp4",
@@ -963,26 +1029,6 @@
       "total_parameters": 321000000000
     },
     {
-      "id": "minimax--minimax-h3-image",
-      "date": "2026-11",
-      "year": 2026,
-      "month": 11,
-      "org": "MiniMax",
-      "model": "MiniMax-H3-Image",
-      "highlights": "It generates images of about 16 megapixels at every aspect ratio, from 4096x4096 (1:1) to 6272x2688 (21:9), directly and without an upscaler (see [Sizes](#sizes)). The checkpoint is distilled to 6 sampling steps (6 NFEs) with no classifier-free guidance. Its diffusion transformer (DiT) has the H3 architecture without the audio layers, and it uses the MiniMax-H3 text encoder unchanged.",
-      "link": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/8ced60068623def5b74b4d10558117cb61d6482d/README.md",
-      "file": "",
-      "camp": "China-based Labs",
-      "is_milestone": false,
-      "tags": [
-        "Vision & Multimodal",
-        "Audio & Speech",
-        "Open Weights"
-      ],
-      "released_on": "2026-11-11",
-      "report_kind": "model card"
-    },
-    {
       "id": "baidu--ernie-5-5-flash-preview",
       "date": "2026-11",
       "year": 2026,
@@ -1031,6 +1077,26 @@
       "camp": "China-based Labs",
       "is_milestone": false,
       "tags": [],
+      "released_on": "2026-11-10",
+      "report_kind": "model card"
+    },
+    {
+      "id": "minimax--minimax-h3-image",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "MiniMax",
+      "model": "MiniMax-H3-Image",
+      "highlights": "It generates images of about 16 megapixels at every aspect ratio, from 4096x4096 (1:1) to 6272x2688 (21:9), directly and without an upscaler (see [Sizes](#sizes)). The checkpoint is distilled to 6 sampling steps (6 NFEs) with no classifier-free guidance. Its diffusion transformer (DiT) has the H3 architecture without the audio layers, and it uses the MiniMax-H3 text encoder unchanged.",
+      "link": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/8ced60068623def5b74b4d10558117cb61d6482d/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Vision & Multimodal",
+        "Audio & Speech",
+        "Open Weights"
+      ],
       "released_on": "2026-11-10",
       "report_kind": "model card"
     },
@@ -1659,7 +1725,7 @@
       "org": "InclusionAI (Ant Group)",
       "model": "ZwZ2-9B",
       "highlights": "**ZwZ2-9B** is the **Qwen3.5-9B**-based model in **Zooming-without-Zooming-v2 (ZwZ2)**. It learns to connect visual evidence across regions through comparison, aggregation, matching, and multi-step reasoning. Training uses full images; inference requires no zooming tools.",
-      "link": "https://huggingface.co/inclusionAI/ZwZ2-9B/blob/de52e7291860cf8f4e09c829c5f6d1337674926d/README.md",
+      "link": "https://huggingface.co/inclusionAI/ZwZ2-9B/blob/c254c2247d89db891f525539e9643dc5263c43b3/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -1668,7 +1734,8 @@
         "Vision & Multimodal"
       ],
       "released_on": "2026-10-16",
-      "report_kind": "model card"
+      "report_kind": "model card",
+      "total_parameters": 9409813744
     },
     {
       "id": "inclusionai--zwz2-27b",
@@ -1678,7 +1745,7 @@
       "org": "InclusionAI (Ant Group)",
       "model": "ZwZ2-27B",
       "highlights": "**ZwZ2-27B** is the **Qwen3.6-27B**-based model in **Zooming-without-Zooming-v2 (ZwZ2)**. It learns to connect visual evidence across regions through comparison, aggregation, matching, and multi-step reasoning. Training uses full images; inference requires no zooming tools.",
-      "link": "https://huggingface.co/inclusionAI/ZwZ2-27B/blob/6decedf05c953da84fe272922e192499794244e9/README.md",
+      "link": "https://huggingface.co/inclusionAI/ZwZ2-27B/blob/e2da6489353c7e726930f4e2d967a46c9d747770/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -1687,7 +1754,8 @@
         "Vision & Multimodal"
       ],
       "released_on": "2026-10-16",
-      "report_kind": "model card"
+      "report_kind": "model card",
+      "total_parameters": 27356728560
     },
     {
       "id": "nvidia--nvidia-nemotron-labs-dory1-0-4b-bf16",
@@ -1714,7 +1782,7 @@
       "org": "InclusionAI (Ant Group)",
       "model": "ZwZ2-4B",
       "highlights": "**ZwZ2-4B** is the **Qwen3.5-4B**-based model in **Zooming-without-Zooming-v2 (ZwZ2)**. It learns to connect visual evidence across regions through comparison, aggregation, matching, and multi-step reasoning. Training uses full images; inference requires no zooming tools.",
-      "link": "https://huggingface.co/inclusionAI/ZwZ2-4B/blob/f4cf5f31fb5578622312017a5a74d6b0cd1d64b8/README.md",
+      "link": "https://huggingface.co/inclusionAI/ZwZ2-4B/blob/3770935367725c7382dffa8d49d8e229c87d69df/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -1723,7 +1791,8 @@
         "Vision & Multimodal"
       ],
       "released_on": "2026-10-15",
-      "report_kind": "model card"
+      "report_kind": "model card",
+      "total_parameters": 4539265536
     },
     {
       "id": "tencent--hy-memory-30b-a3b",
@@ -2240,7 +2309,8 @@
       "is_milestone": false,
       "tags": [],
       "released_on": "2026-09-22",
-      "report_kind": "official technical page"
+      "report_kind": "official technical page",
+      "document_published_on": "2026-09-22"
     },
     {
       "id": "xai--grok-4-7",
@@ -4494,14 +4564,16 @@
       "month": 4,
       "org": "Meta",
       "model": "Muse Spark",
-      "highlights": "Muse Spark Eval Methodology We evaluate Muse Spark models over a diverse set of benchmarks including reasoning, multimodal,",
+      "highlights": "We evaluate Muse Spark models over a diverse set of benchmarks including reasoning, multimodal, coding, tool use, as well as health knowledge. Overall Methodology ● We compare our model to a basket of other industry models: Gemini 3.1 Pro, GPT 5.4, Claude Opus 4.6, and Grok 4.2. For those, we report the most favorable result between self-reported scores or our internal reproductions from the model's API. We use the highest reasoning effort for both our model and other models, specifically high reasoning effort for Gemini, xhigh reasoning effort for GPT, ",
       "link": "https://ai.meta.com/static-resource/muse-spark-eval-methodology",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
         "Reasoning / CoT",
-        "Vision & Multimodal"
+        "Agent & Coding",
+        "Vision & Multimodal",
+        "Medical & Science"
       ],
       "released_on": "2026-04-08",
       "report_kind": "technical report"
