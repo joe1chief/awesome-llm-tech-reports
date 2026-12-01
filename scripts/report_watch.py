@@ -23,6 +23,15 @@ from report_resolution import (
     resolve_report,
     words,
 )
+from report_retry import (
+    RETRY_SOURCE,
+    after_days,
+    document_batch,
+    pending_candidates,
+    pending_health,
+    remember_candidate,
+    retry_delay,
+)
 from report_sources import (
     COMMON_HOSTS,
     HUB_FILES,
@@ -250,20 +259,28 @@ def record_official_event(row, published, url, forms):
         row.pop("release_events", None)
 
 
-def try_report(row, settings, arxiv, until, *, card=None, official_body=None):
+def try_report(row, settings, arxiv, until, *, card=None, official_body=None, source_errors=()):
     previous = row.get("report")
     if previous and previous["kind"] == "archive":
         return []
     source = row.get("hub_url") if card else row.get("official_url") if official_body else None
     lookup = {**row, "release_url": source} if source else row
     report, errors = resolve_report(lookup, card, settings, arxiv, official_body)
+    errors = [*source_errors, *errors]
     row["report"] = newer_report(previous, report)
     report = row["report"]
     row.setdefault("first_seen", until)
     row["report_checked_on"] = until
     age = (date.fromisoformat(until) - date.fromisoformat(row["first_seen"])).days
+    if errors:
+        streak = min(4, row.get("retry_failures", 0) + (row.get("retry_failed_on") != until))
+        row.update(retry_failures=streak, retry_failed_on=until)
+    else:
+        for key in ("retry_failures", "retry_failed_on"):
+            row.pop(key, None)
     if (not report or report["kind"] in {"model card", "official technical page"} or errors) and age < REPORT_RETRY_DAYS:
-        row["retry_on"] = (date.fromisoformat(until) + timedelta(days=1 if age < 30 else 7)).isoformat()
+        delay = max(1 if age < 30 else 7, retry_delay(row.get("retry_failures", 0)))
+        row["retry_on"] = after_days(until, delay)
     else:
         row.pop("retry_on", None)
     return errors
@@ -283,14 +300,10 @@ def waiting_for_retry(seen, key, stamp, until):
     return isinstance(retry, dict) and retry.get("stamp") == stamp and retry.get("retry_on", "") > until
 
 
-def defer_source_item(seen, key, stamp, until):
-    seen[key] = {"stamp": stamp, "retry_on": (date.fromisoformat(until) + timedelta(days=1)).isoformat()}
-
-
 def scan_hub(vendor, settings, aliases, existing, cursor, since, until, limit, arxiv):
     owner = settings["hub"]
-    models = list(model_pages(owner, since))
     seen = cursor.get("seen", {}).copy()
+    models = pending_candidates(model_pages(owner, since), seen, lambda model: model["id"])
     changed, errors = {}, []
     processed, deferred = 0, 0
     source_keys = {}
@@ -300,6 +313,11 @@ def scan_hub(vendor, settings, aliases, existing, cursor, since, until, limit, a
                 source_keys.setdefault(source, set()).add(key)
     for model in models:
         model_id = model["id"]
+        if model_id.split("/", 1)[0].casefold() != owner.casefold():
+            continue
+        candidate = {key: model[key] for key in (
+            "id", "modified", "createdAt", "sha", "pipeline_tag", "tags", "safetensors", "gated"
+        ) if key in model}
         name = model_id.split("/", 1)[1]
         task = model.get("pipeline_tag") or ""
         tags = set(model.get("tags") or [])
@@ -320,6 +338,8 @@ def scan_hub(vendor, settings, aliases, existing, cursor, since, until, limit, a
                     if updated != prior:
                         changed[key] = updated
         if not model_in_scope(name, settings, task) or auxiliary:
+            if isinstance(seen.get(model_id), dict):
+                seen.pop(model_id)
             continue
         needs_card = task not in GENERATIVE_HUB_TASKS and card_only_model(name, settings)
         if task not in GENERATIVE_HUB_TASKS and not needs_card and not official_model(name, settings):
@@ -337,8 +357,11 @@ def scan_hub(vendor, settings, aliases, existing, cursor, since, until, limit, a
         if (cached == revision or (cached == rejected_revision and parameters is None)) and not small:
             continue
         if not isinstance(revision, str) or not HUB_REVISION.fullmatch(revision):
-            errors.append("Missing Hub revision")
+            stamp = f"missing-revision:{model['modified']}"
             deferred += 1
+            if not waiting_for_retry(seen, model_id, stamp, until):
+                errors.append("Missing Hub revision")
+                remember_candidate(seen, model_id, stamp, until, candidate, "missing Hub revision")
             continue
         if not small and waiting_for_retry(seen, model_id, revision, until):
             deferred += 1
@@ -356,6 +379,7 @@ def scan_hub(vendor, settings, aliases, existing, cursor, since, until, limit, a
             row.pop("base_model", None)
         if small:
             save_small_variant(changed, prior_rows.get(row["key"]), name, url, parameters)
+            seen[model_id] = rejected_revision
             continue
         row["hub_task"] = task
         row["hub_tags"] = []
@@ -364,6 +388,7 @@ def scan_hub(vendor, settings, aliases, existing, cursor, since, until, limit, a
             seen[model_id] = revision
             continue
         if processed >= limit:
+            remember_candidate(seen, model_id, revision, until, candidate, "scan budget", failed=False)
             deferred += 1
             continue
         processed += 1
@@ -372,11 +397,11 @@ def scan_hub(vendor, settings, aliases, existing, cursor, since, until, limit, a
         except (URLError, OSError, ValueError) as error:
             errors.append(source_error(error))
             deferred += 1
-            defer_source_item(seen, model_id, revision, until)
+            remember_candidate(seen, model_id, revision, until, candidate, source_error(error))
             continue
         if not card.strip():
             if needs_card:
-                defer_source_item(seen, model_id, revision, until)
+                remember_candidate(seen, model_id, revision, until, candidate, "missing model card")
                 deferred += 1
                 continue
             if known or official_model(name, settings):
@@ -388,7 +413,7 @@ def scan_hub(vendor, settings, aliases, existing, cursor, since, until, limit, a
                 changed[row["key"]] = row
                 seen[model_id] = revision
             else:
-                defer_source_item(seen, model_id, revision, until)
+                remember_candidate(seen, model_id, revision, until, candidate, "missing model card")
                 deferred += 1
             continue
         if needs_card and not generative_card(name, card):
@@ -488,13 +513,20 @@ def scan_official(vendor, settings, aliases, existing, cursor, since, until, lim
     changed, errors = {}, []
     processed, deferred = 0, 0
     eligible = set()
-    for entry in sorted(
-        entries, key=lambda item: item.get("date") or item.get("lastmod") or "", reverse=True
-    ):
+    entries = sorted(entries, key=lambda item: item.get("date") or item.get("lastmod") or "", reverse=True)
+    candidates = pending_candidates(entries, seen, lambda entry: official_entry_url(entry["url"]), dedupe=False)
+    for entry in candidates:
         link = official_entry_url(entry["url"])
+        queued = isinstance(seen.get(link), dict)
+        replay_floor = settings.get("release_since", since) if queued else since
+        candidate_entry = {key: entry[key] for key in ("url", "title", "date", "lastmod") if key in entry}
         label = clean(entry["title"], 240)
         path = unquote(urlsplit(link).path)
-        if urlsplit(link).hostname not in hosts or link in eligible or path.lower().endswith(".pdf"):
+        if urlsplit(link).hostname not in hosts or path.lower().endswith(".pdf"):
+            if queued:
+                seen.pop(link)
+            continue
+        if link in eligible:
             continue
         topic = f"{label} {path}"
         candidate = official_model(topic, settings, path)
@@ -502,14 +534,19 @@ def scan_official(vendor, settings, aliases, existing, cursor, since, until, lim
             continue
         eligible.add(link)
         hint = entry.get("lastmod") or entry.get("date") or ""
-        stamp = hint or until[:7]
+        stamp = hint or (seen[link]["stamp"] if queued else until[:7])
         rejected_stamp = f"{stamp}:below-{settings.get('minimum_total_parameters', 0)}"
-        if (hint and hint < since) or seen.get(link) in (stamp, rejected_stamp):
+        if hint and hint < replay_floor:
+            if queued:
+                seen.pop(link)
+            continue
+        if seen.get(link) in (stamp, rejected_stamp):
             continue
         if waiting_for_retry(seen, link, stamp, until):
             deferred += 1
             continue
         if processed >= limit:
+            remember_candidate(seen, link, stamp, until, candidate_entry, "scan budget", failed=False)
             deferred += 1
             continue
         processed += 1
@@ -521,7 +558,7 @@ def scan_official(vendor, settings, aliases, existing, cursor, since, until, lim
                 continue
             errors.append(source_error(error))
             deferred += 1
-            defer_source_item(seen, link, stamp, until)
+            remember_candidate(seen, link, stamp, until, candidate_entry, source_error(error))
             if not (entry.get("date") and MODEL_RELEASE.search(label)):
                 continue
             body = ""
@@ -560,7 +597,7 @@ def scan_official(vendor, settings, aliases, existing, cursor, since, until, lim
                     changed[row["key"]] = row
                 seen[link] = rejected_stamp
                 continue
-            if published >= since or row["key"] in existing or row["key"] in changed:
+            if published >= replay_floor or row["key"] in existing or row["key"] in changed:
                 if body:
                     errors.extend(try_report(row, settings, arxiv, until, official_body=body))
                 elif not row.get("report") and not row.get("first_seen"):
@@ -568,6 +605,9 @@ def scan_official(vendor, settings, aliases, existing, cursor, since, until, lim
                 changed[row["key"]] = row
         if body and (not published or published <= until):
             seen[link] = stamp
+    for key in list(seen):
+        if key not in eligible and isinstance(seen[key], dict) and seen[key].get("candidate"):
+            del seen[key]
     return list(changed.values()), seen, errors, deferred
 
 
@@ -729,7 +769,7 @@ def scan_reports(
         if isinstance(official, str):
             official = [official]
         for url in dict.fromkeys(official):
-            scans.append((f"official:{url}", scan_official, {**config, "official": url}))
+            scans.append((f"official:{url}", scan_official, {**config, "official": url, "release_since": since}))
         official_zcode = config.get("zcode_changelog")
         if official_zcode and not backfill_only:
             scans.append((f"official:{official_zcode}", scan_zcode, {**config, "official": official_zcode}))
@@ -746,9 +786,19 @@ def scan_reports(
                     vendor, source_config, aliases, rows, cursor, earliest, until, limit, arxiv
                 )
             except (URLError, OSError, ValueError, KeyError, TypeError) as error:
-                summaries.append({"source": name, "error": source_error(error)})
+                state = {**cursor, "last_failure": until, "last_error": source_error(error)}
+                store.save([], name, state)
+                summaries.append({
+                    "source": name, "error": state["last_error"], "status": "failed",
+                    "last_clean_scan": state.get("last_clean_scan"), **pending_health(cursor.get("seen", {}), until),
+                })
                 continue
-            next_state = {"watermark": watermark if deferred else max(watermark, until), "seen": seen}
+            next_state = {
+                **cursor, "watermark": watermark if deferred else max(watermark, until), "seen": seen,
+                "last_scan": until,
+            }
+            if not deferred and not warnings:
+                next_state["last_clean_scan"] = until
             store.save(collected, name, next_state)
             rows.update((row["key"], row) for row in collected)
             summaries.append(
@@ -757,6 +807,9 @@ def scan_reports(
                     "records": len(collected),
                     "report_lookup_errors": len(warnings),
                     "deferred": deferred,
+                    "status": "partial" if deferred or warnings else "complete",
+                    "last_clean_scan": next_state.get("last_clean_scan"),
+                    **pending_health(seen, until),
                     **({"warnings": list(dict.fromkeys(warnings))} if warnings else {}),
                 }
             )
@@ -785,8 +838,18 @@ def scan_reports(
         if retry and retry <= until:
             due.append((retry, row))
     deferred_retries = max(0, len(due) - limit)
-    for _, pending in sorted(due, key=lambda item: (item[0], bool(item[1].get("report")), item[1]["key"]))[:limit]:
+    queue = {
+        name: {"due": sum(bool(row.get("report")) == (name == "upgrade") for _, row in due), "attempted": 0}
+        for name in ("first_document", "upgrade")
+    }
+    for name, counts in queue.items():
+        counts["oldest_due"] = min(
+            (when for when, row in due if bool(row.get("report")) == (name == "upgrade")), default=None,
+        )
+    for kind, pending, state in document_batch(due, limit, store.source(RETRY_SOURCE)):
+        queue[kind]["attempted"] += 1
         row = pending.copy()
+        source_errors = []
         config = settings[row["key"].split("/")[0]]
         card = official_body = None
         try:
@@ -805,14 +868,14 @@ def scan_reports(
                 if HUB_REVISION.fullmatch(revision):
                     card = hf_card(url, revision, True)
                     row.update(hub_url=url, hub_revision=revision)
-        except (URLError, OSError, ValueError, TypeError):
-            summaries.append({"source": row["key"], "error": "Hub card unavailable for report retry"})
+        except (URLError, OSError, ValueError, TypeError) as error:
+            source_errors.append(f"Hub card: {source_error(error)}")
         try:
             official_url = row.get("official_url") or row["release_url"]
             if urlsplit(official_url).hostname != "huggingface.co":
                 official_body = body_text(official_url, COMMON_HOSTS | set(config["hosts"]))
-        except (URLError, OSError, ValueError):
-            summaries.append({"source": row["key"], "error": "Official page unavailable for report retry"})
+        except (URLError, OSError, ValueError) as error:
+            source_errors.append(f"Official page: {source_error(error)}")
         declared = declared_total(row["model"], card or "")
         if declared is None and official_body:
             page = Page(official_body)
@@ -820,15 +883,17 @@ def scan_reports(
         if declared is not None:
             row["total_parameters"] = total_parameters(row["model"], config, stored=declared)
         if not release_in_scope(row, config):
-            store.save([row])
+            store.save([row], RETRY_SOURCE, state)
             rows[row["key"]] = row
             continue
-        if warnings := try_report(row, config, arxiv, until, card=card, official_body=official_body):
+        if warnings := try_report(
+            row, config, arxiv, until, card=card, official_body=official_body, source_errors=source_errors,
+        ):
             summaries.append({"source": row["key"], "report_lookup_errors": len(warnings), "warnings": warnings})
-        store.save([row])
+        store.save([row], RETRY_SOURCE, state)
         rows[row["key"]] = row
-    if deferred_retries:
-        summaries.append({"source": "report-retries", "deferred": deferred_retries})
+    if due:
+        summaries.append({"source": RETRY_SOURCE, "deferred": deferred_retries, "queues": queue})
     return list(rows.values()), summaries
 
 
@@ -951,6 +1016,8 @@ def main():
             errors = sum(bool(item.get("error")) for item in summaries)
             deferred = sum(item.get("deferred", 0) for item in summaries)
             lookups = sum(item.get("report_lookup_errors", 0) for item in summaries)
+            health = [item for item in summaries if "status" in item]
+            retry_queues = next((item["queues"] for item in summaries if item["source"] == RETRY_SOURCE), {})
             with Path(summary_path).open("a", encoding="utf-8") as summary:
                 summary.write(
                     "### Model catalog refresh\n\n"
@@ -962,6 +1029,25 @@ def main():
                     f"- Deferred items: {deferred}\n"
                     f"- Document lookup warnings: {lookups}\n"
                 )
+                if health:
+                    incomplete = sum(item["status"] != "complete" for item in health)
+                    summary.write(f"\nSource coverage: **{len(health) - incomplete}/{len(health)} clean**. ")
+                    summary.write("A Pages deployment can succeed with partial source coverage.\n")
+                    summary.write("\n| Source | Scan | Last clean scan | Queued (due) | Oldest pending | Reasons |\n")
+                    summary.write("| --- | --- | --- | ---: | --- | --- |\n")
+                    for item in health:
+                        summary.write(
+                            f"| {item['source']} | {item['status']} | {item['last_clean_scan'] or 'none'} | "
+                            f"{item['queued']} ({item['due']}) | {item['oldest_pending'] or 'none'} | "
+                            f"{', '.join(f'{k}: {v}' for k, v in item['reasons'].items()) or 'none'} |\n"
+                        )
+                if retry_queues:
+                    summary.write("\n**Report retry queues**\n")
+                    for name, counts in retry_queues.items():
+                        summary.write(
+                            f"- {name}: {counts['attempted']}/{counts['due']} attempted; "
+                            f"oldest due {counts['oldest_due'] or 'none'}\n"
+                        )
         if not args.backfill_only and not any(
             "records" in item and "report_lookup_errors" in item for item in summaries
         ):

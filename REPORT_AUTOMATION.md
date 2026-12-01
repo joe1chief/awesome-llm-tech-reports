@@ -8,6 +8,10 @@ The refresh scans the Hugging Face organizations and vendor indexes in [configs/
 
 ZCode is a separate dated release source. Only explicit Coding Plan availability notices count; app updates that merely mention a model do not. For configured Hugging Face families without a recognized task tag, the watcher requires the revision-pinned card to identify the model and its generative purpose. A missing card can be retried without treating the revision as collected.
 
+Eligible candidates that hit a request failure or a scan budget are stored as small records in that source's existing cursor. They can still be checked after a feed rotates, without saving page bodies. A new observation supersedes an older candidate. Transient item failures back off by 1, 2, 4, then at most 7 days; hitting a budget does not count as an error. A failed or deferred scan does not advance its watermark.
+
+Report retries are split between releases awaiting their first document and releases eligible for an upgrade. When both queues are active, most slots go to first documents. Vendors rotate within each queue, and the cursor is saved together with the release result. The workflow summary reports source coverage separately from deployment, with each source's last clean scan, backlog, and reasons for delays. A successful Pages deployment does not imply complete source coverage.
+
 The resolver checks report links in revision-pinned Hugging Face model cards, then matches arXiv papers and checks official vendor sources. A model card or official technical page can serve as the source when a standalone report is unavailable. Releases that still need a stronger source are checked daily for their first 30 days and weekly through day 90.
 
 The public catalog covers language, vision-language, and generative multimodal models. Task metadata, tags, and known model families help exclude releases such as embeddings, classifiers, robot controllers, and standalone draft models. Quantized packages are grouped with the base model when their relationship is known.
