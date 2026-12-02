@@ -6,7 +6,7 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 330,
+    "total_models": 332,
     "total_orgs": 35,
     "milestones_count": 58,
     "date_range": {
@@ -15,13 +15,14 @@
     },
     "camp_breakdown": {
       "China-based Labs": 173,
-      "Other Global": 84,
+      "Other Global": 85,
       "OpenAI": 18,
-      "Google": 38,
+      "Google": 39,
       "Anthropic": 17
     },
     "org_breakdown": {
       "InclusionAI (Ant Group)": 44,
+      "Allen AI": 6,
       "InternLM": 13,
       "Sber / Salute": 2,
       "Baidu": 4,
@@ -34,7 +35,7 @@
       "NVIDIA": 44,
       "OpenAI": 18,
       "Meituan": 14,
-      "Google": 38,
+      "Google": 39,
       "Alibaba": 20,
       "Nex-AGI": 1,
       "MiniMax": 8,
@@ -52,7 +53,6 @@
       "OpenBMB": 3,
       "xAI": 5,
       "StepFun": 3,
-      "Allen AI": 5,
       "Snowflake": 1,
       "Hugging Face": 1,
       "Quark (Alibaba)": 1
@@ -150,7 +150,7 @@
       },
       {
         "month": "2026-09",
-        "count": 40
+        "count": 41
       },
       {
         "month": "2026-10",
@@ -158,7 +158,7 @@
       },
       {
         "month": "2026-11",
-        "count": 61
+        "count": 62
       },
       {
         "month": "2026-12",
@@ -205,6 +205,23 @@
       "released_on": "2026-11-30",
       "report_kind": "model card",
       "total_parameters": 27356728560
+    },
+    {
+      "id": "allenai--dr-tulu2-4b",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Allen AI",
+      "model": "DR-Tulu2-4B",
+      "highlights": "[Model Details](#model-details) · [Model Sources](#model-sources) · [Uses](#uses) · [Training Details](#training-details) · [Evaluation](#evaluation) · [Model Examination](#model-examination) · [Environmental Impact](#environmental-impact) · [Technical Specifications](#technical-specifications) · [Citation](#citation) · [Glossary](#glossary) · [More Information](#more-information) · [Model Card Authors](#model-card-authors) · [Model Card Contact](#model-card-contact)",
+      "link": "https://huggingface.co/allenai/DR-Tulu2-4B/blob/bde87918a2252548660c1ed7cdb46bc87fc341d9/README.md",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [],
+      "released_on": "2026-11-30",
+      "report_kind": "model card",
+      "total_parameters": 4539265536
     },
     {
       "id": "internlm--sage-med-preview",
@@ -276,7 +293,7 @@
       "org": "Baidu",
       "model": "Unlimited-SVG",
       "highlights": "On the decoding side, its mixture-of-experts (MoE) architecture activates only ~0.5B parameters per token. Minimal visual prefix meets sparse active compute: Unlimited SVG sustains real-time generation well past 10,000 tokens—making long-horizon, complex SVG conversion practical on a compact, locally deployable model rather than relying on heavy frontier APIs like GPT-6.2 Astra and Claude Fable 5.2.",
-      "link": "https://huggingface.co/baidu/Unlimited-SVG/blob/b75458ab68df9088cbb3ad64db7ea59ac6d062d6/README.md",
+      "link": "https://huggingface.co/baidu/Unlimited-SVG/blob/b639846504cd82058351bd2db65da17c4a848b6c/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -318,7 +335,7 @@
       "org": "InclusionAI (Ant Group)",
       "model": "Ming-Image-0.2-Design",
       "highlights": "Preliminary evaluation results from November 23 show that Ming ranks first among open-weight models on the overall text-to-image leaderboard.",
-      "link": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design/blob/3538f4c311cf8f5256d631ddb7f47793f741aa2e/README.md",
+      "link": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design/blob/0d203f806e99f4979d26ea3d19f60a7bd4f2292b/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -658,7 +675,7 @@
       "org": "Tencent",
       "model": "WeMM-Video-9B",
       "highlights": "**WeMM-Video-9B** is the dense 9B checkpoint in the WeMM-Video family. WeMM-Video is a Chinese–English bilingual family for joint audio-visual understanding and reasoning. It accepts text, images, audio, and video and generates text responses.",
-      "link": "https://huggingface.co/tencent/WeMM-Video-9B/blob/c72d71171d1144f3b87195d2a349cea634e58e36/README.md",
+      "link": "https://huggingface.co/tencent/WeMM-Video-9B/blob/ec3dd8cf0f2108072f7a3ab998d87a7ff0ace764/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -680,7 +697,7 @@
       "org": "Tencent",
       "model": "WeMM-Video-4B",
       "highlights": "**WeMM-Video-4B** is the dense 4B checkpoint in the WeMM-Video family. WeMM-Video is a Chinese–English bilingual family for joint audio-visual understanding and reasoning. It accepts text, images, audio, and video and generates text responses.",
-      "link": "https://huggingface.co/tencent/WeMM-Video-4B/blob/abcbb4422b76a2a673a9ca73de1f297ae663ae6a/README.md",
+      "link": "https://huggingface.co/tencent/WeMM-Video-4B/blob/32a0597916f38cb781812cb42f319ac968778cd0/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -2234,6 +2251,23 @@
       ],
       "released_on": "2026-09-28",
       "report_kind": "system card"
+    },
+    {
+      "id": "google--cellgemma-e4b",
+      "date": "2026-09",
+      "year": 2026,
+      "month": 9,
+      "org": "Google",
+      "model": "cellgemma-e4b",
+      "highlights": "CellGemma is a lightweight, open model built by Google DeepMind on the Gemma 4 E4B architecture, fine-tuned for predicting cellular responses to perturbations. CellGemma is designed to process baseline gene expression together with perturbational information.",
+      "link": "https://huggingface.co/google/cellgemma-e4b/blob/6212145e0131d3744171739ea5232afc6aaa7c76/README.md",
+      "file": "",
+      "camp": "Google",
+      "is_milestone": false,
+      "tags": [],
+      "released_on": "2026-09-27",
+      "report_kind": "model card",
+      "total_parameters": 7730531370
     },
     {
       "id": "nvidia--nemotron-labs-image-30b-a3b",

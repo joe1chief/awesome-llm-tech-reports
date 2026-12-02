@@ -2608,6 +2608,7 @@
         "highlights": "“As part of our ongoing evaluation of AI models, Claude Fable 5.1 delivered impressive results in our tests. Using Claude Code, it correctly identified the root cause of every broken build we tested, across all the effort levels. It also communicates more effectively than earlier Anthropic models, with updates that are more concise and easier to follow.”",
         "id": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
         "kind": "official technical page",
+        "revision": "f72697d88c97008b43fdf741f0b3b1ec2d9e4a6d896b4b3b79ac39de7c3923bf",
         "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1"
       }
     },
@@ -4680,8 +4681,8 @@
         "highlights": "**WeMM-Video-9B** is the dense 9B checkpoint in the WeMM-Video family. WeMM-Video is a Chinese–English bilingual family for joint audio-visual understanding and reasoning. It accepts text, images, audio, and video and generates text responses.",
         "id": "https://huggingface.co/tencent/WeMM-Video-9B/README.md",
         "kind": "model card",
-        "revision": "c72d71171d1144f3b87195d2a349cea634e58e36",
-        "url": "https://huggingface.co/tencent/WeMM-Video-9B/blob/c72d71171d1144f3b87195d2a349cea634e58e36/README.md"
+        "revision": "ec3dd8cf0f2108072f7a3ab998d87a7ff0ace764",
+        "url": "https://huggingface.co/tencent/WeMM-Video-9B/blob/ec3dd8cf0f2108072f7a3ab998d87a7ff0ace764/README.md"
       },
       "total_parameters": 9000000000
     },
@@ -4697,8 +4698,8 @@
         "highlights": "**WeMM-Video-4B** is the dense 4B checkpoint in the WeMM-Video family. WeMM-Video is a Chinese–English bilingual family for joint audio-visual understanding and reasoning. It accepts text, images, audio, and video and generates text responses.",
         "id": "https://huggingface.co/tencent/WeMM-Video-4B/README.md",
         "kind": "model card",
-        "revision": "abcbb4422b76a2a673a9ca73de1f297ae663ae6a",
-        "url": "https://huggingface.co/tencent/WeMM-Video-4B/blob/abcbb4422b76a2a673a9ca73de1f297ae663ae6a/README.md"
+        "revision": "32a0597916f38cb781812cb42f319ac968778cd0",
+        "url": "https://huggingface.co/tencent/WeMM-Video-4B/blob/32a0597916f38cb781812cb42f319ac968778cd0/README.md"
       },
       "total_parameters": 4000000000
     },
@@ -4983,8 +4984,8 @@
         "highlights": "Preliminary evaluation results from November 23 show that Ming ranks first among open-weight models on the overall text-to-image leaderboard.",
         "id": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design/README.md",
         "kind": "model card",
-        "revision": "3538f4c311cf8f5256d631ddb7f47793f741aa2e",
-        "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design/blob/3538f4c311cf8f5256d631ddb7f47793f741aa2e/README.md"
+        "revision": "0d203f806e99f4979d26ea3d19f60a7bd4f2292b",
+        "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design/blob/0d203f806e99f4979d26ea3d19f60a7bd4f2292b/README.md"
       }
     },
     {
@@ -5371,8 +5372,8 @@
         "highlights": "On the decoding side, its mixture-of-experts (MoE) architecture activates only ~0.5B parameters per token. Minimal visual prefix meets sparse active compute: Unlimited SVG sustains real-time generation well past 10,000 tokens—making long-horizon, complex SVG conversion practical on a compact, locally deployable model rather than relying on heavy frontier APIs like GPT-6.2 Astra and Claude Fable 5.2.",
         "id": "https://huggingface.co/baidu/Unlimited-SVG/README.md",
         "kind": "model card",
-        "revision": "b75458ab68df9088cbb3ad64db7ea59ac6d062d6",
-        "url": "https://huggingface.co/baidu/Unlimited-SVG/blob/b75458ab68df9088cbb3ad64db7ea59ac6d062d6/README.md"
+        "revision": "b639846504cd82058351bd2db65da17c4a848b6c",
+        "url": "https://huggingface.co/baidu/Unlimited-SVG/blob/b639846504cd82058351bd2db65da17c4a848b6c/README.md"
       },
       "total_parameters": 3336106240
     },
@@ -5409,6 +5410,40 @@
         "url": "https://huggingface.co/inclusionAI/ZwZ2-27B-Qwen3.8/blob/9bc0f2dd8b14ed19f3192dd841b5e4306db8d8c0/README.md"
       },
       "total_parameters": 27356728560
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "allenai--dr-tulu2-4b",
+      "key": "allenai/dr-tulu2-4b",
+      "model": "DR-Tulu2-4B",
+      "org": "Allen AI",
+      "release_url": "https://huggingface.co/allenai/DR-Tulu2-4B",
+      "released_on": "2026-11-30",
+      "report": {
+        "highlights": "[Model Details](#model-details) · [Model Sources](#model-sources) · [Uses](#uses) · [Training Details](#training-details) · [Evaluation](#evaluation) · [Model Examination](#model-examination) · [Environmental Impact](#environmental-impact) · [Technical Specifications](#technical-specifications) · [Citation](#citation) · [Glossary](#glossary) · [More Information](#more-information) · [Model Card Authors](#model-card-authors) · [Model Card Contact](#model-card-contact)",
+        "id": "https://huggingface.co/allenai/DR-Tulu2-4B/README.md",
+        "kind": "model card",
+        "revision": "bde87918a2252548660c1ed7cdb46bc87fc341d9",
+        "url": "https://huggingface.co/allenai/DR-Tulu2-4B/blob/bde87918a2252548660c1ed7cdb46bc87fc341d9/README.md"
+      },
+      "total_parameters": 4539265536
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "google--cellgemma-e4b",
+      "key": "google/cellgemma-e4b",
+      "model": "cellgemma-e4b",
+      "org": "Google",
+      "release_url": "https://huggingface.co/google/cellgemma-e4b",
+      "released_on": "2026-09-27",
+      "report": {
+        "highlights": "CellGemma is a lightweight, open model built by Google DeepMind on the Gemma 4 E4B architecture, fine-tuned for predicting cellular responses to perturbations. CellGemma is designed to process baseline gene expression together with perturbational information.",
+        "id": "https://huggingface.co/google/cellgemma-e4b/README.md",
+        "kind": "model card",
+        "revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+        "url": "https://huggingface.co/google/cellgemma-e4b/blob/6212145e0131d3744171739ea5232afc6aaa7c76/README.md"
+      },
+      "total_parameters": 7730531370
     }
   ],
   "version": 1

@@ -234,6 +234,24 @@
         "Multimodal"
       ]
     },
+    "0a8c1706a597eb8f2bd90e501dcf617d861978e6cebd422d3f74ce99280329db": {
+      "check_on": "2036-11-29",
+      "revision": "95fa27a2038e6c2018835219a8699edd7e35da8441a1544ad4576b9bc4e13693",
+      "source": "model card",
+      "terms": [
+        "Dense Retrieval",
+        "Distillation",
+        "GRPO",
+        "Long Context",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Retrieval",
+        "Safety Evaluation",
+        "Supervised Fine-tuning",
+        "Tokenizer",
+        "Training Data"
+      ]
+    },
     "0a8d69ae034f989ee7d61449616d7fe3ee432c41d8dd222654917d531624517e": {
       "check_on": "2036-11-10",
       "revision": "c09295286d6f4c9f44fb81383857303f685b9b938dc62d0991c6a9fb990bab07",
@@ -313,19 +331,6 @@
         "Prompt Encoding",
         "Reasoning",
         "Tool Use"
-      ]
-    },
-    "0d36b1728c31db9fcbb8e070ef1106071f21f3b97fa1e6f8560d95da662458b4": {
-      "check_on": "2036-11-22",
-      "revision": "b1b1c42b6c7882d5bab6dbdb65fe0ad0ff55ee84f7ea4ed25cffb9111e39b3f7",
-      "source": "model card",
-      "terms": [
-        "FP8",
-        "Multimodal",
-        "Quantization",
-        "Reasoning",
-        "Reinforcement Learning",
-        "Text Generation"
       ]
     },
     "0dd3bed5c7dd1c272c8dd6d9d053b51af44b0d51adc15317494c3f0ee0081a56": {
@@ -429,20 +434,6 @@
         "Reasoning",
         "Retrieval",
         "Supervised Fine-tuning"
-      ]
-    },
-    "11feba227ecdaed6d7ffba2ec7c84d7cd3d05b77f7f72fb9a6a72299fa9255a2": {
-      "check_on": "2036-11-22",
-      "revision": "f3a4ebbca3e3c583c450c3012565b0c07700760b8274d4e7a9fc6446ed9db14d",
-      "source": "model card",
-      "terms": [
-        "Audio Understanding",
-        "FP8",
-        "Multimodal",
-        "Quantization",
-        "Reasoning",
-        "Reinforcement Learning",
-        "Text Generation"
       ]
     },
     "1372b4d3eb44d925af63d89d8dab0e76a500862803b509c091457a4776507b47": {
@@ -808,6 +799,16 @@
         "Long Context",
         "Reasoning",
         "Retrieval"
+      ]
+    },
+    "2afc03431a90bb34f461b049077fa14143e36137155002b19a78ece8730dbd85": {
+      "check_on": "2036-11-29",
+      "revision": "2c93bc8388195e38e7bb0f749ec22c742e0f737396fa189e2ca5347099d46349",
+      "source": "model card",
+      "terms": [
+        "Long Context",
+        "MoE",
+        "Multimodal"
       ]
     },
     "2c32588ad33e3d1e075d85e3dd94c4d7619b341ba40c327b638868bf54ac74cb": {
@@ -2137,15 +2138,6 @@
         "Video Understanding"
       ]
     },
-    "6ff9d9ac70b49f8d3d4d2a0ad86ba84b948eb140e4c8e0f27bf2a1a411be46f8": {
-      "check_on": "2036-11-24",
-      "revision": "d3fc9d8f32c2ac7510eff8a21809f05101fb0355bfce9cdaa0b849a899fe2c84",
-      "source": "model card",
-      "terms": [
-        "Diffusion",
-        "Image Generation"
-      ]
-    },
     "70230e08d2d52f46e766c6b9b0a06db81597fa12631eb29772f71652069b9968": {
       "check_on": "2036-11-10",
       "revision": "841aba25b742c7677b4b8e6759b37e816e0a4db721d12e1fc0218baabf15c529",
@@ -2469,6 +2461,19 @@
         "Supervised Fine-tuning"
       ]
     },
+    "863e000dc832cfe69d83d8ceed217048d4b3b8687a21cb2203e9af6b9128270e": {
+      "check_on": "2036-11-29",
+      "revision": "7607eda98786eea320b9923fbbdfe27c07185314058989fae8577997de272d83",
+      "source": "model card",
+      "terms": [
+        "FP8",
+        "Multimodal",
+        "Quantization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Text Generation"
+      ]
+    },
     "899e23701d2b2c732fd495e42bde2e974d9945c90120e839884cc71ada2572b6": {
       "check_on": "2036-11-28",
       "revision": "591ebcc792fc613538fcbab763e753a365b9b66967424d743a0665fe804e3eb6",
@@ -2617,6 +2622,15 @@
         "Training Data",
         "Value Cache",
         "Video Training"
+      ]
+    },
+    "8f4d1bd23623e48e33a5bd22648e96c35e6c2998a7e304fd7e145362cb8a6469": {
+      "check_on": "2036-11-29",
+      "revision": "8143c1abb4fd05cecdd2a7dda2299d5409088772ddc5375034ebd4a7ced314c8",
+      "source": "model card",
+      "terms": [
+        "Diffusion",
+        "Image Generation"
       ]
     },
     "8f6af8c44a4a1bfb5de31585ff7d049da9f0b0c7303ae5eb79fd652e216c50e9": {
@@ -2885,16 +2899,6 @@
         "Tool Use"
       ]
     },
-    "9a4e789d755faa07d04e866ca7adc82b87c64f20cb889f4f33794a81deef7aae": {
-      "check_on": "2036-11-28",
-      "revision": "709ce8674791fd8802d3a285e82119d4e6ffd9a327d17aff419a3ed296160c65",
-      "source": "model card",
-      "terms": [
-        "Long Context",
-        "MoE",
-        "Multimodal"
-      ]
-    },
     "9bb7b529c61121d97840613ec5c16563ed1368da134b6a56e1210176209ad188": {
       "check_on": "2036-11-10",
       "revision": "1bfb16948b08a00c77acdf30b474fdd209d82dfe6b6059c02b14618809efd365",
@@ -3026,6 +3030,23 @@
         "Supervised Fine-tuning",
         "Text Generation",
         "Token Embedding"
+      ]
+    },
+    "a424f4cc26a2fd577ac927efd52a5c3f42fd227de6949b61e78501aa27c089f8": {
+      "check_on": "2036-11-29",
+      "revision": "d0a7e7aa0f00e63b7b911997d9c5b8f05f33465b0dc6862b432b53120184d131",
+      "source": "model card",
+      "terms": [
+        "Embeddings",
+        "Fine-tuning",
+        "Hybrid Attention",
+        "Instruction Tuning",
+        "Long Context",
+        "Pre-training",
+        "Sliding Window Attention",
+        "Tokenizer",
+        "Training Data",
+        "Window Attention"
       ]
     },
     "a4745e9cae02430007c3c4ed62cc858dcedea48320962910d8a45909d560855a": {
@@ -4376,8 +4397,8 @@
       ]
     },
     "e7232d52f37fd859a2ad633164226f1c2f18c7af5a6da4e5e7f23ccb8f0263e9": {
-      "check_on": "2026-12-31",
-      "revision": "29d982a0b35194b6f4acb0aa0590e5a1447e0ea31a2457540657a90413905d16",
+      "check_on": "2027-01-01",
+      "revision": "66fc8945af04f96014ef3b1fd059e0158e6aca1c56b1ba0a114adda803d79155",
       "source": "source page",
       "terms": [
         "Agentic Coding",
@@ -4695,6 +4716,20 @@
         "Tool Use",
         "Training Data",
         "Vision-Language"
+      ]
+    },
+    "fb1802074040e0ff86d388bdff61cc7cd1503a965c49c4879c97c80faebac296": {
+      "check_on": "2036-11-29",
+      "revision": "f096ffac2d2980c50b7a8c33fb13d641a550cfa06b91cf1aacd98a446b02a511",
+      "source": "model card",
+      "terms": [
+        "Audio Understanding",
+        "FP8",
+        "Multimodal",
+        "Quantization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Text Generation"
       ]
     },
     "fb8a0ec2338e6ef2505ea42bf189bd3782cf9d9887a2bbd0fdd1eddc6c0f11d2": {
