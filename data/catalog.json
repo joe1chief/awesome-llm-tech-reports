@@ -2284,23 +2284,17 @@
       }
     },
     {
+      "forms": [
+        "Image",
+        "Open weights"
+      ],
       "hub_task": "text-to-image",
       "id": "minimax--minimax-h3-image",
       "key": "minimax/minimax-h3-image",
       "model": "MiniMax-H3-Image",
       "org": "MiniMax",
-      "release_events": [
-        {
-          "forms": [
-            "Image",
-            "Open weights"
-          ],
-          "release_url": "https://www.minimax.io/blog/minimax-h3-image",
-          "released_on": "2026-11-11"
-        }
-      ],
       "release_url": "https://www.minimax.io/blog/minimax-h3-image",
-      "released_on": "2026-11-10",
+      "released_on": "2026-11-11",
       "report": {
         "highlights": "It generates images of about 16 megapixels at every aspect ratio, from 4096x4096 (1:1) to 6272x2688 (21:9), directly and without an upscaler (see [Sizes](#sizes)). The checkpoint is distilled to 6 sampling steps (6 NFEs) with no classifier-free guidance. Its diffusion transformer (DiT) has the H3 architecture without the audio layers, and it uses the MiniMax-H3 text encoder unchanged.",
         "id": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/README.md",
@@ -2628,8 +2622,6 @@
         "highlights": "Safety. Opus 5.5 achieves the best scores of any model to date on our automated behavioral audit, our alignment suite that tests Claude across thousands of simulated scenarios. It is much less likely than recent models to take hard-to-reverse actions or act outside the boundaries it’s been given, and it’s more resistant than Opus 5 to prompt injection. We’ve also broadened our alignment testing to cover longer tasks, impossible tasks, and scenarios modeled on real incidents, though it still has limits. Full details of our evaluation are available in the ",
         "id": "https://www.anthropic.com/claude-opus-5-5",
         "kind": "official technical page",
-        "published_on": "2026-09-22",
-        "revision": "9acbd9c3300b691d4623efaacccc60b55892a71d7cf9345852a16835e4c50d75",
         "url": "https://www.anthropic.com/claude-opus-5-5"
       }
     },
@@ -5168,11 +5160,9 @@
       "release_url": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
       "released_on": "2026-11-17",
       "report": {
-        "highlights": "SenseTime has officially released SenseNova Loop-9B. Building on the Preview version’s exploration of parameter efficiency, the model reuses layer parameters through a Loop structure and incorporates manifold-constrained hyper-connections (mHC) to extend computational depth with approximately 9B parameters, supporting complex reasoning, coding, tool use and multimodal tasks. Thanks to its efficient looping architecture, the official 4-bit quantized weights occupy only about 4.9GB, with deployment GPU memory requirements as low as under 10GB. This signifi",
+        "highlights": "A roughly 9B vision-language model with repeated shared decoder layers, dual-stream connections, and hybrid attention.",
         "id": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
         "kind": "official technical page",
-        "published_on": "2026-11-17",
-        "revision": "26b606a35631988e563bf22992489149b6482b581026ac35337f32d432417310",
         "url": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435"
       },
       "total_parameters": 9000000000
@@ -5233,11 +5223,9 @@
       "release_url": "https://thinkingmachines.ai/news/inkling-2-mini/",
       "released_on": "2026-11-20",
       "report": {
-        "highlights": "Model card for Inkling 2 Mini, covering intended uses, model properties, distribution, training, evaluations, and safety.",
+        "highlights": "A 26.4B-total looped mixture-of-experts model accepting image and text input. It uses low-precision weights and repeats middle layers during inference.",
         "id": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
         "kind": "model card",
-        "published_on": "2026-11-20",
-        "revision": "a4360fad5ba3ce3be673e845d84019c9c44272080b180500b514e267635e3f55",
         "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/"
       },
       "total_parameters": 26400000000

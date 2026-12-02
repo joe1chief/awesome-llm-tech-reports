@@ -58,12 +58,12 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Vision & Multimodal": 148,
-      "Reasoning / CoT": 133,
+      "Vision & Multimodal": 149,
+      "Reasoning / CoT": 132,
       "Medical & Science": 55,
-      "MoE": 74,
+      "MoE": 75,
       "Open Weights": 33,
-      "Agent & Coding": 115,
+      "Agent & Coding": 114,
       "Video": 37,
       "Audio & Speech": 42
     },
@@ -412,19 +412,20 @@
       "month": 11,
       "org": "Thinking Machines Lab",
       "model": "Inkling 2 Mini",
-      "highlights": "Model card for Inkling 2 Mini, covering intended uses, model properties, distribution, training, evaluations, and safety.",
+      "highlights": "A 26.4B-total looped mixture-of-experts model accepting image and text input. It uses low-precision weights and repeats middle layers during inference.",
       "link": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
         "Reasoning / CoT",
+        "Vision & Multimodal",
+        "MoE",
         "Open Weights"
       ],
       "released_on": "2026-11-20",
       "report_kind": "model card",
-      "total_parameters": 26400000000,
-      "document_published_on": "2026-11-20"
+      "total_parameters": 26400000000
     },
     {
       "id": "inclusionai--lingsante-3-1-flash",
@@ -722,21 +723,18 @@
       "month": 11,
       "org": "SenseTime",
       "model": "SenseNova-Loop-9B",
-      "highlights": "SenseTime has officially released SenseNova Loop-9B. Building on the Preview version’s exploration of parameter efficiency, the model reuses layer parameters through a Loop structure and incorporates manifold-constrained hyper-connections (mHC) to extend computational depth with approximately 9B parameters, supporting complex reasoning, coding, tool use and multimodal tasks. Thanks to its efficient looping architecture, the official 4-bit quantized weights occupy only about 4.9GB, with deployment GPU memory requirements as low as under 10GB. This signifi",
+      "highlights": "A roughly 9B vision-language model with repeated shared decoder layers, dual-stream connections, and hybrid attention.",
       "link": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
-        "Reasoning / CoT",
-        "Agent & Coding",
         "Vision & Multimodal",
         "Open Weights"
       ],
       "released_on": "2026-11-17",
       "report_kind": "official technical page",
-      "total_parameters": 9000000000,
-      "document_published_on": "2026-11-17"
+      "total_parameters": 9000000000
     },
     {
       "id": "nvidia--mimo-v2-6-flash-rl-nvfp4",
@@ -1029,6 +1027,26 @@
       "total_parameters": 321000000000
     },
     {
+      "id": "minimax--minimax-h3-image",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "MiniMax",
+      "model": "MiniMax-H3-Image",
+      "highlights": "It generates images of about 16 megapixels at every aspect ratio, from 4096x4096 (1:1) to 6272x2688 (21:9), directly and without an upscaler (see [Sizes](#sizes)). The checkpoint is distilled to 6 sampling steps (6 NFEs) with no classifier-free guidance. Its diffusion transformer (DiT) has the H3 architecture without the audio layers, and it uses the MiniMax-H3 text encoder unchanged.",
+      "link": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/8ced60068623def5b74b4d10558117cb61d6482d/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Vision & Multimodal",
+        "Audio & Speech",
+        "Open Weights"
+      ],
+      "released_on": "2026-11-11",
+      "report_kind": "model card"
+    },
+    {
       "id": "baidu--ernie-5-5-flash-preview",
       "date": "2026-11",
       "year": 2026,
@@ -1077,26 +1095,6 @@
       "camp": "China-based Labs",
       "is_milestone": false,
       "tags": [],
-      "released_on": "2026-11-10",
-      "report_kind": "model card"
-    },
-    {
-      "id": "minimax--minimax-h3-image",
-      "date": "2026-11",
-      "year": 2026,
-      "month": 11,
-      "org": "MiniMax",
-      "model": "MiniMax-H3-Image",
-      "highlights": "It generates images of about 16 megapixels at every aspect ratio, from 4096x4096 (1:1) to 6272x2688 (21:9), directly and without an upscaler (see [Sizes](#sizes)). The checkpoint is distilled to 6 sampling steps (6 NFEs) with no classifier-free guidance. Its diffusion transformer (DiT) has the H3 architecture without the audio layers, and it uses the MiniMax-H3 text encoder unchanged.",
-      "link": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/8ced60068623def5b74b4d10558117cb61d6482d/README.md",
-      "file": "",
-      "camp": "China-based Labs",
-      "is_milestone": false,
-      "tags": [
-        "Vision & Multimodal",
-        "Audio & Speech",
-        "Open Weights"
-      ],
       "released_on": "2026-11-10",
       "report_kind": "model card"
     },
@@ -2309,8 +2307,7 @@
       "is_milestone": false,
       "tags": [],
       "released_on": "2026-09-22",
-      "report_kind": "official technical page",
-      "document_published_on": "2026-09-22"
+      "report_kind": "official technical page"
     },
     {
       "id": "xai--grok-4-7",

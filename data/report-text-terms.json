@@ -329,8 +329,8 @@
       ]
     },
     "0dd3bed5c7dd1c272c8dd6d9d053b51af44b0d51adc15317494c3f0ee0081a56": {
-      "check_on": "2026-12-31",
-      "revision": "9402a8dee30c139c39122d109a0fd537e28d30c6004205ab25f59a881af1db3d",
+      "check_on": "2027-01-01",
+      "revision": "d46acf592e6f4b3d4332b3b42bc453e22f24a6b3d68c57a7e29cab02cfe1a1f5",
       "source": "source page",
       "terms": [
         "Agentic Coding",
@@ -1045,8 +1045,8 @@
       ]
     },
     "3b9b77d8cfa4253c34ae979c60ebbb1a91a908249f597d9f6cf384b3126758e1": {
-      "check_on": "2026-12-31",
-      "revision": "340e0e70ced9c9709aea53c2e8976166ba316fc09b38f50d03761e6933f36eda",
+      "check_on": "2027-01-01",
+      "revision": "e8d70fbfe897286153bf3a152388f49219ff44f4826f50434cad37586daf9bd5",
       "source": "source page",
       "terms": [
         "Cache Inference",
@@ -1999,8 +1999,8 @@
       ]
     },
     "6abdbaece9063d247d2715447f2ac6041d6be5ebb058119abf9f660eb139e0db": {
-      "check_on": "2026-12-31",
-      "revision": "e23098eff4321409b5abb99bada31d0b66dc935ac4263f57f88862d1e767a7a8",
+      "check_on": "2027-01-01",
+      "revision": "8ffce9ab6e5cf280445062c03b28acf2554f7a4a15827c9aca7bb169787ffd7f",
       "source": "source page",
       "terms": [
         "Chain of Thought",
@@ -2011,6 +2011,7 @@
         "MoE",
         "Multimodal",
         "Policy Distillation",
+        "Post-training",
         "Quantization",
         "Reasoning",
         "Retrieval",
