@@ -455,9 +455,12 @@ def test_official_sources_save_dated_cards_when_a_source_or_article_fails(monkey
         )
         assert logs[0]["error"] == "HTTP 403"
         assert logs[1]["deferred"] == 1
-        assert store.source(logs[1]["source"])["seen"] == {
-            card: "2026-10-26", cyber: {"stamp": "2026-11-05", "retry_on": "2026-11-13"},
-        }
+        seen = store.source(logs[1]["source"])["seen"]
+        assert seen[card] == "2026-10-26"
+        assert seen[cyber]["stamp"] == "2026-11-05"
+        assert seen[cyber]["retry_on"] == "2026-11-13"
+        assert seen[cyber]["reason"] == "HTTP 403"
+        assert seen[cyber]["candidate"]["url"] == cyber
     assert [(row["model"], row["released_on"]) for row in rows] == [("GPT-6.1 Terra", "2026-10-26")]
     assert rows[0]["report"]["url"] == card
     assert report_watch.official_model(
