@@ -301,6 +301,7 @@
     "org": "Snowflake",
     "hub": "Snowflake",
     "official": "https://www.snowflake.com/en/blog/",
+    "official_fallback": "https://www.snowflake.com/en/blog/engineering/",
     "model_pattern": "Arctic[- ][\\w. -]+",
     "hosts": [
       "www.snowflake.com"

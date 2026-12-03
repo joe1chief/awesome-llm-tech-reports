@@ -147,3 +147,76 @@ def test_crash_before_source_commit_rolls_back_sqlite(monkeypatch, tmp_path):
             raise RuntimeError("interrupted")
     with Store(db).lock() as store:
         assert store.source(source)["watermark"] == "2026-11-02"
+
+
+def test_blocked_official_index_uses_fallback_without_claiming_primary_coverage(monkeypatch):
+    primary = "https://www.snowflake.com/en/blog/"
+    fallback = "https://www.snowflake.com/en/blog/engineering/"
+    launch = fallback + "introducing-arctic-r2/"
+    settings = {"snowflake": {
+        "org": "Snowflake", "official": primary, "official_fallback": fallback,
+        "hosts": ["www.snowflake.com"], "model_pattern": r"Arctic-R[0-9]+",
+    }}
+    requests = []
+
+    def fetch(url, _hosts):
+        requests.append(url)
+        if url == primary:
+            raise HTTPError(url, 403, "Forbidden", {}, None)
+        if url == fallback:
+            return f'<a href="{launch}">Introducing Arctic-R2</a>'
+        assert url == launch
+        return '<meta property="article:published_time" content="2026-11-12"><h1>Introducing Arctic-R2</h1>'
+
+    monkeypatch.setattr(report_watch, "body_text", fetch)
+    with Store(":memory:").lock() as store:
+        rows, summaries = report_watch.scan_reports(
+            store, [], settings, {}, ["snowflake"], SINCE, "2026-11-12", 12, arxiv=ArxivFixture([])
+        )
+        assert requests[:3] == [primary, fallback, launch]
+        assert [row["model"] for row in rows] == ["Arctic-R2"]
+        assert summaries[0]["status"] == "partial"
+        assert summaries[0]["warnings"] == [f"Primary index HTTP 403; scanned fallback {fallback}"]
+        assert not store.source(f"snowflake/official:{primary}").get("watermark")
+
+
+def test_retry_pins_exact_existing_cards_and_reports_actual_updates(monkeypatch):
+    vendor = "cloudflare"
+    announcement = "https://blog.cloudflare.com/open-clairic/"
+    settings = {vendor: {"org": "Cloudflare", "hosts": ["blog.cloudflare.com"]}}
+    models = ("clairic", "clairic-flash")
+    revisions = {name: token * 40 for name, token in zip(models, ("a", "b"))}
+    rows = [
+        {
+            "key": f"{vendor}/{name}", "id": f"{vendor}--{name}", "model": name, "org": "Cloudflare",
+            "released_on": "2026-11-10", "release_url": announcement,
+            "report": {"kind": "model card", "id": name, "url": f"https://huggingface.co/Cloudflare/{name}"},
+        }
+        for name in models
+    ]
+    cards = []
+
+    def body(url, _hosts):
+        if url == announcement:
+            return "<h1>Announcing Cloudflare's models</h1>"
+        return '{"sha": "' + revisions[url.split("?")[0].rsplit("/", 1)[-1]] + '"}'
+
+    def card(url, revision, gated):
+        name = url.rsplit("/", 1)[-1]
+        cards.append(name)
+        assert revision == revisions[name]
+        return f"{name} documents the evaluation, architecture, training and inference of this generative model."
+
+    monkeypatch.setattr(report_watch, "body_text", body)
+    monkeypatch.setattr(report_watch, "hf_card", card)
+    with Store(":memory:").lock() as store:
+        after, summaries = report_watch.scan_reports(
+            store, rows, settings, {}, [vendor], SINCE, "2026-11-12", 12, arxiv=ArxivFixture([])
+        )
+    assert sorted(cards) == sorted(models)
+    for row in after:
+        name = row["model"]
+        assert row["release_url"] == announcement
+        assert row["report"]["url"] == f"https://huggingface.co/Cloudflare/{name}/blob/{revisions[name]}/README.md"
+    assert summaries[-1]["queues"]["upgrade"]["updated"] == 2
+    assert summaries[-1]["queues"]["upgrade"]["with_warnings"] == 0

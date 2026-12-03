@@ -892,3 +892,28 @@ def test_cli_refresh_rebuilds_all_outputs_and_replays_idempotently(monkeypatch, 
     assert '"changes": []' in capsys.readouterr().out
     assert first_catalog == (tmp_path / CATALOG).read_bytes()
     assert build(tmp_path, check=True) == outputs
+
+
+def test_official_html_uses_real_links_and_keeps_link_errors_actionable(monkeypatch):
+    import report_resolution
+
+    url = "https://blog.cloudflare.com/open-clairic/"
+    report = "https://blog.cloudflare.com/reports/clairic.pdf?not-for-logs=1"
+    html = f"""
+    <html><h1>Clairic</h1>
+    <script>const sample = "[p](e) [r](async() https://blog.cloudflare.com/open-clairic/fake";</script>
+    <a href="#article">Clairic</a><a href="{report}">Clairic Technical Report</a>
+    </html>
+    """
+
+    def reject(target, *_args, **_kw):
+        assert target == report or target == url
+        if target == report:
+            raise HTTPError(target, 404, "Not found", {}, None)
+
+    monkeypatch.setattr(report_resolution, "vendor_document", reject)
+    _, errors = resolve_report(
+        {**release("Clairic"), "release_url": url}, None, {"hosts": ["blog.cloudflare.com"]},
+        ArxivFixture([]), official_body=html,
+    )
+    assert errors == ["Linked document blog.cloudflare.com/reports/clairic.pdf: HTTP 404"]
