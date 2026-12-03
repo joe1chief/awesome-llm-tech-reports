@@ -508,9 +508,17 @@ def official_model(text, settings, path=""):
 def scan_official(vendor, settings, aliases, existing, cursor, since, until, limit, arxiv):
     url = settings["official"]
     hosts = set(settings["hosts"]) | COMMON_HOSTS
-    entries = official_entries(url, hosts)
+    errors = []
+    try:
+        entries = official_entries(url, hosts)
+    except HTTPError as error:
+        fallback = settings.get("official_fallback")
+        if not fallback or error.code not in {403, 429, 500, 502, 503, 504}:
+            raise
+        entries = official_entries(fallback, hosts)
+        errors.append(f"Primary index {source_error(error)}; scanned fallback {fallback}")
     seen = cursor.get("seen", {}).copy()
-    changed, errors = {}, []
+    changed = {}
     processed, deferred = 0, 0
     eligible = set()
     entries = sorted(entries, key=lambda item: item.get("date") or item.get("lastmod") or "", reverse=True)
@@ -721,6 +729,37 @@ def verified_releases(vendor, settings, aliases, rows, entries, since, until):
     return [row for key, row in changed.items() if rows.get(key) != row]
 
 
+def retry_hub_card(row):
+    document = row.get("report") or {}
+    url = row.get("hub_url") or row["release_url"]
+    repo = hub_repository(url, casefold=False)
+    if not repo and document.get("kind") == "model card":
+        repo = hub_repository(document.get("url"), casefold=False)
+        if repo:
+            url = f"{HUB}/{repo}"
+    if not repo or urlsplit(url).path.strip("/") != repo:
+        return None
+    report_repo = hub_repository(document.get("url"))
+    revision = row.get("hub_revision", "") if row.get("hub_url") else ""
+    if not HUB_REVISION.fullmatch(revision) and report_repo == repo.casefold():
+        revision = document.get("revision", "")
+    if not HUB_REVISION.fullmatch(revision):
+        info = json.loads(body_text(f"{HUB}/api/models/{repo}?expand%5B%5D=sha", {"huggingface.co"}))
+        revision = info.get("sha") or ""
+    if not HUB_REVISION.fullmatch(revision):
+        return None
+    card = hf_card(url.rstrip("/"), revision, True)
+    if card:
+        row.update(hub_url=url.rstrip("/"), hub_revision=revision)
+        if document.get("kind") == "model card" and report_repo == repo.casefold():
+            path = urlsplit(document["url"]).path.strip("/")
+            if path == repo or path.casefold() == f"{repo}/blob/main/readme.md".casefold():
+                row["report"] = {
+                    **document, "url": f"{row['hub_url']}/blob/{revision}/README.md", "revision": revision,
+                }
+    return card
+
+
 def scan_reports(
     store, baseline, settings, aliases, vendors, since, until, limit,
     replay=False, arxiv=None, backfill=None, backfill_only=False, repairs=None,
@@ -794,7 +833,7 @@ def scan_reports(
                 })
                 continue
             next_state = {
-                **cursor, "watermark": watermark if deferred else max(watermark, until), "seen": seen,
+                **cursor, "watermark": watermark if deferred or warnings else max(watermark, until), "seen": seen,
                 "last_scan": until,
             }
             if not deferred and not warnings:
@@ -839,7 +878,10 @@ def scan_reports(
             due.append((retry, row))
     deferred_retries = max(0, len(due) - limit)
     queue = {
-        name: {"due": sum(bool(row.get("report")) == (name == "upgrade") for _, row in due), "attempted": 0}
+        name: {
+            "due": sum(bool(row.get("report")) == (name == "upgrade") for _, row in due),
+            "attempted": 0, "updated": 0, "with_warnings": 0,
+        }
         for name in ("first_document", "upgrade")
     }
     for name, counts in queue.items():
@@ -853,21 +895,7 @@ def scan_reports(
         config = settings[row["key"].split("/")[0]]
         card = official_body = None
         try:
-            if row.get("hub_url") and HUB_REVISION.fullmatch(row.get("hub_revision", "")):
-                card = hf_card(row["hub_url"], row["hub_revision"], True)
-            elif (
-                (url := row.get("hub_url") or row["release_url"])
-                and (repo := hub_repository(url, casefold=False))
-                and urlsplit(url).path.strip("/") == repo
-            ):
-                document = row.get("report") or {}
-                revision = document.get("revision", "") if hub_repository(document.get("url")) == repo.casefold() else ""
-                if not HUB_REVISION.fullmatch(revision):
-                    info = json.loads(body_text(f"{HUB}/api/models/{repo}?expand%5B%5D=sha", {"huggingface.co"}))
-                    revision = info.get("sha") or ""
-                if HUB_REVISION.fullmatch(revision):
-                    card = hf_card(url, revision, True)
-                    row.update(hub_url=url, hub_revision=revision)
+            card = retry_hub_card(row)
         except (URLError, OSError, ValueError, TypeError) as error:
             source_errors.append(f"Hub card: {source_error(error)}")
         try:
@@ -889,7 +917,13 @@ def scan_reports(
         if warnings := try_report(
             row, config, arxiv, until, card=card, official_body=official_body, source_errors=source_errors,
         ):
+            queue[kind]["with_warnings"] += 1
             summaries.append({"source": row["key"], "report_lookup_errors": len(warnings), "warnings": warnings})
+        report = row.get("report") or {}
+        old_report = pending.get("report") or {}
+        fields = ("id", "url", "kind", "revision")
+        if report and any(report.get(key) != old_report.get(key) for key in fields):
+            queue[kind]["updated"] += 1
         store.save([row], RETRY_SOURCE, state)
         rows[row["key"]] = row
     if due:
@@ -1046,6 +1080,7 @@ def main():
                     for name, counts in retry_queues.items():
                         summary.write(
                             f"- {name}: {counts['attempted']}/{counts['due']} attempted; "
+                            f"{counts['updated']} documents updated, {counts['with_warnings']} with warnings; "
                             f"oldest due {counts['oldest_due'] or 'none'}\n"
                         )
         if not args.backfill_only and not any(

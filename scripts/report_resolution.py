@@ -4,7 +4,7 @@ import hashlib
 import re
 from io import BytesIO
 from urllib.error import HTTPError, URLError
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 from report_identity import document_priority
 from report_sources import (
@@ -230,10 +230,15 @@ def report_links(links, model, hosts, hub_url=""):
 
 
 def official_document_links(body, url, model):
-    links = document_links(body, url)
-    if not links:
-        return links
     page = Page(body)
+    links = {}
+    for href, label in page.links:
+        if not href or href.startswith("#"):
+            continue
+        target = urlsplit(urljoin(url, href))._replace(fragment="").geturl()
+        if target != urlsplit(url)._replace(fragment="").geturl():
+            links[target] = links.get(target) or label
+    links = list(links.items())
     title = f"{page.heading} {page.title}"
     card = CARD_KIND.search(title)
     if not card or not matches_model(model, title):
@@ -297,7 +302,9 @@ def linked_report(candidates, release, hosts, errors, *, hub_url="", rank=0, pro
                 target, label, release["model"], hosts, explicit=explicit, provided=(provided or {}).get(target)
             )
         except (URLError, OSError, ValueError) as error:
-            errors.append(f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__)
+            parsed = urlsplit(target)
+            status = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
+            errors.append(f"Linked document {parsed.hostname}{parsed.path}: {status}")
             continue
         if not report:
             continue
@@ -310,6 +317,11 @@ def linked_report(candidates, release, hosts, errors, *, hub_url="", rank=0, pro
         if report["kind"] == "technical report":
             break
     return best
+
+
+def arxiv_error(error, stage):
+    status = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
+    return f"arXiv {stage}: {status}"
 
 
 def resolve_report(release, card, settings, arxiv, official_body=None):
@@ -343,14 +355,14 @@ def resolve_report(release, card, settings, arxiv, official_body=None):
                     if report:
                         return report, errors
         except (URLError, OSError, ValueError) as error:
-            errors.append(type(error).__name__)
+            errors.append(arxiv_error(error, "citations"))
 
     try:
         for entry in arxiv.query(search_query=f'ti:"{model}"', max_results=6):
             if report := report_from_arxiv(entry, model, org, 1, affiliated=True):
                 return report, errors
     except (URLError, OSError, ValueError) as error:
-        errors.append(type(error).__name__)
+        errors.append(arxiv_error(error, "title search"))
 
     fallback = report_links(official_links, model, hosts)
     fallback.extend(item for item in candidates if not item[2])
