@@ -6,7 +6,7 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 332,
+    "total_models": 342,
     "total_orgs": 35,
     "milestones_count": 58,
     "date_range": {
@@ -14,15 +14,17 @@
       "end": "2026-12"
     },
     "camp_breakdown": {
+      "Other Global": 94,
+      "Google": 40,
       "China-based Labs": 173,
-      "Other Global": 85,
       "OpenAI": 18,
-      "Google": 39,
       "Anthropic": 17
     },
     "org_breakdown": {
+      "NVIDIA": 45,
+      "Allen AI": 14,
+      "Google": 40,
       "InclusionAI (Ant Group)": 44,
-      "Allen AI": 6,
       "InternLM": 13,
       "Sber / Salute": 2,
       "Baidu": 4,
@@ -32,10 +34,8 @@
       "Thinking Machines Lab": 2,
       "Tencent": 32,
       "Cloudflare": 2,
-      "NVIDIA": 44,
       "OpenAI": 18,
       "Meituan": 14,
-      "Google": 39,
       "Alibaba": 20,
       "Nex-AGI": 1,
       "MiniMax": 8,
@@ -58,14 +58,14 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
+      "Agent & Coding": 120,
+      "Reasoning / CoT": 133,
+      "Audio & Speech": 43,
       "Vision & Multimodal": 149,
-      "Reasoning / CoT": 132,
-      "Medical & Science": 55,
+      "Medical & Science": 62,
       "MoE": 75,
       "Open Weights": 33,
-      "Agent & Coding": 114,
-      "Video": 37,
-      "Audio & Speech": 42
+      "Video": 37
     },
     "monthly_trend": [
       {
@@ -158,15 +158,70 @@
       },
       {
         "month": "2026-11",
-        "count": 62
+        "count": 69
       },
       {
         "month": "2026-12",
-        "count": 1
+        "count": 4
       }
     ]
   },
   "models": [
+    {
+      "id": "nvidia--asenavln-4b",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "NVIDIA",
+      "model": "asenavln-4b",
+      "highlights": "Part of [ASENA: Self-evolving Agents for Embodied Navigation](https://research.nvidia.com/labs/gear/asena/) ([arXiv](https://arxiv.org/abs/2609.39207)). The inference code is the `asena_vln/` folder of the ASENA code release.",
+      "link": "https://huggingface.co/nvidia/asenavln-4b/blob/99061da317e612db070ce3eeef3e3fade5bc2bc4/README.md",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Agent & Coding"
+      ],
+      "released_on": "2026-12-02",
+      "report_kind": "model card",
+      "total_parameters": 4441253888
+    },
+    {
+      "id": "allenai--molmoweb-2",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "Allen AI",
+      "model": "MolmoWeb 2",
+      "highlights": "",
+      "link": "https://allenai.org/papers/molmoweb2",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [],
+      "released_on": "2026-12-02",
+      "report_kind": "technical report"
+    },
+    {
+      "id": "google--gemini-4-live",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "Google",
+      "model": "Gemini 4 Live",
+      "highlights": "We’re introducing Gemini 4 Live and Gemini 4 Live Translate to provide faster, more natural real-time voice interactions and speech translation. These models reduce latency and improve reasoning, helping you communicate and complete tasks more effectively across languages and devices. You can try these updates today in the Gemini app, Google Translate, and Google AI Studio, or look for them in our upcoming intelligent eyewear launching on December 10.",
+      "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "file": "",
+      "camp": "Google",
+      "is_milestone": false,
+      "tags": [
+        "Reasoning / CoT",
+        "Audio & Speech"
+      ],
+      "released_on": "2026-12-02",
+      "report_kind": "official technical page",
+      "document_published_on": "2026-12-02"
+    },
     {
       "id": "inclusionai--singvl-s1-27b",
       "date": "2026-12",
@@ -185,6 +240,84 @@
       "released_on": "2026-12-01",
       "report_kind": "model card",
       "total_parameters": 27781427952
+    },
+    {
+      "id": "allenai--molmoweb2-9b-stage2",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Allen AI",
+      "model": "molmoweb2_9B_stage2",
+      "highlights": "> **This is an intermediate training checkpoint.** To use MolmoWeb2 as an agent, use the final RL model [allenai/molmoweb2_9B](https://huggingface.co/allenai/molmoweb2_9B).",
+      "link": "https://huggingface.co/allenai/molmoweb2_9B_stage2/blob/38b4c9e5fb287a17d7925417cdc60b98cf57df73/README.md",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Agent & Coding",
+        "Medical & Science"
+      ],
+      "released_on": "2026-11-30",
+      "report_kind": "model card",
+      "total_parameters": 9409813744
+    },
+    {
+      "id": "allenai--molmoweb2-9b-stage1",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Allen AI",
+      "model": "molmoweb2_9B_stage1",
+      "highlights": "> **This is an intermediate training checkpoint.** To use MolmoWeb2 as an agent, use the final RL model [allenai/molmoweb2_9B](https://huggingface.co/allenai/molmoweb2_9B).",
+      "link": "https://huggingface.co/allenai/molmoweb2_9B_stage1/blob/72a98a8ddef4ac2e3f4b1a8d9d72c7e475aa12b5/README.md",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Agent & Coding",
+        "Medical & Science"
+      ],
+      "released_on": "2026-11-30",
+      "report_kind": "model card",
+      "total_parameters": 9409813744
+    },
+    {
+      "id": "allenai--molmoweb2-9b",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Allen AI",
+      "model": "molmoweb2_9B",
+      "highlights": "Ai2 is committed to open science: the models, training data, data-generation pipeline, training code and a technical report are all released.",
+      "link": "https://huggingface.co/allenai/molmoweb2_9B/blob/80c62b3f94bebfc9c20d6141695ea8ee75735d42/README.md",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Medical & Science"
+      ],
+      "released_on": "2026-11-30",
+      "report_kind": "model card",
+      "total_parameters": 9409813744
+    },
+    {
+      "id": "allenai--molmoweb2-4b",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Allen AI",
+      "model": "molmoweb2_4B",
+      "highlights": "Ai2 is committed to open science: the models, training data, data-generation pipeline, training code and a technical report are all released.",
+      "link": "https://huggingface.co/allenai/molmoweb2_4B/blob/9730f89863586b65a102ff180eb04b34bdbe2110/README.md",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Medical & Science"
+      ],
+      "released_on": "2026-11-30",
+      "report_kind": "model card",
+      "total_parameters": 4539265536
     },
     {
       "id": "inclusionai--zwz2-27b-qwen3-8",
@@ -243,6 +376,66 @@
       "released_on": "2026-11-27",
       "report_kind": "model card",
       "total_parameters": 35253613888
+    },
+    {
+      "id": "allenai--molmoweb2-4b-stage2",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Allen AI",
+      "model": "molmoweb2_4B_stage2",
+      "highlights": "> **This is an intermediate training checkpoint.** To use MolmoWeb2 as an agent, use the final RL model [allenai/molmoweb2_4B](https://huggingface.co/allenai/molmoweb2_4B).",
+      "link": "https://huggingface.co/allenai/molmoweb2_4B_stage2/blob/da292de0e3f339c5b132630ad3db6689560f8722/README.md",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Agent & Coding",
+        "Medical & Science"
+      ],
+      "released_on": "2026-11-26",
+      "report_kind": "model card",
+      "total_parameters": 5174964736
+    },
+    {
+      "id": "allenai--molmoweb2-4b-stage1",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Allen AI",
+      "model": "molmoweb2_4B_stage1",
+      "highlights": "> **This is an intermediate training checkpoint.** To use MolmoWeb2 as an agent, use the final RL model [allenai/molmoweb2_4B](https://huggingface.co/allenai/molmoweb2_4B).",
+      "link": "https://huggingface.co/allenai/molmoweb2_4B_stage1/blob/734667a9932b4b2ed649ef81c605401d0d61b83c/README.md",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Agent & Coding",
+        "Medical & Science"
+      ],
+      "released_on": "2026-11-26",
+      "report_kind": "model card",
+      "total_parameters": 5174964736
+    },
+    {
+      "id": "allenai--molmoweb2-27b-stage1",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Allen AI",
+      "model": "molmoweb2_27B_stage1",
+      "highlights": "> **This is an intermediate training checkpoint.** To use MolmoWeb2 as an agent, use the final RL model [allenai/molmoweb2_27B](https://huggingface.co/allenai/molmoweb2_27B).",
+      "link": "https://huggingface.co/allenai/molmoweb2_27B_stage1/blob/184a46abb889d726c723fdb965c3d341ae6a41ab/README.md",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Agent & Coding",
+        "Medical & Science"
+      ],
+      "released_on": "2026-11-26",
+      "report_kind": "model card",
+      "total_parameters": 27356728560
     },
     {
       "id": "sber--gigachat4-708b-a41b",
@@ -314,7 +507,7 @@
       "org": "KRAFTON",
       "model": "Raon-1 mini",
       "highlights": "The final KRAFTON release is a from-scratch 28.8B-A4.3B MoE with hybrid attention, 256K context and six selectable reasoning levels. Apache-2.0 applies to downloadable weights, not the hosted service.",
-      "link": "https://huggingface.co/KRAFTON/Raon-1-mini",
+      "link": "https://huggingface.co/KRAFTON/Raon-1-mini/blob/0e4f53b9a81dd0fac2da1cf0967a8a960b9f7e25/README.md",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
@@ -374,7 +567,7 @@
       "org": "InternLM",
       "model": "Sage-Interaction",
       "highlights": "The model can delegate longer tasks to a backend while continuing the conversation. The frontend handles real-time interaction, and the backend performs longer reasoning or tool-assisted tasks. When the result arrives, the frontend brings it into the ongoing conversation.",
-      "link": "https://huggingface.co/internlm/Sage-Interaction/blob/d1a9ca4b0a478203ebce882db61279fa9aecd878/README.md",
+      "link": "https://huggingface.co/internlm/Sage-Interaction/blob/f9c82a44ed3ed773daf2bfe042eac320029649ed/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -719,7 +912,7 @@
       "org": "Tencent",
       "model": "WeMM-Video-35BA3B",
       "highlights": "**WeMM-Video-35B-A3B** is the mixture-of-experts (35B total, 3B active) checkpoint in the WeMM-Video family. WeMM-Video is a Chinese–English bilingual family for joint audio-visual understanding and reasoning. It accepts text, images, audio, and video and generates text responses.",
-      "link": "https://huggingface.co/tencent/WeMM-Video-35BA3B/blob/c20f1842f365616d6a13ed6937e88488ca53d9b3/README.md",
+      "link": "https://huggingface.co/tencent/WeMM-Video-35BA3B/blob/71cb9de2800e57dda5fdf438655b3b5c865fd74b/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -1030,7 +1223,7 @@
       "org": "Nex-AGI",
       "model": "Nex-N2.6",
       "highlights": "Nex-AGI post-trains GLM-5.3-Flash for multimodal agent workloads and releases a 321B FP8 checkpoint. The launch documents tool use and reduced repetition on long tasks.",
-      "link": "https://huggingface.co/nex-agi/Nex-N2.6",
+      "link": "https://huggingface.co/nex-agi/Nex-N2.6/blob/987472298e7867721576ac49a253a6f5b526013e/README.md",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
@@ -3814,7 +4007,7 @@
       "org": "MiniMax",
       "model": "MiniMax-H3",
       "highlights": "H3 generates synchronized video and stereo audio from multimodal input. Its model card covers the contextual representation, base model and 2K regeneration architecture.",
-      "link": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+      "link": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,

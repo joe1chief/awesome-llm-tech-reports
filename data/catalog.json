@@ -4118,7 +4118,8 @@
         "highlights": "H3 generates synchronized video and stereo audio from multimodal input. Its model card covers the contextual representation, base model and 2K regeneration architecture.",
         "id": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
         "kind": "model card",
-        "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
+        "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/README.md"
       },
       "total_parameters": 33122992896
     },
@@ -4714,8 +4715,8 @@
         "highlights": "**WeMM-Video-35B-A3B** is the mixture-of-experts (35B total, 3B active) checkpoint in the WeMM-Video family. WeMM-Video is a Chinese–English bilingual family for joint audio-visual understanding and reasoning. It accepts text, images, audio, and video and generates text responses.",
         "id": "https://huggingface.co/tencent/WeMM-Video-35BA3B/README.md",
         "kind": "model card",
-        "revision": "c20f1842f365616d6a13ed6937e88488ca53d9b3",
-        "url": "https://huggingface.co/tencent/WeMM-Video-35BA3B/blob/c20f1842f365616d6a13ed6937e88488ca53d9b3/README.md"
+        "revision": "71cb9de2800e57dda5fdf438655b3b5c865fd74b",
+        "url": "https://huggingface.co/tencent/WeMM-Video-35BA3B/blob/71cb9de2800e57dda5fdf438655b3b5c865fd74b/README.md"
       }
     },
     {
@@ -4950,8 +4951,8 @@
         "highlights": "The model can delegate longer tasks to a backend while continuing the conversation. The frontend handles real-time interaction, and the backend performs longer reasoning or tool-assisted tasks. When the result arrives, the frontend brings it into the ongoing conversation.",
         "id": "https://huggingface.co/internlm/Sage-Interaction/README.md",
         "kind": "model card",
-        "revision": "d1a9ca4b0a478203ebce882db61279fa9aecd878",
-        "url": "https://huggingface.co/internlm/Sage-Interaction/blob/d1a9ca4b0a478203ebce882db61279fa9aecd878/README.md"
+        "revision": "f9c82a44ed3ed773daf2bfe042eac320029649ed",
+        "url": "https://huggingface.co/internlm/Sage-Interaction/blob/f9c82a44ed3ed773daf2bfe042eac320029649ed/README.md"
       },
       "total_parameters": 9371795858
     },
@@ -5336,7 +5337,8 @@
         "highlights": "The final KRAFTON release is a from-scratch 28.8B-A4.3B MoE with hybrid attention, 256K context and six selectable reasoning levels. Apache-2.0 applies to downloadable weights, not the hosted service.",
         "id": "https://huggingface.co/KRAFTON/Raon-1-mini",
         "kind": "model card",
-        "url": "https://huggingface.co/KRAFTON/Raon-1-mini"
+        "revision": "0e4f53b9a81dd0fac2da1cf0967a8a960b9f7e25",
+        "url": "https://huggingface.co/KRAFTON/Raon-1-mini/blob/0e4f53b9a81dd0fac2da1cf0967a8a960b9f7e25/README.md"
       },
       "total_parameters": 28800000000
     },
@@ -5355,7 +5357,8 @@
         "highlights": "Nex-AGI post-trains GLM-5.3-Flash for multimodal agent workloads and releases a 321B FP8 checkpoint. The launch documents tool use and reduced repetition on long tasks.",
         "id": "https://huggingface.co/nex-agi/Nex-N2.6",
         "kind": "model card",
-        "url": "https://huggingface.co/nex-agi/Nex-N2.6"
+        "revision": "987472298e7867721576ac49a253a6f5b526013e",
+        "url": "https://huggingface.co/nex-agi/Nex-N2.6/blob/987472298e7867721576ac49a253a6f5b526013e/README.md"
       },
       "total_parameters": 321000000000
     },
@@ -5443,6 +5446,172 @@
         "url": "https://huggingface.co/google/cellgemma-e4b/blob/6212145e0131d3744171739ea5232afc6aaa7c76/README.md"
       },
       "total_parameters": 7730531370
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "allenai--molmoweb2-27b-stage1",
+      "key": "allenai/molmoweb2-27b-stage1",
+      "model": "molmoweb2_27B_stage1",
+      "org": "Allen AI",
+      "release_url": "https://huggingface.co/allenai/molmoweb2_27B_stage1",
+      "released_on": "2026-11-26",
+      "report": {
+        "highlights": "> **This is an intermediate training checkpoint.** To use MolmoWeb2 as an agent, use the final RL model [allenai/molmoweb2_27B](https://huggingface.co/allenai/molmoweb2_27B).",
+        "id": "https://huggingface.co/allenai/molmoweb2_27B_stage1/README.md",
+        "kind": "model card",
+        "revision": "184a46abb889d726c723fdb965c3d341ae6a41ab",
+        "url": "https://huggingface.co/allenai/molmoweb2_27B_stage1/blob/184a46abb889d726c723fdb965c3d341ae6a41ab/README.md"
+      },
+      "total_parameters": 27356728560
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "allenai--molmoweb2-9b-stage2",
+      "key": "allenai/molmoweb2-9b-stage2",
+      "model": "molmoweb2_9B_stage2",
+      "org": "Allen AI",
+      "release_url": "https://huggingface.co/allenai/molmoweb2_9B_stage2",
+      "released_on": "2026-11-30",
+      "report": {
+        "highlights": "> **This is an intermediate training checkpoint.** To use MolmoWeb2 as an agent, use the final RL model [allenai/molmoweb2_9B](https://huggingface.co/allenai/molmoweb2_9B).",
+        "id": "https://huggingface.co/allenai/molmoweb2_9B_stage2/README.md",
+        "kind": "model card",
+        "revision": "38b4c9e5fb287a17d7925417cdc60b98cf57df73",
+        "url": "https://huggingface.co/allenai/molmoweb2_9B_stage2/blob/38b4c9e5fb287a17d7925417cdc60b98cf57df73/README.md"
+      },
+      "total_parameters": 9409813744
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "allenai--molmoweb2-9b-stage1",
+      "key": "allenai/molmoweb2-9b-stage1",
+      "model": "molmoweb2_9B_stage1",
+      "org": "Allen AI",
+      "release_url": "https://huggingface.co/allenai/molmoweb2_9B_stage1",
+      "released_on": "2026-11-30",
+      "report": {
+        "highlights": "> **This is an intermediate training checkpoint.** To use MolmoWeb2 as an agent, use the final RL model [allenai/molmoweb2_9B](https://huggingface.co/allenai/molmoweb2_9B).",
+        "id": "https://huggingface.co/allenai/molmoweb2_9B_stage1/README.md",
+        "kind": "model card",
+        "revision": "72a98a8ddef4ac2e3f4b1a8d9d72c7e475aa12b5",
+        "url": "https://huggingface.co/allenai/molmoweb2_9B_stage1/blob/72a98a8ddef4ac2e3f4b1a8d9d72c7e475aa12b5/README.md"
+      },
+      "total_parameters": 9409813744
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "allenai--molmoweb2-9b",
+      "key": "allenai/molmoweb2-9b",
+      "model": "molmoweb2_9B",
+      "org": "Allen AI",
+      "release_url": "https://huggingface.co/allenai/molmoweb2_9B",
+      "released_on": "2026-11-30",
+      "report": {
+        "highlights": "Ai2 is committed to open science: the models, training data, data-generation pipeline, training code and a technical report are all released.",
+        "id": "https://huggingface.co/allenai/molmoweb2_9B/README.md",
+        "kind": "model card",
+        "revision": "80c62b3f94bebfc9c20d6141695ea8ee75735d42",
+        "url": "https://huggingface.co/allenai/molmoweb2_9B/blob/80c62b3f94bebfc9c20d6141695ea8ee75735d42/README.md"
+      },
+      "total_parameters": 9409813744
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "allenai--molmoweb2-4b-stage2",
+      "key": "allenai/molmoweb2-4b-stage2",
+      "model": "molmoweb2_4B_stage2",
+      "org": "Allen AI",
+      "release_url": "https://huggingface.co/allenai/molmoweb2_4B_stage2",
+      "released_on": "2026-11-26",
+      "report": {
+        "highlights": "> **This is an intermediate training checkpoint.** To use MolmoWeb2 as an agent, use the final RL model [allenai/molmoweb2_4B](https://huggingface.co/allenai/molmoweb2_4B).",
+        "id": "https://huggingface.co/allenai/molmoweb2_4B_stage2/README.md",
+        "kind": "model card",
+        "revision": "da292de0e3f339c5b132630ad3db6689560f8722",
+        "url": "https://huggingface.co/allenai/molmoweb2_4B_stage2/blob/da292de0e3f339c5b132630ad3db6689560f8722/README.md"
+      },
+      "total_parameters": 5174964736
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "allenai--molmoweb2-4b-stage1",
+      "key": "allenai/molmoweb2-4b-stage1",
+      "model": "molmoweb2_4B_stage1",
+      "org": "Allen AI",
+      "release_url": "https://huggingface.co/allenai/molmoweb2_4B_stage1",
+      "released_on": "2026-11-26",
+      "report": {
+        "highlights": "> **This is an intermediate training checkpoint.** To use MolmoWeb2 as an agent, use the final RL model [allenai/molmoweb2_4B](https://huggingface.co/allenai/molmoweb2_4B).",
+        "id": "https://huggingface.co/allenai/molmoweb2_4B_stage1/README.md",
+        "kind": "model card",
+        "revision": "734667a9932b4b2ed649ef81c605401d0d61b83c",
+        "url": "https://huggingface.co/allenai/molmoweb2_4B_stage1/blob/734667a9932b4b2ed649ef81c605401d0d61b83c/README.md"
+      },
+      "total_parameters": 5174964736
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "allenai--molmoweb2-4b",
+      "key": "allenai/molmoweb2-4b",
+      "model": "molmoweb2_4B",
+      "org": "Allen AI",
+      "release_url": "https://huggingface.co/allenai/molmoweb2_4B",
+      "released_on": "2026-11-30",
+      "report": {
+        "highlights": "Ai2 is committed to open science: the models, training data, data-generation pipeline, training code and a technical report are all released.",
+        "id": "https://huggingface.co/allenai/molmoweb2_4B/README.md",
+        "kind": "model card",
+        "revision": "9730f89863586b65a102ff180eb04b34bdbe2110",
+        "url": "https://huggingface.co/allenai/molmoweb2_4B/blob/9730f89863586b65a102ff180eb04b34bdbe2110/README.md"
+      },
+      "total_parameters": 4539265536
+    },
+    {
+      "id": "allenai--molmoweb-2",
+      "key": "allenai/molmoweb-2",
+      "model": "MolmoWeb 2",
+      "org": "Allen AI",
+      "release_url": "https://allenai.org/blog/molmoweb2",
+      "released_on": "2026-12-02",
+      "report": {
+        "id": "https://allenai.org/papers/molmoweb2",
+        "kind": "technical report",
+        "revision": "2a5137d96ca576f04197206ed9d0c5b0f59d70244a0e287c6f8da1968cfc33a0",
+        "url": "https://allenai.org/papers/molmoweb2"
+      }
+    },
+    {
+      "id": "google--gemini-4-live",
+      "key": "google/gemini-4-live",
+      "model": "Gemini 4 Live",
+      "org": "Google",
+      "release_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "released_on": "2026-12-02",
+      "report": {
+        "highlights": "We’re introducing Gemini 4 Live and Gemini 4 Live Translate to provide faster, more natural real-time voice interactions and speech translation. These models reduce latency and improve reasoning, helping you communicate and complete tasks more effectively across languages and devices. You can try these updates today in the Gemini app, Google Translate, and Google AI Studio, or look for them in our upcoming intelligent eyewear launching on December 10.",
+        "id": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+        "kind": "official technical page",
+        "published_on": "2026-12-02",
+        "revision": "1af287d2764987fa3398aa851e7454f5e0f470b5ca0fa49385e0af69be9aa0f4",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+      }
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "nvidia--asenavln-4b",
+      "key": "nvidia/asenavln-4b",
+      "model": "asenavln-4b",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/asenavln-4b",
+      "released_on": "2026-12-02",
+      "report": {
+        "highlights": "Part of [ASENA: Self-evolving Agents for Embodied Navigation](https://research.nvidia.com/labs/gear/asena/) ([arXiv](https://arxiv.org/abs/2609.39207)). The inference code is the `asena_vln/` folder of the ASENA code release.",
+        "id": "https://huggingface.co/nvidia/asenavln-4b/README.md",
+        "kind": "model card",
+        "revision": "99061da317e612db070ce3eeef3e3fade5bc2bc4",
+        "url": "https://huggingface.co/nvidia/asenavln-4b/blob/99061da317e612db070ce3eeef3e3fade5bc2bc4/README.md"
+      },
+      "total_parameters": 4441253888
     }
   ],
   "version": 1
