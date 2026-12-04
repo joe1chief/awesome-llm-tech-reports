@@ -600,7 +600,12 @@ def scan_official(vendor, settings, aliases, existing, cursor, since, until, lim
             continue
         processed += 1
         try:
-            body = entry.get("body") or body_text(link, hosts)
+            body = entry.get("body")
+            if body is None:
+                if page_limit := settings.get("official_page_byte_limit"):
+                    body = fetch(link, hosts, page_limit)[0].decode("utf-8", errors="replace")
+                else:
+                    body = body_text(link, hosts)
         except (URLError, OSError, ValueError) as error:
             if isinstance(error, HTTPError) and error.code == 404:
                 seen[link] = stamp
@@ -840,7 +845,7 @@ def verified_releases(vendor, settings, aliases, rows, entries, since, until):
         if urlsplit(url).hostname == "huggingface.co" and row["release_url"] != url:
             row["official_url"] = row["release_url"]
         if document := evidence.get("report"):
-            require_host(document["url"], hosts)
+            require_host(document["url"], hosts | set(settings.get("verified_document_hosts", ())))
             if document["kind"] not in {"system card", "technical report", "official technical page", "model card"}:
                 raise ValueError("Invalid verified document kind")
             current = row.get("report") or {}
