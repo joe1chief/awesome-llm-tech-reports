@@ -6,7 +6,7 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 342,
+    "total_models": 354,
     "total_orgs": 35,
     "milestones_count": 58,
     "date_range": {
@@ -14,15 +14,18 @@
       "end": "2026-12"
     },
     "camp_breakdown": {
-      "Other Global": 94,
+      "China-based Labs": 183,
+      "Other Global": 96,
       "Google": 40,
-      "China-based Labs": 173,
       "OpenAI": 18,
       "Anthropic": 17
     },
     "org_breakdown": {
+      "MiniMax": 9,
+      "OpenBMB": 11,
+      "Alibaba": 21,
       "NVIDIA": 45,
-      "Allen AI": 14,
+      "Allen AI": 16,
       "Google": 40,
       "InclusionAI (Ant Group)": 44,
       "InternLM": 13,
@@ -36,9 +39,7 @@
       "Cloudflare": 2,
       "OpenAI": 18,
       "Meituan": 14,
-      "Alibaba": 20,
       "Nex-AGI": 1,
-      "MiniMax": 8,
       "ByteDance": 8,
       "Meta": 4,
       "Anthropic": 17,
@@ -50,7 +51,6 @@
       "Microsoft": 8,
       "Moonshot AI": 3,
       "DeepSeek": 6,
-      "OpenBMB": 3,
       "xAI": 5,
       "StepFun": 3,
       "Snowflake": 1,
@@ -58,14 +58,14 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Agent & Coding": 120,
-      "Reasoning / CoT": 133,
+      "Vision & Multimodal": 154,
+      "MoE": 80,
+      "Reasoning / CoT": 144,
+      "Agent & Coding": 126,
+      "Video": 39,
       "Audio & Speech": 43,
-      "Vision & Multimodal": 150,
-      "Medical & Science": 62,
-      "MoE": 75,
-      "Open Weights": 33,
-      "Video": 37
+      "Medical & Science": 60,
+      "Open Weights": 33
     },
     "monthly_trend": [
       {
@@ -154,19 +154,77 @@
       },
       {
         "month": "2026-10",
-        "count": 40
+        "count": 41
       },
       {
         "month": "2026-11",
-        "count": 69
+        "count": 76
       },
       {
         "month": "2026-12",
-        "count": 4
+        "count": 8
       }
     ]
   },
   "models": [
+    {
+      "id": "minimax--minimax-m4",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "MiniMax",
+      "model": "MiniMax M4",
+      "highlights": "Allow us to introduce MiniMax M4. Natively multimodal with 2.74 trillion total parameters, 66 billion active parameters per token, and a 1-million-token context window, it is the most intelligent model we have ever trained.",
+      "link": "https://www.minimax.io/blog/m4",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Vision & Multimodal",
+        "MoE"
+      ],
+      "released_on": "2026-12-04",
+      "report_kind": "official technical page",
+      "document_published_on": "2026-12-04"
+    },
+    {
+      "id": "openbmb--minicpm5-15b-a2-5b",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "OpenBMB",
+      "model": "MiniCPM5-15B-A2.5B",
+      "highlights": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device.",
+      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/blob/7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Reasoning / CoT",
+        "Agent & Coding",
+        "MoE"
+      ],
+      "released_on": "2026-12-04",
+      "report_kind": "model card",
+      "total_parameters": 15000000000
+    },
+    {
+      "id": "alibaba_qwen--qwen4-a3b",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "Alibaba",
+      "model": "Qwen4-A3B",
+      "highlights": "> [!Tip] > For users seeking managed, scalable inference without infrastructure maintenance, the official Qwen API service is provided by [Qwen Cloud](https://www.qwencloud.com). > > In particular, **Qwen4-35B-A3B** is served under the model name `qwen4-35b-a3b`, with more production features, e.g., official built-in tools. For more information, please refer to the [Qwen4-35B-A3B Overview](https://www.qwencloud.com/models/qwen4-35b-a3b).",
+      "link": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/849378c8db0d4537b7c6731738147378729d8920/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [],
+      "released_on": "2026-12-03",
+      "report_kind": "model card",
+      "total_parameters": 35000000000
+    },
     {
       "id": "nvidia--asenavln-4b",
       "date": "2026-12",
@@ -203,6 +261,27 @@
       "report_kind": "technical report"
     },
     {
+      "id": "allenai--molmo3-8b",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "Allen AI",
+      "model": "Molmo3-8B",
+      "highlights": "Molmo3 is a family of fully open vision-language models from the Allen Institute for AI (Ai2), focused on spatial and 3D understanding and grounding. It brings geometric perception, 2D and 3D grounding, spatial reasoning, and embodied reasoning into one model, while keeping the general image, video, and multi-image abilities of [Molmo2](https://huggingface.co/collections/allenai/molmo2). Molmo3 is trained on publicly available third-party datasets and a set of new datasets we will release. Molmo3 also has a [4B variant](https://huggingface.co/allenai/Mol",
+      "link": "https://huggingface.co/allenai/Molmo3-8B/blob/c142d44cd6a01715a847701b4e6c6c40a5476590/README.md",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Reasoning / CoT",
+        "Vision & Multimodal",
+        "Video"
+      ],
+      "released_on": "2026-12-02",
+      "report_kind": "model card",
+      "total_parameters": 8695178240
+    },
+    {
       "id": "google--gemini-4-live",
       "date": "2026-12",
       "year": 2026,
@@ -230,7 +309,7 @@
       "org": "InclusionAI (Ant Group)",
       "model": "SingVL_S1_27B",
       "highlights": "The full public runs used the Scheme1 v2 evaluation adapter with BF16 SDPA, one forward pass per question, the original candidate order, and temperature 1. The maximum prompt length was 65,536 tokens for Text and 10,000 for Vision. The Vision evaluation used an image area range of 65,536–1,806,336 pixels. The downloadable inference adapter uses the same attention and candidate readout with native Transformers preprocessing and text question batching.",
-      "link": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/d8282123fdb9a345767477a676bd1e53faded594/README.md",
+      "link": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/31cb3c0661f88addd272a686583411ab62bcac1d/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -438,6 +517,44 @@
       "total_parameters": 27356728560
     },
     {
+      "id": "openbmb--minicpm5-15b-a2-5b-q4-k-m-lco-gguf",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "OpenBMB",
+      "model": "MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF",
+      "highlights": "`MiniCPM5-15B-A2_5B-Q4_K_M-LCO.gguf` is a repacked GGUF of [MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) for on-device inference. It requires [llama.cpp-omni](https://github.com/tc-mb/llama.cpp-omni) and cannot be loaded by stock llama.cpp. For those, use [MiniCPM5-15B-A2.5B-GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) instead.",
+      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF/blob/8f9bbef01fcea9c97ae4855888143407cff44883/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Vision & Multimodal"
+      ],
+      "released_on": "2026-11-26",
+      "report_kind": "model card",
+      "total_parameters": 15000000000
+    },
+    {
+      "id": "openbmb--minicpm5-15b-a2-5b-q3-gud-lco-gguf",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "OpenBMB",
+      "model": "MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF",
+      "highlights": "`MiniCPM5-15B-A2_5B-Q3_gud-LCO.gguf` is a repacked GGUF of [MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) for on-device inference. It requires [llama.cpp-omni](https://github.com/tc-mb/llama.cpp-omni) and cannot be loaded by stock llama.cpp. For those, use [MiniCPM5-15B-A2.5B-GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) instead.",
+      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF/blob/0c8e65a5b52f9338adb354de3c0a3170adf13524/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Vision & Multimodal"
+      ],
+      "released_on": "2026-11-26",
+      "report_kind": "model card",
+      "total_parameters": 15000000000
+    },
+    {
       "id": "sber--gigachat4-708b-a41b",
       "date": "2026-11",
       "year": 2026,
@@ -466,7 +583,7 @@
       "org": "Sber / Salute",
       "model": "GigaChat4-37B-A4B",
       "highlights": "A separate 37B-total mixture-of-experts checkpoint with 4B active parameters. Its weights are licensed for individual noncommercial use.",
-      "link": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
+      "link": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B/blob/1b4ca599016ae8171b67e288811146219c93eea7/README.md",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
@@ -521,6 +638,27 @@
       "total_parameters": 28800000000
     },
     {
+      "id": "openbmb--minicpm5-15b-a2-5b-litert",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "OpenBMB",
+      "model": "MiniCPM5-15B-A2.5B-LiteRT",
+      "highlights": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device.",
+      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-LiteRT/blob/45c328c9800281b7d342430ef6d97326d99df559/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Reasoning / CoT",
+        "Agent & Coding",
+        "MoE"
+      ],
+      "released_on": "2026-11-25",
+      "report_kind": "model card",
+      "total_parameters": 15000000000
+    },
+    {
       "id": "inclusionai--ming-image-0-2-design",
       "date": "2026-11",
       "year": 2026,
@@ -558,6 +696,27 @@
       "released_on": "2026-11-24",
       "report_kind": "official technical page",
       "total_parameters": 8000000000
+    },
+    {
+      "id": "allenai--molmo3-4b",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Allen AI",
+      "model": "Molmo3-4B",
+      "highlights": "Molmo3 is a family of fully open vision-language models from the Allen Institute for AI (Ai2), focused on spatial and 3D understanding and grounding. It brings geometric perception, 2D and 3D grounding, spatial reasoning, and embodied reasoning into one model, while keeping the general image, video, and multi-image abilities of [Molmo2](https://huggingface.co/collections/allenai/molmo2). Molmo3 is trained on publicly available third-party datasets and a set of new datasets we will release. Molmo3 also has an [8B variant](https://huggingface.co/allenai/Mo",
+      "link": "https://huggingface.co/allenai/Molmo3-4B/blob/59552be9728184f8ed4a852100119619032ee864/README.md",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Reasoning / CoT",
+        "Vision & Multimodal",
+        "Video"
+      ],
+      "released_on": "2026-11-24",
+      "report_kind": "model card",
+      "total_parameters": 4876182016
     },
     {
       "id": "internlm--sage-interaction",
@@ -622,20 +781,19 @@
       "month": 11,
       "org": "Thinking Machines Lab",
       "model": "Inkling 2 Mini",
-      "highlights": "A 26.4B-total looped mixture-of-experts model accepting image and text input. It uses low-precision weights and repeats middle layers during inference.",
+      "highlights": "Model card for Inkling 2 Mini, covering intended uses, model properties, distribution, training, evaluations, and safety.",
       "link": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
         "Reasoning / CoT",
-        "Vision & Multimodal",
-        "MoE",
         "Open Weights"
       ],
       "released_on": "2026-11-20",
       "report_kind": "model card",
-      "total_parameters": 26400000000
+      "total_parameters": 26400000000,
+      "document_published_on": "2026-11-20"
     },
     {
       "id": "inclusionai--lingsante-3-1-flash",
@@ -688,7 +846,7 @@
       "org": "Tencent",
       "model": "WeMM-Ecom-9B",
       "highlights": "**WeMM-Ecom-9B** is a 9B-scale dense model in the WeMM-Ecom family developed by **WeChat Vision, Tencent**. It combines fine-grained e-commerce understanding with broad visual-language and reasoning capabilities and supports **hybrid thinking**.",
-      "link": "https://huggingface.co/tencent/WeMM-Ecom-9B/blob/9761812e30c6948ebcbde818caafc26f5a6ea89d/README.md",
+      "link": "https://huggingface.co/tencent/WeMM-Ecom-9B/blob/62307e2aff21325a12034b74d50c50f743ccfc31/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -708,7 +866,7 @@
       "org": "Tencent",
       "model": "WeMM-Ecom-4B",
       "highlights": "**WeMM-Ecom-4B** is a 4B-scale dense model in the WeMM-Ecom family developed by **WeChat Vision, Tencent**. It combines fine-grained e-commerce understanding with broad visual-language and reasoning capabilities and supports **hybrid thinking**.",
-      "link": "https://huggingface.co/tencent/WeMM-Ecom-4B/blob/6b89c780d51a52fe1e178ae9d7499d5ad0393586/README.md",
+      "link": "https://huggingface.co/tencent/WeMM-Ecom-4B/blob/a799431695891d11721edbd3b9e04499e730a755/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -728,7 +886,7 @@
       "org": "Tencent",
       "model": "WeMM-Ecom-35B-A3B",
       "highlights": "**WeMM-Ecom-35B-A3B** is a mixture-of-experts model in the WeMM-Ecom family developed by **WeChat Vision, Tencent**. It combines fine-grained e-commerce understanding with broad visual-language and reasoning capabilities and supports **hybrid thinking**.",
-      "link": "https://huggingface.co/tencent/WeMM-Ecom-35B-A3B/blob/0cdd0771547284fb8627c5ea707b2ef444970aec/README.md",
+      "link": "https://huggingface.co/tencent/WeMM-Ecom-35B-A3B/blob/058c4781edb4885f4ff4e47dd84b4248e0ca035e/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -740,6 +898,69 @@
       "released_on": "2026-11-18",
       "report_kind": "model card",
       "total_parameters": 35107181936
+    },
+    {
+      "id": "openbmb--minicpm5-15b-a2-5b-sft",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "OpenBMB",
+      "model": "MiniCPM5-15B-A2.5B-SFT",
+      "highlights": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device.",
+      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-SFT/blob/599a1ba822f8f35e073e5ae5f2ceec89eba9dfb1/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Reasoning / CoT",
+        "Agent & Coding",
+        "MoE"
+      ],
+      "released_on": "2026-11-18",
+      "report_kind": "model card",
+      "total_parameters": 15002552320
+    },
+    {
+      "id": "openbmb--minicpm5-15b-a2-5b-midtrain",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "OpenBMB",
+      "model": "MiniCPM5-15B-A2.5B-Midtrain",
+      "highlights": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device.",
+      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Midtrain/blob/3f9e7e41385b3ce02d36a9b30519db14f7aaf11a/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Reasoning / CoT",
+        "Agent & Coding",
+        "MoE"
+      ],
+      "released_on": "2026-11-18",
+      "report_kind": "model card",
+      "total_parameters": 15002552320
+    },
+    {
+      "id": "openbmb--minicpm5-15b-a2-5b-base",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "OpenBMB",
+      "model": "MiniCPM5-15B-A2.5B-Base",
+      "highlights": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device.",
+      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Base/blob/88145055cc2c2a0960b3b4fe646053d1b7a3dc9e/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Reasoning / CoT",
+        "Agent & Coding",
+        "MoE"
+      ],
+      "released_on": "2026-11-18",
+      "report_kind": "model card",
+      "total_parameters": 15002552320
     },
     {
       "id": "inclusionai--invoker-render-1-0",
@@ -1351,14 +1572,14 @@
       "month": 11,
       "org": "Anthropic",
       "model": "Claude Fable 5.2 / Mythos 5.2",
-      "highlights": "The paired release documents agentic coding, software engineering and multi-step work evaluations, alongside the safety testing performed before deployment.",
-      "link": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+      "highlights": "Claude Fable 5.2 and Claude Mythos 5.2 advance the frontier in coding, knowledge work, and problem-solving, with improved capabilities for novel mathematical and scientiﬁc reasoning.",
+      "link": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
       "file": "",
       "camp": "Anthropic",
       "is_milestone": false,
       "tags": [
-        "Agent & Coding",
-        "Medical & Science"
+        "Reasoning / CoT",
+        "Agent & Coding"
       ],
       "released_on": "2026-11-09",
       "report_kind": "system card"
@@ -2124,6 +2345,22 @@
       "report_kind": "model card"
     },
     {
+      "id": "openbmb--minicpm-v-4-7",
+      "date": "2026-10",
+      "year": 2026,
+      "month": 10,
+      "org": "OpenBMB",
+      "model": "MiniCPM-V 4.7",
+      "highlights": "MiniCPM-V 4.7 is registered in transformers >= 5.18.0 as the standalone architecture MiniCPMV4_7ForConditionalGeneration, so the standard HuggingFace Processor + model.generate flow works out of the box, with no trust_remote_code needed.",
+      "link": "https://openbmb.cn/docs/en/models/minicpm-v/minicpm-v-4.7/inference",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [],
+      "released_on": "2026-10-12",
+      "report_kind": "official technical page"
+    },
+    {
       "id": "alibaba_qwen--qwen-image-2-1-turbo",
       "date": "2026-10",
       "year": 2026,
@@ -2206,14 +2443,14 @@
       "month": 10,
       "org": "Anthropic",
       "model": "Claude Haiku 5.5",
-      "highlights": "",
-      "link": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+      "highlights": "● We omit some evaluations that require large amounts of human time to obtain trustworthy results from, when they are not critical to the takeaways of a section. ● We focus on presenting numerical results from our evaluations, and dedicate less space to a prose analysis of those evaluations or their results, especially in cases where we have already explained the evaluation in question in a previous system card.",
+      "link": "https://www.anthropic.com/claude-haiku-5-5-system-card",
       "file": "",
       "camp": "Anthropic",
       "is_milestone": false,
       "tags": [],
       "released_on": "2026-10-07",
-      "report_kind": "official technical page"
+      "report_kind": "system card"
     },
     {
       "id": "nvidia--nemotron-labs-sigma-8b-instruct",
@@ -2436,14 +2673,12 @@
       "month": 9,
       "org": "Anthropic",
       "model": "Claude Sonnet 5.5",
-      "highlights": "Anthropic evaluates agentic coding and computer use across effort settings, including how lower inference effort affects task quality and cost. The system card covers evaluation methodology and safety.",
+      "highlights": "● We omit some evaluations that require large amounts of human time to obtain trustworthy results from, when they are not critical to the takeaways of a section. ● We focus on presenting numerical results from our evaluations, and dedicate less space to a prose analysis of those evaluations or their results, especially in cases where we have already explained the evaluation in question in a previous system card.",
       "link": "https://www.anthropic.com/claude-sonnet-5-5-system-card",
       "file": "",
       "camp": "Anthropic",
       "is_milestone": true,
-      "tags": [
-        "Agent & Coding"
-      ],
+      "tags": [],
       "released_on": "2026-09-28",
       "report_kind": "system card"
     },
@@ -2529,14 +2764,17 @@
       "month": 9,
       "org": "Anthropic",
       "model": "Claude Opus 5.5",
-      "highlights": "Safety. Opus 5.5 achieves the best scores of any model to date on our automated behavioral audit, our alignment suite that tests Claude across thousands of simulated scenarios. It is much less likely than recent models to take hard-to-reverse actions or act outside the boundaries it’s been given, and it’s more resistant than Opus 5 to prompt injection. We’ve also broadened our alignment testing to cover longer tasks, impossible tasks, and scenarios modeled on real incidents, though it still has limits. Full details of our evaluation are available in the ",
-      "link": "https://www.anthropic.com/claude-opus-5-5",
+      "highlights": "Executive Summary This system card describes Claude Opus 5.5, the latest Opus-class large language model from Anthropic. It is an upgrade to Claude Opus 5, with gains in coding, agentic and computer use tasks, mathematical and scientiﬁc reasoning, and long-horizon professional work. On many evaluations, it matches or exceeds Claude Fable 5.1 and Claude Mythos 5.1.",
+      "link": "https://www.anthropic.com/claude-opus-5-5-system-card",
       "file": "",
       "camp": "Anthropic",
       "is_milestone": false,
-      "tags": [],
+      "tags": [
+        "Reasoning / CoT",
+        "Agent & Coding"
+      ],
       "released_on": "2026-09-22",
-      "report_kind": "official technical page"
+      "report_kind": "system card"
     },
     {
       "id": "xai--grok-4-7",
@@ -2728,14 +2966,17 @@
       "month": 9,
       "org": "Anthropic",
       "model": "Claude Fable 5.1 / Mythos 5.1",
-      "highlights": "“As part of our ongoing evaluation of AI models, Claude Fable 5.1 delivered impressive results in our tests. Using Claude Code, it correctly identified the root cause of every broken build we tested, across all the effort levels. It also communicates more effectively than earlier Anthropic models, with updates that are more concise and easier to follow.”",
-      "link": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
+      "highlights": "Executive Summary This system card describes Claude Fable 5.1 and Claude Mythos 5.1, two conﬁgurations of our latest and most capable large language model. This model advances the frontier in coding, knowledge work, and problem-solving, with improved capabilities for novel mathematical and scientiﬁc reasoning.",
+      "link": "https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card",
       "file": "",
       "camp": "Anthropic",
       "is_milestone": false,
-      "tags": [],
+      "tags": [
+        "Reasoning / CoT",
+        "Agent & Coding"
+      ],
       "released_on": "2026-09-15",
-      "report_kind": "official technical page"
+      "report_kind": "system card"
     },
     {
       "id": "alibaba_qwen--qwen-image-2-1",
@@ -4110,16 +4351,16 @@
       "month": 7,
       "org": "Anthropic",
       "model": "Claude Opus 5",
-      "highlights": "Opus 5 is a meaningful improvement over Opus 4.8 for scientific research. It shows better performance than Opus 4.8 on every one of our life sciences evaluations, which cover topics including structural biology, organic chemistry, and bioinformatics. Its improvements are most notable on organic chemistry tasks, like inferring molecular structures from spectroscopy data (it scores 10.2 percentage points higher than Opus 4.8 on our internal benchmark), and on protein-related tasks like predicting how variations in a protein’s sequence affect how it functio",
-      "link": "https://www.anthropic.com/news/claude-opus-5",
+      "highlights": "Changelog August 19, 2026 ● Added bug bounty results for prompt injection in Section 5.2.2.1. The original system card included a footnote stating that these results would be added in later. ● Updated Cowork evaluation results in Section 5.2.2.4. We identiﬁed a mismatch between the harness used for Claude Opus 5 and the one used for previous models. The results for all other models have been updated to use the same harness as Opus 5. We also found that the Cowork harness does not support “thinking disabled,” so we have removed those results and kept only",
+      "link": "https://anthropic.com/claude-opus-5-system-card",
       "file": "",
       "camp": "Anthropic",
       "is_milestone": false,
       "tags": [
-        "Medical & Science"
+        "Reasoning / CoT"
       ],
       "released_on": "2026-07-24",
-      "report_kind": "official technical page"
+      "report_kind": "system card"
     },
     {
       "id": "google--gemini-3-6-flash",
