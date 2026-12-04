@@ -2743,9 +2743,11 @@
       "release_url": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/",
       "released_on": "2026-10-12",
       "report": {
-        "id": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/",
-        "kind": "official technical page",
-        "url": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/"
+        "highlights": "Meta documents Muse Wonder and Muse Wonder Full with separate evaluations, multimodal inputs and a 1M-token inference context. The card distinguishes the standard and Full configurations.",
+        "id": "https://research.meta.ai/static/muse-wonder-model-card",
+        "kind": "model card",
+        "revision": "09be1bc9870954c4bc5254bac715e319f5d0b29399cbc25e852f330e5be8a639",
+        "url": "https://research.meta.ai/static/muse-wonder-model-card"
       }
     },
     {
@@ -4118,8 +4120,7 @@
         "highlights": "H3 generates synchronized video and stereo audio from multimodal input. Its model card covers the contextual representation, base model and 2K regeneration architecture.",
         "id": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
         "kind": "model card",
-        "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
-        "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/README.md"
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
       },
       "total_parameters": 33122992896
     },
@@ -5337,8 +5338,7 @@
         "highlights": "The final KRAFTON release is a from-scratch 28.8B-A4.3B MoE with hybrid attention, 256K context and six selectable reasoning levels. Apache-2.0 applies to downloadable weights, not the hosted service.",
         "id": "https://huggingface.co/KRAFTON/Raon-1-mini",
         "kind": "model card",
-        "revision": "0e4f53b9a81dd0fac2da1cf0967a8a960b9f7e25",
-        "url": "https://huggingface.co/KRAFTON/Raon-1-mini/blob/0e4f53b9a81dd0fac2da1cf0967a8a960b9f7e25/README.md"
+        "url": "https://huggingface.co/KRAFTON/Raon-1-mini"
       },
       "total_parameters": 28800000000
     },
@@ -5357,8 +5357,7 @@
         "highlights": "Nex-AGI post-trains GLM-5.3-Flash for multimodal agent workloads and releases a 321B FP8 checkpoint. The launch documents tool use and reduced repetition on long tasks.",
         "id": "https://huggingface.co/nex-agi/Nex-N2.6",
         "kind": "model card",
-        "revision": "987472298e7867721576ac49a253a6f5b526013e",
-        "url": "https://huggingface.co/nex-agi/Nex-N2.6/blob/987472298e7867721576ac49a253a6f5b526013e/README.md"
+        "url": "https://huggingface.co/nex-agi/Nex-N2.6"
       },
       "total_parameters": 321000000000
     },
