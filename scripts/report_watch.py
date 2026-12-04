@@ -21,6 +21,7 @@ from report_resolution import (
     matches_model,
     normalize_model,
     resolve_report,
+    vendor_document,
     words,
 )
 from report_retry import (
@@ -45,6 +46,9 @@ from report_sources import (
     fetch,
     model_pages,
     require_host,
+    request_target,
+    SourceValidationError,
+    source_error,
     xml_entries,
 )
 from report_store import Store
@@ -54,6 +58,7 @@ ALIASES = ROOT / ".cursor/skills/quarterly-llm-repo-refresh/runtime/model_aliase
 BASELINE = "2026-07-01"
 OVERLAP_DAYS = 3
 REPORT_RETRY_DAYS = 90
+HEALTHY_UPGRADE_RECHECK_DAYS = 7
 MODEL_RELEASE = re.compile(
     r"\b(?:introduc\w*|announc\w*|releas\w*|launch\w*|unveil\w*|available|availability|"
     r"preview|system.card|model.card|technical.report)\b|发布|上线|正式版|开放",
@@ -170,6 +175,8 @@ def newer_report(current, new):
     if current.get("kind") == "archive":
         return current
     if new["id"] == current["id"]:
+        if not new.get("revision") and current.get("revision") and new.get("url") == current.get("url"):
+            new = {**new, "revision": current["revision"]}
         if not new.get("highlights"):
             new = {**new, "highlights": current.get("highlights", "")}
         if new["id"].startswith("arxiv:") and int(new["revision"]) < int(current.get("revision", "1")):
@@ -279,7 +286,8 @@ def try_report(row, settings, arxiv, until, *, card=None, official_body=None, so
         for key in ("retry_failures", "retry_failed_on"):
             row.pop(key, None)
     if (not report or report["kind"] in {"model card", "official technical page"} or errors) and age < REPORT_RETRY_DAYS:
-        delay = max(1 if age < 30 else 7, retry_delay(row.get("retry_failures", 0)))
+        minimum = HEALTHY_UPGRADE_RECHECK_DAYS if previous and not errors else (1 if age < 30 else 7)
+        delay = max(minimum, retry_delay(row.get("retry_failures", 0)))
         row["retry_on"] = after_days(until, delay)
     else:
         row.pop("retry_on", None)
@@ -452,10 +460,6 @@ def save_small_variant(changed, prior, name, url, parameters):
         changed[prior["key"]] = {**prior, "total_parameters": parameters}
 
 
-def source_error(error):
-    return f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
-
-
 def official_entries(url, hosts):
     text = body_text(url, hosts)
     if re.search(r"<(?:rss|feed|urlset|sitemapindex)\b", text[:600], re.I):
@@ -511,12 +515,21 @@ def scan_official(vendor, settings, aliases, existing, cursor, since, until, lim
     errors = []
     try:
         entries = official_entries(url, hosts)
-    except HTTPError as error:
+    except (URLError, OSError, ValueError) as error:
+        primary = f"Primary index {request_target(url)}: {source_error(error)}"
         fallback = settings.get("official_fallback")
-        if not fallback or error.code not in {403, 429, 500, 502, 503, 504}:
-            raise
-        entries = official_entries(fallback, hosts)
-        errors.append(f"Primary index {source_error(error)}; scanned fallback {fallback}")
+        retryable = isinstance(error, URLError) and (
+            not isinstance(error, HTTPError) or error.code in {403, 429, 500, 502, 503, 504}
+        )
+        if not fallback or not retryable:
+            raise SourceValidationError(primary) from error
+        try:
+            entries = official_entries(fallback, hosts)
+        except (URLError, OSError, ValueError) as fallback_error:
+            raise SourceValidationError(
+                f"{primary}; fallback index {request_target(fallback)}: {source_error(fallback_error)}"
+            ) from fallback_error
+        errors.append(f"{primary}; scanned fallback {request_target(fallback)}")
     seen = cursor.get("seen", {}).copy()
     changed = {}
     processed, deferred = 0, 0
@@ -564,7 +577,7 @@ def scan_official(vendor, settings, aliases, existing, cursor, since, until, lim
             if isinstance(error, HTTPError) and error.code == 404:
                 seen[link] = stamp
                 continue
-            errors.append(source_error(error))
+            errors.append(f"Release page {request_target(link)}: {source_error(error)}")
             deferred += 1
             remember_candidate(seen, link, stamp, until, candidate_entry, source_error(error))
             if not (entry.get("date") and MODEL_RELEASE.search(label)):
@@ -617,6 +630,86 @@ def scan_official(vendor, settings, aliases, existing, cursor, since, until, lim
         if key not in eligible and isinstance(seen[key], dict) and seen[key].get("candidate"):
             del seen[key]
     return list(changed.values()), seen, errors, deferred
+
+
+def system_card_subject(name):
+    return tuple(word for word in words(name) if word not in {"claude", "and"})
+
+
+def scan_system_cards(vendor, settings, aliases, existing, cursor, since, until, limit, arxiv):
+    """A document index is not a launch feed. Match cards to existing releases only."""
+    url = settings["official"]
+    hosts = set(settings["hosts"])
+    html = body_text(url, hosts)
+    row_tag = r"""<(?:div|tr)\b[^>]*\brole=["']row["'][^>]*>"""
+    cell_tag = r"""<(?:div|td)\b[^>]*\brole=["']cell["'][^>]*>"""
+    releases = {
+        system_card_subject(row["model"]): row
+        for row in existing.values()
+        if row["key"].startswith(f"{vendor}/") and (row.get("report") or {}).get("kind") != "archive"
+    }
+    entries = {}
+    card_count = 0
+    for section in re.split(row_tag, html, flags=re.I)[1:]:
+        cells = re.split(cell_tag, section, flags=re.I)
+        if len(cells) < 4:
+            continue
+        subject = clean(unescape(cells[1]), 100)
+        for href, label in Page(cells[3]).links:
+            if not href or words(label) != ["read", "system", "card"]:
+                continue
+            card_count += 1
+            row = releases.get(system_card_subject(subject))
+            if not row or not since[:7] <= row["released_on"][:7] <= until[:7]:
+                continue
+            parsed = urlsplit(urljoin(url, href))
+            if parsed.scheme == "http" and parsed.hostname in hosts:
+                parsed = parsed._replace(scheme="https")
+            target = parsed._replace(fragment="").geturl()
+            entries[row["key"]] = {"key": row["key"], "url": target, "title": f"{subject} System Card"}
+            break
+    if not card_count:
+        raise SourceValidationError("System card index contained no recognizable card rows")
+    seen = cursor.get("seen", {}).copy()
+    changes, warnings = [], []
+    processed, deferred = 0, 0
+    candidates = pending_candidates(entries.values(), seen, lambda entry: entry["key"])
+    for entry in candidates:
+        key, target = entry["key"], entry["url"]
+        if key not in entries:
+            # Do not download a card after the publisher removes its index entry.
+            seen.pop(key, None)
+            continue
+        row = existing[key]
+        stamp = f"{target}:{until[:7]}"
+        if seen.get(key) == stamp:
+            continue
+        if waiting_for_retry(seen, key, stamp, until):
+            deferred += 1
+            continue
+        if processed >= limit:
+            remember_candidate(seen, key, stamp, until, entry, "scan budget", failed=False)
+            deferred += 1
+            continue
+        processed += 1
+        try:
+            report = vendor_document(target, entry["title"], row["model"], hosts, explicit=True, pdf_only=True)
+            if not report or report["kind"] != "system card":
+                raise SourceValidationError("PDF is not an identified system card for this release")
+        except (URLError, OSError, ValueError) as error:
+            reason = source_error(error)
+            warnings.append(f"System card {request_target(target)}: {reason}")
+            remember_candidate(seen, key, stamp, until, entry, reason)
+            deferred += 1
+            continue
+        report = newer_report(row.get("report"), report)
+        refreshed = {**row, "report": report, "report_checked_on": until}
+        for field in ("retry_on", "retry_failures", "retry_failed_on"):
+            refreshed.pop(field, None)
+        if report != row.get("report") or row.get("retry_on"):
+            changes.append(refreshed)
+        seen[key] = stamp
+    return changes, seen, warnings, deferred
 
 
 def scan_zcode(vendor, settings, aliases, existing, cursor, since, until, limit, arxiv):
@@ -809,6 +902,9 @@ def scan_reports(
             official = [official]
         for url in dict.fromkeys(official):
             scans.append((f"official:{url}", scan_official, {**config, "official": url, "release_since": since}))
+        if config.get("system_card_index") and not backfill_only:
+            url = config["system_card_index"]
+            scans.append((f"system-cards:{url}", scan_system_cards, {**config, "official": url}))
         official_zcode = config.get("zcode_changelog")
         if official_zcode and not backfill_only:
             scans.append((f"official:{official_zcode}", scan_zcode, {**config, "official": official_zcode}))
@@ -1084,7 +1180,9 @@ def main():
                             f"oldest due {counts['oldest_due'] or 'none'}\n"
                         )
         if not args.backfill_only and not any(
-            "records" in item and "report_lookup_errors" in item for item in summaries
+            ("records" in item and "report_lookup_errors" in item)
+            or any(q["attempted"] for q in item.get("queues", {}).values())
+            for item in summaries
         ):
             return 1
         if args.strict and any(

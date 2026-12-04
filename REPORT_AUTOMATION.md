@@ -10,6 +10,10 @@ ZCode is a separate dated release source. Only explicit Coding Plan availability
 
 Eligible candidates that hit a request failure or a scan budget are stored as small records in that source's existing cursor. They can still be checked after a feed rotates, without saving page bodies. A new observation supersedes an older candidate. Transient item failures back off by 1, 2, 4, then at most 7 days; hitting a budget does not count as an error. A failed or deferred scan does not advance its watermark.
 
+Official-index errors distinguish primary and fallback requests without logging query strings. A reachable fallback does not mark the primary scan clean. Guaranteed publisher document indexes (currently Anthropic's system-card table) are resolved separately from release feeds: a card can enrich an existing release but cannot create a release or change its date. Video and image links are not report candidates; extensionless publisher PDFs remain eligible when their contents verify the model identity.
+
+A successful recheck of an existing model card or official page waits seven days before another opportunistic upgrade attempt. First-document checks and failed source lookups retain their previous backoff, so this releases some queue capacity without raising the per-run request budget or dropping due work.
+
 Report retries are split between releases awaiting their first document and releases eligible for an upgrade. When both queues are active, most slots go to first documents. Vendors rotate within each queue, and the cursor is saved together with the release result. The workflow summary reports source coverage separately from deployment, with each source's last clean scan, backlog, and reasons for delays. A successful Pages deployment does not imply complete source coverage.
 
 The resolver checks report links in revision-pinned Hugging Face model cards, then matches arXiv papers and checks official vendor sources. A model card or official technical page can serve as the source when a standalone report is unavailable. Releases that still need a stronger source are checked daily for their first 30 days and weekly through day 90.

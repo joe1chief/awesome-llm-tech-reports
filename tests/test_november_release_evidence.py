@@ -40,8 +40,14 @@ def test_verified_november_batch_is_distinct_and_replayable(tmp_path):
         assert "Open weights" in row["forms"]
         assert row["id"] in portal
 
-    assert actual["cloudflare/clairic"]["report"]["url"].endswith("/clairic")
-    assert actual["cloudflare/clairic-flash"]["report"]["url"].endswith("/clairic-flash")
+    for name, revision in {
+        "clairic": "2c161be5cc71bacd6605b99a8c07547e58cfa434",
+        "clairic-flash": "36ad68b999560f56b57ef16a22180f8cb83c6d77",
+    }.items():
+        row = actual[f"cloudflare/{name}"]
+        assert row["report"]["url"] == f"https://huggingface.co/Cloudflare/{name}/blob/{revision}/README.md"
+        assert row["report"]["revision"] == revision
+        assert row["release_url"] == "https://blog.cloudflare.com/open-clairic/"
     assert actual["inclusionai/invoker-render-1-0"]["release_url"].endswith("/CodeWorldModel/")
     assert actual["inclusionai/invoker-render-1-0"]["report"]["url"] == "https://arxiv.org/abs/2611.22925v2"
     assert not any(key.startswith("nex_agi/nex-n2-6-") for key in actual)

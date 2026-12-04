@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -26,6 +26,25 @@ TECHNICAL_WORDS = re.compile(
 )
 
 
+class SourceValidationError(ValueError):
+    """A fixed validation reason safe to retain in collection diagnostics."""
+
+
+def request_target(url):
+    parsed = urlsplit(url)
+    return f"{parsed.hostname or '(no host)'}{parsed.path}"
+
+
+def source_error(error):
+    if isinstance(error, HTTPError):
+        return f"HTTP {error.code}"
+    if isinstance(error, SourceValidationError):
+        return str(error)
+    if isinstance(error, URLError) and isinstance(error.reason, (TimeoutError, OSError)):
+        return f"URLError ({type(error.reason).__name__})"
+    return type(error).__name__
+
+
 class Redirects(HTTPRedirectHandler):
     def __init__(self, hosts):
         self.hosts = hosts
@@ -37,7 +56,7 @@ class Redirects(HTTPRedirectHandler):
 
 def require_host(url, hosts):
     if not https_url(url) or urlsplit(url).hostname not in hosts:
-        raise ValueError("URL outside configured source hosts")
+        raise SourceValidationError(f"URL outside configured source hosts: {request_target(url)}")
 
 
 def fetch(url, hosts=COMMON_HOSTS, limit=MAX_BODY):
@@ -49,7 +68,7 @@ def fetch(url, hosts=COMMON_HOSTS, limit=MAX_BODY):
             with opener.open(request, timeout=18) as response:
                 body = response.read(limit + 1)
                 if len(body) > limit:
-                    raise ValueError("Source response exceeds byte limit")
+                    raise SourceValidationError("Source response exceeds byte limit")
                 return body, response.headers
         except HTTPError as error:
             if attempt == 2 or error.code not in {429, 500, 502, 503, 504}:
@@ -267,7 +286,7 @@ def xml_entries(text):
     try:
         root = ET.fromstring(text)
     except ET.ParseError as error:
-        raise ValueError("Source returned malformed XML") from error
+        raise SourceValidationError("Source returned malformed XML") from error
     for item in root.iter():
         kind = item.tag.split("}")[-1]
         if kind not in {"entry", "item", "url"}:

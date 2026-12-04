@@ -38,12 +38,13 @@
     "org": "Anthropic",
     "hub": "",
     "official": [
-      "https://www.anthropic.com/news/models",
-      "https://www.anthropic.com/system-cards"
+      "https://www.anthropic.com/news/models"
     ],
+    "system_card_index": "https://www.anthropic.com/system-cards",
     "model_pattern": "(?:(?:Claude[- ])?Mythos[- ]Preview|(?:Claude[- ](?:Opus|Sonnet|Haiku)|(?:Claude[- ])?(?:Fable|Mythos))[- ]\\d+(?:[.-]\\d+)?)",
     "hosts": [
       "assets.anthropic.com",
+      "assets.claude.com",
       "www-cdn.anthropic.com",
       "www.anthropic.com",
       "platform.claude.com",
@@ -279,9 +280,10 @@
   "openbmb": {
     "org": "OpenBMB",
     "hub": "openbmb",
-    "official": "https://www.openbmb.org/",
+    "official": "https://openbmb.cn/docs/en/changelog",
     "model_pattern": "MiniCPM[- ][\\w. -]*\\d[\\w. -]*",
     "hosts": [
+      "openbmb.cn",
       "www.openbmb.org"
     ],
     "exclude_models": [
@@ -300,7 +302,7 @@
   "snowflake": {
     "org": "Snowflake",
     "hub": "Snowflake",
-    "official": "https://www.snowflake.com/en/blog/",
+    "official": "https://www.snowflake.com/en/product/ai/ai-research/",
     "official_fallback": "https://www.snowflake.com/en/blog/engineering/",
     "model_pattern": "Arctic[- ][\\w. -]+",
     "hosts": [
@@ -377,11 +379,13 @@
   "xai": {
     "org": "xAI",
     "hub": "xai-org",
-    "official": "https://docs.x.ai/docs/release-notes",
+    "official": "https://docs.grok.com/developers/release-notes",
     "model_pattern": "Grok[- ]\\d[\\w. -]*",
     "hosts": [
       "data.x.ai",
       "docs.x.ai",
+      "docs.grok.com",
+      "spacexsi.com",
       "x.ai"
     ]
   },

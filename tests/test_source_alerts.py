@@ -1,0 +1,135 @@
+from urllib.error import HTTPError
+
+import report_resolution as resolution
+import report_watch as watch
+from report_store import Store
+from test_reports import ArxivFixture
+
+
+def test_failed_indexes_keep_both_requests_and_do_not_advance_watermark(monkeypatch):
+    primary = "https://example.com/primary?private=value"
+    fallback = "https://example.com/secondary?private=value"
+
+    def fail(url, _hosts):
+        raise HTTPError(url, 403 if url == primary else 503, "", {}, None)
+
+    monkeypatch.setattr(watch, "official_entries", fail)
+    config = {"snowflake": {"hosts": ["example.com"], "official": primary, "official_fallback": fallback}}
+    with Store(":memory:").lock() as store:
+        _, summaries = watch.scan_reports(
+            store, [], config, {}, ["snowflake"], "2026-11-01", "2026-12-04", 12
+        )
+        assert summaries[0]["status"] == "failed"
+        assert summaries[0]["error"] == (
+            "Primary index example.com/primary: HTTP 403; fallback index example.com/secondary: HTTP 503"
+        )
+        assert not store.source(summaries[0]["source"]).get("watermark")
+
+
+def test_linked_documents_skip_both_videos_and_accept_extensionless_pdf(monkeypatch):
+    base = "https://research.meta.ai"
+    card = base + "/static/muse-wonder-model-card"
+    news = "https://about.fb.com/news/introducing-muse-wonder-models/"
+    videos = [
+        "https://about.fb.com/wp-content/uploads/2026/10/Researchers-Introducing-Muse-Wonder_header.mp4",
+        "https://about.fb.com/wp-content/uploads/2026/10/01_Researchers-Introducing-Muse-Wonder_inline.mp4",
+    ]
+    links = "".join(f'<a href="{url}">Muse Wonder</a>' for url in videos)
+    body = f'<h1>Introducing Muse Wonder</h1>{links}<a href="{card}">Model Card</a>'
+    calls = []
+
+    def fetch(url, _hosts, _limit):
+        calls.append(url)
+        assert url == card
+        return b"%PDF-1.7\n%%EOF", {"Content-Type": "application/pdf"}
+
+    monkeypatch.setattr(resolution, "fetch", fetch)
+    monkeypatch.setattr(
+        resolution, "pdf_evidence", lambda _: (["Muse Wonder Model Card"], "Model-specific evaluations.")
+    )
+    release = {"release_url": news, "model": "Muse Wonder", "org": "Meta"}
+    doc, warnings = resolution.resolve_report(
+        release, "", {"hosts": ["about.fb.com", "research.meta.ai"]}, ArxivFixture([]), official_body=body
+    )
+    assert calls == [card]
+    assert doc["url"] == card
+    assert doc["kind"] == "model card"
+    assert warnings == []
+
+
+def test_system_card_index_is_not_a_release_feed(monkeypatch):
+    index = "https://www.anthropic.com/system-cards"
+    card = "https://assets.claude.com/model.pdf"
+    news = "https://www.anthropic.com/news/model"
+    row = {
+        "key": "anthropic/claude-example-5", "model": "Claude Example 5",
+        "released_on": "2026-11-04", "release_url": news, "report": None,
+    }
+    listing = (
+        '<div role="row"><div role="cell">Claude Example 5</div>'
+        '<div role="cell">November 2026</div>'
+        f'<div role="cell"><a href="{card}">Read system card</a></div></div>'
+        '<div role="row"><div role="cell">Claude Example 5.1</div>'
+        '<div role="cell">December 2026</div>'
+        '<div role="cell"><a href="/unlisted.pdf">Read system card</a></div></div>'
+    )
+    monkeypatch.setattr(watch, "body_text", lambda url, hosts: listing)
+    cfg = {"official": index, "hosts": ["www.anthropic.com", "assets.claude.com"]}
+    calls = []
+
+    def fetch(url, _hosts, _limit):
+        calls.append(url)
+        return b"%PDF-1.7\n%%EOF", {}
+
+    monkeypatch.setattr(resolution, "fetch", fetch)
+    monkeypatch.setattr(resolution, "pdf_evidence", lambda _: (["Claude Example 5 System Card"], ""))
+    changes, seen, warnings, deferred = watch.scan_system_cards(
+        "anthropic", cfg, {}, {row["key"]: row}, {}, "2026-07-01", "2026-12-04", 12, None,
+    )
+    assert calls == [card]
+    assert warnings == [] and not deferred
+    assert len(changes) == 1
+    assert changes[0]["release_url"] == news and changes[0]["released_on"] == "2026-11-04"
+    assert changes[0]["report"]["kind"] == "system card"
+    assert changes[0]["report"]["url"] == card
+    assert seen[row["key"]] == card + ":2026-12"
+
+    monkeypatch.setattr(resolution, "pdf_evidence", lambda _: (["An Unrelated Document"], ""))
+    changes, _, warnings, deferred = watch.scan_system_cards(
+        "anthropic", cfg, {}, {row["key"]: row}, {}, "2026-07-01", "2026-12-04", 12, None,
+    )
+    assert not changes and deferred == 1
+    assert "not an identified system card" in warnings[0]
+
+
+def test_unversioned_backfill_keeps_later_validated_revision():
+    url = "https://example.com/report"
+    current = {"id": url, "url": url, "kind": "official technical page", "revision": "document-sha"}
+    assert watch.newer_report(current, {k: v for k, v in current.items() if k != "revision"})[
+        "revision"
+    ] == "document-sha"
+
+
+def test_successful_card_recheck_releases_budget_without_slowing_first_documents(monkeypatch):
+    document = {"id": "card", "url": "https://example.com/card", "kind": "model card"}
+    monkeypatch.setattr(watch, "resolve_report", lambda row, *args: (row.get("report"), []))
+    today = "2026-12-04"
+    prior = {"release_url": "https://example.com/", "report": document}
+    missing = {**prior, "report": None}
+    for row, due in ((prior, "2026-12-11"), (missing, "2026-12-05")):
+        watch.try_report(row, {}, None, today)
+        assert row["retry_on"] == due
+    watch.try_report(prior, {}, None, today, source_errors=["HTTP 503"])
+    assert prior["retry_on"] == "2026-12-05"
+
+
+def test_strict_preview_succeeds_when_the_only_work_is_clean_document_retries(monkeypatch, capsys):
+    monkeypatch.setattr(watch, "read_catalog", lambda: [])
+    monkeypatch.setattr(
+        watch, "scan_reports", lambda *args, **kwargs: (
+            [], [{"source": "report-retries", "deferred": 0, "queues": {"upgrade": {"attempted": 2}}}]
+        )
+    )
+    monkeypatch.setattr("sys.argv", ["report_watch.py", "--vendor", "cloudflare", "--strict"])
+    assert watch.main() == 0
+    assert '"attempted": 2' in capsys.readouterr().out

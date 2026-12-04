@@ -18,8 +18,11 @@ from report_sources import (
     digest,
     document_links,
     fetch,
+    request_target,
+    source_error,
 )
 
+NON_DOCUMENT_MEDIA = re.compile(r"\.(?:mp4|webm|mov|m4v|mp3|wav|ogg|m4a|png|jpe?g|gif|webp|svg|ico|avif)$", re.I)
 MAX_PDF = 99 * 1024 * 1024
 SIZE_VARIANT = re.compile(r"[- ]\d+(?:\.\d+)?[BM](?=[- ]|$)", re.I)
 INCIDENT_DOCUMENT = re.compile(r"\bincident\b", re.I)
@@ -145,7 +148,7 @@ def pdf_evidence(payload):
     return cover_titles, clean(abstract[1]) if abstract else technical_excerpt(text)
 
 
-def vendor_document(url, title, model, hosts, *, explicit=False, provided=None):
+def vendor_document(url, title, model, hosts, *, explicit=False, provided=None, pdf_only=False):
     if urlsplit(url).hostname not in hosts:
         return None
     path = unquote(urlsplit(url).path)
@@ -164,7 +167,7 @@ def vendor_document(url, title, model, hosts, *, explicit=False, provided=None):
             if any(INCIDENT_DOCUMENT.search(field) for field in cover):
                 return None
             # A readable, document-type-bearing cover takes precedence over a referring link.
-            evidence = report_titles(cover) or [*subject_fields, *cover]
+            evidence = report_titles(cover) or (cover if pdf_only else [*subject_fields, *cover])
             if not any(document_subject(model, field) for field in evidence):
                 return None
             card = CARD_KIND.search(" ".join([*cover, title, path]))
@@ -177,7 +180,7 @@ def vendor_document(url, title, model, hosts, *, explicit=False, provided=None):
                 "pdf": url,
                 "highlights": highlights,
             }
-        if path.lower().endswith(".pdf"):
+        if pdf_only or path.lower().endswith(".pdf"):
             raise ValueError("Official report did not return a PDF")
         body = payload.decode("utf-8", errors="replace")
     page = Page(body)
@@ -210,7 +213,7 @@ def report_links(links, model, hosts, hub_url=""):
     for link, label in links:
         path = unquote(urlsplit(link).path)
         host = urlsplit(link).hostname
-        if not link.startswith("https://") or host not in hosts or arxiv_key(link):
+        if not link.startswith("https://") or host not in hosts or arxiv_key(link) or NON_DOCUMENT_MEDIA.search(path):
             continue
         label_and_path = f"{label} {path}"
         if INCIDENT_DOCUMENT.search(label_and_path):
@@ -302,9 +305,7 @@ def linked_report(candidates, release, hosts, errors, *, hub_url="", rank=0, pro
                 target, label, release["model"], hosts, explicit=explicit, provided=(provided or {}).get(target)
             )
         except (URLError, OSError, ValueError) as error:
-            parsed = urlsplit(target)
-            status = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
-            errors.append(f"Linked document {parsed.hostname}{parsed.path}: {status}")
+            errors.append(f"Linked document {request_target(target)}: {source_error(error)}")
             continue
         if not report:
             continue
