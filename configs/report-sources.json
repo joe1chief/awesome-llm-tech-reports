@@ -332,7 +332,8 @@
     "org": "Sber / Salute",
     "hosts": [
       "www.sberbank.com",
-      "www.sberbank.ru"
+      "www.sberbank.ru",
+      "giga.chat"
     ]
   },
   "sensetime": {

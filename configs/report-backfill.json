@@ -608,7 +608,8 @@
     {
       "model": "GigaChat4-708B-A41B",
       "released_on": "2026-11-26",
-      "release_url": "https://www.sberbank.com/ru/news-and-media/press-releases/article?blockID=7&lang=ru&newsID=64476fc5-50de-4287-b772-bc5e9276a1b5&regionID=77&type=NEWS",
+      "correction": true,
+      "release_url": "https://giga.chat/blog/en/posts/gigachat-4",
       "forms": [
         "Open weights"
       ],
@@ -621,7 +622,8 @@
     {
       "model": "GigaChat4-37B-A4B",
       "released_on": "2026-11-26",
-      "release_url": "https://www.sberbank.ru/ru/sberpress/all/article?blockID=1303&lang=ru&newsID=c2fa347a-81d3-4f70-a7f4-96d52478a7e8&regionID=77&type=NEWS",
+      "correction": true,
+      "release_url": "https://giga.chat/blog/en/posts/gigachat-4",
       "forms": [
         "Open weights"
       ],
