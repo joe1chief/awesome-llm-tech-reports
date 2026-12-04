@@ -5130,7 +5130,7 @@
       "key": "sber/gigachat4-708b-a41b",
       "model": "GigaChat4-708B-A41B",
       "org": "Sber / Salute",
-      "release_url": "https://www.sberbank.com/ru/news-and-media/press-releases/article?blockID=7&lang=ru&newsID=64476fc5-50de-4287-b772-bc5e9276a1b5&regionID=77&type=NEWS",
+      "release_url": "https://giga.chat/blog/en/posts/gigachat-4",
       "released_on": "2026-11-26",
       "report": {
         "highlights": "The flagship checkpoint uses hybrid sparse and linear attention. The model card describes reasoning and instant modes, training, and evaluations; the checkpoint is MIT-licensed.",
@@ -5148,7 +5148,7 @@
       "key": "sber/gigachat4-37b-a4b",
       "model": "GigaChat4-37B-A4B",
       "org": "Sber / Salute",
-      "release_url": "https://www.sberbank.ru/ru/sberpress/all/article?blockID=1303&lang=ru&newsID=c2fa347a-81d3-4f70-a7f4-96d52478a7e8&regionID=77&type=NEWS",
+      "release_url": "https://giga.chat/blog/en/posts/gigachat-4",
       "released_on": "2026-11-26",
       "report": {
         "highlights": "A separate 37B-total mixture-of-experts checkpoint with 4B active parameters. Its weights are licensed for individual noncommercial use.",
@@ -5233,10 +5233,9 @@
       "release_url": "https://thinkingmachines.ai/news/inkling-2-mini/",
       "released_on": "2026-11-20",
       "report": {
-        "highlights": "Model card for Inkling 2 Mini, covering intended uses, model properties, distribution, training, evaluations, and safety.",
+        "highlights": "A 26.4B-total looped mixture-of-experts model accepting image and text input. It uses low-precision weights and repeats middle layers during inference.",
         "id": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
         "kind": "model card",
-        "published_on": "2026-11-20",
         "revision": "a4360fad5ba3ce3be673e845d84019c9c44272080b180500b514e267635e3f55",
         "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/"
       },
@@ -5275,7 +5274,8 @@
         "highlights": "The 27B release generates structured field values from text, images or PDF pages. It replaced the October preview at the original Workers AI endpoint.",
         "id": "https://huggingface.co/Cloudflare/clairic",
         "kind": "model card",
-        "url": "https://huggingface.co/Cloudflare/clairic"
+        "revision": "2c161be5cc71bacd6605b99a8c07547e58cfa434",
+        "url": "https://huggingface.co/Cloudflare/clairic/blob/2c161be5cc71bacd6605b99a8c07547e58cfa434/README.md"
       },
       "total_parameters": 27000000000
     },
@@ -5293,7 +5293,8 @@
         "highlights": "The 9B release answers structured extraction queries over text, images and PDFs. Its dedicated endpoint is distinct from the 27B release.",
         "id": "https://huggingface.co/Cloudflare/clairic-flash",
         "kind": "model card",
-        "url": "https://huggingface.co/Cloudflare/clairic-flash"
+        "revision": "36ad68b999560f56b57ef16a22180f8cb83c6d77",
+        "url": "https://huggingface.co/Cloudflare/clairic-flash/blob/36ad68b999560f56b57ef16a22180f8cb83c6d77/README.md"
       },
       "total_parameters": 9000000000
     },

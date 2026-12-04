@@ -343,15 +343,6 @@
         "Training Data"
       ]
     },
-    "0ec7aca0ae677dfdad04e17e590e138bb53c7e8ddaf5fb877697f0b3d8a6d4e5": {
-      "check_on": "2026-12-31",
-      "revision": "2b682ec5b1df4719443da603ef2aba18b2bdc5cd32071bff16bbe3bcdc41dce7",
-      "source": "model card",
-      "terms": [
-        "Multimodal",
-        "Tokenizer"
-      ]
-    },
     "0efbb984fb739dea5acd21cab78e2bc9e7186b76fb46e98d05087748d4005332": {
       "check_on": "2026-12-31",
       "revision": "e95bb229e44a8d3aadc5a4342de7dcf5e5a48cf0508b25326425bd4e94bd058f",
@@ -1840,6 +1831,15 @@
       "terms": [
         "Multimodal",
         "Vision Evaluation"
+      ]
+    },
+    "5519b258f08a596c265d00727f55886c2eae59c047e54b69ee59a9fd37b93070": {
+      "check_on": "2036-12-01",
+      "revision": "be3393f9c5337657985ebaa908167bd35a6c0418c033620bd28c270f20a59ada",
+      "source": "model card",
+      "terms": [
+        "Multimodal",
+        "Tokenizer"
       ]
     },
     "565d6a650032fe2f59e9184a984b29ff4eb36c5daba8426ec2fa03f72b4b9417": {
@@ -4602,6 +4602,15 @@
         "Vision-Language"
       ]
     },
+    "cf4bca1fc743f8da084edb0cdfa838c566bce12f3e0e69192dfb9fd66c854bb4": {
+      "check_on": "2036-12-01",
+      "revision": "0a2ed807badd2e5a60f2a2c9f835cb9abb3c058703bc24f603b482f7b5c3ea5c",
+      "source": "model card",
+      "terms": [
+        "Multimodal",
+        "Tokenizer"
+      ]
+    },
     "d01ddd4901865d8d9bef133933c7ae3b9fef65268c16f54b698fb7970672c1ac": {
       "check_on": "2027-01-03",
       "revision": "75cea4f18c28c60f319ea029f0652c4992a2192e545088d6a0d2efd763a0aada",
@@ -5255,15 +5264,6 @@
         "Reasoning",
         "Reinforcement Learning",
         "Sparse Attention"
-      ]
-    },
-    "f21e605388ab16d94a54a913008dafb60df58239c594acaabdc5727f8bcea8d3": {
-      "check_on": "2026-12-31",
-      "revision": "759b68130dc86f4767a7617ce1d38648689e6acf9a9f7a819cdd663d9f5f622f",
-      "source": "model card",
-      "terms": [
-        "Multimodal",
-        "Tokenizer"
       ]
     },
     "f241b85782fd5cbd51be793c6ee5b674058429c1eeeaf91c1f2e698194e69d5f": {

@@ -58,8 +58,8 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Vision & Multimodal": 154,
-      "MoE": 80,
+      "Vision & Multimodal": 155,
+      "MoE": 81,
       "Reasoning / CoT": 144,
       "Agent & Coding": 126,
       "Video": 39,
@@ -781,19 +781,20 @@
       "month": 11,
       "org": "Thinking Machines Lab",
       "model": "Inkling 2 Mini",
-      "highlights": "Model card for Inkling 2 Mini, covering intended uses, model properties, distribution, training, evaluations, and safety.",
+      "highlights": "A 26.4B-total looped mixture-of-experts model accepting image and text input. It uses low-precision weights and repeats middle layers during inference.",
       "link": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
         "Reasoning / CoT",
+        "Vision & Multimodal",
+        "MoE",
         "Open Weights"
       ],
       "released_on": "2026-11-20",
       "report_kind": "model card",
-      "total_parameters": 26400000000,
-      "document_published_on": "2026-11-20"
+      "total_parameters": 26400000000
     },
     {
       "id": "inclusionai--lingsante-3-1-flash",
@@ -1030,7 +1031,7 @@
       "org": "Cloudflare",
       "model": "Clairic-flash",
       "highlights": "The 9B release answers structured extraction queries over text, images and PDFs. Its dedicated endpoint is distinct from the 27B release.",
-      "link": "https://huggingface.co/Cloudflare/clairic-flash",
+      "link": "https://huggingface.co/Cloudflare/clairic-flash/blob/36ad68b999560f56b57ef16a22180f8cb83c6d77/README.md",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
@@ -1050,7 +1051,7 @@
       "org": "Cloudflare",
       "model": "Clairic",
       "highlights": "The 27B release generates structured field values from text, images or PDF pages. It replaced the October preview at the original Workers AI endpoint.",
-      "link": "https://huggingface.co/Cloudflare/clairic",
+      "link": "https://huggingface.co/Cloudflare/clairic/blob/2c161be5cc71bacd6605b99a8c07547e58cfa434/README.md",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
