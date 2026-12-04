@@ -176,7 +176,10 @@ def test_blocked_official_index_uses_fallback_without_claiming_primary_coverage(
         assert requests[:3] == [primary, fallback, launch]
         assert [row["model"] for row in rows] == ["Arctic-R2"]
         assert summaries[0]["status"] == "partial"
-        assert summaries[0]["warnings"] == [f"Primary index HTTP 403; scanned fallback {fallback}"]
+        assert summaries[0]["warnings"] == [
+            "Primary index www.snowflake.com/en/blog/: HTTP 403; "
+            "scanned fallback www.snowflake.com/en/blog/engineering/"
+        ]
         assert not store.source(f"snowflake/official:{primary}").get("watermark")
 
 

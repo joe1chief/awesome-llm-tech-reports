@@ -204,7 +204,8 @@
       ],
       "report": {
         "kind": "model card",
-        "url": "https://huggingface.co/Cloudflare/clairic",
+        "url": "https://huggingface.co/Cloudflare/clairic/blob/2c161be5cc71bacd6605b99a8c07547e58cfa434/README.md",
+        "revision": "2c161be5cc71bacd6605b99a8c07547e58cfa434",
         "highlights": "The 27B release generates structured field values from text, images or PDF pages. It replaced the October preview at the original Workers AI endpoint."
       }
     },
@@ -217,7 +218,8 @@
       ],
       "report": {
         "kind": "model card",
-        "url": "https://huggingface.co/Cloudflare/clairic-flash",
+        "url": "https://huggingface.co/Cloudflare/clairic-flash/blob/36ad68b999560f56b57ef16a22180f8cb83c6d77/README.md",
+        "revision": "36ad68b999560f56b57ef16a22180f8cb83c6d77",
         "highlights": "The 9B release answers structured extraction queries over text, images and PDFs. Its dedicated endpoint is distinct from the 27B release."
       }
     }
@@ -303,8 +305,10 @@
       "released_on": "2026-10-12",
       "release_url": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/",
       "report": {
-        "kind": "official technical page",
-        "url": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/"
+        "kind": "model card",
+        "url": "https://research.meta.ai/static/muse-wonder-model-card",
+        "revision": "09be1bc9870954c4bc5254bac715e319f5d0b29399cbc25e852f330e5be8a639",
+        "highlights": "Meta documents Muse Wonder and Muse Wonder Full with separate evaluations, multimodal inputs and a 1M-token inference context. The card distinguishes the standard and Full configurations."
       }
     },
     {

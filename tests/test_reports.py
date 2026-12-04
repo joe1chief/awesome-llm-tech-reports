@@ -453,7 +453,7 @@ def test_official_sources_save_dated_cards_when_a_source_or_article_fails(monkey
         rows, logs = report_watch.scan_reports(
             store, [], {"openai": config}, {}, ["openai"], *DATES, 12, arxiv=ArxivFixture([])
         )
-        assert logs[0]["error"] == "HTTP 403"
+        assert logs[0]["error"] == "Primary index openai.com/news/rss.xml: HTTP 403"
         assert logs[1]["deferred"] == 1
         seen = store.source(logs[1]["source"])["seen"]
         assert seen[card] == "2026-10-26"
