@@ -242,3 +242,72 @@ def test_openbmb_changelog_discovers_final_moe_at_announcement_date(monkeypatch)
     assert rows[0]["model"] == final and rows[0]["released_on"] == "2026-12-04"
     assert rows[0]["total_parameters"] == 15_000_000_000
     assert seen[base + path] == "2026-12-04"
+
+
+def test_openai_rss_retires_nonlaunch_retries_without_fetching(monkeypatch):
+    index = "https://openai.com/news/rss.xml"
+    news = "https://openai.com/index/introducing-gpt-6-2-astra"
+    nonlaunch = "https://openai.com/index/gpt-6-research-post"
+    case = "https://openai.com/business/customer-stories/example"
+    bare = "https://openai.com/index/gpt-6-3"
+    settings = {"official": index, "model_pattern": r"GPT-\d+(?:\.\d+)?(?: Astra)?", "org": "OpenAI",
+                "hosts": ["openai.com"]}
+    stale = {
+        nonlaunch: {
+            "stamp": "2026-11-24", "retry_on": "2026-12-05", "reason": "ValueError",
+            "candidate": {"url": nonlaunch, "title": "GPT-6 models demonstrate a capability",
+                          "date": "2026-11-24", "lastmod": ""},
+        }
+    }
+    entries = [
+        {"url": nonlaunch, "title": "GPT-6 models demonstrate a capability", "date": "2026-11-24"},
+        {"url": case, "title": "Example launches work with GPT-6", "date": "2026-11-24"},
+        {"url": news, "title": "Introducing GPT-6.2 Astra", "date": "2026-12-04"},
+        {"url": bare, "title": "GPT-6.3", "date": "2026-12-04"},
+    ]
+    monkeypatch.setattr(watch, "official_entries", lambda *_: entries)
+
+    def body(url, _hosts):
+        assert url in (news, bare)
+        return "<h1>Introducing GPT-6.2 Astra</h1>" if url == news else "<h1>GPT-6.3</h1>"
+
+    monkeypatch.setattr(watch, "body_text", body)
+    monkeypatch.setattr(watch, "try_report", lambda *a, **k: [])
+    rows, seen, warnings, deferred = watch.scan_official(
+        "openai", settings, {}, {}, {"seen": stale}, "2026-11-17", "2026-12-04", 2, ArxivFixture([]),
+    )
+    assert {(row["model"], row["released_on"]) for row in rows} == {
+        ("GPT-6.2 Astra", "2026-12-04"), ("GPT-6.3", "2026-12-04"),
+    }
+    assert nonlaunch not in seen and case not in seen
+    assert not warnings and not deferred
+
+
+def test_verified_clairic_pin_replaces_only_its_own_floating_card():
+    import json
+
+    from report_catalog import read_catalog
+
+    settings = json.loads(watch.SOURCES.read_text())
+    evidence = json.loads(watch.SOURCES.with_name("report-backfill.json").read_text())
+    baseline = {row["key"]: row for row in read_catalog()}
+    for e in evidence["cloudflare"]:
+        if e["model"] not in {"Clairic", "Clairic-flash"}:
+            continue
+        key = f"cloudflare/{e['model'].lower()}"
+        existing = baseline[key]
+        root = e["report"]["url"].split("/blob/", 1)[0]
+        floating = {**existing, "report": {"id": root, "url": root, "kind": "model card"}}
+        row, = watch.verified_releases(
+            "cloudflare", settings["cloudflare"], {}, {key: floating}, [e], "2026-07-01", "2026-12-04",
+        )
+        assert row["report"]["id"] == root
+        assert row["report"]["url"] == e["report"]["url"]
+        assert row["report"]["revision"] == e["report"]["revision"]
+        assert row["release_url"] == floating["release_url"]
+        unpinned = {**e, "report": {"url": root, "kind": "model card"}}
+        assert not watch.verified_releases(
+            "cloudflare", settings["cloudflare"], {}, {key: row}, [unpinned], "2026-07-01", "2026-12-04",
+        )
+        unrelated = {"id": root + "-other", "url": root + "-other", "kind": "model card"}
+        assert not watch.verified_model_card_pin(unrelated, e["report"])

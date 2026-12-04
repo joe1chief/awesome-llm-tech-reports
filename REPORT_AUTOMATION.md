@@ -26,6 +26,8 @@ Use [configs/report-backfill.json](configs/report-backfill.json) to add dated of
 
 When adding a PDF, verify the specific model against the document title, cover, or an explicit model-specific link. Generic labels do not establish identity, and a readable cover takes precedence over a referring label. Use [configs/report-document-repairs.json](configs/report-document-repairs.json) only for verified misattributions: the repair applies to the exact release key and old document ID, including when that ID is still in stored state. It does not overwrite a different report or a local archive.
 
+OpenAI's newsroom feed includes research and customer stories. Retry release or card candidates, not incidental model mentions. A verified Hugging Face card revision can replace a floating link only for the same repository; the release date and URL stay unchanged. A pending source retry reports its stored reason rather than calling every deferral a scan limit.
+
 ## Local commands
 
 Use Python 3.11 or later, Node.js, and uv. Run these commands from the repository root.

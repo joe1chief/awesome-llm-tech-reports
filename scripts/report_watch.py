@@ -38,6 +38,7 @@ from report_sources import (
     HUB_FILES,
     HUB,
     Arxiv,
+    REPORT_WORDS,
     Page,
     arxiv_key,
     body_text,
@@ -581,6 +582,15 @@ def scan_official(vendor, settings, aliases, existing, cursor, since, until, lim
         candidate = official_model(topic, settings, path)
         if NOISE.search(topic) or not candidate or not model_in_scope(candidate, settings):
             continue
+        if url == "https://openai.com/news/rss.xml" and (
+            path.startswith("/business/customer-stories/")
+            or (
+                not MODEL_RELEASE.search(topic) and not REPORT_WORDS.search(label)
+                and words(candidate) != words(label)
+            )
+        ):
+            # The newsroom also includes adoption stories and research mentioning old models.
+            continue
         eligible.add(link)
         hint = entry.get("lastmod") or entry.get("date") or ""
         stamp = hint or (seen[link]["stamp"] if queued else until[:7])
@@ -851,11 +861,33 @@ def verified_releases(vendor, settings, aliases, rows, entries, since, until):
                 report = {**document, "id": document["url"], "rank": 2}
                 if identity:
                     report.update(id=f"arxiv:{identity[0]}", revision=str(identity[1]))
+                elif verified_model_card_pin(current, report):
+                    report["id"] = current["id"]
+                elif verified_model_card_pin(report, current):
+                    report = current
                 row["report"] = newer_report(current, report)
         if not row.get("report") and not row.get("first_seen"):
             row.update(first_seen=until, retry_on=until)
         changed[row["key"]] = row
     return [row for key, row in changed.items() if rows.get(key) != row]
+
+
+def verified_model_card_pin(current, intended):
+    """Do not let equal report ranks retain a floating alias of a verified card."""
+    if (
+        current.get("kind") != "model card" or intended.get("kind") != "model card"
+        or current.get("revision") or current.get("file")
+        or not HUB_REVISION.fullmatch(intended.get("revision", ""))
+    ):
+        return False
+    repo = hub_repository(current.get("url"), casefold=False)
+    if not repo or repo.casefold() != hub_repository(intended["url"]):
+        return False
+    host = f"{HUB}/{repo}"
+    old = current["url"].rstrip("/")
+    return old in (host, f"{host}/blob/main/README.md") and (
+        urlsplit(intended["url"]).path.endswith(f"/blob/{intended['revision']}/README.md")
+    )
 
 
 def retry_hub_card(row):
@@ -1175,8 +1207,10 @@ def main():
             for summary in summaries:
                 issue = summary.get("error") or ", ".join(summary.get("warnings", []))
                 if issue or summary.get("deferred"):
+                    reasons = ", ".join(f"{reason}: {n}" for reason, n in summary.get("reasons", {}).items())
+                    disposition = f"pending retry ({reasons})" if reasons else "scan limit reached"
                     print(
-                        f"::warning::{summary['source']}: {issue or 'scan limit reached'}, "
+                        f"::warning::{summary['source']}: {issue or disposition}, "
                         f"{summary.get('deferred', 0)} deferred",
                         file=sys.stderr,
                     )
