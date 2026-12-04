@@ -1,3 +1,5 @@
+import json
+
 from urllib.error import HTTPError
 
 import report_resolution as resolution
@@ -193,3 +195,50 @@ def test_strict_preview_succeeds_when_the_only_work_is_clean_document_retries(mo
     monkeypatch.setattr("sys.argv", ["report_watch.py", "--vendor", "cloudflare", "--strict"])
     assert watch.main() == 0
     assert '"attempted": 2' in capsys.readouterr().out
+
+
+def test_openbmb_changelog_discovers_final_moe_at_announcement_date(monkeypatch):
+    config = json.loads(watch.SOURCES.read_text())["openbmb"]
+    index = config["official"]
+    base = "https://openbmb.cn"
+    path = "/docs/en/models/minicpm-text/minicpm5-15b-a2.5b"
+    final = "MiniCPM5-15B-A2.5B"
+    legacy = "MiniCPM-V 4.6"
+    legacy_path = "/docs/en/models/minicpm-v/minicpm-v-4.6"
+
+    def entry(day, link, title, description):
+        return (
+            f'<div class="release_example"><div><time datetime="{day}">{day}</time></div>'
+            f'<div><h3><a href="{link}">{title}</a></h3><p>{description}</p></div></div>'
+        )
+
+    listing = (
+        entry("2026-12-04", path, final, f"{final} released: 15B total and 2.5B activated parameters.")
+        + entry("2026-12-04", legacy_path, f"{legacy} API Service", f"API services for {legacy} are available.")
+        + entry("2026-05-11", legacy_path, legacy, f"{legacy} is open source.")
+    )
+    fetched = []
+
+    def body(url, _hosts):
+        fetched.append(url)
+        if url == index:
+            return listing
+        assert url == base + path
+        return (
+            f"<h1>{final}</h1><p>{final} is a 15B total parameter native agent model.</p>"
+            f'<a href="https://huggingface.co/openbmb/{final}">Final</a>'
+            f'<a href="https://huggingface.co/openbmb/{final}-SFT">SFT</a>'
+            f'<a href="https://huggingface.co/openbmb/{final}-Base">Base</a>'
+        )
+
+    monkeypatch.setattr(watch, "body_text", body)
+    monkeypatch.setattr(watch, "try_report", lambda *args, **kwargs: [])
+    rows, seen, warnings, deferred = watch.scan_official(
+        "openbmb", config, {}, {}, {}, "2026-12-01", "2026-12-04", 1, ArxivFixture([]),
+    )
+    assert fetched == [index, base + path]
+    assert not warnings and deferred == 0
+    assert len(rows) == 1
+    assert rows[0]["model"] == final and rows[0]["released_on"] == "2026-12-04"
+    assert rows[0]["total_parameters"] == 15_000_000_000
+    assert seen[base + path] == "2026-12-04"

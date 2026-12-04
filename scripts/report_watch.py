@@ -462,6 +462,9 @@ def save_small_variant(changed, prior, name, url, parameters):
 
 def official_entries(url, hosts):
     text = body_text(url, hosts)
+    site = urlsplit(url)
+    if site.hostname == "openbmb.cn" and site.path.rstrip("/") == "/docs/en/changelog":
+        return openbmb_changelog_entries(url, text)
     if re.search(r"<(?:rss|feed|urlset|sitemapindex)\b", text[:600], re.I):
         if re.search(r"<sitemapindex\b", text[:600], re.I):
             indexes = re.findall(r"<loc>\s*(https://[^<]+)</loc>", text)
@@ -483,6 +486,31 @@ def official_entries(url, hosts):
     if page.date and not listing:
         links.insert(0, {"url": url, "title": page.heading or page.title, "date": page.date, "body": text})
     return links
+
+
+def openbmb_changelog_entries(url, html):
+    # Release dates belong to the changelog row, not its undated overview or sidebar links.
+    rows = re.split(r"<time\b[^>]*>", html, flags=re.I)[1:]
+    found = []
+    for row in rows:
+        match = re.match(
+            r"(\d{4}-\d{2}-\d{2})</time>\s*</div>\s*<div[^>]*>\s*<h3[^>]*>(.*?)</h3>\s*<p>(.*?)</p>",
+            row, flags=re.I | re.S,
+        )
+        if not match or not (published := date_value(match[1])):
+            continue
+        for link, label in Page(match[2]).links:
+            label = clean(label)
+            target = urlsplit(urljoin(url, link))
+            description = clean(unescape(match[3]), 1000)
+            if (
+                target.hostname == "openbmb.cn" and target.path.startswith("/docs/en/models/")
+                and label and re.match(rf"{re.escape(label)}\s+(?:released\b|is open source\b)", description, re.I)
+            ):
+                found.append({"url": target.geturl(), "title": label, "date": published, "lastmod": ""})
+    if not found:
+        raise SourceValidationError("OpenBMB changelog contained no recognizable dated model releases")
+    return found
 
 
 def official_entry_url(url):

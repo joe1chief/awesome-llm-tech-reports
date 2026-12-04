@@ -281,7 +281,7 @@
     "org": "OpenBMB",
     "hub": "openbmb",
     "official": "https://openbmb.cn/docs/en/changelog",
-    "model_pattern": "MiniCPM[- ][\\w. -]*\\d[\\w. -]*",
+    "model_pattern": "(?:MiniCPM\\d+(?:\\.\\d+)?(?:-[\\w.]+)*|MiniCPM[- ][\\w. -]*\\d[\\w. -]*)",
     "hosts": [
       "openbmb.cn",
       "www.openbmb.org"
