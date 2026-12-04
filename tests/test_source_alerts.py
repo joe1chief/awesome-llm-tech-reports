@@ -102,6 +102,61 @@ def test_system_card_index_is_not_a_release_feed(monkeypatch):
     assert "not an identified system card" in warnings[0]
 
 
+def test_system_card_update_survives_normal_scan_watermark(tmp_path, monkeypatch):
+    index = "https://www.anthropic.com/system-cards"
+    original = "https://assets.claude.com/original.pdf"
+    updated = "https://assets.claude.com/revised.pdf"
+    news = "https://www.anthropic.com/news/example"
+    baseline = [{
+        "key": "anthropic/claude-example-5", "model": "Claude Example 5",
+        "released_on": "2026-11-04", "release_url": news, "report": None,
+    }]
+    config = {"anthropic": {
+        "system_card_index": index, "hosts": ["www.anthropic.com", "assets.claude.com"],
+    }}
+    calls = []
+    target = original
+
+    def index_body(url, _hosts):
+        assert url == index
+        return (
+            '<div role="row"><div role="cell">Claude Example 5</div>'
+            '<div role="cell">November 2026</div>'
+            f'<div role="cell"><a href="{target}">Read system card</a></div></div>'
+        )
+
+    def fetch(url, _hosts, _limit):
+        calls.append(url)
+        return f"%PDF-1.7\n{url}\n%%EOF".encode(), {}
+
+    monkeypatch.setattr(watch, "body_text", index_body)
+    monkeypatch.setattr(resolution, "fetch", fetch)
+    monkeypatch.setattr(resolution, "pdf_evidence", lambda _: (["Claude Example 5 System Card"], ""))
+    database = tmp_path / "scheduled.sqlite"
+
+    def normal_scan(day):
+        with Store(database).lock() as store:
+            rows, summaries = watch.scan_reports(
+                store, baseline, config, {}, ["anthropic"], "2026-07-01", day, 1,
+            )
+            assert summaries[0]["status"] == "complete"
+            assert store.source(f"anthropic/system-cards:{index}")["watermark"] == day
+            assert len(rows) == 1 and rows[0]["released_on"] == "2026-11-04"
+            assert rows[0]["release_url"] == news
+            return rows[0]["report"]
+
+    first = normal_scan("2026-12-04")
+    assert first["url"] == original
+    assert normal_scan("2026-12-05") == first
+    assert calls == [original]
+
+    target = updated
+    revised = normal_scan("2026-12-06")
+    assert calls == [original, updated]
+    assert revised["url"] == updated
+    assert revised["revision"] != first["revision"]
+
+
 def test_unversioned_backfill_keeps_later_validated_revision():
     url = "https://example.com/report"
     current = {"id": url, "url": url, "kind": "official technical page", "revision": "document-sha"}

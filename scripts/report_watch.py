@@ -702,7 +702,15 @@ def scan_system_cards(vendor, settings, aliases, existing, cursor, since, until,
             remember_candidate(seen, key, stamp, until, entry, reason)
             deferred += 1
             continue
-        report = newer_report(row.get("report"), report)
+        current = row.get("report") or {}
+        # A verified publisher index can supersede its previous card URL, but not an archive.
+        if not (
+            current.get("kind") == "system card"
+            and not current.get("file")
+            and urlsplit(current.get("url", "")).hostname in hosts
+            and current.get("id") != report["id"]
+        ):
+            report = newer_report(current, report)
         refreshed = {**row, "report": report, "report_checked_on": until}
         for field in ("retry_on", "retry_failures", "retry_failed_on"):
             refreshed.pop(field, None)
@@ -913,7 +921,9 @@ def scan_reports(
             cursor = store.source(name)
             watermark = cursor.get("watermark", "")
             earliest = since
-            if watermark and not replay:
+            # Document eligibility uses the collection floor, not the last scan date.
+            # The document index can update cards for previously released models.
+            if watermark and not replay and scan is not scan_system_cards:
                 overlap = (date.fromisoformat(watermark) - timedelta(days=OVERLAP_DAYS)).isoformat()
                 earliest = max(since, overlap)
             try:
