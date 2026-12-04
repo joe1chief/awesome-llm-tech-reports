@@ -127,7 +127,12 @@ def test_strict_preview_succeeds_when_the_only_work_is_clean_document_retries(mo
     monkeypatch.setattr(watch, "read_catalog", lambda: [])
     monkeypatch.setattr(
         watch, "scan_reports", lambda *args, **kwargs: (
-            [], [{"source": "report-retries", "deferred": 0, "queues": {"upgrade": {"attempted": 2}}}]
+            [], [{
+                "source": "report-retries", "deferred": 0,
+                "queues": {"upgrade": {
+                    "due": 2, "attempted": 2, "updated": 2, "with_warnings": 0, "oldest_due": "2026-11-18",
+                }},
+            }]
         )
     )
     monkeypatch.setattr("sys.argv", ["report_watch.py", "--vendor", "cloudflare", "--strict"])
