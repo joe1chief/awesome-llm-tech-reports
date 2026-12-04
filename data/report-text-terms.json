@@ -1435,6 +1435,21 @@
         "Safety Evaluation"
       ]
     },
+    "46126e66419bc735fb78616f89b8c6d25ce9703e8fc4faa96cc36aea1092fe6a": {
+      "check_on": "2036-12-01",
+      "revision": "8d8c4eea3804e72416e13cebc24f48df20b75fbc82907ce37dc13e8e2226f413",
+      "source": "model card",
+      "terms": [
+        "Computer Use",
+        "Fine-tuning",
+        "Long Context",
+        "LoRA",
+        "Multimodal",
+        "Reasoning",
+        "Supervised Fine-tuning",
+        "Training Data"
+      ]
+    },
     "479d629d4e65050ee6fe3930f907982158f51cabd239c2735637515ff8e41358": {
       "check_on": "2036-11-11",
       "revision": "907c0ae05266b70f17637ecabb4c2b193e81dba7182d32a652cf24a559756e41",
@@ -2320,6 +2335,35 @@
         "Speculative Decoding"
       ]
     },
+    "66d970916072f956bb8d1e850bddc4dd1c6630e1d9e943017534fb8c20522cb2": {
+      "check_on": "2036-12-01",
+      "revision": "b464f557a2a303b65293d8af0d58d1e8972f9e238c93b41143ccb386481ed00f",
+      "source": "model card",
+      "terms": [
+        "Agentic Coding",
+        "Agentic Reasoning",
+        "Chain of Thought",
+        "Distillation",
+        "Fine-tuning",
+        "FP8",
+        "Function Calling",
+        "GRPO",
+        "Instruction Tuning",
+        "Long Context",
+        "Policy Distillation",
+        "Policy Optimization",
+        "Post-training",
+        "Pre-training",
+        "Reasoning",
+        "Retrieval",
+        "Supervised Fine-tuning",
+        "Synthetic Data",
+        "Token Latency",
+        "Token Reasoning",
+        "Tool Use",
+        "Training Data"
+      ]
+    },
     "685778d763865fc5d78393a77c532220400bd6205f0bbc39abf7402da6ac404f": {
       "check_on": "2036-11-10",
       "revision": "393c1faad03bea9610fc84b4ce482a8ca0cbdf262372d696e49f6ec6f71a1dc5",
@@ -2759,6 +2803,21 @@
         "Multimodal",
         "Reasoning",
         "Safety Evaluation",
+        "Training Data"
+      ]
+    },
+    "7a3dc3adde1971cc33d297b3374e803678b803303f1722665165417f902563cd": {
+      "check_on": "2036-12-01",
+      "revision": "a441488af24ba0a2c4ab109536231642bdac4f9f9567cff116cdfa1c5d945d66",
+      "source": "model card",
+      "terms": [
+        "Computer Use",
+        "Fine-tuning",
+        "Long Context",
+        "LoRA",
+        "Multimodal",
+        "Reasoning",
+        "Supervised Fine-tuning",
         "Training Data"
       ]
     },
@@ -4025,8 +4084,8 @@
       ]
     },
     "b93467bf2dd4ffea71a431e094eccda65d57cecf6d22c8943eb6f490a1c9cbf0": {
-      "check_on": "2026-12-31",
-      "revision": "c15665f611c0a2ba197be1c25b5065a2ee425f864134e86d54180fc115259e3d",
+      "check_on": "2027-01-03",
+      "revision": "23c6feac506940b97741079c6c4d1c4a6fb74ac17b5cd27941d6fb9cd3490633",
       "source": "source page",
       "terms": [
         "Blockwise FP8 Inference",
@@ -4750,6 +4809,36 @@
         "KV Cache",
         "Quantization",
         "Speech Recognition"
+      ]
+    },
+    "d6228b988618c951f2110946ce83b8ab8993b5a3819efc66b370ac2e894365b7": {
+      "check_on": "2036-12-01",
+      "revision": "b7148687599105f4a411b60b368b6e796a2fe139473d1fdcff1f8ae4958cd606",
+      "source": "model card",
+      "terms": [
+        "Agentic Coding",
+        "Agentic Reasoning",
+        "Chain of Thought",
+        "Distillation",
+        "Fine-tuning",
+        "FP8",
+        "Function Calling",
+        "GRPO",
+        "Instruction Tuning",
+        "Long Context",
+        "Policy Distillation",
+        "Policy Optimization",
+        "Post-training",
+        "Pre-training",
+        "Quantization",
+        "Reasoning",
+        "Retrieval",
+        "Supervised Fine-tuning",
+        "Synthetic Data",
+        "Token Latency",
+        "Token Reasoning",
+        "Tool Use",
+        "Training Data"
       ]
     },
     "d7d8f85d87b95945ac3fdafe802407c8776d2bd2468c5c891ebbbc5a384e392b": {

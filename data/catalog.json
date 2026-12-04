@@ -5309,9 +5309,10 @@
       "release_url": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
       "released_on": "2026-11-02",
       "report": {
-        "highlights": "Deep Principle describes a scientific reasoning checkpoint produced by post-training GLM-5.3. The official release describes methodology, evaluations and availability.",
+        "highlights": "Today, we are introducing Hydrogen-1.0, a scientific model built by post-training GLM-5.3 on domain data from chemistry, materials science, and life sciences, together with records and agent trajectories from our own laboratories.",
         "id": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
         "kind": "official technical page",
+        "revision": "cca8fc0071f8d040144fe6588c729e42efa1b8bedc8d63315ee6a022897511e2",
         "url": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/"
       },
       "total_parameters": 753000000000
@@ -5703,6 +5704,9 @@
       "total_parameters": 7996156490
     },
     {
+      "forms": [
+        "Open weights"
+      ],
       "id": "minimax--minimax-m4",
       "key": "minimax/minimax-m4",
       "model": "MiniMax M4",
@@ -5851,6 +5855,74 @@
         "revision": "ed647e9d796819a41fae94154ad7d2842861895eb9578c4ed4b8a57087898667",
         "url": "https://openbmb.cn/docs/en/models/minicpm-v/minicpm-v-4.7/inference"
       }
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "microsoft--sico-gui-9b",
+      "key": "microsoft/sico-gui-9b",
+      "model": "Sico-GUI-9B",
+      "org": "Microsoft",
+      "release_url": "https://huggingface.co/microsoft/Sico-GUI-9B",
+      "released_on": "2026-12-04",
+      "report": {
+        "highlights": "**An agent's interaction experience can become training data for a model you own and keep improving.**",
+        "id": "https://huggingface.co/microsoft/Sico-GUI-9B/README.md",
+        "kind": "model card",
+        "revision": "39b3cf47132ffb837139c27dc3aab51ab57e48d0",
+        "url": "https://huggingface.co/microsoft/Sico-GUI-9B/blob/39b3cf47132ffb837139c27dc3aab51ab57e48d0/README.md"
+      },
+      "total_parameters": 9409813744
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "microsoft--sico-gui-4b",
+      "key": "microsoft/sico-gui-4b",
+      "model": "Sico-GUI-4B",
+      "org": "Microsoft",
+      "release_url": "https://huggingface.co/microsoft/Sico-GUI-4B",
+      "released_on": "2026-12-04",
+      "report": {
+        "highlights": "**An agent's interaction experience can become training data for a model you own and keep improving.**",
+        "id": "https://huggingface.co/microsoft/Sico-GUI-4B/README.md",
+        "kind": "model card",
+        "revision": "4761338ce00b93ed396868a563c3034d8c4949e4",
+        "url": "https://huggingface.co/microsoft/Sico-GUI-4B/blob/4761338ce00b93ed396868a563c3034d8c4949e4/README.md"
+      },
+      "total_parameters": 4539265536
+    },
+    {
+      "base_model": "nvidia/nvidia-nemotron-3.5-bolt-e2b-bf16",
+      "hub_task": "text-generation",
+      "id": "nvidia--nvidia-nemotron-3-5-bolt-e2b-2gb",
+      "key": "nvidia/nvidia-nemotron-3-5-bolt-e2b-2gb",
+      "model": "NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+      "released_on": "2026-11-18",
+      "report": {
+        "highlights": "NVIDIA Nemotron™ is a family of open models with open weights, training data, and recipes, delivering leading efficiency and accuracy for building specialized AI agents.",
+        "id": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB/README.md",
+        "kind": "model card",
+        "revision": "2d9e14bfc11f514814d65fd3c1f7126ded6cc524",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB/blob/2d9e14bfc11f514814d65fd3c1f7126ded6cc524/README.md"
+      }
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nvidia-nemotron-3-5-bolt-e2b-bf16",
+      "key": "nvidia/nvidia-nemotron-3-5-bolt-e2b-bf16",
+      "model": "NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+      "released_on": "2026-11-18",
+      "report": {
+        "highlights": "NVIDIA Nemotron™ is a family of open models with open weights, training data, and recipes, delivering leading efficiency and accuracy for building specialized AI agents.",
+        "id": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16/README.md",
+        "kind": "model card",
+        "revision": "a72c56a64fbff24246ca8ffb44e7e445c1d08631",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16/blob/a72c56a64fbff24246ca8ffb44e7e445c1d08631/README.md"
+      },
+      "total_parameters": 5123178051
     }
   ],
   "version": 1
