@@ -300,20 +300,6 @@
         "Training Data"
       ]
     },
-    "0b21bb8c1f873f3bdfab1a1576979e1111f6ff2bb148cec9bb6cf979deab456e": {
-      "check_on": "2027-01-03",
-      "revision": "9c19c22b2e050d9052e49ea3f83eea636740ac1f67e934d3bc63c8b3384b6ff0",
-      "source": "model card",
-      "terms": [
-        "Computer Use",
-        "FP8",
-        "Multimodal",
-        "Quantization",
-        "Reasoning",
-        "Tokenizer",
-        "Tool Use"
-      ]
-    },
     "0bfd583a8c5d25acdac2e665aa010c42b2ab0827fa747e4e5d28a56954eec0a0": {
       "check_on": "2036-11-10",
       "revision": "64560a43f7ec970735140dec7f7a5c0aa498d295e921535634fa3a3a70442d55",
@@ -468,6 +454,27 @@
         "GRPO",
         "Training Data",
         "Vision-Language"
+      ]
+    },
+    "1ad5b1811c8524ef021435342146f8875c5fb1e476242450dd6e0d179e661343": {
+      "check_on": "2036-12-02",
+      "revision": "6120c5f45a1a74a31034f9ffef138549e36ff26a8bed2a446f21d24c7c9b4e16",
+      "source": "model card",
+      "terms": [
+        "Instruction Tuning",
+        "KV Cache",
+        "Linear Attention",
+        "Long Context",
+        "LoRA",
+        "MLA",
+        "MoE",
+        "Multi-token Prediction",
+        "Position Encoding",
+        "Positional Encoding",
+        "Quantization",
+        "Reasoning",
+        "Speculative Decoding",
+        "Tool Use"
       ]
     },
     "1b798d37e9bb542ed1f2b2fb7e884f16e705731eb52aae9582b844030ff475a9": {
@@ -806,27 +813,6 @@
         "Tool Use",
         "Training Data",
         "Vision-Language"
-      ]
-    },
-    "271e1bbd8b3863824869c783305839d9b319677ba793e17cc1d51e6fb32655fb": {
-      "check_on": "2027-01-03",
-      "revision": "8eeb7cfa52019980703761a61562d912f6e317d309cc8a2f8e32241b3ddf3796",
-      "source": "model card",
-      "terms": [
-        "Instruction Tuning",
-        "KV Cache",
-        "Linear Attention",
-        "Long Context",
-        "LoRA",
-        "MLA",
-        "MoE",
-        "Multi-token Prediction",
-        "Position Encoding",
-        "Positional Encoding",
-        "Quantization",
-        "Reasoning",
-        "Speculative Decoding",
-        "Tool Use"
       ]
     },
     "287149b5b46712d8f580993b98272437b4f171ec4f7379d9ad44169fca390f81": {
@@ -2743,6 +2729,20 @@
         "Reasoning"
       ]
     },
+    "76d58844bb255781b10a162f90301d0cdac3ea3e6790c7abc92c7d9503842336": {
+      "check_on": "2036-12-02",
+      "revision": "71c31c54cf38858910ea48873b18b4b3ef6e6847ab0355b141cd9de5f6063973",
+      "source": "model card",
+      "terms": [
+        "Computer Use",
+        "FP8",
+        "Multimodal",
+        "Quantization",
+        "Reasoning",
+        "Tokenizer",
+        "Tool Use"
+      ]
+    },
     "7775ba16938826b268ddca4b2f210d75548880375c57126d1ef78ac0f1b5d73a": {
       "check_on": "2036-11-10",
       "revision": "6e0ccae84a0296f7be8b661904c69e07969ac48138057b73c4a7b096f4ca765c",
@@ -2772,26 +2772,6 @@
       "terms": [
         "Multimodal",
         "Video Generation"
-      ]
-    },
-    "7993a1284539459b111f01535ccc4c4b9f3ff1715dd4281af31ea6a1dcc3a6e2": {
-      "check_on": "2036-11-11",
-      "revision": "aca6585d0b7d837031edc899313d82a82b4eca983644837eb53ac0cf35c5aaf6",
-      "source": "model card",
-      "terms": [
-        "Image Training",
-        "Multi-token Prediction",
-        "Multimodal",
-        "Query Self Attention",
-        "Retrieval",
-        "Self Attention",
-        "Speculative Decoding",
-        "Text Training",
-        "Token Generation",
-        "Token Prediction",
-        "Token Speculative Decoding",
-        "Tokenizer",
-        "Training Data"
       ]
     },
     "7a21e7d503d582f137b55d110f45c7578de2272b856308a61621dc5d1299b7bb": {
@@ -2866,6 +2846,26 @@
         "Tool Use",
         "Training Data",
         "Vision-Language"
+      ]
+    },
+    "7ce04403e079b1d445f077bda4f9c083d852eac6129af529682d457ce0a71b70": {
+      "check_on": "2036-12-02",
+      "revision": "56a2d1c556d931e246d77de9f1b7276010f0d8b49b2bb8b369855489d8d279df",
+      "source": "model card",
+      "terms": [
+        "Image Training",
+        "Multi-token Prediction",
+        "Multimodal",
+        "Query Self Attention",
+        "Retrieval",
+        "Self Attention",
+        "Speculative Decoding",
+        "Text Training",
+        "Token Generation",
+        "Token Prediction",
+        "Token Speculative Decoding",
+        "Tokenizer",
+        "Training Data"
       ]
     },
     "7ebd05a029938b05305cdeae7e5195fca25e528b470a58166c4bedc70bda261d": {

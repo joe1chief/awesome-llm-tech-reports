@@ -3276,8 +3276,8 @@
         "highlights": "One H200, BF16, 2,078 pages, median of three runs, using the best tested native draft length at each concurrency. See the [benchmark protocol and data](dflash2/performance/README.md). This direct-engine, greedy benchmark is separate from the HTTP pass-mode timings.",
         "id": "https://huggingface.co/nvidia/Nemotron-3.5-Parse/README.md",
         "kind": "model card",
-        "revision": "ea2e1fe486bea3e7d0d505df9bafa4ad562407a0",
-        "url": "https://huggingface.co/nvidia/Nemotron-3.5-Parse/blob/ea2e1fe486bea3e7d0d505df9bafa4ad562407a0/README.md"
+        "revision": "b2df0e5fcedd292f502e92255d5d3db5b8070685",
+        "url": "https://huggingface.co/nvidia/Nemotron-3.5-Parse/blob/b2df0e5fcedd292f502e92255d5d3db5b8070685/README.md"
       }
     },
     {
@@ -5350,7 +5350,8 @@
         "highlights": "The final KRAFTON release is a from-scratch 28.8B-A4.3B MoE with hybrid attention, 256K context and six selectable reasoning levels. Apache-2.0 applies to downloadable weights, not the hosted service.",
         "id": "https://huggingface.co/KRAFTON/Raon-1-mini",
         "kind": "model card",
-        "url": "https://huggingface.co/KRAFTON/Raon-1-mini"
+        "revision": "0e4f53b9a81dd0fac2da1cf0967a8a960b9f7e25",
+        "url": "https://huggingface.co/KRAFTON/Raon-1-mini/blob/0e4f53b9a81dd0fac2da1cf0967a8a960b9f7e25/README.md"
       },
       "total_parameters": 28800000000
     },
@@ -5369,7 +5370,8 @@
         "highlights": "Nex-AGI post-trains GLM-5.3-Flash for multimodal agent workloads and releases a 321B FP8 checkpoint. The launch documents tool use and reduced repetition on long tasks.",
         "id": "https://huggingface.co/nex-agi/Nex-N2.6",
         "kind": "model card",
-        "url": "https://huggingface.co/nex-agi/Nex-N2.6"
+        "revision": "987472298e7867721576ac49a253a6f5b526013e",
+        "url": "https://huggingface.co/nex-agi/Nex-N2.6/blob/987472298e7867721576ac49a253a6f5b526013e/README.md"
       },
       "total_parameters": 321000000000
     },
