@@ -1,9 +1,23 @@
 import json
+import re
 
 from report_catalog import portal_models, read_catalog, validate
 from report_parameters import configure_parameters
 from report_store import Store
 from report_watch import ALIASES, SOURCES, project, scan_reports
+
+
+def assert_official_hub_card(report, repo, previous=None):
+    assert report["kind"] == "model card"
+    revision = report.get("revision")
+    if revision:
+        assert re.fullmatch(r"[0-9a-f]{40}", revision)
+        assert report["url"] == f"{repo}/blob/{revision}/README.md"
+    else:
+        assert report["url"] == repo
+    if previous and previous.get("revision"):
+        assert report["revision"] == previous["revision"]
+        assert report["url"] == previous["url"]
 
 
 def test_november_evidence_replays_without_extra_packages_or_shifted_dates(tmp_path):
@@ -72,14 +86,22 @@ def test_november_followup_keeps_distinct_releases_and_preserves_the_catalog(tmp
         "krafton/raon-1-mini": ("2026-11-25", "https://huggingface.co/KRAFTON/Raon-1-mini"),
         "inclusionai/duo-1-2-causal-base": ("2026-11-12", "https://huggingface.co/inclusionAI/Duo-1.2-causal-base"),
     }
+    before = {row["key"]: row for row in baseline}
     visible_ids = {row["id"] for row in portal_models(list(actual.values()))["models"]}
     for key, (released_on, report_url) in expected.items():
         row = actual[key]
         assert row["released_on"] == released_on
-        assert row["report"]["url"] == report_url
+        if report_url.startswith("https://huggingface.co/"):
+            assert_official_hub_card(row["report"], report_url, before.get(key, {}).get("report"))
+        else:
+            assert row["report"]["url"] == report_url
         assert "Open weights" in row["forms"]
         assert row["id"] in visible_ids
-    assert actual["inclusionai/duo-1-0-causal-base"]["report"]["url"].endswith("/Duo-1.0-causal-base")
+    duo_key = "inclusionai/duo-1-0-causal-base"
+    assert_official_hub_card(
+        actual[duo_key]["report"], "https://huggingface.co/inclusionAI/Duo-1.0-causal-base",
+        before.get(duo_key, {}).get("report"),
+    )
     assert actual["inclusionai/duo-1-0-distill"]["report"] is None
     assert actual["inclusionai/duo-1-0-distill-quant"]["report"] is None
     assert "krafton/raon-1-mini-dflash2" not in actual
