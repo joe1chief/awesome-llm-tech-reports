@@ -2670,8 +2670,8 @@
         "highlights": "ERNIE 5.5 Flash Preview is the first post-trained model built on [ERNIE 5.5 Flash Base](https://huggingface.co/baidu/ERNIE-5.5-Flash-Base), which we released earlier. It is a Mixture-of-Experts (MoE) language model with **280B total parameters, 14B of them active per token**, and a **1M-token context window**. It does well at coding, 3D modeling, knowledge work and content creation, scores competitively on major benchmarks, and still decodes quickly.",
         "id": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview/README.md",
         "kind": "model card",
-        "revision": "ace1100dcde7bf4eb06add6ae11ce4f43a11ddfe",
-        "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview/blob/ace1100dcde7bf4eb06add6ae11ce4f43a11ddfe/README.md"
+        "revision": "32b76b6af10728554292bfc0f53e5dbb827109b4",
+        "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview/blob/32b76b6af10728554292bfc0f53e5dbb827109b4/README.md"
       },
       "total_parameters": 280000000000
     },
@@ -4507,8 +4507,8 @@
         "highlights": "Developers and researchers building and studying instruction-following assistants based on diffusion parallel decoding: chat, question answering, reasoning, and code generation workloads, and research on efficient few-step text generation. The model runs offline on the user's own hardware; NVIDIA hosts no service.",
         "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct/README.md",
         "kind": "model card",
-        "revision": "e5aab187fd3312cdaebe3335e29a757eb52470ba",
-        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct/blob/e5aab187fd3312cdaebe3335e29a757eb52470ba/README.md"
+        "revision": "cd032e1bb5e3890d285b0e30ea189ebd1f889f12",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct/blob/cd032e1bb5e3890d285b0e30ea189ebd1f889f12/README.md"
       },
       "total_parameters": 8492044322
     },
@@ -4524,8 +4524,8 @@
         "highlights": "Our AI models are designed and/or optimized to run on NVIDIA GPU-accelerated systems. By leveraging NVIDIA's hardware (e.g. GPU cores) and software frameworks (e.g., CUDA libraries), the model achieves faster training and inference times compared to CPU-only solutions.",
         "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B/README.md",
         "kind": "model card",
-        "revision": "a9f90c4f4fe930d22d47756303237365b5d767f5",
-        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B/blob/a9f90c4f4fe930d22d47756303237365b5d767f5/README.md"
+        "revision": "1ce07d33fb6af06b6d2bf8a60decd360f114caa8",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B/blob/1ce07d33fb6af06b6d2bf8a60decd360f114caa8/README.md"
       },
       "total_parameters": 8492044322
     },
@@ -5152,10 +5152,11 @@
       "release_url": "https://giga.chat/blog/en/posts/gigachat-4",
       "released_on": "2026-11-26",
       "report": {
-        "highlights": "The flagship checkpoint uses hybrid sparse and linear attention. The model card describes reasoning and instant modes, training, and evaluations; the checkpoint is MIT-licensed.",
-        "id": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
-        "kind": "model card",
-        "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B"
+        "highlights": "We present GigaChat 4, a hybrid mixture-of-experts language model with 708B total parameters (41B activated) and a native context length of one million tokens. The model combines Gated DeltaNet layers with multi-head latent attention and uses DeepSeek Sparse Attention for long-context processing. We use smaller proxy models to select training settings and stability controls. Our data pipeline combines filtered web text, documents, and code with synthetic tasks for reasoning and tool use. After supervised fine-tuning, we train specialist models with reinf",
+        "id": "https://github.com/salute-developers/gigachat4/document/GigaChat_4.pdf",
+        "kind": "technical report",
+        "revision": "1ccb13ac2ac7b5562332e2da0c5b1eaf8e082ceae63b364e6b4e11ca8e33222a",
+        "url": "https://raw.githubusercontent.com/salute-developers/gigachat4/81b0dd849dcbbd4c2f909214386c7e5e90680327/GigaChat_4.pdf"
       },
       "total_parameters": 708000000000
     },
@@ -5189,9 +5190,11 @@
       "release_url": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
       "released_on": "2026-11-17",
       "report": {
-        "highlights": "A roughly 9B vision-language model with repeated shared decoder layers, dual-stream connections, and hybrid attention.",
+        "highlights": "SenseTime has officially released SenseNova Loop-9B. Building on the Preview version’s exploration of parameter efficiency, the model reuses layer parameters through a Loop structure and incorporates manifold-constrained hyper-connections (mHC) to extend computational depth with approximately 9B parameters, supporting complex reasoning, coding, tool use and multimodal tasks. Thanks to its efficient looping architecture, the official 4-bit quantized weights occupy only about 4.9GB, with deployment GPU memory requirements as low as under 10GB. This signifi",
         "id": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
         "kind": "official technical page",
+        "published_on": "2026-11-17",
+        "revision": "26b606a35631988e563bf22992489149b6482b581026ac35337f32d432417310",
         "url": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435"
       },
       "total_parameters": 9000000000
@@ -5842,8 +5845,8 @@
         "highlights": "`MiniCPM5-15B-A2_5B-Q4_K_M-LCO.gguf` is a repacked GGUF of [MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) for on-device inference. It requires [llama.cpp-omni](https://github.com/tc-mb/llama.cpp-omni) and cannot be loaded by stock llama.cpp. For those, use [MiniCPM5-15B-A2.5B-GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) instead.",
         "id": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF/README.md",
         "kind": "model card",
-        "revision": "8f9bbef01fcea9c97ae4855888143407cff44883",
-        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF/blob/8f9bbef01fcea9c97ae4855888143407cff44883/README.md"
+        "revision": "c38d52c83036aec7effd7c4e2c25a7f1ae321d15",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF/blob/c38d52c83036aec7effd7c4e2c25a7f1ae321d15/README.md"
       },
       "total_parameters": 15000000000
     },
@@ -5859,8 +5862,8 @@
         "highlights": "`MiniCPM5-15B-A2_5B-Q3_gud-LCO.gguf` is a repacked GGUF of [MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) for on-device inference. It requires [llama.cpp-omni](https://github.com/tc-mb/llama.cpp-omni) and cannot be loaded by stock llama.cpp. For those, use [MiniCPM5-15B-A2.5B-GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) instead.",
         "id": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF/README.md",
         "kind": "model card",
-        "revision": "0c8e65a5b52f9338adb354de3c0a3170adf13524",
-        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF/blob/0c8e65a5b52f9338adb354de3c0a3170adf13524/README.md"
+        "revision": "5e10aca7bbd2f70c129040bd3b3c44255ca93918",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF/blob/5e10aca7bbd2f70c129040bd3b3c44255ca93918/README.md"
       },
       "total_parameters": 15000000000
     },
@@ -5888,11 +5891,11 @@
       "release_url": "https://huggingface.co/microsoft/Sico-GUI-9B",
       "released_on": "2026-12-04",
       "report": {
-        "highlights": "**An agent's interaction experience can become training data for a model you own and keep improving.**",
-        "id": "https://huggingface.co/microsoft/Sico-GUI-9B/README.md",
-        "kind": "model card",
-        "revision": "39b3cf47132ffb837139c27dc3aab51ab57e48d0",
-        "url": "https://huggingface.co/microsoft/Sico-GUI-9B/blob/39b3cf47132ffb837139c27dc3aab51ab57e48d0/README.md"
+        "highlights": "November 2026 Sico-GUI: Training GUI Agents through Data and Model Co-Evolution Yong Hu*, Runkai Hua*, Dapeng Hu†, Zixin Li, Stephan Ludger Kölker, Junhao Zheng, Kexin Zhang, Shuang Liang, Changlin Zhao, Guohua Tang† Microsoft *Equal contribution. †Corresponding authors. huyong@microsoft.com v-kevinhua@microsoft.com dapenghu@microsoft.com guotan@microsoft.com Abstract We introduce Sico-GUI1, a framework for training graphical user interface (GUI) agents through data and model co-evolution. In each round, the current model helps shape the examples used to",
+        "id": "https://github.com/microsoft/Sico/document/docs/papers/sico-gui.pdf",
+        "kind": "technical report",
+        "revision": "dcaa588196d145e4b9a7987f9db39a49e0ee431c42b80f7a2cb43119a7bfb19f",
+        "url": "https://raw.githubusercontent.com/microsoft/Sico/e473a7e42cd48bac5ae2cf9bed92edc8da9a4121/docs/papers/sico-gui.pdf"
       },
       "total_parameters": 9409813744
     },
@@ -5905,11 +5908,11 @@
       "release_url": "https://huggingface.co/microsoft/Sico-GUI-4B",
       "released_on": "2026-12-04",
       "report": {
-        "highlights": "**An agent's interaction experience can become training data for a model you own and keep improving.**",
-        "id": "https://huggingface.co/microsoft/Sico-GUI-4B/README.md",
-        "kind": "model card",
-        "revision": "4761338ce00b93ed396868a563c3034d8c4949e4",
-        "url": "https://huggingface.co/microsoft/Sico-GUI-4B/blob/4761338ce00b93ed396868a563c3034d8c4949e4/README.md"
+        "highlights": "November 2026 Sico-GUI: Training GUI Agents through Data and Model Co-Evolution Yong Hu*, Runkai Hua*, Dapeng Hu†, Zixin Li, Stephan Ludger Kölker, Junhao Zheng, Kexin Zhang, Shuang Liang, Changlin Zhao, Guohua Tang† Microsoft *Equal contribution. †Corresponding authors. huyong@microsoft.com v-kevinhua@microsoft.com dapenghu@microsoft.com guotan@microsoft.com Abstract We introduce Sico-GUI1, a framework for training graphical user interface (GUI) agents through data and model co-evolution. In each round, the current model helps shape the examples used to",
+        "id": "https://github.com/microsoft/Sico/document/docs/papers/sico-gui.pdf",
+        "kind": "technical report",
+        "revision": "dcaa588196d145e4b9a7987f9db39a49e0ee431c42b80f7a2cb43119a7bfb19f",
+        "url": "https://raw.githubusercontent.com/microsoft/Sico/e473a7e42cd48bac5ae2cf9bed92edc8da9a4121/docs/papers/sico-gui.pdf"
       },
       "total_parameters": 4539265536
     },
@@ -5946,6 +5949,176 @@
         "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16/blob/a72c56a64fbff24246ca8ffb44e7e445c1d08631/README.md"
       },
       "total_parameters": 5123178051
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-8b-nfe16",
+      "key": "nvidia/nemotron-labs-sigma-distill-8b-nfe16",
+      "model": "Nemotron-Labs-Sigma-distill-8B-nfe16",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-8B-nfe16 is an 8 billion-parameter continuous diffusion language model distilled for fast few-step generation. It was produced with Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 8B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-8B). This is the same MS-SUSReg lineage as the released Nemotron-Labs-Sigma-8B base model.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16/README.md",
+        "kind": "model card",
+        "revision": "46fc66b26da987151c54697630c33d3ff4b8b4f9",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16/blob/46fc66b26da987151c54697630c33d3ff4b8b4f9/README.md"
+      },
+      "total_parameters": 9028915234
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-8b-nfe8",
+      "key": "nvidia/nemotron-labs-sigma-distill-8b-nfe8",
+      "model": "Nemotron-Labs-Sigma-distill-8B-nfe8",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-8B-nfe8 is an 8 billion-parameter continuous diffusion language model distilled for fast few-step generation. It was produced with Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 8B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-8B). This is the same MS-SUSReg lineage as the released Nemotron-Labs-Sigma-8B base model.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8/README.md",
+        "kind": "model card",
+        "revision": "f97bbf6d2d333296241a5587cb03568f6a0e944a",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8/blob/f97bbf6d2d333296241a5587cb03568f6a0e944a/README.md"
+      },
+      "total_parameters": 9028915234
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-8b-nfe4",
+      "key": "nvidia/nemotron-labs-sigma-distill-8b-nfe4",
+      "model": "Nemotron-Labs-Sigma-distill-8B-nfe4",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-8B-nfe4 is an 8 billion-parameter continuous diffusion language model distilled for fast few-step generation. It was produced with Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 8B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-8B). This is the same MS-SUSReg lineage as the released Nemotron-Labs-Sigma-8B base model.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4/README.md",
+        "kind": "model card",
+        "revision": "a0d7c889d6087e293857748b5a18c7ce37ed2f10",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4/blob/a0d7c889d6087e293857748b5a18c7ce37ed2f10/README.md"
+      },
+      "total_parameters": 9028915234
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-8b-nfe2",
+      "key": "nvidia/nemotron-labs-sigma-distill-8b-nfe2",
+      "model": "Nemotron-Labs-Sigma-distill-8B-nfe2",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-8B-nfe2 is an 8 billion-parameter continuous diffusion language model distilled for fast few-step generation. It was produced with Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 8B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-8B). This is the same MS-SUSReg lineage as the released Nemotron-Labs-Sigma-8B base model.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2/README.md",
+        "kind": "model card",
+        "revision": "22b79cc558b90af79c259b811a56f28ee52addb3",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2/blob/22b79cc558b90af79c259b811a56f28ee52addb3/README.md"
+      },
+      "total_parameters": 9028915234
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-3b-nfe16",
+      "key": "nvidia/nemotron-labs-sigma-distill-3b-nfe16",
+      "model": "Nemotron-Labs-Sigma-distill-3B-nfe16",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-3B-nfe16 is a 3 billion-parameter continuous diffusion language model distilled for fast few-step generation. It was produced with Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 3B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-3B). This is the same MS-SUSReg lineage as the released Nemotron-Labs-Sigma-3B base model.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16/README.md",
+        "kind": "model card",
+        "revision": "82add3b03306c79a5c339a51a8534abd3c96ab37",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16/blob/82add3b03306c79a5c339a51a8534abd3c96ab37/README.md"
+      },
+      "total_parameters": 4236704802
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-3b-nfe8",
+      "key": "nvidia/nemotron-labs-sigma-distill-3b-nfe8",
+      "model": "Nemotron-Labs-Sigma-distill-3B-nfe8",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-3B-nfe8 is a 3 billion-parameter continuous diffusion language model distilled for fast few-step generation. It was produced with Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 3B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-3B). This is the same MS-SUSReg lineage as the released Nemotron-Labs-Sigma-3B base model.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8/README.md",
+        "kind": "model card",
+        "revision": "7aba5fd3190b026e21ac7864d27010ac2b4590cd",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8/blob/7aba5fd3190b026e21ac7864d27010ac2b4590cd/README.md"
+      },
+      "total_parameters": 4236704802
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-3b-nfe4",
+      "key": "nvidia/nemotron-labs-sigma-distill-3b-nfe4",
+      "model": "Nemotron-Labs-Sigma-distill-3B-nfe4",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-3B-nfe4 is a 3 billion-parameter continuous diffusion language model distilled for fast few-step generation. It was produced with Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 3B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-3B). This is the same MS-SUSReg lineage as the released Nemotron-Labs-Sigma-3B base model.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4/README.md",
+        "kind": "model card",
+        "revision": "c57bed9b80e3630c8f11f7c6e0df80884e9279b3",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4/blob/c57bed9b80e3630c8f11f7c6e0df80884e9279b3/README.md"
+      },
+      "total_parameters": 4236704802
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-3b-nfe2",
+      "key": "nvidia/nemotron-labs-sigma-distill-3b-nfe2",
+      "model": "Nemotron-Labs-Sigma-distill-3B-nfe2",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-3B-nfe2 is a 3 billion-parameter continuous diffusion language model distilled for fast few-step generation. It was produced with Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 3B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-3B). This is the same MS-SUSReg lineage as the released Nemotron-Labs-Sigma-3B base model.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2/README.md",
+        "kind": "model card",
+        "revision": "851fe8c57132f57efd2c90e9f0c787558cb47eeb",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2/blob/851fe8c57132f57efd2c90e9f0c787558cb47eeb/README.md"
+      },
+      "total_parameters": 4236704802
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-spec-8b",
+      "key": "nvidia/nemotron-labs-sigma-distill-spec-8b",
+      "model": "Nemotron-Labs-Sigma-distill-spec-8B",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-8B",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-spec-8B is an 8 billion-parameter continuous diffusion language model trained for **self-speculative decoding**. It was produced by Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 8B teacher bank of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-8B), then further trained with an acceptance objective (X3) that directly optimizes how many drafted tokens the verifier accepts.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-8B/README.md",
+        "kind": "model card",
+        "revision": "2127d610bf64316807d120420025f1fdd2db78ae",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-8B/blob/2127d610bf64316807d120420025f1fdd2db78ae/README.md"
+      },
+      "total_parameters": 9028915234
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-spec-3b",
+      "key": "nvidia/nemotron-labs-sigma-distill-spec-3b",
+      "model": "Nemotron-Labs-Sigma-distill-spec-3B",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-3B",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-spec-3B is a 3 billion-parameter continuous diffusion language model trained for **self-speculative decoding**. It was produced by Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 3B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-3B), then continued with an LK acceptance objective (\"X25\") so that its one-call diffusion draft is accepted more often by its own AR path.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-3B/README.md",
+        "kind": "model card",
+        "revision": "a940bf298d9e3a9674b418a73a14c2447061b5a6",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-3B/blob/a940bf298d9e3a9674b418a73a14c2447061b5a6/README.md"
+      },
+      "total_parameters": 4236704802
     }
   ],
   "version": 1
