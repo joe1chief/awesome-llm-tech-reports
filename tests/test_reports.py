@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import xml.etree.ElementTree as ET
 from io import BytesIO
 from pathlib import Path
@@ -855,11 +856,16 @@ def test_cli_refresh_rebuilds_all_outputs_and_replays_idempotently(monkeypatch, 
     baseline[0]["report"].pop("file", None)
     save_catalog(baseline, tmp_path)
     (tmp_path / "README.md").write_text((ROOT / "README.md").read_text())
+    for directory in ("fonts", "source"):
+        shutil.copytree(ROOT / "assets" / directory, tmp_path / "assets" / directory)
     config_dir = tmp_path / "configs"
     config_dir.mkdir()
     (config_dir / "report-terms.json").write_text('{"MoE": ["mixture of experts"]}')
     sources = config_dir / "report-sources.json"
     sources.write_text(json.dumps({vendor: {**SETTINGS, "official": ""}}))
+    before = build(tmp_path)
+    baseline_cover = before[Path("assets/diagrams/banner.svg")]
+    assert "MODELS: 1" in baseline_cover
     monkeypatch.setattr(report_watch, "SOURCES", sources)
     monkeypatch.setattr(report_watch, "read_catalog", lambda: read_catalog(tmp_path))
     monkeypatch.setattr(report_watch, "build", lambda **kwargs: build(tmp_path, **kwargs))
@@ -883,6 +889,18 @@ def test_cli_refresh_rebuilds_all_outputs_and_replays_idempotently(monkeypatch, 
     )
     assert report_watch.main() == 0
     outputs = build(tmp_path, check=True)
+    cover = outputs[Path("assets/diagrams/banner.svg")]
+    assert cover != baseline_cover and "MODELS: 2" in cover
+    for figure in ("release-timeline-2026.svg", "technical-word-cloud-2026.svg"):
+        chart = Path("assets/diagrams") / figure
+        assert outputs[chart] != before[chart]
+        assert "<text" not in outputs[chart]
+    fig1 = Path("assets/diagrams/fig1_overview.svg")
+    assert "DOCUMENTED: 1" in before[fig1] and "DOCUMENTED: 2" in outputs[fig1]
+    assert "RELEASES: 2" in outputs[fig1]
+    for badge in ("catalog", "timeline"):
+        path = Path(f"assets/badges/{badge}.svg")
+        assert outputs[path] != before[path]
     assert "Qwen3" in outputs[Path("README.md")]
     assert "Qwen3" in outputs[Path("docs/timeline.html")]
     assert json.loads(outputs[Path("docs/data/word-cloud.json")])["terms"]["MoE"] >= 1

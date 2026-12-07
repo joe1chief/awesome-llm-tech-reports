@@ -103,6 +103,6 @@ def test_cloud_displays_more_than_the_old_layout_limit():
     svg, displayed = wordcloud_svg("2026", counts, {"archive PDF": 20, "catalog excerpt": 3})
     assert len(displayed) == CLOUD_LIMIT
     assert displayed == wordcloud_svg("2026", counts, {"archive PDF": 20, "catalog excerpt": 3})[1]
-    texts = {element.text for element in ET.fromstring(svg).iter("{http://www.w3.org/2000/svg}text")}
+    texts = {element.get("aria-label") for element in ET.fromstring(svg).iter("{http://www.w3.org/2000/svg}g")}
     assert set(displayed) <= texts
     assert any(text and "20 of 23 documents" in text for text in texts)

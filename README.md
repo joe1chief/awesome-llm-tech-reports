@@ -1,14 +1,31 @@
-# Awesome LLM Technical Reports
+<p align="center">
+  <img src="assets/diagrams/banner.svg" alt="Awesome LLM Technical Reports: A living technical almanac" width="100%">
+</p>
 
-Release dates and technical documentation for large language and multimodal models. The catalog links to technical reports, system cards, model cards, and official technical pages. Archived PDFs are available for selected documents.
+<p align="center">
+  <em>Model releases, system cards, and technical reports in one continuously maintained almanac.</em>
+</p>
 
-[Search the catalog](https://joe1chief.github.io/awesome-llm-tech-reports/#archive) · [Full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) · [Technical word cloud](#technical-word-cloud) · [PDF archives](#company-quick-links) · [Model index](#model-index-folded-by-year)
+<p align="center">
+  <a href="https://joe1chief.github.io/awesome-llm-tech-reports/#archive"><img src="assets/badges/catalog.svg" alt="Live catalog"></a>
+  <a href="https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html"><img src="assets/badges/timeline.svg" alt="Release timeline"></a>
+  <a href="#company-quick-links"><img src="assets/badges/pdfs.svg" alt="PDF archive"></a>
+  <a href="REPORT_AUTOMATION.md"><img src="assets/badges/method.svg" alt="Methodology"></a>
+</p>
+
+<p align="center">
+  <img src="assets/diagrams/fig1_overview.svg" alt="Fig. 1. Release sources and current counts for configured sources, documented releases, pending releases and archived PDFs" width="100%">
+</p>
+
+> **A living catalog, not a static bookmark list.** Frontier releases scatter across model cards, blogs, arXiv preprints, and ephemeral PDFs. This repository watches, resolves, and archives them into a reproducible index.
+
+[Model index](#model-index-folded-by-year) · [Technical word cloud](#technical-word-cloud) · [Project scope](#project-scope)
 
 **Catalog coverage** · 2025-01 to 2026-12 · 371 documented models · 111 archived PDFs
 
 ## Project Scope
 
-GitHub Actions checks configured Hugging Face organizations and vendor release sources every eight hours. The resolver follows report links in Hugging Face model cards, then looks for a matching arXiv paper and official vendor documentation. Releases awaiting a document can appear on the timeline.
+GitHub Actions schedules scans of configured Hugging Face organizations and vendor release sources every eight hours. See the [Actions history](https://github.com/joe1chief/awesome-llm-tech-reports/actions/workflows/refresh-reports.yml) for actual runs. The resolver follows report links in Hugging Face model cards, then looks for a matching arXiv paper and official vendor documentation. Releases awaiting a document can appear on the timeline.
 
 The catalog covers language and generative multimodal models, including domain-specific releases. Models with a reliable total parameter count below the configured floor are excluded. See the [scope and refresh guide](REPORT_AUTOMATION.md) for the eligibility rules and publication workflow.
 
@@ -451,10 +468,8 @@ Archived PDFs by organization and year. The [flat PDF archive](pdf/) contains th
 
 ## Star History
 
-<a href="https://star-history.com/#joe1chief/awesome-llm-tech-reports&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=joe1chief/awesome-llm-tech-reports&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=joe1chief/awesome-llm-tech-reports&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=joe1chief/awesome-llm-tech-reports&type=Date" />
- </picture>
-</a>
+[View the repository’s star history](https://star-history.com/#joe1chief/awesome-llm-tech-reports&Date).
+
+---
+
+*Colophon.* The cover adapts Albrecht Dürer’s *The Northern Celestial Hemisphere* (1515), National Gallery of Art, NGA 43181. Scan via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_The_Northern_Celestial_Hemisphere,_1515,_NGA_43181.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The original woodcut maps the night sky; this almanac maps the technical record of model releases.

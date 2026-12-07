@@ -16,6 +16,9 @@ on:
       - docs/data/**
       - data/catalog.json
       - data/report-text-terms.json
+      - assets/fonts/**
+      - assets/source/**
+      - scripts/generate_header_figs.py
       - .github/workflows/refresh-reports.yml
       - .github/workflows/deploy.yml
       - .github/actions/wait-pages-artifact/**
@@ -37,6 +40,9 @@ on:
         default: false
   pull_request:
     paths:
+      - assets/fonts/**
+      - assets/source/**
+      - scripts/generate_header_figs.py
       - .github/workflows/refresh-reports.yml
       - .github/workflows/deploy.yml
       - .github/actions/wait-pages-artifact/**
@@ -149,7 +155,7 @@ jobs:
         run: |
           uv run --no-sync python scripts/report_catalog.py build
           uv run --no-sync python scripts/report_catalog.py check
-          git add -- README.md data assets/diagrams docs/data/models.json docs/data/word-cloud.json docs/timeline.html docs/assets/diagrams/technical-word-cloud.svg ':(glob)20*/**/*.pdf' ':(glob)pdf/*.pdf'
+          git add -- README.md data assets/diagrams assets/badges docs/data/models.json docs/data/word-cloud.json docs/timeline.html docs/assets/diagrams/technical-word-cloud.svg ':(glob)20*/**/*.pdf' ':(glob)pdf/*.pdf'
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' \
                 -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
