@@ -66,3 +66,7 @@ Each scheduled run processes up to 30 new or due sources. To process a larger ba
 For a new deployment, apply the [Supabase migration](supabase/migrations/202611120001_llm_reports.sql) and provision a login for `reports_runtime` with access to the `llm_reports` schema. Store the session pooler connection in the `REPORTS_DATABASE_URL` Actions secret. Run a preview to confirm discovery, then publish and check the Pages deployment before enabling the schedule.
 
 If the shared `ai-research-radar` repository is resumed, review its workflow states and existing delivery drafts there before enabling live delivery.
+
+### README almanac figures
+
+`make header` rebuilds the cover, Fig. 1, and local navigation badges. The main catalog build and check run the same generator automatically, including during scheduled publication. The cover counts documented models, distinct archived files, and organizations, and shows the date span of all release records. Figures embed local artwork and path-based type; no remote image or font request is required. The scheduled interval is not a guarantee of successful collection.

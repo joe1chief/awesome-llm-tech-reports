@@ -1,3 +1,4 @@
+import shutil
 import json
 import sys
 
@@ -85,6 +86,8 @@ def test_publish_removes_rejected_from_all_generated_outputs(monkeypatch, tmp_pa
     keeper = {**release('Qwen4-Max'), 'key': vendor + '/qwen4-max', 'id': 'keeper'}
     report_catalog.save_catalog([old, keeper], tmp_path)
     (tmp_path / 'README.md').write_text((report_catalog.ROOT / 'README.md').read_text())
+    for directory in ('fonts', 'source'):
+        shutil.copytree(report_catalog.ROOT / 'assets' / directory, tmp_path / 'assets' / directory)
     config = tmp_path / 'configs'
     config.mkdir()
     (config / 'report-terms.json').write_text((report_catalog.ROOT / 'configs/report-terms.json').read_text())

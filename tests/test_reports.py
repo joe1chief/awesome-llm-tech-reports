@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import xml.etree.ElementTree as ET
 from io import BytesIO
 from pathlib import Path
@@ -855,6 +856,8 @@ def test_cli_refresh_rebuilds_all_outputs_and_replays_idempotently(monkeypatch, 
     baseline[0]["report"].pop("file", None)
     save_catalog(baseline, tmp_path)
     (tmp_path / "README.md").write_text((ROOT / "README.md").read_text())
+    for directory in ("fonts", "source"):
+        shutil.copytree(ROOT / "assets" / directory, tmp_path / "assets" / directory)
     config_dir = tmp_path / "configs"
     config_dir.mkdir()
     (config_dir / "report-terms.json").write_text('{"MoE": ["mixture of experts"]}')

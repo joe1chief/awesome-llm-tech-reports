@@ -8,6 +8,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from generate_header_figs import build_header_figs
 from parse_readme import README_TABLE_HEADER, build_dataset, classify_camp, extract_tags, is_milestone, parse_models
 from report_terms import term_index
 from report_visuals import build_visuals
@@ -271,7 +272,7 @@ def build(root=ROOT, check=False, pdf_manifest=None, *, rows=None):
             for vendor, items in backfill.items() for item in items if item.get("featured", True)
         }
     visuals, readme_sections = build_visuals(rows, terms, PORTAL, featured=featured, text_index=term_index(root, terms))
-    outputs = {MODELS: json.dumps(dataset, ensure_ascii=False, indent=2) + "\n", **visuals}
+    outputs = {MODELS: json.dumps(dataset, ensure_ascii=False, indent=2) + "\n", **visuals, **build_header_figs(rows, root)}
     outputs[README] = update_readme(
         (root / README).read_text(encoding="utf-8"), dataset, readme_sections, rows
     )
