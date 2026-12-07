@@ -55,3 +55,9 @@ uv run python scripts/report_observatory_llm.py ingest qwen2-5-1m --start-page 7
 The optional adapter only prepares explicitly selected pages from pinned local archives. It does not make network requests or use credentials. Its packet digest ties the response to exact source bytes, extracted pages, instructions and taxonomy. Unknown concepts, new pages, fabricated quotes, duplicate rows and attempts to set review or publication status are rejected. Quoted strings are checked against the supplied page text; that does **not** establish that the passage supports the proposed relation. Only separately reviewed entries may enter `evidence.json`.
 
 The [checked pilot](../data/observatory/llm-pilot.json) contains four ChatGPT draft candidates from three selected pages, kept outside the six source-checked facts. It is a smoke test for model-assisted intake, not an extraction quality measurement.
+
+## Descriptive views (Phase 2)
+
+`make observatory-build` produces the public Pages view in `docs/observatory/` and a downloadable, versioned `matrix.json`. `make observatory-matrix-check` rejects stale output in PR CI; scheduled and publish runs rebuild the page alongside the release catalog. Production computes only from trusted, committed inputs and never calls a model.
+
+The disclosure table covers all catalog release rows by release year. The matrix shows the small sampled subset and keeps source-checked claims, reviewed mentions, draft candidates, unresolved claims, and unknown cells distinct. A model's proposed relation is deliberately not published in the matrix. Domain totals count each release once per state, but releases can have different states for different concepts. Report presence and sample coverage are not adoption rates. Expand a checked record to see its original source, page, conditions, and exact excerpt.

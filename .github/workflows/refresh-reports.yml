@@ -14,6 +14,8 @@ on:
       - docs/css/**
       - docs/assets/**
       - docs/data/**
+      - docs/observatory/**
+      - data/observatory/**
       - data/catalog.json
       - data/report-text-terms.json
       - assets/fonts/**
@@ -82,7 +84,7 @@ jobs:
         run: uv run python scripts/report_catalog.py build
       - run: make check
       - if: github.event_name == 'pull_request'
-        run: make observatory-check
+        run: make observatory-check observatory-matrix-check
 
   pages-artifact-check:
     if: github.event_name == 'pull_request'
@@ -159,7 +161,8 @@ jobs:
         run: |
           uv run --no-sync python scripts/report_catalog.py build
           uv run --no-sync python scripts/report_catalog.py check
-          git add -- README.md data assets/diagrams assets/badges docs/data/models.json docs/data/word-cloud.json docs/timeline.html docs/assets/diagrams/technical-word-cloud.svg ':(glob)20*/**/*.pdf' ':(glob)pdf/*.pdf'
+          uv run --no-sync python scripts/report_observatory_matrix.py build
+          git add -- README.md data docs/observatory assets/diagrams assets/badges docs/data/models.json docs/data/word-cloud.json docs/timeline.html docs/assets/diagrams/technical-word-cloud.svg ':(glob)20*/**/*.pdf' ':(glob)pdf/*.pdf'
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' \
                 -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \

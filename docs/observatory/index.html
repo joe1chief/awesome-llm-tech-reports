@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technical Observatory · Evidence and Disclosure</title><style>
+:root { color-scheme:light; --paper:#faf9f5; --ink:#141413; --navy:#0b1973; --line:#d8d5ce;
+        --muted:#514f49; --tint:#e6ecf7; color:var(--ink); background:var(--paper); }
+* { box-sizing:border-box; }
+body { margin:auto; max-width:1120px; padding:30px clamp(14px,4vw,44px) 60px; font:16px/1.55 system-ui,sans-serif; }
+nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem; }
+a { color:var(--navy); text-underline-offset:3px; }
+header { border-block:1px solid var(--line); margin:25px 0 18px; padding:26px 0; }
+h1,h2 { font-family:Georgia,serif; font-weight:normal; line-height:1.12; }
+h1 { font-size:clamp(2.4rem,7vw,5rem); margin:.14em 0; }
+h2 { font-size:clamp(1.7rem,4vw,2.4rem); margin-bottom:.4em; }
+.kicker { text-transform:uppercase; font: .78rem ui-monospace,monospace; color:var(--navy); letter-spacing:.1em; }
+.lead { max-width:63ch; color:var(--muted); }
+.summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:1px;
+           background:var(--line); border:1px solid var(--line); }
+.summary div { background:white; padding:12px 16px; }
+.summary b { display:block; font:2rem Georgia,serif; color:var(--navy); }
+section { margin-top:38px; }
+.scroll { overflow-x:auto; border:1px solid var(--line); }
+table { border-collapse:collapse; background:white; width:100%; font-size:.88rem; }
+th,td { padding:.65rem .75rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+th { background:#f2f0ea; }
+tbody th { min-width:145px; background:transparent; }
+caption { text-align:left; padding:.6rem .75rem; font-weight:600; }
+.checked { color:#183e24; background:#e7f3e9; }
+.candidate { color:#663b14; background:#f8eedf; }
+.mentioned,.uncertain { background:#ececf7; color:#2f285c; }
+.unknown { color:var(--muted); }
+small,.muted { color:var(--muted); }
+details { border-bottom:1px solid var(--line); padding:.6em .05em; }
+summary { cursor:pointer; font-weight:600; }
+blockquote { margin:8px 0; padding-left:12px; border-left:2px solid var(--line); }
+code { overflow-wrap:anywhere; }
+footer { border-top:1px solid var(--line); margin-top:30px; padding-top:12px; }
+</style>
+<nav aria-label="Primary"><a href="../">← Technical reports catalog</a><a href="matrix.json">Download data (JSON)</a></nav>
+<header><div class="kicker">Field notes / evidence pilot</div><h1>Technical Observatory</h1>
+<p class="lead">What is documented, what is only mentioned, and what is still unknown across data, algorithms,
+infrastructure, and evaluation.</p></header>
+<div class="summary"><div><b>375</b>Catalog releases</div><div><b>371</b>With document</div><div><b>165</b>With parameter count</div><div><b>3</b>Sampled releases</div></div>
+<main>
+<section><h2>01 / Catalog disclosure</h2><p class="muted">Release rows, not unique model families.
+A missing field is not evidence that a publisher never disclosed it.</p>
+<div class="scroll" tabindex="0"><table><caption>Catalog metadata by release year</caption><thead><tr>
+<th scope="col">Year</th><th scope="col">Releases</th><th scope="col">With document</th>
+<th scope="col">Missing document</th><th scope="col">Parameter count recorded</th>
+</tr></thead><tbody><tr><th scope='row'>2025</th><td>66</td><td>66</td><td>0</td><td>4</td></tr><tr><th scope='row'>2026</th><td>309</td><td>305</td><td>4</td><td>161</td></tr></tbody></table></div></section>
+<section><h2>02 / Evidence by domain</h2><p class="muted">Counts use the full catalog. A release may appear in more
+than one column when different concepts have different evidence. The sample is not representative and these are not adoption rates.</p>
+<div class="scroll" tabindex="0"><table><caption>Distinct releases per domain and evidence state</caption>
+<thead><tr><th scope="col">Domain</th><th scope='col'>Source-checked</th><th scope='col'>Mention only</th><th scope='col'>LLM draft</th><th scope='col'>Unresolved</th><th scope='col'>Unknown</th></tr></thead><tbody><tr><th scope='row'>Data</th><td class='checked'>2</td><td class='mentioned'>0</td><td class='candidate'>0</td><td class='uncertain'>0</td><td class='unknown'>373</td></tr><tr><th scope='row'>Algorithm</th><td class='checked'>3</td><td class='mentioned'>0</td><td class='candidate'>2</td><td class='uncertain'>0</td><td class='unknown'>372</td></tr><tr><th scope='row'>Infrastructure</th><td class='checked'>2</td><td class='mentioned'>0</td><td class='candidate'>2</td><td class='uncertain'>0</td><td class='unknown'>373</td></tr><tr><th scope='row'>Evaluation</th><td class='checked'>2</td><td class='mentioned'>0</td><td class='candidate'>0</td><td class='uncertain'>0</td><td class='unknown'>373</td></tr></tbody></table></div></section>
+<section><h2>03 / Pilot concept matrix</h2><p class="muted">Cells refer to at least one scoped record, not all variants.
+An LLM draft is a page-checked candidate awaiting semantic review. Unknown does not mean not used.</p>
+<div class="scroll" tabindex="0"><table><caption>Concept evidence in 3 sampled releases</caption>
+<thead><tr><th scope="col">Concept</th><th scope='col'>DeepSeek-R1</th><th scope='col'>gpt-oss-120b/20b</th><th scope='col'>Qwen2.5-1M</th></tr></thead><tbody><tr><th scope="row">AIME 2024<br><small>evaluation</small></th><td class='checked'><a href="#r1-aime-pass1">Source-checked</a></td><td class='unknown'>Unknown</td><td class='unknown'>Unknown</td></tr><tr><th scope="row">Chunked prefill<br><small>infrastructure</small></th><td class='unknown'>Unknown</td><td class='unknown'>Unknown</td><td class='candidate'>LLM draft</td></tr><tr><th scope="row">Codeforces<br><small>evaluation</small></th><td class='unknown'>Unknown</td><td class='checked'><a href="#gpt-oss-codeforces">Source-checked</a></td><td class='unknown'>Unknown</td></tr><tr><th scope="row">Mixture of Experts<br><small>algorithm, infrastructure</small></th><td class='unknown'>Unknown</td><td class='candidate'>LLM draft</td><td class='unknown'>Unknown</td></tr><tr><th scope="row">MXFP4<br><small>infrastructure, algorithm</small></th><td class='unknown'>Unknown</td><td class='checked'><a href="#gpt-oss-mxfp4">Source-checked</a></td><td class='unknown'>Unknown</td></tr><tr><th scope="row">Reinforcement learning<br><small>algorithm</small></th><td class='candidate'>LLM draft</td><td class='unknown'>Unknown</td><td class='unknown'>Unknown</td></tr><tr><th scope="row">Rejection sampling<br><small>data, algorithm</small></th><td class='checked'><a href="#r1-rejection-sampling">Source-checked</a></td><td class='unknown'>Unknown</td><td class='unknown'>Unknown</td></tr><tr><th scope="row">Sparse attention<br><small>algorithm, infrastructure</small></th><td class='unknown'>Unknown</td><td class='unknown'>Unknown</td><td class='checked'><a href="#qwen-sparse-prefill">Source-checked</a></td></tr><tr><th scope="row">Supervised fine-tuning<br><small>algorithm</small></th><td class='candidate'>LLM draft</td><td class='unknown'>Unknown</td><td class='unknown'>Unknown</td></tr><tr><th scope="row">Synthetic data<br><small>data</small></th><td class='unknown'>Unknown</td><td class='unknown'>Unknown</td><td class='checked'><a href="#qwen-synthetic-pretrain">Source-checked</a></td></tr></tbody></table></div></section>
+<section><h2>04 / Source-checked records</h2><p class="muted">6 source-checked facts;
+4 model drafts are excluded from this section. Publisher statements are not independent replications.</p>
+<details id="gpt-oss-codeforces"><summary>gpt-oss-120b and gpt-oss-20b: The authors include Codeforces Elo in their coding assessment.</summary><blockquote>Coding: Codeforces Elo</blockquote><p><a href="https://deploymentsafety.openai.com/gpt-oss">Publisher source</a> · Archived PDF p. 9 · Capabilities evaluation: Coding. No score, evaluator equivalence, or reproducibility claim.</p></details><details id="gpt-oss-mxfp4"><summary>gpt-oss-120b and gpt-oss-20b: The model card describes quantization of the MoE weights to MXFP4 during post-training.</summary><blockquote>quantization of the MoE weights to MXFP4 format</blockquote><p><a href="https://deploymentsafety.openai.com/gpt-oss">Publisher source</a> · Archived PDF p. 3 · 2.1 Quantization. MoE weights only; do not infer the precision of all tensors or of inference activations.</p></details><details id="qwen-sparse-prefill"><summary>Qwen2.5-1M deployment stack: The described deployment stack implements MInference-based sparse attention for prefill.</summary><blockquote>sparse attention mechanism based on MInference</blockquote><p><a href="https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen2.5-1M/Qwen2_5_1M_Technical_Report.pdf">Publisher source</a> · Archived PDF p. 7 · 5.2 Efficient Inference with Sparse Attention. Applies to the documented serving implementation; not a model-wide speedup claim.</p></details><details id="qwen-synthetic-pretrain"><summary>Qwen2.5-1M series: The authors augmented natural long-text material with synthetic examples intended to teach long-range dependencies.</summary><blockquote>augmented the natural corpus with synthetic data</blockquote><p><a href="https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen2.5-1M/Qwen2_5_1M_Technical_Report.pdf">Publisher source</a> · Archived PDF p. 3 · 3 Pre-training. Long-context pretraining only; this does not establish dataset proportions.</p></details><details id="r1-aime-pass1"><summary>DeepSeek-R1: The authors report 79.8% pass@1 on AIME 2024.</summary><blockquote>79.8% Pass@1 on AIME 2024</blockquote><p><a href="https://arxiv.org/abs/2501.12948">Publisher source</a> · Archived PDF p. 4 · 1.2 Summary of Evaluation Results. Author-reported AIME 2024 result; not independent reproduction, consensus@64, or a pass@64 value.</p></details><details id="r1-rejection-sampling"><summary>DeepSeek-R1: Reasoning trajectories for a subsequent supervised training round were generated via rejection sampling from the reasoning RL checkpoint.</summary><blockquote>rejection sampling from the checkpoint</blockquote><p><a href="https://arxiv.org/abs/2501.12948">Publisher source</a> · Archived PDF p. 10 · 2.3.3 Rejection Sampling and Supervised Fine-Tuning. DeepSeek-R1 pipeline only, not R1-Zero or distilled descendants.</p></details></section>
+</main><footer>Catalog snapshot SHA-256: <code>97b8b0bd74c3b17099c1d9f84f6a83a15745d9a540b43b70c71649d9ab42c13b</code></footer>
+</html>
