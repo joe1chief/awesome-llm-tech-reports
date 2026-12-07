@@ -577,7 +577,7 @@
 <circle cx="1795" cy="480" r="3.5" fill="#c23966" stroke="#f8f7f2" stroke-width="1"/>
 <text font-family="Inter,Arial,sans-serif" x="1805" y="483" fill="#c23966" font-size="9" font-weight="600">12.04  MiniMax</text>
 <text font-family="Inter,Arial,sans-serif" x="1805" y="497" fill="#201f1b" font-size="13" font-weight="600">MiniMax M4</text>
-<text font-family="Inter,Arial,sans-serif" x="1805" y="508" fill="#716b60" font-size="8" font-weight="400">Open weights</text>
+<text font-family="Inter,Arial,sans-serif" x="1805" y="508" fill="#716b60" font-size="8" font-weight="400">General availability</text>
 <path d="M1795 518H1795V544" stroke="#dcd6c8" fill="none"/>
 <circle cx="1795" cy="518" r="3.5" fill="#3f7550" stroke="#f8f7f2" stroke-width="1"/>
 <text font-family="Inter,Arial,sans-serif" x="1805" y="521" fill="#3f7550" font-size="9" font-weight="600">12.04  Microsoft</text>

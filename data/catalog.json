@@ -1714,6 +1714,7 @@
         "highlights": "● We omit some evaluations that require large amounts of human time to obtain trustworthy results from, when they are not critical to the takeaways of a section. ● We focus on presenting numerical results from our evaluations, and dedicate less space to a prose analysis of those evaluations or their results, especially in cases where we have already explained the evaluation in question in a previous system card.",
         "id": "https://www.anthropic.com/claude-sonnet-5-5-system-card",
         "kind": "system card",
+        "pdf": "https://www.anthropic.com/claude-sonnet-5-5-system-card",
         "revision": "89cfd6a6d3aa6148eaf23f4a53006950ee7746009f381237c62920c720725785",
         "url": "https://www.anthropic.com/claude-sonnet-5-5-system-card"
       }
@@ -1729,6 +1730,7 @@
         "highlights": "Claude Fable 5.2 and Claude Mythos 5.2 advance the frontier in coding, knowledge work, and problem-solving, with improved capabilities for novel mathematical and scientiﬁc reasoning.",
         "id": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
         "kind": "system card",
+        "pdf": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
         "revision": "bb548a5db76349a67a0e65b84f36ddd15c19c3d5819eb3028460955682bfc259",
         "url": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card"
       }
@@ -1937,6 +1939,7 @@
         "highlights": "Hierarchical language generation separates continuous semantic modeling from discrete text realization, but its effectiveness depends on what the latent space compresses and how the discrete generator uses it. We propose Cola2, a framework that jointly studies continuous semantic compression, the balance between reconstruction and generation, and continuous-discrete co-adaptation. Cola2 dynamically segments text into semantic spans, controls the compression rate through auxiliary-loss-free negative feedback, and combines reconstruction and generation sup",
         "id": "arxiv:2610.31305",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2610.31305v1",
         "published_on": "2026-10-22",
         "revision": "1",
         "url": "https://arxiv.org/abs/2610.31305v1"
@@ -1955,6 +1958,7 @@
         "highlights": "Latent generative models typically follow a two-stage pipeline, training a variational autoencoder for reconstruction and then a generative model on the frozen latent space. Since reconstruction-optimized latents are not necessarily generation-friendly, jointly training both models is an appealing alternative. However, direct end-to-end training remains challenging, as it is prone to latent collapse and faces a generation-reconstruction conflict. We revisit this problem by analyzing how different objectives shape the latent space and identify two key ins",
         "id": "arxiv:2608.29335",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2608.29335v1",
         "published_on": "2026-08-29",
         "revision": "1",
         "url": "https://arxiv.org/abs/2608.29335v1"
@@ -2135,6 +2139,7 @@
         "highlights": "As AI agents become participants in the development of their successors, they reshape both the production of intelligence and the role of human researchers. We introduce Atria Dawn Preview, a foundation agentic language model designed for scientific research and engineering workflows, with the goal of expanding the frontier of agent productivity in the real world. This model is trained via a Verifiable Experience Pipeline that connects tool-mediated interactions to executable environments and externally verified outcomes. Across 16 benchmarks spanning re",
         "id": "arxiv:2609.15818",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2609.15818v2",
         "published_on": "2026-09-14",
         "revision": "2",
         "url": "https://arxiv.org/abs/2609.15818v2"
@@ -2466,6 +2471,7 @@
         "highlights": "External-memory systems extend language-model applications beyond a context window, but their quality depends critically on the model executing the write path: deciding what to retain, how precisely to represent it, and how new evidence should update persistent state. Existing frameworks typically place a general-purpose large language model behind framework-specific prompts. This raises serving cost, and a writer specialized for one protocol does not transfer directly to another; a unified model that can operate across established memory frameworks rema",
         "id": "arxiv:2610.22196",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2610.22196v1",
         "published_on": "2026-10-15",
         "revision": "1",
         "url": "https://arxiv.org/abs/2610.22196v1"
@@ -2596,6 +2602,7 @@
         "highlights": "Changelog August 19, 2026 ● Added bug bounty results for prompt injection in Section 5.2.2.1. The original system card included a footnote stating that these results would be added in later. ● Updated Cowork evaluation results in Section 5.2.2.4. We identiﬁed a mismatch between the harness used for Claude Opus 5 and the one used for previous models. The results for all other models have been updated to use the same harness as Opus 5. We also found that the Cowork harness does not support “thinking disabled,” so we have removed those results and kept only",
         "id": "https://anthropic.com/claude-opus-5-system-card",
         "kind": "system card",
+        "pdf": "https://anthropic.com/claude-opus-5-system-card",
         "revision": "0950dae1ba6b341e4f1a009e535e0f025625efeca21bd043a9a5ae148a3f2e6b",
         "url": "https://anthropic.com/claude-opus-5-system-card"
       }
@@ -2611,6 +2618,7 @@
         "highlights": "Executive Summary This system card describes Claude Fable 5.1 and Claude Mythos 5.1, two conﬁgurations of our latest and most capable large language model. This model advances the frontier in coding, knowledge work, and problem-solving, with improved capabilities for novel mathematical and scientiﬁc reasoning.",
         "id": "https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card",
         "kind": "system card",
+        "pdf": "https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card",
         "revision": "b0d59edc7a60eef32a879c13d713cce60c3fefd7e6b5183afdc8b835af3c8c39",
         "url": "https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card"
       }
@@ -2626,6 +2634,7 @@
         "highlights": "Executive Summary This system card describes Claude Opus 5.5, the latest Opus-class large language model from Anthropic. It is an upgrade to Claude Opus 5, with gains in coding, agentic and computer use tasks, mathematical and scientiﬁc reasoning, and long-horizon professional work. On many evaluations, it matches or exceeds Claude Fable 5.1 and Claude Mythos 5.1.",
         "id": "https://www.anthropic.com/claude-opus-5-5-system-card",
         "kind": "system card",
+        "pdf": "https://www.anthropic.com/claude-opus-5-5-system-card",
         "revision": "7311c9c6bbb16d012f1c12c7418b05949fcf7ae3e30d2c40f22050074b2a7378",
         "url": "https://www.anthropic.com/claude-opus-5-5-system-card"
       }
@@ -2641,6 +2650,7 @@
         "highlights": "● We omit some evaluations that require large amounts of human time to obtain trustworthy results from, when they are not critical to the takeaways of a section. ● We focus on presenting numerical results from our evaluations, and dedicate less space to a prose analysis of those evaluations or their results, especially in cases where we have already explained the evaluation in question in a previous system card.",
         "id": "https://www.anthropic.com/claude-haiku-5-5-system-card",
         "kind": "system card",
+        "pdf": "https://www.anthropic.com/claude-haiku-5-5-system-card",
         "revision": "d5dbaab6996c02ad6ff28b032ce5a9c7582e59af09b5d1bc0975cf0235535da9",
         "url": "https://www.anthropic.com/claude-haiku-5-5-system-card"
       }
@@ -2768,6 +2778,7 @@
         "highlights": "Evaluation Methodology We evaluate Muse Ember on benchmarks spanning general intelligence, agents, coding, and",
         "id": "https://research.meta.ai/static/muse-ember-evaluation-report",
         "kind": "technical report",
+        "pdf": "https://research.meta.ai/static/muse-ember-evaluation-report",
         "revision": "9738837b51e7bcf589a7856a84de9a11bc9184c7ca9504e86aaf97ed86d71efd",
         "url": "https://research.meta.ai/static/muse-ember-evaluation-report"
       }
@@ -3002,6 +3013,7 @@
         "highlights": "Natural interaction in digital and physical environments requires continuous perception and timely responses. Spoken dialogue relies on acoustic and linguistic cues, while video interaction also requires grounding the conversation in evolving visual context. We present Realtime-Venus, a proactive full-duplex interaction system with two separately trained 9B models: Realtime-Venus-Omni for audio-visual interaction and Realtime-Venus-Audio for spoken interaction. Each model serves as a complete conversational frontend, integrating continuous perception, co",
         "id": "arxiv:2609.13814",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2609.13814v3",
         "published_on": "2026-09-12",
         "revision": "3",
         "url": "https://arxiv.org/abs/2609.13814v3"
@@ -3191,6 +3203,7 @@
         "highlights": "We evaluate Muse Spark models over a diverse set of benchmarks including reasoning, multimodal, coding, tool use, as well as health knowledge. Overall Methodology ● We compare our model to a basket of other industry models: Gemini 3.1 Pro, GPT 5.4, Claude Opus 4.6, and Grok 4.2. For those, we report the most favorable result between self-reported scores or our internal reproductions from the model's API. We use the highest reasoning effort for both our model and other models, specifically high reasoning effort for Gemini, xhigh reasoning effort for GPT, ",
         "id": "https://ai.meta.com/static-resource/muse-spark-eval-methodology",
         "kind": "technical report",
+        "pdf": "https://ai.meta.com/static-resource/muse-spark-eval-methodology",
         "revision": "06c894b2d148e5f45d3b1949eae1f22a79e76e28859e59105f3c5e51d2c9ba14",
         "url": "https://ai.meta.com/static-resource/muse-spark-eval-methodology"
       }
@@ -3207,6 +3220,7 @@
         "highlights": "Standard vision-language models (VLMs) suffer from Moravec's paradox: they excel at complex offline visual reasoning but struggle with simple streaming perception tasks and process them inefficiently. We present Mage-VL, an efficient codec-native streaming foundation model for real-time multimodal understanding and interaction. At its core, our custom tokenizer, Mage-ViT, replaces uniform frame sampling by selectively encoding dynamic, entropy-rich regions using motion vectors and residual energy across sparse anchor (I) and predicted (P) frames. Operati",
         "id": "arxiv:2607.24904",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2607.24904v1",
         "published_on": "2026-07-27",
         "revision": "1",
         "url": "https://arxiv.org/abs/2607.24904v1"
@@ -3672,6 +3686,7 @@
         "highlights": "Diffusion large language models (dLLMs) achieve high decoding efficiency through block-parallel, arbitrary-order generation, making them attractive for latency-sensitive applications. GUI agents represent a natural testbed for this paradigm, as they must repeatedly perceive screen states and emit structured, spatially grounded actions in real time. However, whether dLLMs can be extended into capable multimodal GUI agents while preserving their parallel decoding advantage remains an open question. We present LLaDA-UI, a 16.7B-parameter MoE-based, block-wi",
         "id": "arxiv:2609.13287",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2609.13287v1",
         "published_on": "2026-09-09",
         "revision": "1",
         "url": "https://arxiv.org/abs/2609.13287v1"
@@ -3690,6 +3705,7 @@
         "highlights": "We introduce LLaDA-Image, a unified framework that pairs a 6B Diffusion Transformer (DiT) trained from scratch with a frozen vision-language understanding module built on the LLaDA2.0-Mini diffusion language model backbone. Instead of relying heavily on paired image-text data from the beginning, we first build a strong visual generative prior through image-only pre-training and mid-training. The generation pipeline comprises 220M samples, 98 of which are real images. For efficient and scalable optimization, we use parameter-free RMSNorm throughout the Di",
         "id": "arxiv:2609.03796",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2609.03796v1",
         "published_on": "2026-09-03",
         "revision": "1",
         "url": "https://arxiv.org/abs/2609.03796v1"
@@ -3742,6 +3758,7 @@
         "highlights": "Large multimodal models (LMMs) have demonstrated strong OCR recognition capabilities, yet remain vulnerable to adversarial visual text that is readable to humans but challenging for models to localize and recognize. Existing OCR benchmarks mainly focus on natural or document-style text, while adversarial OCR evaluations remain limited in scale, task coverage, or region-aware evaluation. In this paper, we formulate adversarial OCR as a \\textbf{grounded OCR perception} task and introduce \\textbf{AdvSpot}, the first benchmark for grounded adversarial OCR ev",
         "id": "arxiv:2608.20122",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2608.20122v1",
         "published_on": "2026-08-20",
         "revision": "1",
         "url": "https://arxiv.org/abs/2608.20122v1"
@@ -3961,6 +3978,7 @@
         "highlights": "Building capable embodied agents requires not only multimodal perception and understanding, but also agentic capabilities for reasoning about actions, adapting to evolving situations, and interacting with the physical world. In this report, we introduce Hy-Embodied-VLM-1.0, an efficient and powerful embodied foundation model specifically designed for embodied agents operating in the physical world. To cultivate such capabilities from the pre-training stage onward, we define an action-centric capability taxonomy comprising three progressive dimensions: Ac",
         "id": "arxiv:2607.12894",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2607.12894v1",
         "published_on": "2026-07-14",
         "revision": "1",
         "url": "https://arxiv.org/abs/2607.12894v1"
@@ -4012,6 +4030,7 @@
         "highlights": "We present NV-Reason-CT, a generative vision--language model for chest and abdominal CT combining native 3D visual encoding with radiologist-guided reasoning. The model couples a native 3D vision transformer with a language model, passing all visual tokens and their explicit 3D coordinates into language decoding without further spatial token merging. This retains volumetric spatial information within the vision encoder and through the language model's positional encoding during joint processing with text. We train on a curated corpus of approximately 550",
         "id": "arxiv:2609.27511",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2609.27511v2",
         "published_on": "2026-09-23",
         "revision": "2",
         "url": "https://arxiv.org/abs/2609.27511v2"
@@ -5309,7 +5328,7 @@
       "release_url": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
       "released_on": "2026-11-02",
       "report": {
-        "highlights": "Today, we are introducing Hydrogen-1.0, a scientific model built by post-training GLM-5.3 on domain data from chemistry, materials science, and life sciences, together with records and agent trajectories from our own laboratories.",
+        "highlights": "Deep Principle describes a scientific reasoning checkpoint produced by post-training GLM-5.3. The official release describes methodology, evaluations and availability.",
         "id": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
         "kind": "official technical page",
         "revision": "cca8fc0071f8d040144fe6588c729e42efa1b8bedc8d63315ee6a022897511e2",
@@ -5589,6 +5608,7 @@
       "report": {
         "id": "https://allenai.org/papers/molmoweb2",
         "kind": "technical report",
+        "pdf": "https://allenai.org/papers/molmoweb2",
         "revision": "2a5137d96ca576f04197206ed9d0c5b0f59d70244a0e287c6f8da1968cfc33a0",
         "url": "https://allenai.org/papers/molmoweb2"
       }
@@ -5707,7 +5727,7 @@
     },
     {
       "forms": [
-        "Open weights"
+        "General availability"
       ],
       "id": "minimax--minimax-m4",
       "key": "minimax/minimax-m4",
@@ -5716,12 +5736,12 @@
       "release_url": "https://www.minimax.io/blog/m4",
       "released_on": "2026-12-04",
       "report": {
-        "highlights": "Allow us to introduce MiniMax M4. Natively multimodal with 2.74 trillion total parameters, 66 billion active parameters per token, and a 1-million-token context window, it is the most intelligent model we have ever trained.",
-        "id": "https://www.minimax.io/blog/m4",
-        "kind": "official technical page",
+        "highlights": "A natively multimodal MoE model with 2.74 trillion total parameters, 66 billion active parameters per token and a 1-million-token context window. The report covers MSA2 sparse attention, MFlashKV SSD offloading and multi-cluster reinforcement learning.",
+        "id": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/d9eb072eccf724f68ad96c53d0a57cd887d4843c/docs/MiniMax_M4_Technical_Report.pdf",
+        "kind": "technical report",
         "published_on": "2026-12-04",
-        "revision": "cb0654f6debdc654da9cd3cfe2d78a3cead81c178cf7bf39a5b98684584485ce",
-        "url": "https://www.minimax.io/blog/m4"
+        "revision": "8d14062842a6b46df5cb45d5a0488183210a3e52f0ac52277183ff4cc72a8e3e",
+        "url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/d9eb072eccf724f68ad96c53d0a57cd887d4843c/docs/MiniMax_M4_Technical_Report.pdf"
       }
     },
     {

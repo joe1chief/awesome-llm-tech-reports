@@ -58,14 +58,14 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Agent & Coding": 131,
+      "Agent & Coding": 130,
       "Vision & Multimodal": 157,
       "MoE": 81,
-      "Open Weights": 36,
-      "Reasoning / CoT": 143,
+      "Reasoning / CoT": 144,
       "Video": 39,
       "Audio & Speech": 43,
-      "Medical & Science": 60
+      "Medical & Science": 60,
+      "Open Weights": 35
     },
     "monthly_trend": [
       {
@@ -214,18 +214,17 @@
       "month": 12,
       "org": "MiniMax",
       "model": "MiniMax M4",
-      "highlights": "Allow us to introduce MiniMax M4. Natively multimodal with 2.74 trillion total parameters, 66 billion active parameters per token, and a 1-million-token context window, it is the most intelligent model we have ever trained.",
-      "link": "https://www.minimax.io/blog/m4",
+      "highlights": "A natively multimodal MoE model with 2.74 trillion total parameters, 66 billion active parameters per token and a 1-million-token context window. The report covers MSA2 sparse attention, MFlashKV SSD offloading and multi-cluster reinforcement learning.",
+      "link": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/d9eb072eccf724f68ad96c53d0a57cd887d4843c/docs/MiniMax_M4_Technical_Report.pdf",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
       "tags": [
         "Vision & Multimodal",
-        "MoE",
-        "Open Weights"
+        "MoE"
       ],
       "released_on": "2026-12-04",
-      "report_kind": "official technical page",
+      "report_kind": "technical report",
       "document_published_on": "2026-12-04"
     },
     {
@@ -298,6 +297,7 @@
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [],
+      "pdf_url": "https://allenai.org/papers/molmoweb2",
       "released_on": "2026-12-02",
       "report_kind": "technical report"
     },
@@ -1643,6 +1643,7 @@
       "tags": [
         "Agent & Coding"
       ],
+      "pdf_url": "https://research.meta.ai/static/muse-ember-evaluation-report",
       "released_on": "2026-11-09",
       "report_kind": "technical report"
     },
@@ -1662,6 +1663,7 @@
         "Reasoning / CoT",
         "Agent & Coding"
       ],
+      "pdf_url": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
       "released_on": "2026-11-09",
       "report_kind": "system card"
     },
@@ -1678,6 +1680,7 @@
       "camp": "China-based Labs",
       "is_milestone": false,
       "tags": [],
+      "pdf_url": "https://arxiv.org/pdf/2610.31305v1",
       "released_on": "2026-11-06",
       "report_kind": "technical report",
       "total_parameters": 9000000000,
@@ -1892,13 +1895,13 @@
       "month": 11,
       "org": "Deep Principle",
       "model": "Hydrogen-1.0",
-      "highlights": "Today, we are introducing Hydrogen-1.0, a scientific model built by post-training GLM-5.3 on domain data from chemistry, materials science, and life sciences, together with records and agent trajectories from our own laboratories.",
+      "highlights": "Deep Principle describes a scientific reasoning checkpoint produced by post-training GLM-5.3. The official release describes methodology, evaluations and availability.",
       "link": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
-        "Agent & Coding",
+        "Reasoning / CoT",
         "Medical & Science",
         "Open Weights"
       ],
@@ -1938,6 +1941,7 @@
       "camp": "China-based Labs",
       "is_milestone": false,
       "tags": [],
+      "pdf_url": "https://arxiv.org/pdf/2608.29335v1",
       "released_on": "2026-10-29",
       "report_kind": "technical report",
       "document_published_on": "2026-08-29"
@@ -2107,6 +2111,7 @@
         "Agent & Coding",
         "Medical & Science"
       ],
+      "pdf_url": "https://arxiv.org/pdf/2609.15818v2",
       "released_on": "2026-10-23",
       "report_kind": "technical report",
       "document_published_on": "2026-09-14"
@@ -2317,6 +2322,7 @@
       "camp": "China-based Labs",
       "is_milestone": false,
       "tags": [],
+      "pdf_url": "https://arxiv.org/pdf/2610.22196v1",
       "released_on": "2026-10-15",
       "report_kind": "technical report",
       "document_published_on": "2026-10-15"
@@ -2530,6 +2536,7 @@
       "camp": "Anthropic",
       "is_milestone": false,
       "tags": [],
+      "pdf_url": "https://www.anthropic.com/claude-haiku-5-5-system-card",
       "released_on": "2026-10-07",
       "report_kind": "system card"
     },
@@ -2760,6 +2767,7 @@
       "camp": "Anthropic",
       "is_milestone": true,
       "tags": [],
+      "pdf_url": "https://www.anthropic.com/claude-sonnet-5-5-system-card",
       "released_on": "2026-09-28",
       "report_kind": "system card"
     },
@@ -2854,6 +2862,7 @@
         "Reasoning / CoT",
         "Agent & Coding"
       ],
+      "pdf_url": "https://www.anthropic.com/claude-opus-5-5-system-card",
       "released_on": "2026-09-22",
       "report_kind": "system card"
     },
@@ -2976,6 +2985,7 @@
         "Audio & Speech",
         "Video"
       ],
+      "pdf_url": "https://arxiv.org/pdf/2609.13814v3",
       "released_on": "2026-09-16",
       "report_kind": "technical report",
       "document_published_on": "2026-09-12"
@@ -3056,6 +3066,7 @@
         "Reasoning / CoT",
         "Agent & Coding"
       ],
+      "pdf_url": "https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card",
       "released_on": "2026-09-15",
       "report_kind": "system card"
     },
@@ -3167,6 +3178,7 @@
         "Agent & Coding",
         "Vision & Multimodal"
       ],
+      "pdf_url": "https://arxiv.org/pdf/2609.27511v2",
       "released_on": "2026-09-08",
       "report_kind": "technical report",
       "total_parameters": 5322014624,
@@ -3189,6 +3201,7 @@
         "Vision & Multimodal",
         "MoE"
       ],
+      "pdf_url": "https://arxiv.org/pdf/2609.13287v1",
       "released_on": "2026-09-06",
       "report_kind": "technical report",
       "total_parameters": 16924344064,
@@ -3516,6 +3529,7 @@
       "tags": [
         "Vision & Multimodal"
       ],
+      "pdf_url": "https://arxiv.org/pdf/2609.03796v1",
       "released_on": "2026-08-28",
       "report_kind": "technical report",
       "total_parameters": 6540230016,
@@ -3779,6 +3793,7 @@
       "tags": [
         "Vision & Multimodal"
       ],
+      "pdf_url": "https://arxiv.org/pdf/2608.20122v1",
       "released_on": "2026-08-20",
       "report_kind": "technical report",
       "total_parameters": 8767123696,
@@ -4420,6 +4435,7 @@
         "Video",
         "MoE"
       ],
+      "pdf_url": "https://arxiv.org/pdf/2607.24904v1",
       "released_on": "2026-07-25",
       "report_kind": "technical report",
       "total_parameters": 4741793792,
@@ -4440,6 +4456,7 @@
       "tags": [
         "Reasoning / CoT"
       ],
+      "pdf_url": "https://anthropic.com/claude-opus-5-system-card",
       "released_on": "2026-07-24",
       "report_kind": "system card"
     },
@@ -4604,6 +4621,7 @@
         "Agent & Coding",
         "Vision & Multimodal"
       ],
+      "pdf_url": "https://arxiv.org/pdf/2607.12894v1",
       "released_on": "2026-07-14",
       "report_kind": "technical report",
       "total_parameters": 30526584176,
@@ -5123,6 +5141,7 @@
         "Vision & Multimodal",
         "Medical & Science"
       ],
+      "pdf_url": "https://ai.meta.com/static-resource/muse-spark-eval-methodology",
       "released_on": "2026-04-08",
       "report_kind": "technical report"
     },
