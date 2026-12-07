@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import base64
 import json
+from functools import lru_cache
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -18,6 +19,11 @@ BADGE_LABELS = {
     "pdfs": "PDF ARCHIVE",
     "method": "METHODOLOGY",
 }
+
+
+@lru_cache(maxsize=4)
+def load_fonts(root=ROOT):
+    return json.loads((root / "assets/fonts/header-glyphs.json").read_text(encoding="utf-8"))
 
 
 def metrics(rows):
@@ -46,8 +52,17 @@ class Plate:
         extra = ' stroke-dasharray="4 4"' if dash else ""
         self.add(f'<path d="M{x} {y}L{x2} {y2}" stroke="{color}" fill="none"{extra}/>')
 
-    def text(self, x, y, label, size=13, *, role="mono", fill=INK, max_width=None, tracking=0):
+    def text(self, *args, **kwargs):
+        self.add(self.label(*args, **kwargs))
+
+    def label(self, x, y, label, size=13, *, role="mono", fill=INK, max_width=None, tracking=0):
         font = self.fonts[role]
+        name = escape(label, {chr(34): "&quot;"})
+        if any(char not in font["paths"] for char in label):
+            # Preserve future non-Latin model names without requiring a network font.
+            fallback = {"serif": "serif", "sans": "sans-serif", "mono": "monospace"}[role]
+            return (f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" '
+                    f'font-family="{fallback}">{escape(label)}</text>')
         scale = size / font["units"]
         layout, pen_x = [], 0.0
         for char in label:
@@ -59,14 +74,18 @@ class Plate:
             pen_x += advance + tracking / scale
         if max_width is not None and pen_x * scale > max_width:
             scale = max_width / pen_x
-        self.add(f'<g aria-label="{escape(label, {chr(34): "&quot;"})}" fill="{fill}" '
-                 f'transform="translate({x} {y}) scale({scale:.8f} {-scale:.8f})">{"".join(layout)}</g>')
+        return (f'<g aria-label="{name}" fill="{fill}" '
+                f'transform="translate({x} {y}) scale({scale:.8f} {-scale:.8f})">{"".join(layout)}</g>')
+
+    def defs(self):
+        return "<defs>" + "".join(
+            f'<path id="{key}" d="{d}"/>' for key, d in sorted(self.glyphs.items())
+        ) + "</defs>"
 
     def svg(self, w, h, title, desc):
-        defs = "".join(f'<path id="{key}" d="{d}"/>' for key, d in sorted(self.glyphs.items()))
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
                 f'role="img" aria-labelledby="title desc">\n<title id="title">{escape(title)}</title>'
-                f'<desc id="desc">{escape(desc)}</desc>\n<defs>{defs}</defs>\n' +
+                f'<desc id="desc">{escape(desc)}</desc>\n{self.defs()}\n' +
                 "\n".join(self.elements) + "\n</svg>\n")
 
 
@@ -151,7 +170,7 @@ def badge(fonts, label, color):
 
 
 def build_header_figs(rows, root=ROOT):
-    fonts = json.loads((root / "assets/fonts/header-glyphs.json").read_text(encoding="utf-8"))
+    fonts = load_fonts(root)
     image = base64.b64encode((root / "assets/source/durer-northern-sky-ink.png").read_bytes()).decode("ascii")
     return {
         DIAGRAMS / "banner.svg": cover(fonts, image, rows),

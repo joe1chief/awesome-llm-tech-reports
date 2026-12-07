@@ -861,6 +861,9 @@ def test_cli_refresh_rebuilds_all_outputs_and_replays_idempotently(monkeypatch, 
     config_dir = tmp_path / "configs"
     config_dir.mkdir()
     (config_dir / "report-terms.json").write_text('{"MoE": ["mixture of experts"]}')
+    before = build(tmp_path)
+    baseline_cover = before[Path("assets/diagrams/banner.svg")]
+    assert "MODELS: 1" in baseline_cover
     sources = config_dir / "report-sources.json"
     sources.write_text(json.dumps({vendor: {**SETTINGS, "official": ""}}))
     monkeypatch.setattr(report_watch, "SOURCES", sources)
@@ -886,6 +889,13 @@ def test_cli_refresh_rebuilds_all_outputs_and_replays_idempotently(monkeypatch, 
     )
     assert report_watch.main() == 0
     outputs = build(tmp_path, check=True)
+    cover = outputs[Path("assets/diagrams/banner.svg")]
+    assert cover != baseline_cover and "MODELS: 2" in cover
+    for figure in ("release-timeline-2026.svg", "technical-word-cloud-2026.svg"):
+        chart = Path("assets/diagrams") / figure
+        assert outputs[chart] != before[chart]
+        assert "<text" not in outputs[chart]
+    assert outputs[Path("assets/diagrams/fig1_overview.svg")] == before[Path("assets/diagrams/fig1_overview.svg")]
     assert "Qwen3" in outputs[Path("README.md")]
     assert "Qwen3" in outputs[Path("docs/timeline.html")]
     assert json.loads(outputs[Path("docs/data/word-cloud.json")])["terms"]["MoE"] >= 1

@@ -468,13 +468,7 @@ Archived PDFs by organization and year. The [flat PDF archive](pdf/) contains th
 
 ## Star History
 
-<a href="https://star-history.com/#joe1chief/awesome-llm-tech-reports&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=joe1chief/awesome-llm-tech-reports&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=joe1chief/awesome-llm-tech-reports&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=joe1chief/awesome-llm-tech-reports&type=Date" />
- </picture>
-</a>
+[View the repository’s star history](https://star-history.com/#joe1chief/awesome-llm-tech-reports&Date).
 
 ---
 

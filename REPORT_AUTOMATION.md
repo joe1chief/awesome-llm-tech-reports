@@ -70,3 +70,5 @@ If the shared `ai-research-radar` repository is resumed, review its workflow sta
 ### README almanac figures
 
 `make header` rebuilds the cover, Fig. 1, and local navigation badges. The main catalog build and check run the same generator automatically, including during scheduled publication. The cover counts documented models, distinct archived files, and organizations, and shows the date span of all release records. Figures embed local artwork and path-based type; no remote image or font request is required. The scheduled interval is not a guarantee of successful collection.
+
+The README cover, overview plate, local badges, timeline preview, and word cloud share checked-in DejaVu outlines. The cover, timeline, and word cloud regenerate from catalog data; the workflow plate and navigation labels intentionally remain stable when counts change. GitHub renders the surrounding Markdown with its own typography.

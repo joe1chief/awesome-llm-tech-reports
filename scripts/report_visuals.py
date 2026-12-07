@@ -9,12 +9,9 @@ from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 
+from generate_header_figs import BORDER as RULE, INK, MUTED, PAPER, Plate, load_fonts
 from report_terms import BODY_SOURCES, word_cloud_data
 
-PAPER = "#f8f7f2"
-INK = "#201f1b"
-MUTED = "#716b60"
-RULE = "#dcd6c8"
 PREVIEW_LIMIT = 10
 CLOUD_LIMIT = 64
 CLOUD_WIDTH, CLOUD_HEIGHT = 1120, 600
@@ -56,12 +53,12 @@ def svg_start(width, height, title, description):
     ]
 
 
-def svg_text(x, y, value, size=14, color=INK, *, serif=False, weight=400):
-    family = ' font-family="Georgia,serif"' if serif else ' font-family="Inter,Arial,sans-serif"'
-    return (
-        f'<text{family} x="{x}" y="{y}" fill="{color}" font-size="{size}" '
-        f'font-weight="{weight}">{escape(value)}</text>'
-    )
+def chart_label(plate):
+    def label(x, y, value, size=14, color=INK, *, serif=False, mono=False, max_width=None):
+        role = "serif" if serif else "mono" if mono else "sans"
+        return plate.label(x, y, value, size, role=role, fill=color, max_width=max_width)
+
+    return label
 
 
 def svg_line(x1, y1, x2, y2):
@@ -71,7 +68,7 @@ def svg_line(x1, y1, x2, y2):
 def year_stats(rows):
     latest = max(row["released_on"] for row in rows)
     days = [date.fromisoformat(row["released_on"]) for row in rows if len(row["released_on"]) == 10]
-    recent = "—"
+    recent = "–"
     if len(latest) == 10 and days:
         end = date.fromisoformat(latest)
         recent = str(sum(end - timedelta(days=71) <= item <= end for item in days))
@@ -111,6 +108,8 @@ def preview_events(rows):
 
 
 def timeline_svg(year, rows):
+    plate = Plate(load_fonts())
+    svg_text = chart_label(plate)
     width, left, right = 2000, 50, 1950
     columns = (right - left) / 12
     groups = [month_rows(rows, month) for month in range(1, 13)]
@@ -124,7 +123,7 @@ def timeline_svg(year, rows):
         if legend_x + span > right:
             legend_x, legend_y = left, legend_y + 20
         legend_items.append(f'<circle cx="{legend_x + 3}" cy="{legend_y - 4}" r="3.5" fill="{brand_color(org)}"/>')
-        legend_items.append(svg_text(legend_x + 14, legend_y, f"{org}  {vendors[org]}", 11))
+        legend_items.append(svg_text(legend_x + 14, legend_y, f"{org}  {vendors[org]}", 11, max_width=span - 19))
         legend_x += span
 
     month_y = legend_y + 43
@@ -147,11 +146,11 @@ def timeline_svg(year, rows):
             name_lines = textwrap.wrap(row["model"], width=21)
             body.append(svg_line(x + 3, y, x + 3, y + 26 + 13 * (len(name_lines) - 1)))
             body.append(f'<circle cx="{x + 3}" cy="{y}" r="3.5" fill="{color}" stroke="{PAPER}" stroke-width="1"/>')
-            org = textwrap.shorten(row["org"], width=19, placeholder="…")
+            org = textwrap.shorten(row["org"], width=19, placeholder="...")
             badge = next((item for item in row.get("forms", []) if item), "")
-            body.append(svg_text(x + 13, y + 3, f"{day}  {org}", 9, color, weight=600))
+            body.append(svg_text(x + 13, y + 3, f"{day}  {org}", 9, color))
             for line_index, line in enumerate(name_lines):
-                body.append(svg_text(x + 13, y + 17 + line_index * 13, line, 13, weight=600))
+                body.append(svg_text(x + 13, y + 17 + line_index * 13, line, 13, max_width=columns - 21))
             y += 29 + (len(name_lines) - 1) * 13
             if badge:
                 body.append(svg_text(x + 13, y - 1, badge, 8, MUTED))
@@ -165,7 +164,7 @@ def timeline_svg(year, rows):
     height = notes_y + 89
     parts = svg_start(width, height, f"{year} model releases", f"Up to {PREVIEW_LIMIT} releases per month.")
     parts.extend([
-        svg_text(left, 42, f"AI MODEL RELEASE TIMELINE  /  {year}", 12, MUTED, weight=600),
+        svg_text(left, 42, f"AI MODEL RELEASE TIMELINE  /  {year}", 12, MUTED, mono=True),
         svg_text(left, 99, f"{year}  Model releases", 53, serif=True),
         svg_text(left, 130, "January–December  ·  One dot per release event  ·  Color by organization", 13, MUTED),
         svg_line(left, 153, right, 153),
@@ -180,14 +179,15 @@ def timeline_svg(year, rows):
     pending = sum(not row.get("report") for row in rows)
     parts.extend([
         svg_line(left, notes_y, right, notes_y),
-        svg_text(left, notes_y + 21, f"{year} RELEASE NOTES", 10, MUTED, weight=600),
-        svg_text(left, notes_y + 42, f"Busiest month: {MONTHS[busiest]} ({len(groups[busiest])} releases)", 13, weight=600),
-        svg_text(570, notes_y + 42, f"{pending} releases awaiting documentation", 13, weight=600),
+        svg_text(left, notes_y + 21, f"{year} RELEASE NOTES", 10, MUTED),
+        svg_text(left, notes_y + 42, f"Busiest month: {MONTHS[busiest]} ({len(groups[busiest])} releases)", 13),
+        svg_text(570, notes_y + 42, f"{pending} releases awaiting documentation", 13),
         svg_text(1060, notes_y + 42, "Preview · Open weights · General availability", 12, MUTED),
         svg_text(left, notes_y + 67,
                  f"Up to {PREVIEW_LIMIT} events shown per month. Counts include all events for {year}. Month-only dates appear as MM.",
                  11, MUTED),
     ])
+    parts.insert(2, plate.defs())
     return "\n".join([*parts, "</svg>", ""])
 
 
@@ -231,6 +231,8 @@ def cloud_layout(counts, scale):
 
 
 def wordcloud_svg(year, counts, coverage):
+    plate = Plate(load_fonts())
+    svg_text = chart_label(plate)
     width, height = CLOUD_WIDTH, CLOUD_HEIGHT
     body_count = sum(coverage.get(source, 0) for source in BODY_SOURCES)
     document_count = sum(coverage.values())
@@ -240,7 +242,7 @@ def wordcloud_svg(year, counts, coverage):
         f"{year} technical word cloud",
         "Word size reflects the number of distinct documents mentioning a technical term.",
     )
-    parts.append(svg_text(30, 42, f"TECHNICAL WORD CLOUD  /  {year}", 12, MUTED, weight=600))
+    parts.append(svg_text(30, 42, f"TECHNICAL WORD CLOUD  /  {year}", 12, MUTED, mono=True))
     parts.append(svg_text(29, 79, "Terms across model reports", 32, serif=True))
     parts.append(svg_line(29, 94, 1091, 94))
     layout = []
@@ -251,9 +253,9 @@ def wordcloud_svg(year, counts, coverage):
         if len(layout) >= min(CLOUD_LIMIT, len(counts)):
             break
     displayed = []
-    for index, (term, size, (x, y, _, _)) in enumerate(layout):
+    for index, (term, size, (x, y, right, _)) in enumerate(layout):
         displayed.append(term)
-        parts.append(svg_text(x + 6, y + size, term, size, PALETTE[index % len(PALETTE)], weight=700))
+        parts.append(svg_text(x + 6, y + size, term, size, PALETTE[index % len(PALETTE)], max_width=right - x - 12))
     if not displayed:
         parts.append(svg_text(30, 160, "No terms available for this year yet.", 15, MUTED))
     parts.append(svg_line(29, height - 41, 1091, height - 41))
@@ -263,6 +265,7 @@ def wordcloud_svg(year, counts, coverage):
             f"{len(displayed)} terms shown  ·  One count per document"
         ), 12, MUTED)
     )
+    parts.insert(2, plate.defs())
     return "\n".join([*parts, "</svg>", ""]), displayed
 
 
