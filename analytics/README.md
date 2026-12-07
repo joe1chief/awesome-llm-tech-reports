@@ -178,3 +178,17 @@ temporary directory. Run `uv run python scripts/report_observatory_time.py DIR`.
 The normal GitHub pipeline validates the frozen manifest offline and embeds
 coverage plus membership in the corpus preview and JSON; it does not call
 those APIs on each build.
+
+### Research question register
+
+[The research register](../data/observatory/research-questions.json) contains ten
+untested proposals anchored in the topic evidence: five on inference
+efficiency and five on Agent evaluation. Each explains what selected primary
+research already did, what remains to test, and a paired design with a control,
+treatment, fixed factors, primary metric, guardrail and explicit criterion
+for not supporting the hypothesis. The thresholds are design targets, not
+reported results. This is a targeted related-work check, not a systematic
+assessment of novelty. The register is versioned and linked from the preview
+and topic JSON. It cannot write to the fact graph, experimental observations
+or historical corpus. A real run requires a separate pre-run freeze of inputs,
+sample sizes, thresholds and analysis rules, and a genuinely held-out outcome.

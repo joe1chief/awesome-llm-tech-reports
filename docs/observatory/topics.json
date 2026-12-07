@@ -494,6 +494,333 @@
     ],
     "version": 1
   },
+  "research_register": {
+    "counts": {
+      "by_topic": {
+        "agent-evaluation": 5,
+        "inference-efficiency": 5
+      },
+      "primary_sources": 9,
+      "proposals": 10
+    },
+    "policy": {
+      "before_execution": "Freeze input hashes, test units and sample size, precise thresholds, analysis and stop rules before seeing test outcomes.",
+      "decision": "Use paired uncertainty intervals at the registered unit. Support only when gain and guardrails clear all declared thresholds. A precise failure of a threshold is not supported; otherwise mark inconclusive.",
+      "forecast": "Not a forecast, backtest, or result. Do not join these rows into observed claims or graph edges.",
+      "novelty": "Checked against selected primary sources; not a systematic novelty or patent search.",
+      "state": "draft_not_run"
+    },
+    "questions": [
+      {
+        "evidence_cases": [
+          "qwen-prefill"
+        ],
+        "hypothesis": "Sparse attention reduces TTFT most at long context, while preserving retrieval at a fixed quality floor.",
+        "id": "sparse-prefill-quality",
+        "protocol": {
+          "control": "Full attention.",
+          "fixed": "Same weights, tokenizer, chunk policy, GPU topology and prompt/output pairs.",
+          "guardrail": "Absolute retrieval accuracy loss ≤1 percentage point on separately frozen prompts.",
+          "not_supported_if": "A precise estimate falls below the 20% gain or exceeds the 1 pp loss.",
+          "paired_units": "Paired prompts within context and task strata; alternate execution order.",
+          "primary_metric": "P95 TTFT in the preregistered longest context band.",
+          "success_criterion": "At least 20% relative P95 TTFT reduction and meet the quality guardrail.",
+          "treatment": "Sparse prefill enabled; no other serving change."
+        },
+        "question": "Where does sparse prefill improve first-token latency without reducing retrieval quality?",
+        "related_work": [
+          "minference"
+        ],
+        "remaining_question": "Existing reports do not isolate the incremental gain on the same serving stack across context bands.",
+        "status": "proposal",
+        "topic": "inference-efficiency"
+      },
+      {
+        "evidence_cases": [
+          "qwen-prefill",
+          "longcat-tpot"
+        ],
+        "hypothesis": "A smaller chunk reduces decode stalls under bursty long-prefill traffic without sacrificing too much throughput.",
+        "id": "chunk-tail",
+        "protocol": {
+          "control": "Existing fixed prefill chunk.",
+          "fixed": "One frozen chunk candidate, identical arrival traces, engine and total devices.",
+          "guardrail": "SLO-qualified requests/s must remain at least 95% of control.",
+          "not_supported_if": "Confirmed reduction is below 15% or goodput drops by more than 5%.",
+          "paired_units": "Independent paired arrival-trace blocks after warm-up.",
+          "primary_metric": "P99 time between output tokens on short decode requests.",
+          "success_criterion": "At least 15% lower P99 inter-token time and satisfy the goodput guardrail.",
+          "treatment": "Smaller fixed chunk."
+        },
+        "question": "Does a smaller prefill chunk protect decode tails under mixed traffic?",
+        "related_work": [
+          "sarathi"
+        ],
+        "remaining_question": "The operative chunk size and benefit under a fixed workload must be measured locally.",
+        "status": "proposal",
+        "topic": "inference-efficiency"
+      },
+      {
+        "evidence_cases": [
+          "nemotron-throughput",
+          "longcat-tpot"
+        ],
+        "hypothesis": "Native drafting improves low-load decode, but its gain shrinks near saturation.",
+        "id": "native-draft-load",
+        "protocol": {
+          "control": "Native drafter disabled.",
+          "fixed": "Identical weights, engine, GPU, sampling settings, load bands and prompt pairs.",
+          "guardrail": "No regression against the frozen task-quality floor; report accepted draft tokens and over-SLO requests separately.",
+          "not_supported_if": "A precise interaction estimate is below 10 pp or the quality floor fails.",
+          "paired_units": "Paired trace blocks within load bands.",
+          "primary_metric": "Difference in treatment effect on SLO-qualified throughput between low and near-saturation load.",
+          "success_criterion": "Low-load gain exceeds near-saturation gain by at least 10 percentage points.",
+          "treatment": "Same model with native drafter enabled."
+        },
+        "question": "At what load does native drafting stop improving useful throughput?",
+        "related_work": [
+          "speculative"
+        ],
+        "remaining_question": "Published model-to-model ratios do not isolate native drafting or expose a matched load crossover.",
+        "status": "proposal",
+        "topic": "inference-efficiency"
+      },
+      {
+        "evidence_cases": [
+          "qwen-prefill",
+          "longcat-tpot"
+        ],
+        "hypothesis": "Under long-prefill-heavy traffic, separate pools increase requests meeting both latency targets.",
+        "id": "prefill-decode-split",
+        "protocol": {
+          "control": "Colocated prefill and decode.",
+          "fixed": "Same total GPU type/count, weights, engine family, offered load and context mix.",
+          "guardrail": "Task-quality floor held; count transfer errors as non-successes in the primary denominator.",
+          "not_supported_if": "A precise gain is below 10% or the quality floor fails.",
+          "paired_units": "Paired open-loop traffic traces across repeat blocks.",
+          "primary_metric": "Successful requests within both TTFT and TPOT SLOs per GPU-second.",
+          "success_criterion": "At least 10% higher per-GPU goodput at the preregistered offered load.",
+          "treatment": "Disaggregated prefill and decode with a preregistered split."
+        },
+        "question": "Does prefill/decode separation help at a fixed GPU budget?",
+        "related_work": [
+          "distserve"
+        ],
+        "remaining_question": "The answer may change with KV transfer overhead and the prompt-length mix at equal capacity.",
+        "status": "proposal",
+        "topic": "inference-efficiency"
+      },
+      {
+        "evidence_cases": [
+          "longcat-tpot"
+        ],
+        "hypothesis": "Mixed lengths increase the gap between observed TPOT and an analytical bound computed under the same assumptions.",
+        "id": "decode-bound-gap",
+        "protocol": {
+          "control": "Uniform sequence lengths.",
+          "fixed": "Fixed engine, hardware, precision, batch cap, mean length and explicit bound formula.",
+          "guardrail": "Report dropout and effective batch size; do not use a bound with mismatched assumptions.",
+          "not_supported_if": "A precise paired estimate of gap widening is below 3 ms.",
+          "paired_units": "Paired blocks of seeded prompts, balanced on mean length.",
+          "primary_metric": "Treatment-minus-control gap between observed and predicted TPOT in milliseconds.",
+          "success_criterion": "At least 3 ms wider gap on the frozen workload.",
+          "treatment": "Mixed lengths at the same mean length."
+        },
+        "question": "Does the gap to an analytical TPOT bound widen under mixed sequence lengths?",
+        "related_work": [
+          "sarathi",
+          "distserve"
+        ],
+        "remaining_question": "A theoretical bound is not a measured latency and need not remain equally tight across workload mixes.",
+        "status": "proposal",
+        "topic": "inference-efficiency"
+      },
+      {
+        "evidence_cases": [
+          "kimi-swe"
+        ],
+        "hypothesis": "A bounded local tool loop improves functional correctness even with the same token and time limits.",
+        "id": "agent-scaffold-abl",
+        "protocol": {
+          "control": "Single patch with no tool loop.",
+          "fixed": "Fresh benign maintenance tasks, same model, test oracle, limits and scored attempt count.",
+          "guardrail": "No hidden evaluator access; charge unfinished tasks to the assigned arm.",
+          "not_supported_if": "A precise paired estimate is below 5 pp.",
+          "paired_units": "Paired task IDs; cluster by project when estimating uncertainty.",
+          "primary_metric": "Paired pass-rate difference on benign, held-out maintenance tasks.",
+          "success_criterion": "At least 5 percentage points higher functional pass rate.",
+          "treatment": "One bounded local tool loop; return one patch."
+        },
+        "question": "Do tools improve ordinary code maintenance at equal budget?",
+        "related_work": [
+          "agentless",
+          "verified-review"
+        ],
+        "remaining_question": "Reported agentless and agentic scores differ in both procedure and budget.",
+        "status": "proposal",
+        "topic": "agent-evaluation"
+      },
+      {
+        "evidence_cases": [
+          "kimi-swe"
+        ],
+        "hypothesis": "On selected ordinary tasks, multiple shorter candidates with a fixed verifier solve more tasks per budget.",
+        "id": "retry-allocation",
+        "protocol": {
+          "control": "One long candidate.",
+          "fixed": "Same base model, held-out tasks, tool access and total inference-plus-selection budget.",
+          "guardrail": "Retain invalid outputs, abstentions and timeouts under the assigned task; record cost in both arms.",
+          "not_supported_if": "A precise gain is below 5 pp or the matched budget is violated.",
+          "paired_units": "Same task and assigned budget; randomize run order.",
+          "primary_metric": "Difference in task pass rate at equal total cost.",
+          "success_criterion": "At least 5 percentage points higher task pass rate within the verified budget.",
+          "treatment": "Several shorter candidates, selected by a verifier separate from the hidden final tests."
+        },
+        "question": "Does best-of-N beat a longer single attempt at equal total cost?",
+        "related_work": [
+          "agentless",
+          "verified-review"
+        ],
+        "remaining_question": "Publisher protocols do not establish the best allocation when total generation and verification cost is matched.",
+        "status": "proposal",
+        "topic": "agent-evaluation"
+      },
+      {
+        "evidence_cases": [
+          "gemini-webvoyager"
+        ],
+        "hypothesis": "Changing only one browser harness setting flips a meaningful share of task verdicts.",
+        "id": "harness-contract",
+        "protocol": {
+          "control": "Fixed baseline browser harness.",
+          "fixed": "Benign local mirrored tasks, same model, page assets, success oracle and resource limits.",
+          "guardrail": "Retain failed startup attempts as infrastructure failures, not task failures; report rates and denominators.",
+          "not_supported_if": "A precise flip-rate estimate is below 5%.",
+          "paired_units": "Paired task IDs and initial states within the local environment.",
+          "primary_metric": "Fraction of paired task verdicts that flip.",
+          "success_criterion": "At least 5% of paired verdicts flip under the one-setting contrast.",
+          "treatment": "Change one preregistered harness setting, such as viewport size."
+        },
+        "question": "How much do browser harness differences change verdicts on the same tasks?",
+        "related_work": [
+          "webarena",
+          "webvoyager"
+        ],
+        "remaining_question": "Two score sources in one model card do not establish which environment or evaluator difference caused the gap.",
+        "status": "proposal",
+        "topic": "agent-evaluation"
+      },
+      {
+        "evidence_cases": [
+          "sonnet-terminal",
+          "gemini-webvoyager"
+        ],
+        "hypothesis": "An explicit terminal-state ledger changes outcome attribution without requiring model reruns.",
+        "id": "attempt-ledger",
+        "protocol": {
+          "control": "Aggregate scoring that keeps only a terminal binary verdict.",
+          "fixed": "Replay ordinary local test jobs, same artifacts, oracle and fixed evaluator version; independently annotate failure phases.",
+          "guardrail": "Keep the end-to-end success denominator unchanged; publish a separate conditional task score.",
+          "not_supported_if": "A precise gain is below 10 pp or any planned attempt disappears from the ledger.",
+          "paired_units": "Identical paired run records with benign fixtures; cluster by task.",
+          "primary_metric": "Difference in failure-class attribution accuracy against blinded annotations.",
+          "success_criterion": "At least 10 percentage points higher failure-class attribution accuracy.",
+          "treatment": "Regrade the same retained results with a predeclared failure taxonomy."
+        },
+        "question": "How much does collapsing infrastructure failures distort a benchmark result?",
+        "related_work": [
+          "verified-review",
+          "webarena"
+        ],
+        "remaining_question": "A single score can obscure attribution of agent failures versus infrastructure failures.",
+        "status": "proposal",
+        "topic": "agent-evaluation"
+      },
+      {
+        "evidence_cases": [
+          "step-adr"
+        ],
+        "hypothesis": "On paired report excerpts with matched factual content, length control reduces verbosity preference without hurting factual judgments.",
+        "id": "research-judge-length",
+        "protocol": {
+          "control": "Existing pairwise judge.",
+          "fixed": "Same paired report outputs, sources, judge version and blinded expert panel.",
+          "guardrail": "Report ties and factual-error sensitivity; expert agreement must meet a preregistered floor.",
+          "not_supported_if": "A precise gain is below 5 pp or judge sensitivity to factual errors worsens.",
+          "paired_units": "Pairs of report variants grouped by original question.",
+          "primary_metric": "Agreement with blinded experts on independently held-out report pairs.",
+          "success_criterion": "At least 5 percentage points higher agreement without reduced factual-error sensitivity.",
+          "treatment": "Length-controlled rubric with balanced answer order."
+        },
+        "question": "Does controlling response length bring an automated judge closer to human reviewers?",
+        "related_work": [
+          "length-control"
+        ],
+        "remaining_question": "Length control on general chat benchmarks does not settle evidence quality evaluation in research reports.",
+        "status": "proposal",
+        "topic": "agent-evaluation"
+      }
+    ],
+    "register_sha256": "2de5e88c03a6a0cac94b528f475518d2cda04a8dcc5266e73ba06d426f4558be",
+    "reviewed_on": "2026-12-07",
+    "sources": [
+      {
+        "id": "minference",
+        "known_result": "Uses dynamic sparse attention to accelerate prefill on long sequences.",
+        "title": "MInference 1.0",
+        "url": "https://arxiv.org/abs/2407.02490"
+      },
+      {
+        "id": "sarathi",
+        "known_result": "Uses chunked prefill and scheduling to manage the throughput–latency tradeoff.",
+        "title": "Sarathi-Serve",
+        "url": "https://www.usenix.org/conference/osdi24/presentation/agrawal"
+      },
+      {
+        "id": "distserve",
+        "known_result": "Evaluates prefill/decode disaggregation using objective-constrained goodput.",
+        "title": "DistServe",
+        "url": "https://www.usenix.org/conference/osdi24/presentation/zhong-yinmin"
+      },
+      {
+        "id": "speculative",
+        "known_result": "Establishes draft verification and distribution-preserving speculative decoding in its stated setting.",
+        "title": "Fast Inference from Transformers via Speculative Decoding",
+        "url": "https://proceedings.mlr.press/v202/leviathan23a.html"
+      },
+      {
+        "id": "agentless",
+        "known_result": "Uses a staged localization, repair and validation pipeline without an open-ended interactive scaffold.",
+        "title": "Agentless",
+        "url": "https://arxiv.org/abs/2407.01489"
+      },
+      {
+        "id": "verified-review",
+        "known_result": "Documents test and problem defects, as well as evidence of contamination among audited frontier models.",
+        "title": "OpenAI audit of SWE-bench Verified",
+        "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/"
+      },
+      {
+        "id": "webarena",
+        "known_result": "Uses reproducible web environments for everyday long-horizon tasks.",
+        "title": "WebArena",
+        "url": "https://arxiv.org/abs/2307.13854"
+      },
+      {
+        "id": "webvoyager",
+        "known_result": "Builds a multimodal web agent and evaluates end-to-end web tasks.",
+        "title": "WebVoyager",
+        "url": "https://aclanthology.org/2024.acl-long.371/"
+      },
+      {
+        "id": "length-control",
+        "known_result": "Motivates checking whether evaluator preferences are confounded by response length.",
+        "title": "Length-Controlled AlpacaEval",
+        "url": "https://arxiv.org/abs/2404.04475"
+      }
+    ],
+    "version": 1
+  },
   "topics": [
     {
       "cases": [
