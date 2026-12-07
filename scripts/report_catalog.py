@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -278,6 +279,10 @@ def build(root=ROOT, check=False, pdf_manifest=None, *, rows=None):
     )
     if publishing:
         outputs[CATALOG] = json_text({"version": 1, "releases": rows})
+    catalog_bytes = outputs[CATALOG].encode("utf-8") if publishing else (root / CATALOG).read_bytes()
+    outputs[Path("docs/data/catalog-version.json")] = json_text({
+        "catalog_sha256": hashlib.sha256(catalog_bytes).hexdigest(),
+    })
     mismatches = []
     for file, content in outputs.items():
         path = root / file

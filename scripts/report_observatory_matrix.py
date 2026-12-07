@@ -5,6 +5,7 @@ import argparse
 from collections import defaultdict
 from html import escape
 import json
+from pathlib import Path
 
 from report_catalog import CATALOG, ROOT, https_url, put
 from report_observatory import DATA, DOMAINS, build_audit, check_evidence, load, read_catalog
@@ -95,6 +96,7 @@ h2 { font-size:clamp(1.7rem,4vw,2.4rem); margin-bottom:.4em; }
 .lead { max-width:63ch; color:var(--muted); }
 .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:1px;
            background:var(--line); border:1px solid var(--line); }
+.snapshot-notice { display:block; width:100%; height:92px; border:0; margin:0 0 16px; }
 .summary div { background:white; padding:12px 16px; }
 .summary b { display:block; font:2rem Georgia,serif; color:var(--navy); }
 section { margin-top:38px; }
@@ -173,6 +175,7 @@ def render(snapshot):
 <header><div class="kicker">Field notes / evidence pilot</div><h1>Technical Observatory</h1>
 <p class="lead">What is documented, what is only mentioned, and what is still unknown across data, algorithms,
 infrastructure, and evaluation.</p></header>
+<iframe class="snapshot-notice" title="Snapshot freshness" src="status.html"></iframe>
 <div class="summary">{summary}</div>
 <main>
 <section><h2>01 / Catalog disclosure</h2><p class="muted">Release rows, not unique model families.
@@ -200,6 +203,7 @@ An LLM draft is a page-checked candidate awaiting semantic review. Unknown does 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("command", choices=("build", "check"))
+    p.add_argument("--output-dir", type=Path, default=ROOT / "docs/observatory")
     args = p.parse_args()
     samples, by_id, concepts = data_context()
     rows = read_catalog()
@@ -210,7 +214,7 @@ def main():
     contents = {"index.html": render(snapshot),
                 "matrix.json": json.dumps(snapshot, ensure_ascii=False, indent=2, sort_keys=True) + "\n"}
     for name, text in contents.items():
-        f = ROOT / "docs/observatory" / name
+        f = args.output_dir / name
         if args.command == "build":
             put(f, text)
         elif not f.is_file() or f.read_text(encoding="utf-8") != text:

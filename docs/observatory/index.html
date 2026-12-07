@@ -15,6 +15,7 @@ h2 { font-size:clamp(1.7rem,4vw,2.4rem); margin-bottom:.4em; }
 .lead { max-width:63ch; color:var(--muted); }
 .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:1px;
            background:var(--line); border:1px solid var(--line); }
+.snapshot-notice { display:block; width:100%; height:92px; border:0; margin:0 0 16px; }
 .summary div { background:white; padding:12px 16px; }
 .summary b { display:block; font:2rem Georgia,serif; color:var(--navy); }
 section { margin-top:38px; }
@@ -39,6 +40,7 @@ footer { border-top:1px solid var(--line); margin-top:30px; padding-top:12px; }
 <header><div class="kicker">Field notes / evidence pilot</div><h1>Technical Observatory</h1>
 <p class="lead">What is documented, what is only mentioned, and what is still unknown across data, algorithms,
 infrastructure, and evaluation.</p></header>
+<iframe class="snapshot-notice" title="Snapshot freshness" src="status.html"></iframe>
 <div class="summary"><div><b>375</b>Catalog releases</div><div><b>371</b>With document</div><div><b>165</b>With parameter count</div><div><b>3</b>Sampled releases</div></div>
 <main>
 <section><h2>01 / Catalog disclosure</h2><p class="muted">Release rows, not unique model families.

@@ -8,6 +8,7 @@ from html import escape
 from io import BytesIO
 from itertools import combinations
 import json
+from pathlib import Path
 from math import cos, pi, sin
 from urllib.parse import quote
 
@@ -175,6 +176,7 @@ def render(data):
 <header><div class="kicker">Technical Observatory / sampled archive</div><h1>Concept landscape</h1>
 <p class="lead">Two concepts are connected if their vocabulary appears on the same sampled PDF page.
 These are navigation signals, not claims of adoption, causality, or research novelty.</p></header>
+<iframe class="snapshot-notice" title="Snapshot freshness" src="status.html"></iframe>
 <main>
 <div class="summary"><div><b>{counts["eligible_paths"]}</b>Catalog PDF paths</div>
 <div><b>{counts["attempted_paths"]}</b>Attempted paths</div>
@@ -199,12 +201,13 @@ Missing or unsampled files are not negative observations. Local PDF paths only; 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("command", choices=("build", "check"))
+    p.add_argument("--output-dir", type=Path, default=ROOT / "docs/observatory")
     args = p.parse_args()
     data = build(read_catalog(), ROOT, (ROOT / CATALOG).read_bytes(), TAXONOMY.read_bytes())
     outputs = {"archive-cooccurrence.json": json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
                "landscape.html": render(data)}
     for name, content in outputs.items():
-        p = ROOT / "docs/observatory" / name
+        p = args.output_dir / name
         if args.command == "build":
             put(p, content)
         elif not p.is_file() or p.read_text(encoding="utf-8") != content:

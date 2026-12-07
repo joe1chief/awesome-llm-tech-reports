@@ -23,5 +23,5 @@ observatory-build:
 observatory-matrix-check:
 	uv run python scripts/report_observatory_matrix.py check
 
-observatory-publish: observatory-build
-	uv run python scripts/report_observatory_archive.py build
+observatory-publish:
+	uv run python scripts/report_observatory_publish.py strict

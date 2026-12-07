@@ -129,7 +129,7 @@ jobs:
     permissions:
       contents: write
     outputs:
-      published_ref: ${{ steps.publish.outputs.ref }}
+      published_ref: ${{ steps.observatory.outputs.ref || steps.publish.outputs.ref }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -170,13 +170,27 @@ jobs:
         run: |
           uv run --no-sync python scripts/report_catalog.py build
           uv run --no-sync python scripts/report_catalog.py check
-          uv run --no-sync python scripts/report_observatory_matrix.py build
-          uv run --no-sync python scripts/report_observatory_archive.py build
-          git add -- README.md data docs/observatory assets/diagrams assets/badges docs/data/models.json docs/data/word-cloud.json docs/timeline.html docs/assets/diagrams/technical-word-cloud.svg ':(glob)20*/**/*.pdf' ':(glob)pdf/*.pdf'
+          git add -- README.md data assets/diagrams assets/badges docs/data/models.json docs/data/catalog-version.json docs/data/word-cloud.json docs/timeline.html docs/assets/diagrams/technical-word-cloud.svg ':(glob)20*/**/*.pdf' ':(glob)pdf/*.pdf'
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' \
                 -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
                 commit -m 'Refresh model technical reports'
+            git push
+          fi
+          printf 'ref=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Publish Observatory snapshot or status
+        if: steps.publish.outcome == 'success'
+        id: observatory
+        timeout-minutes: 6
+        continue-on-error: true
+        run: |
+          uv run --no-sync python scripts/report_observatory_publish.py isolate
+          git add -A -- docs/observatory
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit -m 'Refresh Observatory snapshot or status'
             git push
           fi
           printf 'ref=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
