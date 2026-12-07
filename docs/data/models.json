@@ -6,15 +6,15 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 368,
-    "total_orgs": 35,
+    "total_models": 371,
+    "total_orgs": 36,
     "milestones_count": 58,
     "date_range": {
       "start": "2025-01",
       "end": "2026-12"
     },
     "camp_breakdown": {
-      "Other Global": 110,
+      "Other Global": 113,
       "China-based Labs": 183,
       "Google": 40,
       "OpenAI": 18,
@@ -29,13 +29,14 @@
       "Allen AI": 16,
       "Google": 40,
       "InclusionAI (Ant Group)": 44,
+      "Amazon": 2,
       "InternLM": 13,
       "Sber / Salute": 2,
       "Baidu": 4,
       "KRAFTON": 1,
       "SenseTime": 2,
       "Zhipu AI": 14,
-      "Thinking Machines Lab": 2,
+      "Thinking Machines Lab": 3,
       "Tencent": 32,
       "Cloudflare": 2,
       "OpenAI": 18,
@@ -58,14 +59,14 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Agent & Coding": 134,
-      "Vision & Multimodal": 158,
-      "MoE": 79,
-      "Reasoning / CoT": 139,
+      "Agent & Coding": 135,
+      "Vision & Multimodal": 159,
+      "MoE": 80,
+      "Reasoning / CoT": 140,
       "Video": 39,
-      "Audio & Speech": 44,
-      "Medical & Science": 59,
-      "Open Weights": 35
+      "Audio & Speech": 45,
+      "Open Weights": 37,
+      "Medical & Science": 59
     },
     "monthly_trend": [
       {
@@ -154,15 +155,15 @@
       },
       {
         "month": "2026-10",
-        "count": 41
+        "count": 42
       },
       {
         "month": "2026-11",
-        "count": 88
+        "count": 89
       },
       {
         "month": "2026-12",
-        "count": 10
+        "count": 11
       }
     ]
   },
@@ -225,6 +226,7 @@
       ],
       "released_on": "2026-12-04",
       "report_kind": "technical report",
+      "total_parameters": 2740000000000,
       "document_published_on": "2026-12-04"
     },
     {
@@ -360,6 +362,27 @@
       "released_on": "2026-12-01",
       "report_kind": "model card",
       "total_parameters": 27781427952
+    },
+    {
+      "id": "amazon--amazon-ergo",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "Amazon",
+      "model": "Amazon Ergo",
+      "highlights": "An open-weight mixture-of-experts model for software engineering and agentic workflows, with 1.1 trillion total and 55 billion active parameters. The AWS service card covers use cases, evaluations and limitations.",
+      "link": "https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Agent & Coding",
+        "MoE",
+        "Open Weights"
+      ],
+      "released_on": "2026-12-01",
+      "report_kind": "system card",
+      "total_parameters": 1100000000000
     },
     {
       "id": "allenai--molmoweb2-9b-stage2",
@@ -817,6 +840,27 @@
       "report_kind": "official technical page"
     },
     {
+      "id": "thinking_machines--tml-d24-varloop-research",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Thinking Machines Lab",
+      "model": "TML-d24-varloop-research",
+      "highlights": "A 26.4B-total, 3.4B-active multimodal research model with an adjustable number of loop passes at inference, released separately from the fixed-loop Inkling 2 Mini.",
+      "link": "https://thinkingmachines.ai/model-card/tml-d24-varloop-research/",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Reasoning / CoT",
+        "Vision & Multimodal",
+        "Open Weights"
+      ],
+      "released_on": "2026-11-20",
+      "report_kind": "model card",
+      "total_parameters": 26400000000
+    },
+    {
       "id": "thinking_machines--inkling-2-mini",
       "date": "2026-11",
       "year": 2026,
@@ -1234,21 +1278,18 @@
       "month": 11,
       "org": "SenseTime",
       "model": "SenseNova-Loop-9B",
-      "highlights": "SenseTime has officially released SenseNova Loop-9B. Building on the Preview version’s exploration of parameter efficiency, the model reuses layer parameters through a Loop structure and incorporates manifold-constrained hyper-connections (mHC) to extend computational depth with approximately 9B parameters, supporting complex reasoning, coding, tool use and multimodal tasks. Thanks to its efficient looping architecture, the official 4-bit quantized weights occupy only about 4.9GB, with deployment GPU memory requirements as low as under 10GB. This signifi",
+      "highlights": "A roughly 9B vision-language model with repeated shared decoder layers, dual-stream connections, and hybrid attention.",
       "link": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
-        "Reasoning / CoT",
-        "Agent & Coding",
         "Vision & Multimodal",
         "Open Weights"
       ],
       "released_on": "2026-11-17",
       "report_kind": "official technical page",
-      "total_parameters": 9000000000,
-      "document_published_on": "2026-11-17"
+      "total_parameters": 9000000000
     },
     {
       "id": "nvidia--mimo-v2-6-flash-rl-nvfp4",
@@ -2848,6 +2889,26 @@
       ],
       "released_on": "2026-10-05",
       "report_kind": "model card"
+    },
+    {
+      "id": "amazon--amazon-nova-2-5-sonic",
+      "date": "2026-10",
+      "year": 2026,
+      "month": 10,
+      "org": "Amazon",
+      "model": "Amazon Nova 2.5 Sonic",
+      "highlights": "Speech-to-speech foundation model for real-time voice agents. The service card describes multilingual conversations, reasoning and interruption handling, and the scope of AWS evaluations.",
+      "link": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Reasoning / CoT",
+        "Agent & Coding",
+        "Audio & Speech"
+      ],
+      "released_on": "2026-10-05",
+      "report_kind": "system card"
     },
     {
       "id": "nvidia--pixelumm",

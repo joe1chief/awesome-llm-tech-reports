@@ -5190,10 +5190,9 @@
       "release_url": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
       "released_on": "2026-11-17",
       "report": {
-        "highlights": "SenseTime has officially released SenseNova Loop-9B. Building on the Preview version’s exploration of parameter efficiency, the model reuses layer parameters through a Loop structure and incorporates manifold-constrained hyper-connections (mHC) to extend computational depth with approximately 9B parameters, supporting complex reasoning, coding, tool use and multimodal tasks. Thanks to its efficient looping architecture, the official 4-bit quantized weights occupy only about 4.9GB, with deployment GPU memory requirements as low as under 10GB. This signifi",
+        "highlights": "A roughly 9B vision-language model with repeated shared decoder layers, dual-stream connections, and hybrid attention.",
         "id": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
         "kind": "official technical page",
-        "published_on": "2026-11-17",
         "revision": "26b606a35631988e563bf22992489149b6482b581026ac35337f32d432417310",
         "url": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435"
       },
@@ -5746,6 +5745,7 @@
         "revision": "8d14062842a6b46df5cb45d5a0488183210a3e52f0ac52277183ff4cc72a8e3e",
         "url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/d9eb072eccf724f68ad96c53d0a57cd887d4843c/docs/MiniMax_M4_Technical_Report.pdf"
       },
+      "total_parameters": 2740000000000,
       "weights_status": "not_yet_released"
     },
     {
@@ -6119,6 +6119,60 @@
         "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-3B/blob/a940bf298d9e3a9674b418a73a14c2447061b5a6/README.md"
       },
       "total_parameters": 4236704802
+    },
+    {
+      "forms": [
+        "General availability"
+      ],
+      "id": "amazon--amazon-nova-2-5-sonic",
+      "key": "amazon/amazon-nova-2-5-sonic",
+      "model": "Amazon Nova 2.5 Sonic",
+      "org": "Amazon",
+      "release_url": "https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-nova-2.5-Sonic/",
+      "released_on": "2026-10-05",
+      "report": {
+        "highlights": "Speech-to-speech foundation model for real-time voice agents. The service card describes multilingual conversations, reasoning and interruption handling, and the scope of AWS evaluations.",
+        "id": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html",
+        "kind": "system card",
+        "url": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html"
+      }
+    },
+    {
+      "forms": [
+        "General availability",
+        "Open weights"
+      ],
+      "id": "amazon--amazon-ergo",
+      "key": "amazon/amazon-ergo",
+      "model": "Amazon Ergo",
+      "org": "Amazon",
+      "release_url": "https://www.aboutamazon.com/amazon-ergo",
+      "released_on": "2026-12-01",
+      "report": {
+        "highlights": "An open-weight mixture-of-experts model for software engineering and agentic workflows, with 1.1 trillion total and 55 billion active parameters. The AWS service card covers use cases, evaluations and limitations.",
+        "id": "https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html",
+        "kind": "system card",
+        "url": "https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html"
+      },
+      "total_parameters": 1100000000000
+    },
+    {
+      "forms": [
+        "Open weights"
+      ],
+      "id": "thinking_machines--tml-d24-varloop-research",
+      "key": "thinking_machines/tml-d24-varloop-research",
+      "model": "TML-d24-varloop-research",
+      "org": "Thinking Machines Lab",
+      "release_url": "https://thinkingmachines.ai/model-card/tml-d24-varloop-research/",
+      "released_on": "2026-11-20",
+      "report": {
+        "highlights": "A 26.4B-total, 3.4B-active multimodal research model with an adjustable number of loop passes at inference, released separately from the fixed-loop Inkling 2 Mini.",
+        "id": "https://thinkingmachines.ai/model-card/tml-d24-varloop-research/",
+        "kind": "model card",
+        "url": "https://thinkingmachines.ai/model-card/tml-d24-varloop-research/"
+      },
+      "total_parameters": 26400000000
     }
   ],
   "version": 1

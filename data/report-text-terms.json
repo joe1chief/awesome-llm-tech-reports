@@ -1571,6 +1571,30 @@
         "Tensor Parallelism"
       ]
     },
+    "52f981c1cb14c90d9e9e1bbc44eafd285e2ef5c2b03ecae09b78d64f1e914bbf": {
+      "check_on": "2027-01-06",
+      "revision": "a90fd174b46b5f8d100abdbdce222f2fb9bfea374835e95c7f09794fd000acde",
+      "source": "source page",
+      "terms": [
+        "Audio Understanding",
+        "Chain of Thought",
+        "Fine-tuning",
+        "Function Calling",
+        "Instruction Tuning",
+        "Multimodal",
+        "Pre-training",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Retrieval",
+        "RLHF",
+        "Speech Recognition",
+        "Supervised Fine-tuning",
+        "Text Embedding",
+        "Token Generation",
+        "Tool Use",
+        "Training Data"
+      ]
+    },
     "533daaf53ca33934461c9f72a149018c383024982bc450e5d1ff9c3e791bf65b": {
       "check_on": "2036-12-01",
       "revision": "e5927bbd70c1b4db3458ecbba36d44a0bea6814a9c288a16ca71118f1fe1ce58",
@@ -4681,6 +4705,23 @@
         "Vision-Language"
       ]
     },
+    "ce380b4fb3d278b1256498c5c0dd1af4389cf5830b0caa7c3f10467c17e21ae8": {
+      "check_on": "2027-01-06",
+      "revision": "f06b5848ff6e0315531e26a1ec15bea4be805fd0695e12fc297231e49042a4ae",
+      "source": "source page",
+      "terms": [
+        "Agentic Coding",
+        "Long Context",
+        "MoE",
+        "Multimodal",
+        "Pre-training",
+        "Quantization",
+        "Reasoning",
+        "Synthetic Data",
+        "Tool Use",
+        "Training Data"
+      ]
+    },
     "cf4bca1fc743f8da084edb0cdfa838c566bce12f3e0e69192dfb9fd66c854bb4": {
       "check_on": "2036-12-01",
       "revision": "0a2ed807badd2e5a60f2a2c9f835cb9abb3c058703bc24f603b482f7b5c3ea5c",
@@ -4765,6 +4806,19 @@
         "Reasoning",
         "Text Generation",
         "Token Embedding"
+      ]
+    },
+    "d2f263ea81c7001a9eede808709117c70c671e7823941a71f64543926ca95e6a": {
+      "check_on": "2027-01-06",
+      "revision": "c703b2d99bbc1a1abe61c1b355bb58962d77b7590ac3e23f9ffd739bd368e934",
+      "source": "source page",
+      "terms": [
+        "Agentic Coding",
+        "Code Generation",
+        "MoE",
+        "Post-training",
+        "Pre-training",
+        "Reasoning"
       ]
     },
     "d45ebdaac63c5d9401c82895c99d79d5b5e1ea837cc258753343c8290af02bfc": {

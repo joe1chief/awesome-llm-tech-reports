@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="782" viewBox="0 0 2000 782" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="795" viewBox="0 0 2000 795" role="img">
 <title>2026 model releases</title><desc>Up to 10 releases per month.</desc>
-<rect width="2000" height="782" fill="#f8f7f2"/>
+<rect width="2000" height="795" fill="#f8f7f2"/>
 <text font-family="Inter,Arial,sans-serif" x="50" y="42" fill="#716b60" font-size="12" font-weight="600">AI MODEL RELEASE TIMELINE  /  2026</text>
 <text font-family="Georgia,serif" x="50" y="99" fill="#201f1b" font-size="53" font-weight="400">2026  Model releases</text>
 <text font-family="Inter,Arial,sans-serif" x="50" y="130" fill="#716b60" font-size="13" font-weight="400">January–December  ·  One dot per release event  ·  Color by organization</text>
@@ -40,37 +40,39 @@
 <circle cx="1676" cy="172" r="3.5" fill="#453eb4"/>
 <text font-family="Inter,Arial,sans-serif" x="1687" y="176" fill="#201f1b" font-size="11" font-weight="400">Baidu  4</text>
 <circle cx="1749" cy="172" r="3.5" fill="#7545b7"/>
-<text font-family="Inter,Arial,sans-serif" x="1760" y="176" fill="#201f1b" font-size="11" font-weight="400">Meta  3</text>
-<circle cx="1815" cy="172" r="3.5" fill="#a130a1"/>
-<text font-family="Inter,Arial,sans-serif" x="1826" y="176" fill="#201f1b" font-size="11" font-weight="400">Moonshot AI  3</text>
-<circle cx="53" cy="192" r="3.5" fill="#a8720a"/>
-<text font-family="Inter,Arial,sans-serif" x="64" y="196" fill="#201f1b" font-size="11" font-weight="400">StepFun  3</text>
-<circle cx="140" cy="192" r="3.5" fill="#7545b7"/>
-<text font-family="Inter,Arial,sans-serif" x="151" y="196" fill="#201f1b" font-size="11" font-weight="400">Thinking Machines Lab  3</text>
-<circle cx="325" cy="192" r="3.5" fill="#20212b"/>
-<text font-family="Inter,Arial,sans-serif" x="336" y="196" fill="#201f1b" font-size="11" font-weight="400">xAI  3</text>
-<circle cx="385" cy="192" r="3.5" fill="#137f72"/>
-<text font-family="Inter,Arial,sans-serif" x="396" y="196" fill="#201f1b" font-size="11" font-weight="400">Cloudflare  2</text>
-<circle cx="493" cy="192" r="3.5" fill="#c23966"/>
-<text font-family="Inter,Arial,sans-serif" x="504" y="196" fill="#201f1b" font-size="11" font-weight="400">Preferred Networks  2</text>
-<circle cx="657" cy="192" r="3.5" fill="#946410"/>
-<text font-family="Inter,Arial,sans-serif" x="668" y="196" fill="#201f1b" font-size="11" font-weight="400">Sber / Salute  2</text>
-<circle cx="786" cy="192" r="3.5" fill="#3f7550"/>
-<text font-family="Inter,Arial,sans-serif" x="797" y="196" fill="#201f1b" font-size="11" font-weight="400">SenseTime  2</text>
-<circle cx="887" cy="192" r="3.5" fill="#2555bd"/>
-<text font-family="Inter,Arial,sans-serif" x="898" y="196" fill="#201f1b" font-size="11" font-weight="400">Beipo  1</text>
-<circle cx="960" cy="192" r="3.5" fill="#7545b7"/>
-<text font-family="Inter,Arial,sans-serif" x="971" y="196" fill="#201f1b" font-size="11" font-weight="400">Deep Principle  1</text>
-<circle cx="1096" cy="192" r="3.5" fill="#3f7550"/>
-<text font-family="Inter,Arial,sans-serif" x="1107" y="196" fill="#201f1b" font-size="11" font-weight="400">KRAFTON  1</text>
-<circle cx="1183" cy="192" r="3.5" fill="#3f7550"/>
-<text font-family="Inter,Arial,sans-serif" x="1194" y="196" fill="#201f1b" font-size="11" font-weight="400">Nex-AGI  1</text>
-<circle cx="1270" cy="192" r="3.5" fill="#137f72"/>
-<text font-family="Inter,Arial,sans-serif" x="1281" y="196" fill="#201f1b" font-size="11" font-weight="400">Nous Research  1</text>
-<circle cx="1399" cy="192" r="3.5" fill="#946410"/>
-<text font-family="Inter,Arial,sans-serif" x="1410" y="196" fill="#201f1b" font-size="11" font-weight="400">Ricursive Intelligence  1</text>
-<circle cx="1591" cy="192" r="3.5" fill="#c23966"/>
-<text font-family="Inter,Arial,sans-serif" x="1602" y="196" fill="#201f1b" font-size="11" font-weight="400">Snowflake  1</text>
+<text font-family="Inter,Arial,sans-serif" x="1760" y="176" fill="#201f1b" font-size="11" font-weight="400">Thinking Machines Lab  4</text>
+<circle cx="53" cy="192" r="3.5" fill="#7545b7"/>
+<text font-family="Inter,Arial,sans-serif" x="64" y="196" fill="#201f1b" font-size="11" font-weight="400">Meta  3</text>
+<circle cx="119" cy="192" r="3.5" fill="#a130a1"/>
+<text font-family="Inter,Arial,sans-serif" x="130" y="196" fill="#201f1b" font-size="11" font-weight="400">Moonshot AI  3</text>
+<circle cx="234" cy="192" r="3.5" fill="#a8720a"/>
+<text font-family="Inter,Arial,sans-serif" x="245" y="196" fill="#201f1b" font-size="11" font-weight="400">StepFun  3</text>
+<circle cx="321" cy="192" r="3.5" fill="#20212b"/>
+<text font-family="Inter,Arial,sans-serif" x="332" y="196" fill="#201f1b" font-size="11" font-weight="400">xAI  3</text>
+<circle cx="381" cy="192" r="3.5" fill="#137f72"/>
+<text font-family="Inter,Arial,sans-serif" x="392" y="196" fill="#201f1b" font-size="11" font-weight="400">Amazon  2</text>
+<circle cx="461" cy="192" r="3.5" fill="#137f72"/>
+<text font-family="Inter,Arial,sans-serif" x="472" y="196" fill="#201f1b" font-size="11" font-weight="400">Cloudflare  2</text>
+<circle cx="569" cy="192" r="3.5" fill="#c23966"/>
+<text font-family="Inter,Arial,sans-serif" x="580" y="196" fill="#201f1b" font-size="11" font-weight="400">Preferred Networks  2</text>
+<circle cx="733" cy="192" r="3.5" fill="#946410"/>
+<text font-family="Inter,Arial,sans-serif" x="744" y="196" fill="#201f1b" font-size="11" font-weight="400">Sber / Salute  2</text>
+<circle cx="862" cy="192" r="3.5" fill="#3f7550"/>
+<text font-family="Inter,Arial,sans-serif" x="873" y="196" fill="#201f1b" font-size="11" font-weight="400">SenseTime  2</text>
+<circle cx="963" cy="192" r="3.5" fill="#2555bd"/>
+<text font-family="Inter,Arial,sans-serif" x="974" y="196" fill="#201f1b" font-size="11" font-weight="400">Beipo  1</text>
+<circle cx="1036" cy="192" r="3.5" fill="#7545b7"/>
+<text font-family="Inter,Arial,sans-serif" x="1047" y="196" fill="#201f1b" font-size="11" font-weight="400">Deep Principle  1</text>
+<circle cx="1172" cy="192" r="3.5" fill="#3f7550"/>
+<text font-family="Inter,Arial,sans-serif" x="1183" y="196" fill="#201f1b" font-size="11" font-weight="400">KRAFTON  1</text>
+<circle cx="1259" cy="192" r="3.5" fill="#3f7550"/>
+<text font-family="Inter,Arial,sans-serif" x="1270" y="196" fill="#201f1b" font-size="11" font-weight="400">Nex-AGI  1</text>
+<circle cx="1346" cy="192" r="3.5" fill="#137f72"/>
+<text font-family="Inter,Arial,sans-serif" x="1357" y="196" fill="#201f1b" font-size="11" font-weight="400">Nous Research  1</text>
+<circle cx="1475" cy="192" r="3.5" fill="#946410"/>
+<text font-family="Inter,Arial,sans-serif" x="1486" y="196" fill="#201f1b" font-size="11" font-weight="400">Ricursive Intelligence  1</text>
+<circle cx="1667" cy="192" r="3.5" fill="#c23966"/>
+<text font-family="Inter,Arial,sans-serif" x="1678" y="196" fill="#201f1b" font-size="11" font-weight="400">Snowflake  1</text>
 <path d="M50 251H1950V251" stroke="#dcd6c8" fill="none"/>
 <text font-family="Georgia,serif" x="50" y="239" fill="#201f1b" font-size="23" font-weight="400">01</text>
 <text font-family="Inter,Arial,sans-serif" x="85" y="238" fill="#716b60" font-size="10" font-weight="400">5 releases</text>
@@ -440,52 +442,53 @@
 <text font-family="Inter,Arial,sans-serif" x="1330" y="590" fill="#201f1b" font-size="13" font-weight="600">Gemini 4 Argon</text>
 <text font-family="Inter,Arial,sans-serif" x="1330" y="606" fill="#716b60" font-size="9" font-weight="400">+31 on the full timeline</text>
 <text font-family="Georgia,serif" x="1475" y="239" fill="#201f1b" font-size="23" font-weight="400">10</text>
-<text font-family="Inter,Arial,sans-serif" x="1510" y="238" fill="#716b60" font-size="10" font-weight="400">43 releases</text>
+<text font-family="Inter,Arial,sans-serif" x="1510" y="238" fill="#716b60" font-size="10" font-weight="400">44 releases</text>
 <path d="M1478 268H1478V294" stroke="#dcd6c8" fill="none"/>
-<circle cx="1478" cy="268" r="3.5" fill="#b6472f" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="271" fill="#b6472f" font-size="9" font-weight="600">10.07  Anthropic</text>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="285" fill="#201f1b" font-size="13" font-weight="600">Claude Haiku 5.5</text>
-<path d="M1478 297H1478V323" stroke="#dcd6c8" fill="none"/>
-<circle cx="1478" cy="297" r="3.5" fill="#7545b7" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="300" fill="#7545b7" font-size="9" font-weight="600">10.12  Meta</text>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="314" fill="#201f1b" font-size="13" font-weight="600">Muse Wonder</text>
-<path d="M1478 326H1478V352" stroke="#dcd6c8" fill="none"/>
-<circle cx="1478" cy="326" r="3.5" fill="#2555bd" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="329" fill="#2555bd" font-size="9" font-weight="600">10.13  Google</text>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="343" fill="#201f1b" font-size="13" font-weight="600">Gemini 4 Argon</text>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="354" fill="#716b60" font-size="8" font-weight="400">General availability</text>
+<circle cx="1478" cy="268" r="3.5" fill="#137f72" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="271" fill="#137f72" font-size="9" font-weight="600">10.05  Amazon</text>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="285" fill="#201f1b" font-size="13" font-weight="600">Amazon Nova 2.5 Sonic</text>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="296" fill="#716b60" font-size="8" font-weight="400">General availability</text>
+<path d="M1478 306H1478V332" stroke="#dcd6c8" fill="none"/>
+<circle cx="1478" cy="306" r="3.5" fill="#b6472f" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="309" fill="#b6472f" font-size="9" font-weight="600">10.07  Anthropic</text>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="323" fill="#201f1b" font-size="13" font-weight="600">Claude Haiku 5.5</text>
+<path d="M1478 335H1478V361" stroke="#dcd6c8" fill="none"/>
+<circle cx="1478" cy="335" r="3.5" fill="#7545b7" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="338" fill="#7545b7" font-size="9" font-weight="600">10.12  Meta</text>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="352" fill="#201f1b" font-size="13" font-weight="600">Muse Wonder</text>
 <path d="M1478 364H1478V390" stroke="#dcd6c8" fill="none"/>
-<circle cx="1478" cy="364" r="3.5" fill="#a8720a" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="367" fill="#a8720a" font-size="9" font-weight="600">10.15  StepFun</text>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="381" fill="#201f1b" font-size="13" font-weight="600">Step-5-Preview</text>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="392" fill="#716b60" font-size="8" font-weight="400">Open weights</text>
+<circle cx="1478" cy="364" r="3.5" fill="#2555bd" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="367" fill="#2555bd" font-size="9" font-weight="600">10.13  Google</text>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="381" fill="#201f1b" font-size="13" font-weight="600">Gemini 4 Argon</text>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="392" fill="#716b60" font-size="8" font-weight="400">General availability</text>
 <path d="M1478 402H1478V428" stroke="#dcd6c8" fill="none"/>
-<circle cx="1478" cy="402" r="3.5" fill="#c23966" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="405" fill="#c23966" font-size="9" font-weight="600">10.19  MiniMax</text>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="419" fill="#201f1b" font-size="13" font-weight="600">MiniMax-M3.1-Flash</text>
-<path d="M1478 431H1478V457" stroke="#dcd6c8" fill="none"/>
-<circle cx="1478" cy="431" r="3.5" fill="#a130a1" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="434" fill="#a130a1" font-size="9" font-weight="600">10.23  Moonshot AI</text>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="448" fill="#201f1b" font-size="13" font-weight="600">Kimi-K3.1-Pro</text>
-<path d="M1478 460H1478V486" stroke="#dcd6c8" fill="none"/>
-<circle cx="1478" cy="460" r="3.5" fill="#137f72" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="463" fill="#137f72" font-size="9" font-weight="600">10.26  OpenAI</text>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="477" fill="#201f1b" font-size="13" font-weight="600">GPT-6.1 Terra</text>
-<path d="M1478 489H1478V515" stroke="#dcd6c8" fill="none"/>
-<circle cx="1478" cy="489" r="3.5" fill="#453eb4" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="492" fill="#453eb4" font-size="9" font-weight="600">10.27  Baidu</text>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="506" fill="#201f1b" font-size="13" font-weight="600">Unlimited-OCR-2</text>
-<path d="M1478 518H1478V544" stroke="#dcd6c8" fill="none"/>
-<circle cx="1478" cy="518" r="3.5" fill="#2555bd" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="521" fill="#2555bd" font-size="9" font-weight="600">10.28  Google</text>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="535" fill="#201f1b" font-size="13" font-weight="600">Gemini 4 Carbon</text>
-<path d="M1478 547H1478V573" stroke="#dcd6c8" fill="none"/>
-<circle cx="1478" cy="547" r="3.5" fill="#3f7550" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="550" fill="#3f7550" font-size="9" font-weight="600">10.30  Microsoft</text>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="564" fill="#201f1b" font-size="13" font-weight="600">Mage-VL-Cowork</text>
-<text font-family="Inter,Arial,sans-serif" x="1488" y="580" fill="#716b60" font-size="9" font-weight="400">+33 on the full timeline</text>
+<circle cx="1478" cy="402" r="3.5" fill="#a8720a" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="405" fill="#a8720a" font-size="9" font-weight="600">10.15  StepFun</text>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="419" fill="#201f1b" font-size="13" font-weight="600">Step-5-Preview</text>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="430" fill="#716b60" font-size="8" font-weight="400">Open weights</text>
+<path d="M1478 440H1478V466" stroke="#dcd6c8" fill="none"/>
+<circle cx="1478" cy="440" r="3.5" fill="#c23966" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="443" fill="#c23966" font-size="9" font-weight="600">10.19  MiniMax</text>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="457" fill="#201f1b" font-size="13" font-weight="600">MiniMax-M3.1-Flash</text>
+<path d="M1478 469H1478V495" stroke="#dcd6c8" fill="none"/>
+<circle cx="1478" cy="469" r="3.5" fill="#a130a1" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="472" fill="#a130a1" font-size="9" font-weight="600">10.23  Moonshot AI</text>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="486" fill="#201f1b" font-size="13" font-weight="600">Kimi-K3.1-Pro</text>
+<path d="M1478 498H1478V524" stroke="#dcd6c8" fill="none"/>
+<circle cx="1478" cy="498" r="3.5" fill="#137f72" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="501" fill="#137f72" font-size="9" font-weight="600">10.26  OpenAI</text>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="515" fill="#201f1b" font-size="13" font-weight="600">GPT-6.1 Terra</text>
+<path d="M1478 527H1478V553" stroke="#dcd6c8" fill="none"/>
+<circle cx="1478" cy="527" r="3.5" fill="#453eb4" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="530" fill="#453eb4" font-size="9" font-weight="600">10.27  Baidu</text>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="544" fill="#201f1b" font-size="13" font-weight="600">Unlimited-OCR-2</text>
+<path d="M1478 556H1478V582" stroke="#dcd6c8" fill="none"/>
+<circle cx="1478" cy="556" r="3.5" fill="#2555bd" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="559" fill="#2555bd" font-size="9" font-weight="600">10.28  Google</text>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="573" fill="#201f1b" font-size="13" font-weight="600">Gemini 4 Carbon</text>
+<text font-family="Inter,Arial,sans-serif" x="1488" y="589" fill="#716b60" font-size="9" font-weight="400">+34 on the full timeline</text>
 <text font-family="Georgia,serif" x="1633" y="239" fill="#201f1b" font-size="23" font-weight="400">11</text>
-<text font-family="Inter,Arial,sans-serif" x="1668" y="238" fill="#716b60" font-size="10" font-weight="400">93 releases</text>
+<text font-family="Inter,Arial,sans-serif" x="1668" y="238" fill="#716b60" font-size="10" font-weight="400">94 releases</text>
 <path d="M1636 268H1636V294" stroke="#dcd6c8" fill="none"/>
 <circle cx="1636" cy="268" r="3.5" fill="#2555bd" stroke="#f8f7f2" stroke-width="1"/>
 <text font-family="Inter,Arial,sans-serif" x="1646" y="271" fill="#2555bd" font-size="9" font-weight="600">11.03  Beipo</text>
@@ -503,47 +506,48 @@
 <text font-family="Inter,Arial,sans-serif" x="1646" y="372" fill="#716b60" font-size="8" font-weight="400">Open weights</text>
 <path d="M1636 382H1636V408" stroke="#dcd6c8" fill="none"/>
 <circle cx="1636" cy="382" r="3.5" fill="#137f72" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="385" fill="#137f72" font-size="9" font-weight="600">11.18  Cloudflare</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="399" fill="#201f1b" font-size="13" font-weight="600">Clairic-flash</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="385" fill="#137f72" font-size="9" font-weight="600">11.18  InclusionAI (Ant…</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="399" fill="#201f1b" font-size="13" font-weight="600">Invoker-Render 1.0</text>
 <text font-family="Inter,Arial,sans-serif" x="1646" y="410" fill="#716b60" font-size="8" font-weight="400">Open weights</text>
 <path d="M1636 420H1636V446" stroke="#dcd6c8" fill="none"/>
-<circle cx="1636" cy="420" r="3.5" fill="#137f72" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="423" fill="#137f72" font-size="9" font-weight="600">11.18  InclusionAI (Ant…</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="437" fill="#201f1b" font-size="13" font-weight="600">Invoker-Render 1.0</text>
+<circle cx="1636" cy="420" r="3.5" fill="#7545b7" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="423" fill="#7545b7" font-size="9" font-weight="600">11.20  Thinking Machines…</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="437" fill="#201f1b" font-size="13" font-weight="600">Inkling 2 Mini</text>
 <text font-family="Inter,Arial,sans-serif" x="1646" y="448" fill="#716b60" font-size="8" font-weight="400">Open weights</text>
-<path d="M1636 458H1636V484" stroke="#dcd6c8" fill="none"/>
+<path d="M1636 458H1636V497" stroke="#dcd6c8" fill="none"/>
 <circle cx="1636" cy="458" r="3.5" fill="#7545b7" stroke="#f8f7f2" stroke-width="1"/>
 <text font-family="Inter,Arial,sans-serif" x="1646" y="461" fill="#7545b7" font-size="9" font-weight="600">11.20  Thinking Machines…</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="475" fill="#201f1b" font-size="13" font-weight="600">Inkling 2 Mini</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="486" fill="#716b60" font-size="8" font-weight="400">Open weights</text>
-<path d="M1636 496H1636V522" stroke="#dcd6c8" fill="none"/>
-<circle cx="1636" cy="496" r="3.5" fill="#3f7550" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="499" fill="#3f7550" font-size="9" font-weight="600">11.24  SenseTime</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="513" fill="#201f1b" font-size="13" font-weight="600">SenseNova U1.6</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="524" fill="#716b60" font-size="8" font-weight="400">Open weights</text>
-<path d="M1636 534H1636V560" stroke="#dcd6c8" fill="none"/>
-<circle cx="1636" cy="534" r="3.5" fill="#3f7550" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="537" fill="#3f7550" font-size="9" font-weight="600">11.25  KRAFTON</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="551" fill="#201f1b" font-size="13" font-weight="600">Raon-1 mini</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="562" fill="#716b60" font-size="8" font-weight="400">Open weights</text>
-<path d="M1636 572H1636V598" stroke="#dcd6c8" fill="none"/>
-<circle cx="1636" cy="572" r="3.5" fill="#946410" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="575" fill="#946410" font-size="9" font-weight="600">11.26  Sber / Salute</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="589" fill="#201f1b" font-size="13" font-weight="600">GigaChat4-37B-A4B</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="600" fill="#716b60" font-size="8" font-weight="400">Open weights</text>
-<path d="M1636 610H1636V636" stroke="#dcd6c8" fill="none"/>
-<circle cx="1636" cy="610" r="3.5" fill="#946410" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="613" fill="#946410" font-size="9" font-weight="600">11.26  Sber / Salute</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="627" fill="#201f1b" font-size="13" font-weight="600">GigaChat4-708B-A41B</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="638" fill="#716b60" font-size="8" font-weight="400">Open weights</text>
-<text font-family="Inter,Arial,sans-serif" x="1646" y="652" fill="#716b60" font-size="9" font-weight="400">+83 on the full timeline</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="475" fill="#201f1b" font-size="13" font-weight="600">TML-d24-varloop-</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="488" fill="#201f1b" font-size="13" font-weight="600">research</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="499" fill="#716b60" font-size="8" font-weight="400">Open weights</text>
+<path d="M1636 509H1636V535" stroke="#dcd6c8" fill="none"/>
+<circle cx="1636" cy="509" r="3.5" fill="#3f7550" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="512" fill="#3f7550" font-size="9" font-weight="600">11.24  SenseTime</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="526" fill="#201f1b" font-size="13" font-weight="600">SenseNova U1.6</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="537" fill="#716b60" font-size="8" font-weight="400">Open weights</text>
+<path d="M1636 547H1636V573" stroke="#dcd6c8" fill="none"/>
+<circle cx="1636" cy="547" r="3.5" fill="#3f7550" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="550" fill="#3f7550" font-size="9" font-weight="600">11.25  KRAFTON</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="564" fill="#201f1b" font-size="13" font-weight="600">Raon-1 mini</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="575" fill="#716b60" font-size="8" font-weight="400">Open weights</text>
+<path d="M1636 585H1636V611" stroke="#dcd6c8" fill="none"/>
+<circle cx="1636" cy="585" r="3.5" fill="#946410" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="588" fill="#946410" font-size="9" font-weight="600">11.26  Sber / Salute</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="602" fill="#201f1b" font-size="13" font-weight="600">GigaChat4-37B-A4B</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="613" fill="#716b60" font-size="8" font-weight="400">Open weights</text>
+<path d="M1636 623H1636V649" stroke="#dcd6c8" fill="none"/>
+<circle cx="1636" cy="623" r="3.5" fill="#946410" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="626" fill="#946410" font-size="9" font-weight="600">11.26  Sber / Salute</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="640" fill="#201f1b" font-size="13" font-weight="600">GigaChat4-708B-A41B</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="651" fill="#716b60" font-size="8" font-weight="400">Open weights</text>
+<text font-family="Inter,Arial,sans-serif" x="1646" y="665" fill="#716b60" font-size="9" font-weight="400">+84 on the full timeline</text>
 <text font-family="Georgia,serif" x="1792" y="239" fill="#201f1b" font-size="23" font-weight="400">12</text>
-<text font-family="Inter,Arial,sans-serif" x="1827" y="238" fill="#716b60" font-size="10" font-weight="400">12 releases</text>
+<text font-family="Inter,Arial,sans-serif" x="1827" y="238" fill="#716b60" font-size="10" font-weight="400">13 releases</text>
 <path d="M1795 268H1795V294" stroke="#dcd6c8" fill="none"/>
-<circle cx="1795" cy="268" r="3.5" fill="#2555bd" stroke="#f8f7f2" stroke-width="1"/>
-<text font-family="Inter,Arial,sans-serif" x="1805" y="271" fill="#2555bd" font-size="9" font-weight="600">12.01  Google</text>
-<text font-family="Inter,Arial,sans-serif" x="1805" y="285" fill="#201f1b" font-size="13" font-weight="600">medgemma-2-A4B-it</text>
-<text font-family="Inter,Arial,sans-serif" x="1805" y="296" fill="#716b60" font-size="8" font-weight="400">Gated</text>
+<circle cx="1795" cy="268" r="3.5" fill="#137f72" stroke="#f8f7f2" stroke-width="1"/>
+<text font-family="Inter,Arial,sans-serif" x="1805" y="271" fill="#137f72" font-size="9" font-weight="600">12.01  Amazon</text>
+<text font-family="Inter,Arial,sans-serif" x="1805" y="285" fill="#201f1b" font-size="13" font-weight="600">Amazon Ergo</text>
+<text font-family="Inter,Arial,sans-serif" x="1805" y="296" fill="#716b60" font-size="8" font-weight="400">General availability</text>
 <path d="M1795 306H1795V332" stroke="#dcd6c8" fill="none"/>
 <circle cx="1795" cy="306" r="3.5" fill="#2555bd" stroke="#f8f7f2" stroke-width="1"/>
 <text font-family="Inter,Arial,sans-serif" x="1805" y="309" fill="#2555bd" font-size="9" font-weight="600">12.02  Google</text>
@@ -581,19 +585,19 @@
 <circle cx="1795" cy="547" r="3.5" fill="#3f7550" stroke="#f8f7f2" stroke-width="1"/>
 <text font-family="Inter,Arial,sans-serif" x="1805" y="550" fill="#3f7550" font-size="9" font-weight="600">12.04  Microsoft</text>
 <text font-family="Inter,Arial,sans-serif" x="1805" y="564" fill="#201f1b" font-size="13" font-weight="600">Sico-GUI-9B</text>
-<text font-family="Inter,Arial,sans-serif" x="1805" y="580" fill="#716b60" font-size="9" font-weight="400">+2 on the full timeline</text>
-<text font-family="Georgia,serif" x="1430" y="78" fill="#201f1b" font-size="32" font-weight="400">313</text>
+<text font-family="Inter,Arial,sans-serif" x="1805" y="580" fill="#716b60" font-size="9" font-weight="400">+3 on the full timeline</text>
+<text font-family="Georgia,serif" x="1430" y="78" fill="#201f1b" font-size="32" font-weight="400">316</text>
 <text font-family="Inter,Arial,sans-serif" x="1430" y="101" fill="#716b60" font-size="11" font-weight="400">Releases</text>
-<text font-family="Georgia,serif" x="1561" y="78" fill="#201f1b" font-size="32" font-weight="400">33</text>
+<text font-family="Georgia,serif" x="1561" y="78" fill="#201f1b" font-size="32" font-weight="400">34</text>
 <text font-family="Inter,Arial,sans-serif" x="1561" y="101" fill="#716b60" font-size="11" font-weight="400">Organizations</text>
-<text font-family="Georgia,serif" x="1692" y="78" fill="#201f1b" font-size="32" font-weight="400">26.1</text>
+<text font-family="Georgia,serif" x="1692" y="78" fill="#201f1b" font-size="32" font-weight="400">26.3</text>
 <text font-family="Inter,Arial,sans-serif" x="1692" y="101" fill="#716b60" font-size="11" font-weight="400">Per month</text>
-<text font-family="Georgia,serif" x="1823" y="78" fill="#201f1b" font-size="32" font-weight="400">155</text>
+<text font-family="Georgia,serif" x="1823" y="78" fill="#201f1b" font-size="32" font-weight="400">158</text>
 <text font-family="Inter,Arial,sans-serif" x="1823" y="101" fill="#716b60" font-size="11" font-weight="400">Last 72 days</text>
-<path d="M50 693H1950V693" stroke="#dcd6c8" fill="none"/>
-<text font-family="Inter,Arial,sans-serif" x="50" y="714" fill="#716b60" font-size="10" font-weight="600">2026 RELEASE NOTES</text>
-<text font-family="Inter,Arial,sans-serif" x="50" y="735" fill="#201f1b" font-size="13" font-weight="600">Busiest month: Nov (93 releases)</text>
-<text font-family="Inter,Arial,sans-serif" x="570" y="735" fill="#201f1b" font-size="13" font-weight="600">4 releases awaiting documentation</text>
-<text font-family="Inter,Arial,sans-serif" x="1060" y="735" fill="#716b60" font-size="12" font-weight="400">Preview · Open weights · General availability</text>
-<text font-family="Inter,Arial,sans-serif" x="50" y="760" fill="#716b60" font-size="11" font-weight="400">Up to 10 events shown per month. Counts include all events for 2026. Month-only dates appear as MM.</text>
+<path d="M50 706H1950V706" stroke="#dcd6c8" fill="none"/>
+<text font-family="Inter,Arial,sans-serif" x="50" y="727" fill="#716b60" font-size="10" font-weight="600">2026 RELEASE NOTES</text>
+<text font-family="Inter,Arial,sans-serif" x="50" y="748" fill="#201f1b" font-size="13" font-weight="600">Busiest month: Nov (94 releases)</text>
+<text font-family="Inter,Arial,sans-serif" x="570" y="748" fill="#201f1b" font-size="13" font-weight="600">4 releases awaiting documentation</text>
+<text font-family="Inter,Arial,sans-serif" x="1060" y="748" fill="#716b60" font-size="12" font-weight="400">Preview · Open weights · General availability</text>
+<text font-family="Inter,Arial,sans-serif" x="50" y="773" fill="#716b60" font-size="11" font-weight="400">Up to 10 events shown per month. Counts include all events for 2026. Month-only dates appear as MM.</text>
 </svg>
