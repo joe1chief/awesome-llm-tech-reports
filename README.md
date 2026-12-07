@@ -19,7 +19,7 @@
 
 > **A living catalog, not a static bookmark list.** Frontier releases scatter across model cards, blogs, arXiv preprints, and ephemeral PDFs. This repository watches, resolves, and archives them into a reproducible index.
 
-[Model index](#model-index-folded-by-year) · [Technical word cloud](#technical-word-cloud) · [Project scope](#project-scope)
+[Model index](#model-index-folded-by-year) · [Technical word cloud](#technical-word-cloud) · [Project scope](#project-scope) · [Citation](#citation)
 
 **Catalog coverage** · 2025-01 to 2026-12 · 371 documented models · 111 archived PDFs
 
@@ -469,6 +469,23 @@ Archived PDFs by organization and year. The [flat PDF archive](pdf/) contains th
 ## Star History
 
 [View the repository’s star history](https://star-history.com/#joe1chief/awesome-llm-tech-reports&Date).
+
+---
+
+## Citation
+
+If you use this catalog in your work, please cite the repository. To reference an exact snapshot, also record the Git commit you used.
+
+```bibtex
+@misc{zhou2026awesomeLLMTechnicalReports,
+  author       = {Zhou, Chengfeng},
+  title        = {Awesome {LLM} Technical Reports},
+  year         = {2026},
+  howpublished = {GitHub repository},
+  url          = {https://github.com/joe1chief/awesome-llm-tech-reports},
+  note         = {Continuously maintained technical report catalog}
+}
+```
 
 ---
 
