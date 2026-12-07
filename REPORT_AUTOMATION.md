@@ -4,7 +4,7 @@
 
 ## Discovery and inclusion
 
-The refresh scans the Hugging Face organizations and vendor indexes in [configs/report-sources.json](configs/report-sources.json). Each source has its own cursor. Failed or deferred items can be retried without discarding work from other sources.
+The refresh scans the Hugging Face organizations and vendor indexes in [configs/report-sources.json](configs/report-sources.json). Each source has its own cursor. Failed or deferred items can be retried without discarding work from other sources. The refresh normalizes publisher-specific names with [configs/model-aliases.json](configs/model-aliases.json).
 
 ZCode is a separate dated release source. Only explicit Coding Plan availability notices count; app updates that merely mention a model do not. For configured Hugging Face families without a recognized task tag, the watcher requires the revision-pinned card to identify the model and its generative purpose. A missing card can be retried without treating the revision as collected.
 
