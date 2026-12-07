@@ -861,11 +861,11 @@ def test_cli_refresh_rebuilds_all_outputs_and_replays_idempotently(monkeypatch, 
     config_dir = tmp_path / "configs"
     config_dir.mkdir()
     (config_dir / "report-terms.json").write_text('{"MoE": ["mixture of experts"]}')
+    sources = config_dir / "report-sources.json"
+    sources.write_text(json.dumps({vendor: {**SETTINGS, "official": ""}}))
     before = build(tmp_path)
     baseline_cover = before[Path("assets/diagrams/banner.svg")]
     assert "MODELS: 1" in baseline_cover
-    sources = config_dir / "report-sources.json"
-    sources.write_text(json.dumps({vendor: {**SETTINGS, "official": ""}}))
     monkeypatch.setattr(report_watch, "SOURCES", sources)
     monkeypatch.setattr(report_watch, "read_catalog", lambda: read_catalog(tmp_path))
     monkeypatch.setattr(report_watch, "build", lambda **kwargs: build(tmp_path, **kwargs))
@@ -895,7 +895,12 @@ def test_cli_refresh_rebuilds_all_outputs_and_replays_idempotently(monkeypatch, 
         chart = Path("assets/diagrams") / figure
         assert outputs[chart] != before[chart]
         assert "<text" not in outputs[chart]
-    assert outputs[Path("assets/diagrams/fig1_overview.svg")] == before[Path("assets/diagrams/fig1_overview.svg")]
+    fig1 = Path("assets/diagrams/fig1_overview.svg")
+    assert "DOCUMENTED: 1" in before[fig1] and "DOCUMENTED: 2" in outputs[fig1]
+    assert "RELEASES: 2" in outputs[fig1]
+    for badge in ("catalog", "timeline"):
+        path = Path(f"assets/badges/{badge}.svg")
+        assert outputs[path] != before[path]
     assert "Qwen3" in outputs[Path("README.md")]
     assert "Qwen3" in outputs[Path("docs/timeline.html")]
     assert json.loads(outputs[Path("docs/data/word-cloud.json")])["terms"]["MoE"] >= 1

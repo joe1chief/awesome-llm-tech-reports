@@ -121,13 +121,31 @@ def cover(fonts, image, rows):
                  "Living technical almanac. " + "; ".join(f"{k}: {v}" for k, v in values) + ".")
 
 
-def overview(fonts):
+def overview_stats(rows, config):
+    hubs = {settings["hub"].casefold() for settings in config.values() if settings.get("hub")}
+    feeds = set()
+    for settings in config.values():
+        official = settings.get("official") or []
+        feeds.update([official] if isinstance(official, str) else filter(None, official))
+    documented = sum(bool(row.get("report")) for row in rows)
+    return {
+        "hub_orgs": len(hubs),
+        "official_feeds": len(feeds),
+        "documented": documented,
+        "awaiting": len(rows) - documented,
+        "releases": len(rows),
+        "events": sum(1 + len(row.get("release_events", ())) for row in rows),
+        "pdfs": len({row["report"]["file"] for row in rows if (row.get("report") or {}).get("file")}),
+    }
+
+
+def overview(fonts, stats):
     p = Plate(fonts)
-    p.rect(.5, .5, 1199, 359, PAPER, BORDER)
+    p.rect(.5, .5, 1199, 397, PAPER, BORDER)
     p.text(28, 39, "FIG. 1   /   FROM FRAGMENTED RELEASES TO A LIVING ALMANAC", 15, fill=NAVY, tracking=.5)
     p.rule(28, 54.5, 1172, 54.5)
-    p.rect(28.5, 74.5, 350, 216, WHITE, BORDER)
-    p.rect(398.5, 74.5, 773, 216, WHITE, BORDER)
+    p.rect(28.5, 74.5, 350, 254, WHITE, BORDER)
+    p.rect(398.5, 74.5, 773, 254, WHITE, BORDER)
     p.text(47, 106, "RELEASE SOURCES", 13, fill=MUTED)
     for i, name in enumerate(("Hugging Face", "arXiv", "Vendor blogs", "Ephemeral PDFs")):
         x, y = 47 + (i % 2) * 161, 124 + (i // 2) * 58
@@ -141,41 +159,64 @@ def overview(fonts):
         ("02", "RESOLVE & VERIFY", ("Match the exact release", "Verify document type", "Pin reviewed sources")),
         ("03", "ARCHIVE & INDEX", ("Structured catalog", "Selected local PDFs", "Timeline and taxonomy")),
     )
-    for i, (n, label, details) in enumerate(stages):
+    counters = (
+        (("HUB ORGS", "hub_orgs"), ("OFFICIAL FEEDS", "official_feeds")),
+        (("DOCUMENTED", "documented"), ("AWAITING DOC", "awaiting")),
+        (("RELEASES", "releases"), ("LOCAL PDFS", "pdfs")),
+    )
+    for i, ((n, label, details), pair) in enumerate(zip(stages, counters, strict=True)):
         x = 418 + i * 249
-        p.rect(x + .5, 126.5, 218, 105, WHITE, INK if i == 2 else BORDER)
+        p.rect(x + .5, 126.5, 218, 150, WHITE, INK if i == 2 else BORDER)
         p.rect(x + .5, 126.5, 218, 29, TINT if i == 2 else NAVY)
         p.text(x + 10, 146, n + "  " + label, 13, fill=NAVY if i == 2 else WHITE, max_width=197)
         for j, line in enumerate(details):
             p.text(x + 10, 175 + j * 20, line, 14, role="sans")
+        p.rect(x + 1, 227, 217, 49, PAPER)
+        p.rule(x + 1, 227.5, x + 218, 227.5)
+        p.rule(x + 109.5, 231, x + 109.5, 271)
+        for j, (caption, field) in enumerate(pair):
+            bx = x + 10 + j * 109
+            p.text(bx, 244, caption, 9, fill=MUTED, max_width=95)
+            p.text(bx, 267, str(stats[field]), 23, role="serif", fill=NAVY, max_width=94)
         if i < 2:
             p.rule(x + 222, 177, x + 244, 177, NAVY)
             p.add(f'<path d="M{x+237} 172l7 5-7 5" stroke="{NAVY}" fill="none"/>')
-    p.rect(837, 253, 10, 10, NAVY)
-    p.text(855, 263, "AUTOMATED", 11, fill=MUTED)
-    p.rect(957.5, 253.5, 9, 9, WHITE, INK)
-    p.text(975, 263, "CURATED / STRUCTURED", 11, fill=MUTED)
-    p.text(28, 329, "(a) Fragmented release artifacts", 20, role="serif")
-    p.text(399, 329, "(b) Continuous catalog and archival loop", 20, role="serif")
-    return p.svg(1200, 360, "Fig. 1. How the technical almanac works",
-                 "(a) Fragmented release sources. (b) A scheduled workflow watches, verifies, archives, and indexes them.")
+    p.rect(837, 299, 10, 10, NAVY)
+    p.text(855, 309, "AUTOMATED", 11, fill=MUTED)
+    p.rect(957.5, 299.5, 9, 9, WHITE, INK)
+    p.text(975, 309, "CURATED / STRUCTURED", 11, fill=MUTED)
+    p.text(28, 367, "(a) Fragmented release artifacts", 20, role="serif")
+    p.text(399, 367, "(b) Continuous catalog and archival loop", 20, role="serif")
+    summary = "; ".join(f"{caption}: {stats[field]}" for pair in counters for caption, field in pair)
+    return p.svg(1200, 398, "Fig. 1. How the technical almanac works",
+                 f"Configured sources and current catalog holdings. {summary}.")
 
 
-def badge(fonts, label, color):
+def badge(fonts, label, count, color):
     p = Plate(fonts)
-    w = 22 + len(label) * 8
-    p.rect(0, 0, w, 28, color)
-    p.text(11, 18.5, label, 12, fill=WHITE, tracking=.65, max_width=w - 22)
-    return p.svg(w, 28, label, label)
+    label_width = 22 + len(label) * 8
+    count_width = 18 + len(str(count)) * 8
+    w = label_width + count_width
+    p.rect(0, 0, label_width, 28, color)
+    p.rect(label_width, 0, count_width, 28, TINT)
+    p.text(11, 18.5, label, 12, fill=WHITE, tracking=.65, max_width=label_width - 22)
+    p.text(label_width + 9, 18.5, str(count), 12, fill=NAVY)
+    return p.svg(w, 28, label, f"{label}: {count}")
 
 
 def build_header_figs(rows, root=ROOT):
     fonts = load_fonts(root)
+    config = json.loads((root / "configs/report-sources.json").read_text(encoding="utf-8"))
+    stats = overview_stats(rows, config)
+    counts = {
+        "catalog": stats["documented"], "timeline": stats["events"], "pdfs": stats["pdfs"],
+        "method": stats["hub_orgs"] + stats["official_feeds"],
+    }
     image = base64.b64encode((root / "assets/source/durer-northern-sky-ink.png").read_bytes()).decode("ascii")
     return {
         DIAGRAMS / "banner.svg": cover(fonts, image, rows),
-        DIAGRAMS / "fig1_overview.svg": overview(fonts),
-        **{BADGES / f"{key}.svg": badge(fonts, label, NAVY if i % 2 == 0 else INK)
+        DIAGRAMS / "fig1_overview.svg": overview(fonts, stats),
+        **{BADGES / f"{key}.svg": badge(fonts, label, counts[key], NAVY if i % 2 == 0 else INK)
            for i, (key, label) in enumerate(BADGE_LABELS.items())},
     }
 

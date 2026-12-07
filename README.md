@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/diagrams/fig1_overview.svg" alt="Fig. 1. Fragmented release sources and the watch, verify, archive and index workflow" width="100%">
+  <img src="assets/diagrams/fig1_overview.svg" alt="Fig. 1. Release sources and current counts for configured sources, documented releases, pending releases and archived PDFs" width="100%">
 </p>
 
 > **A living catalog, not a static bookmark list.** Frontier releases scatter across model cards, blogs, arXiv preprints, and ephemeral PDFs. This repository watches, resolves, and archives them into a reproducible index.

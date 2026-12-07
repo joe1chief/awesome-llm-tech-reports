@@ -1,6 +1,6 @@
 from xml.etree import ElementTree as ET
 
-from generate_header_figs import ROOT, build_header_figs, metrics
+from generate_header_figs import ROOT, build_header_figs, metrics, overview_stats
 from report_catalog import read_catalog
 
 
@@ -34,3 +34,19 @@ def test_header_figures_are_deterministic_self_contained_and_linked():
     banner_path = next(path for path in figures if path.name == "banner.svg")
     assert "Living technical almanac." in figures[banner_path]
     assert all(f"{label}: {value}" in figures[banner_path] for label, value in metrics(rows))
+
+
+def test_overview_counts_unique_configured_sources_and_current_holdings():
+    config = {
+        "a": {"hub": "Org", "official": ["https://a.example", "https://b.example"]},
+        "b": {"hub": "org", "official": "https://a.example", "official_fallback": "https://fallback.example"},
+        "c": {"hub": "", "official": []},
+    }
+    rows = [
+        {"report": {"file": "pdf/example.pdf"}, "release_events": [{"released_on": "2026-01-01"}]},
+        {"report": {"file": "pdf/example.pdf"}},
+        {"report": None},
+    ]
+    assert overview_stats(rows, config) == {
+        "hub_orgs": 1, "official_feeds": 2, "documented": 2, "awaiting": 1, "releases": 3, "events": 4, "pdfs": 1
+    }
