@@ -153,3 +153,28 @@ not a single-factor ablation. Other requested pairs preserve reasons for
 blocking, including metric, source, harness, benchmark or retry-policy
 differences. The topic view shows a chart only for the permitted contrast;
 JSON contains every observation and comparison decision.
+
+### Historical archive coverage (not a trend or backtest)
+
+[Archive receipts](../data/observatory/archive-receipts.json) bind recorded
+GitHub schedule timestamps to the checked-out main commit, its Git tree and
+the blob IDs for the frozen corpus paths. The build takes the latest selected
+checkpoint at or before the UTC cutoff and compares exact bytes, not model
+release dates. Missing receipts produce unknown coverage; a missing path or
+different blob does not prove the source was unavailable elsewhere. Exact
+membership does not imply labels or fact reviews existed at that time.
+
+The four verified snapshots contain the same 48 pinned PDF versions, so this
+slice provides no growth signal. The 10 November cut has no retained receipt
+in this pilot. The set was screened retrospectively and is explicitly not
+eligible for historical prediction tests. A genuine backtest needs
+contemporaneously frozen inputs and a separately frozen future outcome set.
+
+To audit the receipt input independently, save each run's GitHub REST
+`actions/runs/RUN_ID` response as `run-RUN_ID.json`, its
+`git/commits/HEAD_SHA` response as `commit-HEAD_SHA.json`, and the complete
+`git/trees/TREE_SHA?recursive=1` response as `tree-TREE_SHA.json` in a
+temporary directory. Run `uv run python scripts/report_observatory_time.py DIR`.
+The normal GitHub pipeline validates the frozen manifest offline and embeds
+coverage plus membership in the corpus preview and JSON; it does not call
+those APIs on each build.

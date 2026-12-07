@@ -14,6 +14,7 @@ from report_catalog import CATALOG, PDF_PATH, ROOT, https_url, put
 from report_observatory import DATA, DOMAINS, day, load, need, nonempty, normalized, shape
 from report_observatory_archive import REPO
 from report_observatory_matrix import STYLES
+import report_observatory_time as history
 
 KINDS = {"technical report", "model card", "system card", "publisher snapshot"}
 DIGEST = re.compile(r"[a-f0-9]{64}")
@@ -33,7 +34,7 @@ def verify_locator(row, root):
     need(normalized(row["anchor"]["quote"]) in normalized(text), f"{row['catalog_id']}: screening title not found")
 
 
-def build(corpus, evidence, catalog_bytes, root=ROOT, verify=verify_locator):
+def build(corpus, evidence, catalog_bytes, root=ROOT, verify=verify_locator, receipts=None):
     shape(corpus, "version sample_id screened_on archive_commit documents", "corpus")
     checked = day(corpus["screened_on"])
     need(corpus["version"] == 1 and re.fullmatch(r"core-[0-9-]+v[0-9]+", corpus["sample_id"])
@@ -71,7 +72,8 @@ def build(corpus, evidence, catalog_bytes, root=ROOT, verify=verify_locator):
         if item["review_status"] in {"source_checked", "human_reviewed"}:
             facts[by_document[item["document_id"]]].append(item["id"])
     matched = [{**row, "source_checked_fact_ids": sorted(facts[(row["catalog_id"], row["sha256"])])} for row in rows]
-    return {**corpus, "catalog_sha256": sha256(catalog_bytes).hexdigest(),
+    time_data = {"historical_coverage": history.build(receipts, corpus, root)} if receipts is not None else {}
+    return {**corpus, **time_data, "catalog_sha256": sha256(catalog_bytes).hexdigest(),
             "method": "Purposive screening by primary reading stratum; not a probability sample or dated acquisition ledger.",
             "counts": {"screened_documents": len(rows), "publishers": len({r["publisher"] for r in rows}),
                        "documents_with_checked_claims": sum(bool(r["source_checked_fact_ids"]) for r in matched),
@@ -110,6 +112,7 @@ def render(bundle):
                         '<th scope="col">Document type / catalog date</th><th scope="col">Why sampled</th>'
                         '<th scope="col">Screening anchor</th><th scope="col">Claim review</th></tr></thead>'
                         f'<tbody>{"".join(rows)}</tbody></table></div></section>')
+    timeline = history.render(bundle["historical_coverage"]) if "historical_coverage" in bundle else ""
     jumps = "".join(f'<a href="#{d}">{d.title()}</a>' for d in DOMAINS)
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -124,7 +127,8 @@ Screening verifies the archived document’s identity and reading fit; it does n
 <p>Each document has one primary reading stratum, not an exclusive domain label. Publisher files are neither
 independent replications nor representative of all models. Dates are catalog metadata, not archive public availability.
 Use the pinned PDF to inspect the screening anchor and follow evidence records for individually checked claims.</p>
-<nav aria-label="Corpus strata">{jumps}</nav></section>{"".join(sections)}</main></html>
+<nav aria-label="Corpus strata">{jumps}{"<a href='#historical-coverage'>Historical coverage</a>" if timeline else ""}</nav>
+</section>{timeline}{"".join(sections)}</main></html>
 """
 
 
@@ -136,7 +140,8 @@ def main():
     p.add_argument("command", choices=("build", "check"))
     p.add_argument("--output-dir", type=Path, default=ROOT / "docs/observatory")
     args = p.parse_args()
-    bundle = build(load(DATA / "corpus.json"), load(DATA / "evidence.json"), (ROOT / CATALOG).read_bytes())
+    bundle = build(load(DATA / "corpus.json"), load(DATA / "evidence.json"), (ROOT / CATALOG).read_bytes(),
+                   receipts=load(DATA / "archive-receipts.json"))
     if args.command == "build":
         put(args.output_dir / "corpus.json", json.dumps(bundle, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
         put(args.output_dir / "corpus.html", render(bundle))
