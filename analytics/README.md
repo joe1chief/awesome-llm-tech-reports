@@ -1,0 +1,43 @@
+# Foundation Model Observatory: Phase 1
+
+This module adds an evidence layer alongside the release catalog. It neither changes catalog entries nor runs automatic extraction or prediction on the live site.
+
+| Stage | Output | Release gate |
+| --- | --- | --- |
+| 1. Evidence foundation | Catalog audit, four-domain taxonomy, v1 evidence contract, checked source samples | Immutable cited bytes, correct model scope, quote resolves at cited PDF page |
+| 2. Descriptive analytics | Four-domain evidence and disclosure matrices | Explicit denominators and missingness; publisher reports are not independent results |
+| 3. Temporal graphs | Mention co-occurrences and evidence-backed relations as separate layers | Reproducible time cuts and versioned evidence |
+| 4. Topics | Inference efficiency and agent evaluation | Each assertion links to the evidence layer |
+| 5–7. Research radar and evaluation | Candidate hypotheses, time-split baselines and prospective evaluation | Hypotheses never enter the factual graph; frozen inputs and no leakage |
+
+Inspired by [*Predicting new research directions in materials science using large language models and concept graphs*](https://doi.org/10.1038/s42256-026-01206-y): keep extraction, concept normalization, and prediction separable. Co-occurrence is only a mention signal. It is not adoption, evidence of a mechanism, or a claim of novelty.
+
+## Reproduce
+
+```sh
+make observatory-audit
+make observatory-check
+uv run python scripts/report_observatory.py candidates qwen2-5-1m --max-pages 8
+```
+
+The audit and validator are offline. The extraction sample emits alias matches from existing pinned archives, bounded by PDF size and page count. Its output is **unreviewed mentions** on stdout; it cannot write evidence, run queries against providers, or call a model. Neither this candidate output nor the current word cloud may be counted as technique adoption.
+
+## Catalog baseline
+
+Snapshot: catalog bytes at main commit `2819727e5d1a3db4e7647156c4071137758e568f` (SHA-256 `97b8b0bd74c3b17099c1d9f84f6a83a15745d9a540b43b70c71649d9ab42c13b`). The audit recomputes against whatever catalog is checked out and reports its hash. A release row is the unit; follow-up events and models outside the catalog are not included.
+
+- **375** release rows: **371** link a catalog document, **4** do not.
+- **346** distinct catalog document identifiers, not a deduplicated external corpus or a PDF count.
+- **111** distinct referenced local PDF paths; this does not count duplicate flat-archive links or publisher-hosted PDFs.
+- **165/375** have a recorded total parameter count. The remaining **210** are unknown to the catalog, not evidence that the authors never disclosed it.
+- Report types: 111 archived PDFs, 65 technical-report links, 158 model-card links, 16 system-card links, 21 official technical pages. Presence here says nothing about current upstream URL health or specific technology coverage.
+
+## Evidence contract v1
+
+[Taxonomy](../data/observatory/taxonomy.json) contains stable concept IDs, canonical labels, cross-domain assignments, aliases, and definitions. Alias collisions fail validation; a term with multiple domains stays one concept. Start with this small vocabulary and extend it when checked evidence requires a distinction.
+
+[Evidence sample](../data/observatory/evidence.json) is a separate versioned JSON object. Documents point to catalog IDs and existing local archive paths; a SHA-256 pins the exact bytes regardless of source URL redirects. `published_on` refers to the saved source edition and is nullable. `checked_on` records the check date; do not interpret it as the source's historical acquisition date or use it to backdate an experiment. PDF pages are one-based physical indexes, not printed page labels.
+
+Each fact adds an isolated subject scope (variant, stage, conditions), normalized concept, relation, disclosure status, review status, extraction method, claim, and short exact excerpt with PDF page and section. Measurements, if present, carry value, unit and metric. The executable schema is enforced by `report_observatory.py`: it checks field sets, cross-references, PDF SHA-256, and the literal quote on the pinned page. Wrong model archives, unmatched excerpts and unresolved facts are rejected. `source_checked` means verified against a source, not reviewed by a human or independently reproduced. Human review must be recorded separately.
+
+The six seed facts span three existing archives: Qwen2.5-1M, DeepSeek-R1, and gpt-oss. This is a small implementation sample, not representative coverage or a benchmark. Phase 2 should aggregate only qualified facts, report what remains unknown, and keep within-document method descriptions separate from independently validated results.

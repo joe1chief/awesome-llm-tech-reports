@@ -50,6 +50,8 @@ on:
       - configs/**
       - tests/**
       - data/catalog.json
+      - data/observatory/**
+      - analytics/**
       - data/report-text-terms.json
       - docs/**
       - assets/diagrams/**
@@ -79,6 +81,8 @@ jobs:
       - if: github.event_name == 'push'
         run: uv run python scripts/report_catalog.py build
       - run: make check
+      - if: github.event_name == 'pull_request'
+        run: make observatory-check
 
   pages-artifact-check:
     if: github.event_name == 'pull_request'

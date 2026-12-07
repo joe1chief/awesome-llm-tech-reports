@@ -1,4 +1,4 @@
-.PHONY: check header
+.PHONY: check header observatory-check observatory-audit
 check:
 	uv run ruff check
 	uv run pytest
@@ -9,3 +9,9 @@ check:
 
 header:
 	python3 scripts/generate_header_figs.py
+
+observatory-check:
+	uv run python scripts/report_observatory.py check
+
+observatory-audit:
+	uv run python scripts/report_observatory.py audit

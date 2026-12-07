@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "documents": [
+    {
+      "id": "qwen2-5-1m",
+      "catalog_id": "2025-01_qwen2_5_1m",
+      "title": "Qwen2.5-1M Technical Report",
+      "kind": "technical report",
+      "source_url": "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen2.5-1M/Qwen2_5_1M_Technical_Report.pdf",
+      "archive_path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf",
+      "sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+      "published_on": "2025-01-26",
+      "source_type": "publisher",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "id": "deepseek-r1",
+      "catalog_id": "2025-01_deepseek_r1",
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+      "kind": "technical report",
+      "source_url": "https://arxiv.org/abs/2501.12948",
+      "archive_path": "2025/deepseek/2025-01_deepseek-r1.pdf",
+      "sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+      "published_on": null,
+      "source_type": "publisher",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "id": "gpt-oss",
+      "catalog_id": "2025-08_gpt_oss_120b_20b",
+      "title": "gpt-oss-120b & gpt-oss-20b Model Card",
+      "kind": "model card",
+      "source_url": "https://deploymentsafety.openai.com/gpt-oss",
+      "archive_path": "2025/openai/2025-08_gpt-oss-120b-20b.pdf",
+      "sha256": "2ac01b3fc31dc9638169b3909ac1986e00853f226c63c365c215228a4f514f6a",
+      "published_on": "2025-08-05",
+      "source_type": "publisher",
+      "checked_on": "2026-12-07"
+    }
+  ],
+  "facts": [
+    {
+      "id": "qwen-synthetic-pretrain",
+      "document_id": "qwen2-5-1m",
+      "concept_id": "synthetic-data",
+      "relation": "adopts",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "Qwen2.5-1M series",
+        "stage": "pretraining",
+        "conditions": "Long-context pretraining only; this does not establish dataset proportions."
+      },
+      "claim": "The authors augmented natural long-text material with synthetic examples intended to teach long-range dependencies.",
+      "evidence": {
+        "page": 3,
+        "section": "3 Pre-training",
+        "quote": "augmented the natural corpus with synthetic data"
+      },
+      "measurement": null
+    },
+    {
+      "id": "qwen-sparse-prefill",
+      "document_id": "qwen2-5-1m",
+      "concept_id": "sparse-attention",
+      "relation": "implements",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "Qwen2.5-1M deployment stack",
+        "stage": "inference",
+        "conditions": "Applies to the documented serving implementation; not a model-wide speedup claim."
+      },
+      "claim": "The described deployment stack implements MInference-based sparse attention for prefill.",
+      "evidence": {
+        "page": 7,
+        "section": "5.2 Efficient Inference with Sparse Attention",
+        "quote": "sparse attention mechanism based on MInference"
+      },
+      "measurement": null
+    },
+    {
+      "id": "r1-rejection-sampling",
+      "document_id": "deepseek-r1",
+      "concept_id": "rejection-sampling",
+      "relation": "adopts",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "DeepSeek-R1",
+        "stage": "post-training",
+        "conditions": "DeepSeek-R1 pipeline only, not R1-Zero or distilled descendants."
+      },
+      "claim": "Reasoning trajectories for a subsequent supervised training round were generated via rejection sampling from the reasoning RL checkpoint.",
+      "evidence": {
+        "page": 10,
+        "section": "2.3.3 Rejection Sampling and Supervised Fine-Tuning",
+        "quote": "rejection sampling from the checkpoint"
+      },
+      "measurement": null
+    },
+    {
+      "id": "r1-aime-pass1",
+      "document_id": "deepseek-r1",
+      "concept_id": "aime-2024",
+      "relation": "evaluated_on",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "DeepSeek-R1",
+        "stage": "evaluation",
+        "conditions": "Author-reported AIME 2024 result; not independent reproduction, consensus@64, or a pass@64 value."
+      },
+      "claim": "The authors report 79.8% pass@1 on AIME 2024.",
+      "evidence": {
+        "page": 4,
+        "section": "1.2 Summary of Evaluation Results",
+        "quote": "79.8% Pass@1 on AIME 2024"
+      },
+      "measurement": {
+        "value": 79.8,
+        "unit": "percent",
+        "metric": "pass@1"
+      }
+    },
+    {
+      "id": "gpt-oss-mxfp4",
+      "document_id": "gpt-oss",
+      "concept_id": "mxfp4",
+      "relation": "adopts",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "gpt-oss-120b and gpt-oss-20b",
+        "stage": "post-training",
+        "conditions": "MoE weights only; do not infer the precision of all tensors or of inference activations."
+      },
+      "claim": "The model card describes quantization of the MoE weights to MXFP4 during post-training.",
+      "evidence": {
+        "page": 3,
+        "section": "2.1 Quantization",
+        "quote": "quantization of the MoE weights to MXFP4 format"
+      },
+      "measurement": null
+    },
+    {
+      "id": "gpt-oss-codeforces",
+      "document_id": "gpt-oss",
+      "concept_id": "codeforces",
+      "relation": "evaluated_on",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "gpt-oss-120b and gpt-oss-20b",
+        "stage": "evaluation",
+        "conditions": "No score, evaluator equivalence, or reproducibility claim."
+      },
+      "claim": "The authors include Codeforces Elo in their coding assessment.",
+      "evidence": {
+        "page": 9,
+        "section": "Capabilities evaluation: Coding",
+        "quote": "Coding: Codeforces Elo"
+      },
+      "measurement": null
+    }
+  ]
+}
