@@ -1,6 +1,18 @@
 {
   "minimum_total_parameters": 3000000000,
   "verified_models": {
+    "thinking_machines/tml-d24-varloop-research": {
+      "total_parameters": 26400000000,
+      "source": "https://thinkingmachines.ai/model-card/tml-d24-varloop-research/"
+    },
+    "minimax/minimax-m4": {
+      "total_parameters": 2740000000000,
+      "source": "https://www.minimax.io/blog/m4"
+    },
+    "amazon/amazon-ergo": {
+      "total_parameters": 1100000000000,
+      "source": "https://www.aboutamazon.com/amazon-ergo"
+    },
     "baidu/ernie-5-5-flash-base": {
       "total_parameters": 280000000000,
       "source": "https://ernie.baidu.com/release/ernie-5-5-flash-base/"

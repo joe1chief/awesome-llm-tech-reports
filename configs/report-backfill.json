@@ -166,6 +166,35 @@
       }
     }
   ],
+  "amazon": [
+    {
+      "model": "Amazon Nova 2.5 Sonic",
+      "released_on": "2026-10-05",
+      "release_url": "https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-nova-2.5-Sonic/",
+      "forms": [
+        "General availability"
+      ],
+      "report": {
+        "kind": "system card",
+        "url": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html",
+        "highlights": "Speech-to-speech foundation model for real-time voice agents. The service card describes multilingual conversations, reasoning and interruption handling, and the scope of AWS evaluations."
+      }
+    },
+    {
+      "model": "Amazon Ergo",
+      "released_on": "2026-12-01",
+      "release_url": "https://www.aboutamazon.com/amazon-ergo",
+      "forms": [
+        "General availability",
+        "Open weights"
+      ],
+      "report": {
+        "kind": "system card",
+        "url": "https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html",
+        "highlights": "An open-weight mixture-of-experts model for software engineering and agentic workflows, with 1.1 trillion total and 55 billion active parameters. The AWS service card covers use cases, evaluations and limitations."
+      }
+    }
+  ],
   "baidu": [
     {
       "model": "ERNIE 5.5 Flash Base",
@@ -806,6 +835,19 @@
     }
   ],
   "thinking_machines": [
+    {
+      "model": "TML-d24-varloop-research",
+      "released_on": "2026-11-20",
+      "release_url": "https://thinkingmachines.ai/model-card/tml-d24-varloop-research/",
+      "forms": [
+        "Open weights"
+      ],
+      "report": {
+        "kind": "model card",
+        "url": "https://thinkingmachines.ai/model-card/tml-d24-varloop-research/",
+        "highlights": "A 26.4B-total, 3.4B-active multimodal research model with an adjustable number of loop passes at inference, released separately from the fixed-loop Inkling 2 Mini."
+      }
+    },
     {
       "model": "Inkling 2 Small",
       "released_on": "2026-11-05",

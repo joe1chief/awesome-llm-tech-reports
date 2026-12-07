@@ -52,6 +52,17 @@
       "^Molmo2.*[- ]tb$"
     ]
   },
+  "amazon": {
+    "org": "Amazon",
+    "official": "https://www.aboutamazon.com/amazon-aws-news",
+    "model_pattern": "Amazon[- ](?:Ergo(?:[- ]\\d+(?:\\.\\d+)?)?|Nova[- ]\\d+(?:\\.\\d+)?[- ](?:Sonic|Lite|Pro|Premier))",
+    "official_page_byte_limit": 4000000,
+    "hosts": [
+      "www.aboutamazon.com",
+      "aws.amazon.com",
+      "docs.aws.amazon.com"
+    ]
+  },
   "anthropic": {
     "org": "Anthropic",
     "hub": "",
@@ -401,6 +412,9 @@
   },
   "thinking_machines": {
     "org": "Thinking Machines Lab",
+    "hub": "thinkingmachines",
+    "official": "https://thinkingmachines.ai/news/",
+    "model_pattern": "(?:Inkling(?:[- ]\\d+)?[- ](?:Mini|Small)|Inkling[- ]\\d+|TML-d\\d+(?:-[\\w.]+)+)",
     "hosts": [
       "thinkingmachines.ai",
       "tinker-docs.thinkingmachines.ai"

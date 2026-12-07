@@ -611,7 +611,12 @@ def scan_official(vendor, settings, aliases, existing, cursor, since, until, lim
             continue
         processed += 1
         try:
-            body = entry.get("body") or body_text(link, hosts)
+            body = entry.get("body")
+            if not body:
+                if page_limit := settings.get("official_page_byte_limit"):
+                    body = fetch(link, hosts, page_limit)[0].decode("utf-8", errors="replace")
+                else:
+                    body = body_text(link, hosts)
         except (URLError, OSError, ValueError) as error:
             if isinstance(error, HTTPError) and error.code == 404:
                 seen[link] = stamp
