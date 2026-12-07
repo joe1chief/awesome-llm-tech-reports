@@ -22,6 +22,24 @@
     ]
   },
   "allenai": {
+    "publisher_documents": {
+      "Molmo3-4B": {
+        "pdf_url": "https://allenai.org/papers/molmo3",
+        "subject": "Molmo3"
+      },
+      "Molmo3-8B": {
+        "pdf_url": "https://allenai.org/papers/molmo3",
+        "subject": "Molmo3"
+      },
+      "MolmoWeb 2": {
+        "pdf_url": "https://allenai.org/papers/molmoweb2",
+        "subject": "MolmoWeb2"
+      },
+      "DR-Tulu2-4B": {
+        "pdf_url": "https://allenai.org/papers/dr-tulu2",
+        "subject": "DR Tulu 2"
+      }
+    },
     "org": "Allen AI",
     "hub": "allenai",
     "official": "https://allenai.org/blog",
@@ -113,6 +131,13 @@
     ]
   },
   "google": {
+    "publisher_documents": {
+      "Gemini 4 Live": {
+        "pdf_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Audio-Model-Card.pdf",
+        "subject": "Gemini 4 Audio",
+        "kind": "model card"
+      }
+    },
     "org": "Google",
     "hub": "google",
     "official": [
@@ -178,6 +203,12 @@
     ]
   },
   "meituan": {
+    "publisher_documents": {
+      "LongCat-Video-Avatar-1.6": {
+        "github_repo": "meituan-longcat/LongCat-Video",
+        "path": "assets/LongCat-Video-Avatar-1.6-Tech-Report.pdf"
+      }
+    },
     "org": "Meituan",
     "hub": "meituan-longcat",
     "official": "https://longcat.chat/",
@@ -205,6 +236,18 @@
     "group_sizes": true
   },
   "microsoft": {
+    "publisher_documents": {
+      "Sico-GUI-4B": {
+        "github_repo": "microsoft/Sico",
+        "path": "docs/papers/sico-gui.pdf",
+        "subject": "Sico-GUI"
+      },
+      "Sico-GUI-9B": {
+        "github_repo": "microsoft/Sico",
+        "path": "docs/papers/sico-gui.pdf",
+        "subject": "Sico-GUI"
+      }
+    },
     "org": "Microsoft",
     "hub": "microsoft",
     "official": "https://www.microsoft.com/en-us/research/feed/",
@@ -217,6 +260,12 @@
     ]
   },
   "minimax": {
+    "publisher_documents": {
+      "MiniMax M4": {
+        "github_repo": "MiniMax-AI/MiniMax-M4",
+        "path": "docs/MiniMax_M4_Technical_Report.pdf"
+      }
+    },
     "org": "MiniMax",
     "hub": "MiniMaxAI",
     "official": [
@@ -330,6 +379,13 @@
     ]
   },
   "sber": {
+    "publisher_documents": {
+      "GigaChat4-708B-A41B": {
+        "github_repo": "salute-developers/gigachat4",
+        "path": "GigaChat_4.pdf",
+        "subject": "GigaChat 4"
+      }
+    },
     "org": "Sber / Salute",
     "hosts": [
       "www.sberbank.com",

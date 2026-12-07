@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 from io import BytesIO
 from urllib.error import HTTPError, URLError
@@ -320,6 +321,59 @@ def linked_report(candidates, release, hosts, errors, *, hub_url="", rank=0, pro
     return best
 
 
+def publisher_pdf(release, settings):
+    """Follow reviewed publisher mappings, never search arbitrary GitHub repositories."""
+    source = settings.get("publisher_documents", {}).get(release["model"])
+    if not source:
+        return None
+    subject = source.get("subject", release["model"])
+    if repo := source.get("github_repo"):
+        path = source["path"]
+        if not re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+", repo) or not re.fullmatch(
+            r"(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+[.]pdf", path
+        ):
+            raise ValueError("Invalid publisher repository or PDF path")
+        api = f"https://api.github.com/repos/{repo}/commits/HEAD"
+        commit = json.loads(fetch(api, {"api.github.com"}, 1_000_000)[0]).get("sha", "")
+        if not re.fullmatch(r"[a-f0-9]{40}", commit):
+            raise ValueError("Publisher repository did not resolve to a full commit SHA")
+        base = f"https://raw.githubusercontent.com/{repo}/{commit}/"
+        hosts = {"raw.githubusercontent.com"}
+        readme = fetch(base + "README.md", hosts, 1_000_000)[0].decode("utf-8", errors="replace")
+        url = base + path
+        linked = False
+        for candidate, _ in document_links(readme, base):
+            parsed = urlsplit(candidate)
+            if parsed.scheme != "https" or parsed.username or parsed.password or parsed.netloc != parsed.hostname:
+                continue
+            if parsed.netloc == "raw.githubusercontent.com" and parsed.path == urlsplit(url).path:
+                linked = True
+            if parsed.netloc == "github.com" and re.fullmatch(
+                rf"/{re.escape(repo)}/(?:blob|raw)/[^/]+/{re.escape(path)}", unquote(parsed.path), re.I
+            ):
+                linked = True
+        if not linked:
+            raise ValueError("Publisher README no longer links the approved PDF path")
+        report = vendor_document(url, "", subject, hosts, explicit=True, pdf_only=True)
+        if report:
+            # Stable identity across upstream README/branch revisions.
+            report["id"] = f"https://github.com/{repo}/document/{path}"
+            current = release.get("report") or {}
+            if current.get("id") == report["id"] and current.get("revision") == report["revision"]:
+                report["url"] = current["url"]
+                report["pdf"] = current.get("pdf", current["url"])
+    else:
+        url = source["pdf_url"]
+        hosts = set(settings["hosts"])
+        report = vendor_document(url, "", subject, hosts, explicit=True, pdf_only=True)
+    if not report or report["kind"] != source.get("kind", "technical report"):
+        raise ValueError("Publisher PDF does not verify the configured subject or document type")
+    previous = release.get("report") or {}
+    if report["revision"] == previous.get("revision") and previous.get("published_on"):
+        report["published_on"] = previous["published_on"]
+    return report
+
+
 def arxiv_error(error, stage):
     status = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
     return f"arXiv {stage}: {status}"
@@ -337,6 +391,12 @@ def resolve_report(release, card, settings, arxiv, official_body=None):
     official_links = official_document_links(official_body or "", official_url, model)
     candidates = report_links(hub_links, model, hosts, hub_url)
     errors = []
+    try:
+        if report := publisher_pdf(release, settings):
+            return report, errors
+    except (URLError, OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        reason = str(error) if type(error) is ValueError else source_error(error)
+        errors.append(f"Publisher PDF: {reason}")
     best = linked_report([item for item in candidates if item[2]][:4], release, hosts | HUB_FILES, errors, hub_url=hub_url)
     if best and best["kind"] == "technical report":
         best["highlights"] = best["highlights"] or technical_excerpt(card or "")
