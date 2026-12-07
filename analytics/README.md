@@ -75,3 +75,17 @@ On PRs, the GitHub runner regenerates the Observatory from the checked-out archi
 The refresh commits the canonical catalog **before** running the bounded Observatory stage. On success, the Observatory publishes a second commit with both of its views from one catalog hash. Pages prefers that ref and falls back to the catalog ref if the optional step itself cannot finish. Scans use a staging directory: both outputs must validate before any snapshot files are replaced. If a scan or evidence check fails, the last good views are retained and their status reads **stale** with separate current and published catalog hashes. With no good snapshot, the pages show **unavailable** and publish no matrix or graph data. A failure is still emitted as a warning; it is not counted as a successful update. Pages also compares its catalog-version marker with the snapshot digest so a failure that prevents the status commit is still visible to readers.
 
 The PDF parser is pinned to pypdf 7.3.0. This pins an extraction dependency, not the entire historical environment or first-observed source ledger. `make observatory-publish` and the **Observatory preview (read-only)** workflow run in strict mode and fail if the current inputs cannot produce a coherent snapshot; the manual workflow uploads HTML and JSON and never writes or deploys. GitHub exposes this manual workflow after its definition reaches the default branch.
+
+### Incremental archive scans
+
+The publishing workflow reuses page metadata keyed by the PDF's SHA-256.
+An entry is reusable only when the taxonomy, extractor and alias code, pypdf
+version, and extraction limits still match. Changed PDFs are parsed again;
+missing, encrypted, and failed PDFs are not cached. The cache contains only
+page flags and concept IDs, is bounded to the current sample, and does not
+contain PDF bytes or page text. It is not part of the catalog or Pages output.
+
+The default-branch publishing workflow restores and saves this disposable
+cache with GitHub Actions. Pull-request validation starts with an empty cache,
+builds a second time, and verifies byte-identical graph JSON and HTML. If the
+cache is missing or unreadable, the archive is rebuilt from source PDFs.

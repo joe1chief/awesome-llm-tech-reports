@@ -8,11 +8,13 @@ from html import escape
 from io import BytesIO
 from itertools import combinations
 import json
+import os
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from math import cos, pi, sin
 from urllib.parse import quote
 
-from pypdf import PdfReader
+from pypdf import PdfReader, __version__ as parser_version
 from pypdf.errors import PyPdfError
 
 from report_catalog import CATALOG, PDF_PATH, ROOT, put, read_catalog
@@ -26,6 +28,92 @@ MAX_TEXT = 18_000
 TAXONOMY = DATA / "taxonomy.json"
 REPO = "https://github.com/joe1chief/awesome-llm-tech-reports"
 
+
+
+class ArchiveCache:
+    """Optional, bounded memoization of page metadata, never PDF bytes or page text."""
+
+    MAX_CACHE_BYTES = 2 * 1024 * 1024
+
+    def __init__(self, path, taxonomy_bytes, concepts):
+        self.path = path
+        self.concepts = concepts
+        self.stats = Counter()
+        self.current = {}
+        self.previous = {}
+        source = Path(__file__).resolve()
+        self.identity = {
+            "archive_code": sha256(source.read_bytes()).hexdigest(),
+            "alias_code": sha256(source.with_name("report_observatory.py").read_bytes()).hexdigest(),
+            "taxonomy": sha256(taxonomy_bytes).hexdigest(),
+            "parser": parser_version,
+            "limits": [MAX_PAGES, MAX_BYTES, MAX_TEXT],
+        }
+        try:
+            if not path.is_file():
+                return
+            with path.open("rb") as stream:
+                raw = stream.read(self.MAX_CACHE_BYTES + 1)
+            if len(raw) > self.MAX_CACHE_BYTES:
+                raise ValueError("cache exceeds size limit")
+            data = json.loads(raw)
+            if isinstance(data, dict) and data.get("identity") == self.identity:
+                records = data.get("records")
+                if isinstance(records, dict) and len(records) <= MAX_ARCHIVES:
+                    self.previous = records
+        except (OSError, ValueError, RecursionError):
+            self.stats["read_error"] += 1
+
+    def get(self, digest):
+        pages = self.current.get(digest, self.previous.get(digest))
+        if self.valid_pages(pages):
+            self.stats["reused"] += 1
+            self.current[digest] = pages
+            return pages
+        self.stats["parsed"] += 1
+        return None
+
+    def valid_pages(self, pages):
+        if not isinstance(pages, list) or len(pages) > MAX_PAGES:
+            return False
+        for i, page in enumerate(pages, 1):
+            if not isinstance(page, dict) or page.keys() != {"page", "has_text", "text_truncated", "concept_ids"}:
+                return False
+            if (type(page["page"]) is not int or page["page"] != i
+                    or type(page["has_text"]) is not bool or type(page["text_truncated"]) is not bool):
+                return False
+            ids = page["concept_ids"]
+            if (not isinstance(ids, list) or len(ids) > len(self.concepts)
+                    or any(not isinstance(key, str) or key not in self.concepts for key in ids)
+                    or ids != sorted(set(ids)) or (ids and not page["has_text"])):
+                return False
+        return True
+
+    def save(self):
+        # Keep only this build's working set; failed extractions are never reused.
+        raw = json.dumps({"identity": self.identity, "records": self.current}, sort_keys=True).encode()
+        if len(raw) > self.MAX_CACHE_BYTES:
+            self.stats["write_error"] += 1
+            return
+        temporary = None
+        try:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with NamedTemporaryFile(dir=self.path.parent, delete=False) as stream:
+                temporary = Path(stream.name)
+                stream.write(raw)
+            temporary.replace(self.path)
+        except OSError:
+            self.stats["write_error"] += 1
+        finally:
+            if temporary is not None:
+                try:
+                    temporary.unlink(missing_ok=True)
+                except OSError:
+                    pass
+
+    def log(self):
+        print(f"Archive cache: {self.stats['reused']} reused, {self.stats['parsed']} parse attempts; "
+              f"{self.stats['read_error']} read errors, {self.stats['write_error']} write errors")
 
 def allocate(rows):
     """Unique paths, then round-robin strata by archive year and organization."""
@@ -43,7 +131,7 @@ def allocate(rows):
         queues = [files for files in queues if files]
 
 
-def scan_pdf(path, root, aliases):
+def scan_pdf(path, root, aliases, cache=None):
     candidate = root / path
     base = {"path": path, "pages": []}
     try:
@@ -56,6 +144,9 @@ def scan_pdf(path, root, aliases):
         if len(contents) > MAX_BYTES:
             return {**base, "status": "size_limit"}
         base["sha256"] = sha256(contents).hexdigest()
+        cached = cache.get(base["sha256"]) if cache is not None else None
+        if cached is not None:
+            return {**base, "pages": cached, "status": "scanned" if any(p["has_text"] for p in cached) else "no_text"}
         reader = PdfReader(BytesIO(contents))
         if reader.is_encrypted:
             return {**base, "status": "encrypted"}
@@ -67,6 +158,8 @@ def scan_pdf(path, root, aliases):
                                   "concept_ids": concepts})
     except (PyPdfError, ValueError, TypeError, KeyError, OSError, RecursionError, OverflowError):
         return {**base, "pages": [], "status": "parse_error"}
+    if cache is not None:
+        cache.current[base["sha256"]] = base["pages"]
     return {**base, "status": "scanned" if any(p["has_text"] for p in base["pages"]) else "no_text"}
 
 
@@ -99,10 +192,14 @@ def graph(scans):
     }
 
 
-def build(rows, root, catalog_bytes, taxonomy_bytes):
+def build(rows, root, catalog_bytes, taxonomy_bytes, cache_path=None):
     concepts, aliases = validate_taxonomy(json.loads(taxonomy_bytes))
     paths = list(allocate(rows))
-    scans = [scan_pdf(path, root, aliases) for path in paths[:MAX_ARCHIVES]]
+    cache = ArchiveCache(cache_path, taxonomy_bytes, concepts) if cache_path is not None else None
+    scans = [scan_pdf(path, root, aliases, cache) for path in paths[:MAX_ARCHIVES]]
+    if cache is not None:
+        cache.save()
+        cache.log()
     topology = graph(scans)
     seen = set()
     for row in scans:
@@ -203,7 +300,9 @@ def main():
     p.add_argument("command", choices=("build", "check"))
     p.add_argument("--output-dir", type=Path, default=ROOT / "docs/observatory")
     args = p.parse_args()
-    data = build(read_catalog(), ROOT, (ROOT / CATALOG).read_bytes(), TAXONOMY.read_bytes())
+    cache = os.environ.get("OBSERVATORY_ARCHIVE_CACHE") if args.command == "build" else None
+    data = build(read_catalog(), ROOT, (ROOT / CATALOG).read_bytes(), TAXONOMY.read_bytes(),
+                 cache_path=Path(cache) if cache else None)
     outputs = {"archive-cooccurrence.json": json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
                "landscape.html": render(data)}
     for name, content in outputs.items():
