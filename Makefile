@@ -1,4 +1,4 @@
-.PHONY: check header observatory-check observatory-audit observatory-build observatory-matrix-check
+.PHONY: check header observatory-check observatory-audit observatory-build observatory-matrix-check observatory-publish
 check:
 	uv run ruff check
 	uv run pytest
@@ -22,3 +22,6 @@ observatory-build:
 
 observatory-matrix-check:
 	uv run python scripts/report_observatory_matrix.py check
+
+observatory-publish: observatory-build
+	uv run python scripts/report_observatory_archive.py build

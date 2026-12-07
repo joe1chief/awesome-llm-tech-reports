@@ -19,7 +19,7 @@
 
 > **A living catalog, not a static bookmark list.** Frontier releases scatter across model cards, blogs, arXiv preprints, and ephemeral PDFs. This repository watches, resolves, and archives them into a reproducible index.
 
-[Model index](#model-index-folded-by-year) · [Technical word cloud](#technical-word-cloud) · [Project scope](#project-scope) · [Citation](#citation)
+[Model index](#model-index-folded-by-year) · [Technical word cloud](#technical-word-cloud) · [Project scope](#project-scope) · [Citation](#citation) · [Technical Observatory](https://joe1chief.github.io/awesome-llm-tech-reports/observatory/) · [Observatory data](docs/observatory/)
 
 **Catalog coverage** · 2025-01 to 2026-12 · 371 documented models · 111 archived PDFs
 

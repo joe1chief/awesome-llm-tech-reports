@@ -1,0 +1,4851 @@
+{
+  "archives": [
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "chunked-prefill",
+            "sparse-attention",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "kv-cache",
+            "mixture-of-experts",
+            "reinforcement-learning",
+            "sparse-attention",
+            "supervised-fine-tuning",
+            "synthetic-data"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "synthetic-data"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf",
+      "sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "deduplication",
+            "reinforcement-learning",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "reinforcement-learning",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "reinforcement-learning",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/allenai/2025-12_olmo-3.pdf",
+      "sha256": "e1046c9114e17cfce6f9acc9c2fad2990a19dc06ae39e5f3e5b50fee6f541604",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/anthropic/2025-08_claude-opus-4.1.pdf",
+      "sha256": "b2b96c4fa05021a19622f25177cd544b5be68d85dd6061031c5d3ea60ca9f34c",
+      "status": "scanned"
+    },
+    {
+      "pages": [],
+      "path": "2025/bytedance/2025-05_seed1.5-vl.pdf",
+      "status": "size_limit"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "aime-2024",
+            "codeforces",
+            "pass-at-1",
+            "reinforcement-learning",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "distillation",
+            "reinforcement-learning",
+            "rejection-sampling",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "aime-2024",
+            "distillation",
+            "pass-at-1",
+            "reinforcement-learning",
+            "rejection-sampling",
+            "supervised-fine-tuning",
+            "test-time-compute"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/deepseek/2025-01_deepseek-r1.pdf",
+      "sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "kv-cache",
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/google/2025-02_gemma-1.pdf",
+      "sha256": "44059f4202a2178c89ac8703c0f762be70de3110289aeeed3c9b0768b238b708",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/huggingface/2025-10_smollm3.pdf",
+      "sha256": "0cac910268b12f014cd22aa809d938dfeb947aa214426b6c2aac89ed33e9cee3",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "pass-at-1"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/internlm/2025-01_internlm3.pdf",
+      "sha256": "09dd6599d09863c8f7517ea8e5c0da633d487704a55991f7c3c13590586df81a",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "pass-at-1",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "data-curriculum",
+            "mixture-of-experts",
+            "reinforcement-learning",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "data-curriculum",
+            "data-mixture",
+            "deduplication",
+            "mixture-of-experts",
+            "reinforcement-learning",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf",
+      "sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "distillation",
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/meta/2025-04_llama-4-scout-maverick.pdf",
+      "sha256": "0c70f6417e2c728ba10c1542a3c72f741d25f410b7fba7c8a91d7a4d4a8b4abb",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/minimax/2025-10_minimax-m2.pdf",
+      "sha256": "d69ec83696cdc1b86db2c2e12b560e156622a2eddc577b0e30e6d465884b33aa",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "multi-head-latent-attention",
+            "reinforcement-learning",
+            "synthetic-data"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "multi-head-latent-attention"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf",
+      "sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "distillation"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "distillation",
+            "kv-cache"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/nvidia/2025-11_nemotron-3-nano-4b.pdf",
+      "sha256": "6ab3a4f11ec6ef66f9f248862d79190d8b010fa603aff7d61e0ad43483487189",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/openai/2025-04_o3-o4-mini.pdf",
+      "sha256": "32d7ca19fff2ed0dc2d06f84e3143900bbd7898bb6f443c094477fb4ce0fc4ab",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "reinforcement-learning",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/quark/2025-08_quarkmed-medical-foundation-model.pdf",
+      "sha256": "1941a90330f7354d3f2441a9cd1679d545d1b662bf5e556e845e17ccc70ecf72",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "reinforcement-learning",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "data-curriculum",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/stepfun/2025-12_step-deepresearch.pdf",
+      "sha256": "2a2aa5e5d23fd27d073795484db385b8c9df080e2c002a1572a885cda21a4ad0",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "kv-cache",
+            "mixture-of-experts",
+            "reinforcement-learning",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "kv-cache",
+            "mixture-of-experts",
+            "reinforcement-learning",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "deduplication",
+            "expert-parallelism",
+            "mixture-of-experts",
+            "reinforcement-learning",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf",
+      "sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/xai/2025-07_grok-4.pdf",
+      "sha256": "1a65ac34d8a3d868f2f17509f7fdfbf5580e310acfc70e996f43d0c2bb24fee5",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/zhipu/2025-07_glm-4.5.pdf",
+      "sha256": "7cbfe686603ca86e3e6ca2fddaf427e812a57b95241a257eb19a37162565dfaf",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/anthropic/2026-02_claude-sonnet-4.6.pdf",
+      "sha256": "672339ab327e8798578b3559e8489561db5ad25e81b427de4e306393108e90b6",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "reinforcement-learning",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "multimodal-data",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/bytedance/2026-02_medxiaohe-a-comprehensive-recipe-for-building-medical-mllms.pdf",
+      "sha256": "abfdecdfa35466992bde4e07470b3d4b13e840395733551b8f0717da6eb79506",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/google/2026-01_medgemma-1.5.pdf",
+      "sha256": "853714a0e27d4fea299c92ae89a0504a222667a72bc63276970e6916b91c0b9c",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/inclusionai/2026-02_ling-2.5.pdf",
+      "sha256": "4e51395d3feb359e44c54d0dfd6948345bed71ac4263968f6079dfa8793186f9",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "distillation",
+            "mixture-of-experts",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/internlm/2026-03_intern-s1-pro.pdf",
+      "sha256": "08b812d19d83c83dc351078c346828ab7ebb812208fa54db990eaed954195fd0",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "speculative-decoding"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "speculative-decoding"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "speculative-decoding"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/meituan/2026-01_longcat-flash-lite.pdf",
+      "sha256": "a1a33afc04ebc8e6cb625838469c4f4e177937cd0f965fde28917cac1edf2f8e",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "multimodal-data"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/microsoft/2026-03_phi-4-reasoning-vision-15b.pdf",
+      "sha256": "3acb035633a88c6fd8d0518f3ff1a2bee4a719030458aa6c7a6aab8226f67c29",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/minimax/2026-02_minimax-m2.5.pdf",
+      "sha256": "09e941f7d8e7a3acc153eb102522f7ce3d11b9b011f5290592c50c2ea1a1c8b7",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "multi-head-latent-attention"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/moonshot/2026-01_kimi-k2.5.pdf",
+      "sha256": "833c1abb86cf32a62e1037e7d91a8c9735ee18546ed760eb58ba312aeb152e3f",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "reinforcement-learning",
+            "speculative-decoding",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mxfp4",
+            "reinforcement-learning",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/nvidia/2026-03_nemotron-3-super.pdf",
+      "sha256": "73ea5d737b9c7c62a39ed3edefbecb82e5a23681bc2c4167e202eeee7b3d254d",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/openai/2026-02_gpt-5.3-codex.pdf",
+      "sha256": "320635949a1e8b127af026167c4e991bb73a7e1f2ab824ee07fd764a92708107",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/openbmb/2026-04_minicpm-o-4.5.pdf",
+      "sha256": "29e0be3ce6b6181bd385c1de56c7f7f7b106a8a98ec250a64625a9ab281f5029",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "llm-as-judge",
+            "reinforcement-learning",
+            "supervised-fine-tuning",
+            "synthetic-data"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "deduplication",
+            "llm-as-judge",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/snowflake/2026-02_arctic-awm.pdf",
+      "sha256": "d419444310b6f00e20f9d44ddf1776dab8114c5476b5499486b374e3e17926ed",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/tencent/2026-04_hy3-preview.pdf",
+      "sha256": "e5c1d2fa997d8b9634505b800022cae1558ce6ca9b6319fc80ce2fc10db85b2b",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/zhipu/2026-01_glm-4.7-flash.pdf",
+      "sha256": "18943940ae4e7a65c3c7290a313899505c9b0beab797dbc53d2e390f1aa588c1",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "reinforcement-learning",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/alibaba_qwen/2025-01_qwen2.5-max.pdf",
+      "sha256": "4eed77de65e9ad5dc7f5a12662c533ec5384bbfa705ce0c242a09929213d9acf",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "distillation",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/anthropic/2025-08_claude-opus-4.5.pdf",
+      "sha256": "0aa19d874913ae5f95fc9913aaa9c0cb68f4a8cbba8d2e436ea9b41738e69d3c",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "distillation"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "data-mixture",
+            "distillation"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/google/2025-02_gemma-2.pdf",
+      "sha256": "4caf88137b228c543ac81718b04c25f96d86807848e4da293da0950a916801cd",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "multimodal-data",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/internlm/2025-08_intern-s1-mini.pdf",
+      "sha256": "ec75c6a22fc3bd3b7083426079892105511d335f7500319aba55c2bcd8e5a18e",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "synthetic-data"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "multi-head-latent-attention"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "kv-cache",
+            "speculative-decoding"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/meituan/2025-09_longcat-flash.pdf",
+      "sha256": "f6cbaaad52fafa7e07647a739d08b033aa6a26ca3f748519a1b9863b2b58ce00",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/minimax/2025-12_minimax-m2.1.pdf",
+      "sha256": "062d29e0740c5ee6c5ccf2ad16c15be257631fc1c7ef3bd34c8a7a9c60fda774",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/openai/2025-08_gpt-5.pdf",
+      "sha256": "f9f9c72d08cba81dcbb189129119357c8c32eca4e0b16c813aca386aed6b0459",
+      "status": "scanned"
+    },
+    {
+      "pages": [],
+      "path": "2025/tencent/2025-09_hunyuanimage-3.0.pdf",
+      "status": "size_limit"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/xai/2025-11_grok-4.1-fast.pdf",
+      "sha256": "9cf2a9867ac644d355240f82acea772a0c6bdfbc78b7371dfc032d7e414f2898",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/zhipu/2025-08_glm-4.5v.pdf",
+      "sha256": "e4de4f66186c74659ca51fe08f70394eaacb5a6cc2a5c4e35b6fd9db8e582fc6",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/anthropic/2026-03_claude-opus-4.6.pdf",
+      "sha256": "e5454428ed18fbfea9fdb1f9b5a05ebe24a9e776402e0b2102002ce96a2a4499",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/google/2026-02_gemini-3.1-flash-image.pdf",
+      "sha256": "e2b3135e4904dd555c0caf8a73a14bcdef80e3dd46890dc25f53367550a13b52",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/meituan/2026-01_longcat-flash-thinking-2601.pdf",
+      "sha256": "9d77af07e28ab5f5621bca61acabe3e7b53f65478601ab5b1eeba5566a2c288a",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/minimax/2026-03_minimax-m2.7.pdf",
+      "sha256": "7ee3d16b83dde37fd344c4d6ccdbeef3908635f92e23e5af169c18c424115215",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/openai/2026-03_gpt-5.3-instant.pdf",
+      "sha256": "a20601d492338d06ea98b8f2a075bbcd4d732367edbb5dc776d11069076c4087",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "reinforcement-learning",
+            "sparse-attention"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/zhipu/2026-02_glm-5.pdf",
+      "sha256": "c39a19bc69946d8177da4699a0126e85b35c3bfe1406a24d2b3aaac58e0799d0",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/alibaba_qwen/2025-01_qwen2.5-vl.pdf",
+      "sha256": "f00dfcec38c2b6a0bfe7c528d8809122f02cec333ea4ab3b8e50c0b13986e73c",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/anthropic/2025-11_claude-haiku-4.5.pdf",
+      "sha256": "d7f99f36d3c62b479d7429e0e78d735f878abed87eb509c4b2a8cfaa8fb74680",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "deduplication",
+            "multimodal-data"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/google/2025-04_gemini-2.0-flash-lite.pdf",
+      "sha256": "fafcad388912b4108943b9332399c34e55001e102cb67432a78e32d05db62757",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "distillation",
+            "mixture-of-experts",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/internlm/2025-10_intern-s1.pdf",
+      "sha256": "08b812d19d83c83dc351078c346828ab7ebb812208fa54db990eaed954195fd0",
+      "status": "duplicate_bytes"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "multimodal-data",
+            "reinforcement-learning",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/meituan/2025-10_longcat-flash-omni.pdf",
+      "sha256": "0e950e017b6a3c716f57d1f8b70de6af2573eb91d080443e65f492249fde518b",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "mxfp4"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/openai/2025-08_gpt-oss-120b-20b.pdf",
+      "sha256": "2ac01b3fc31dc9638169b3909ac1986e00853f226c63c365c215228a4f514f6a",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "deduplication",
+            "sparse-attention"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "reinforcement-learning",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/tencent/2025-11_hunyuanvideo-1.5.pdf",
+      "sha256": "d730db8544e641f9ec14e9905110dad7ae393a8c8ffa8383c2a64b395e656ff2",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/zhipu/2025-09_glm-4.6.pdf",
+      "sha256": "89ab7c2f1ca058626febdf1a87763b3b0ff0c52f27b76c56b974c5ed6261af41",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/anthropic/2026-04_claude-opus-4.7.pdf",
+      "sha256": "a7729a0e5eb61dc6818f553ae3c27ab774411cd5ab4ed7f414456d74a05c26d2",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/google/2026-02_gemini-3.1-pro.pdf",
+      "sha256": "50eb307ec72bd36fb2d992b1d3db5a770ae741de251ff9d874f2489bb8397454",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "rejection-sampling"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/meituan/2026-03_longcat-flash-prover.pdf",
+      "sha256": "4de97fc29c57ede64fef7676db8283b46593224fb950773e9fb6c1b579307c2e",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/openai/2026-03_gpt-5.4-thinking.pdf",
+      "sha256": "e2c55d02929e06d64c624b8f4b0a663d84d9b639c4baf8ca3229d5c7e2a8cf18",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/zhipu/2026-03_glm-5-turbo.pdf",
+      "sha256": "0c9e1399e3744f892ff11a1d15a32fe3c9e23cd8d4f1df2089c99f5a98218f89",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "multimodal-data"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/alibaba_qwen/2025-03_qwen2.5-omni.pdf",
+      "sha256": "e0c9e0042ad20bc0c95cbbfc96f63f4ff1f28727c5b32973e7fd597557b6b15f",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/anthropic/2025-11_claude-sonnet-4.5.pdf",
+      "sha256": "b1008cd5d60ca7ae5acfc8bb2545d51ebf0598c6302575cc44091f1a9e488307",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "deduplication",
+            "multimodal-data"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/google/2025-04_gemini-2.0-flash.pdf",
+      "sha256": "b1575ae4e9dcbc6aef722adab208b9798d26dc39eb2fb63fc7d04bd47b9bd597",
+      "status": "scanned"
+    },
+    {
+      "pages": [],
+      "path": "2025/meituan/2025-10_longcat-video.pdf",
+      "status": "size_limit"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/openai/2025-11_gpt-5.1-codex-max.pdf",
+      "sha256": "43c3faa179f6b5877363dd9d0630cb8c185e825c5c17628a331127ab3a162c23",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/zhipu/2025-12_glm-4.6v.pdf",
+      "sha256": "ed6bf493c887bcf2c59288bf48d6da59d4d0dd1facfb86aeaf1e1ba518e15ae3",
+      "status": "scanned"
+    },
+    {
+      "pages": [],
+      "path": "2026/anthropic/2026-05_claude-opus-4.8.pdf",
+      "status": "size_limit"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/google/2026-03_gemini-3.1-flash-lite.pdf",
+      "sha256": "6b75b1ecef79bc4b2f209ea8510ec134eed7241f3788870e566219a626daf4d5",
+      "status": "scanned"
+    },
+    {
+      "pages": [],
+      "path": "2026/meituan/2026-03_longcat-next.pdf",
+      "status": "size_limit"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/openai/2026-04_gpt-5.5.pdf",
+      "sha256": "50c7c11439c316732dbccd0f7df01be65cd46926ad21436ab7cd36735ac15106",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/zhipu/2026-04_glm-5.1.pdf",
+      "sha256": "5a80da5ca94fe40dd95cca26542e6a9179f8d18aa6a9fd577a701b821e00a7cd",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "distillation",
+            "long-context-data",
+            "mixture-of-experts",
+            "reinforcement-learning",
+            "synthetic-data",
+            "test-time-compute"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "codeforces",
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/alibaba_qwen/2025-04_qwen3.pdf",
+      "sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "deduplication",
+            "multimodal-data"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/google/2025-06_gemini-2.5-pro.pdf",
+      "sha256": "247f1ba6fc665333ade40fa8871b668e6f652e285c9561de2c57194183e6cf53",
+      "status": "scanned"
+    },
+    {
+      "pages": [],
+      "path": "2025/meituan/2025-12_longcat-image.pdf",
+      "status": "size_limit"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/zhipu/2025-12_glm-4.7.pdf",
+      "sha256": "eb6c7978c2122625e406cd3b75c72d97d2637f156e208c774d33ee870ec056f6",
+      "status": "scanned"
+    },
+    {
+      "pages": [],
+      "path": "2026/anthropic/2026-06_claude-fable-5-mythos-5.pdf",
+      "status": "size_limit"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/google/2026-03_gemini-3.1-flash-live.pdf",
+      "sha256": "a90751e1ee52172d521956bda302cf6527bf57d0fdc9e84e65ccfc6b6dc38a9a",
+      "status": "scanned"
+    },
+    {
+      "pages": [],
+      "path": "2026/meituan/2026-05_longcat-video-avatar-1.5.pdf",
+      "status": "size_limit"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/openai/2026-05_gpt-5.5-instant.pdf",
+      "sha256": "f5117be723b660df6d4576c106f64a1ff7c7cf4be24c5c5baca0d602769eae9f",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/zhipu/2026-04_glm-5v-turbo.pdf",
+      "sha256": "ca73c52acca69c7ffdc441095d130d747fed644114cee8fbbb65aebea64935c6",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/alibaba_qwen/2025-07_qwen3-coder.pdf",
+      "sha256": "acd7b587195e42a98987ec2f0214856c76eb994ba5cec2a85a4ea8098fcd0463",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "kv-cache",
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/google/2025-06_gemma-3n.pdf",
+      "sha256": "ee36a0369fc0c9f16d5afb0e8ea03dc35278b3c429dd24ff12f8deeb0a3bc933",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/anthropic/2026-06_claude-sonnet-5.pdf",
+      "sha256": "0ce49aa473c3037455b45579980fd0b55708c1066df3f5f99f92bb3169d9b9b7",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/google/2026-04_gemini-3.1-flash-audio-flash-live-tts.pdf",
+      "sha256": "1235c0888b07e6b01467346079f8dbd39ec52d7026f4bf63b22ed8c0601b347d",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/meituan/2026-07_longcat-2.0.pdf",
+      "sha256": "84d4661747531ac8be8abcd2d3f07c1c0f20eb2ed8b9886b9ee727167789da59",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/zhipu/2026-06_glm-5.2.pdf",
+      "sha256": "77ea0aea77bb187bd526423602e7f81018dfd19ec75ffec31f3e550934f61595",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "test-time-compute"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "test-time-compute"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/alibaba_qwen/2025-09_qwen3-max.pdf",
+      "sha256": "6a8b9df69c4b120a1d36d8df303cc6f9547abe7ab09444906d7e880af35b0887",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "deduplication"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/google/2025-07_gemini-robotics-on-device.pdf",
+      "sha256": "c7289fa5d75d7665c2a7c981ca38393a7350390db65fa572157f0f65247e6207",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/google/2026-04_gemini-robotics-er-1.6.pdf",
+      "sha256": "a8e5bd114c0fee3cd25d518a3168579c9e649a39b4f8fe348fb01e82abc29b43",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "speculative-decoding"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/alibaba_qwen/2025-09_qwen3-next.pdf",
+      "sha256": "79bccac4edd7924d41c6616a2682e6f7995086b8a4e8e9d61a52dacd5febedfb",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "deduplication",
+            "multimodal-data",
+            "reinforcement-learning"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/google/2025-08_gemini-2.5-deep-think.pdf",
+      "sha256": "4f38096e3dffa489aeb429f85a17e07e0870ad1e8ebd480cb55bf0819515c267",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "kv-cache",
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/google/2026-04_gemma-4.pdf",
+      "sha256": "a80ed05cbe237054010568444cb07b849e2eb5b17cae9f08768e999adce639b7",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/alibaba_qwen/2025-09_qwen3-omni.pdf",
+      "sha256": "4608d7f5d0694dd09a66144dac921797e161331d92b5eef133615bec392ec928",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "kv-cache",
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/google/2025-08_gemma-3.pdf",
+      "sha256": "b3772a78c4f26c28c8f30a974b8a1c020fcf20b4a239dcccc43e73dbba2db447",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/google/2026-05_gemini-3.5-flash.pdf",
+      "sha256": "eed86d38a5f69732eea4ef3dd5662e526496a77d1cdf61679319d45461a2c195",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/alibaba_qwen/2025-09_qwen3.5.pdf",
+      "sha256": "7564a3021bb7f35fff90e10dc0d2a22c257c8002dbfced2f8a5076437f2da1c0",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "deduplication",
+            "multimodal-data"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/google/2025-09_gemini-2.5-flash-and-gemini-2.5-flash-image.pdf",
+      "sha256": "f3221d9458b2fed961c4eb8bef0b33a8164550a7e87b3805278209d12e9f34af",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/google/2026-05_gemini-omni-flash.pdf",
+      "sha256": "cbf4abb9a9fe01dafa44f9ec16ba6b18872c37c27cff28209ca714c8088e5c1a",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "distillation",
+            "mixture-of-experts",
+            "multimodal-data",
+            "reinforcement-learning",
+            "supervised-fine-tuning"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/alibaba_qwen/2025-11_qwen3-vl.pdf",
+      "sha256": "ee075d08e67de1148d6437c6c1d481f7894183b8793905a2deb5f62664f49380",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "deduplication",
+            "multimodal-data"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/google/2025-09_gemini-2.5-flash-lite.pdf",
+      "sha256": "3fd8835ea1b38974d88fab496b89f1d0587e4955ab030b0c844f17652c893a7b",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/google/2026-06_gemini-3.1-flash-lite-image.pdf",
+      "sha256": "f03d4a695a24c480f5ace904589072919f65f4d23cca91c666811c1dcc984f80",
+      "status": "scanned"
+    },
+    {
+      "pages": [],
+      "path": "2025/alibaba_qwen/2025-12_qwen-image.pdf",
+      "status": "size_limit"
+    },
+    {
+      "pages": [],
+      "path": "2025/google/2025-09_gemini-robotics-1.5.pdf",
+      "status": "size_limit"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2026/google/2026-06_gemini-3.5-audio-live-translate.pdf",
+      "sha256": "a2148e32f7689f58e22519c89f9fc93d12fea1772d58d2d43f2c9274bb81a334",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/google/2025-10_gemini-2.5-computer-use.pdf",
+      "sha256": "b3f56bc303fcffdc7eb76903843f273565a8eb3a686686cd55195fa2816cc39d",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/google/2025-11_gemini-3-pro-image.pdf",
+      "sha256": "41109d8b6467be8aeb42df84132894a321d64145a4152ac2153211e2d018dea1",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "mixture-of-experts"
+          ],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [
+            "deduplication",
+            "reinforcement-learning",
+            "synthetic-data"
+          ],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/google/2025-11_gemini-3-pro.pdf",
+      "sha256": "24c70f7aa92fd594c84fbaea9dc2cff86e106cefd97cf02325a863a5c1f08074",
+      "status": "scanned"
+    },
+    {
+      "pages": [
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 1,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 2,
+          "text_truncated": false
+        },
+        {
+          "concept_ids": [],
+          "has_text": true,
+          "page": 3,
+          "text_truncated": false
+        }
+      ],
+      "path": "2025/google/2025-12_gemini-3-flash.pdf",
+      "sha256": "b2800104a47322d76d80a72bfb128ba7f0bacffc419ae9bb630eae289c761ba0",
+      "status": "scanned"
+    }
+  ],
+  "catalog_sha256": "97b8b0bd74c3b17099c1d9f84f6a83a15745d9a540b43b70c71649d9ab42c13b",
+  "concept_labels": {
+    "agent-evaluation": "Agent evaluation",
+    "aime-2024": "AIME 2024",
+    "chunked-prefill": "Chunked prefill",
+    "codeforces": "Codeforces",
+    "continuous-batching": "Continuous batching",
+    "data-contamination": "Data contamination",
+    "data-curriculum": "Data curriculum",
+    "data-mixture": "Data mixture",
+    "deduplication": "Deduplication",
+    "distillation": "Distillation",
+    "dual-chunk-attention": "Dual Chunk Attention",
+    "evaluation-reliability": "Evaluation reliability",
+    "expert-parallelism": "Expert parallelism",
+    "independent-reproduction": "Independent reproduction",
+    "kv-cache": "KV cache",
+    "llm-as-judge": "LLM-as-a-Judge",
+    "long-context-data": "Long-context data",
+    "mixture-of-experts": "Mixture of Experts",
+    "model-routing": "Model routing",
+    "multi-head-latent-attention": "Multi-head latent attention",
+    "multimodal-data": "Multimodal data",
+    "mxfp4": "MXFP4",
+    "pass-at-1": "Pass@1",
+    "prefill-decode-disaggregation": "Prefill/decode disaggregation",
+    "reinforcement-learning": "Reinforcement learning",
+    "rejection-sampling": "Rejection sampling",
+    "sparse-attention": "Sparse attention",
+    "speculative-decoding": "Speculative decoding",
+    "supervised-fine-tuning": "Supervised fine-tuning",
+    "synthetic-data": "Synthetic data",
+    "test-time-compute": "Test-time compute",
+    "time-to-first-token": "Time to first token"
+  },
+  "coverage": {
+    "attempted_paths": 111,
+    "eligible_paths": 111,
+    "outside_sample_paths": [],
+    "pages_with_text": 294,
+    "status_counts": {
+      "duplicate_bytes": 1,
+      "scanned": 100,
+      "size_limit": 10
+    }
+  },
+  "graph": {
+    "edges": [
+      {
+        "mentions": [
+          {
+            "document_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf"
+          },
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 1,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          },
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 2,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          },
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 3,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          },
+          {
+            "document_sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5",
+            "page": 1,
+            "path": "2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf"
+          },
+          {
+            "document_sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5",
+            "page": 2,
+            "path": "2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf"
+          },
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 1,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          },
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 2,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          },
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 3,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          },
+          {
+            "document_sha256": "7cbfe686603ca86e3e6ca2fddaf427e812a57b95241a257eb19a37162565dfaf",
+            "page": 2,
+            "path": "2025/zhipu/2025-07_glm-4.5.pdf"
+          },
+          {
+            "document_sha256": "08b812d19d83c83dc351078c346828ab7ebb812208fa54db990eaed954195fd0",
+            "page": 1,
+            "path": "2026/internlm/2026-03_intern-s1-pro.pdf"
+          },
+          {
+            "document_sha256": "08b812d19d83c83dc351078c346828ab7ebb812208fa54db990eaed954195fd0",
+            "page": 3,
+            "path": "2026/internlm/2026-03_intern-s1-pro.pdf"
+          },
+          {
+            "document_sha256": "73ea5d737b9c7c62a39ed3edefbecb82e5a23681bc2c4167e202eeee7b3d254d",
+            "page": 1,
+            "path": "2026/nvidia/2026-03_nemotron-3-super.pdf"
+          },
+          {
+            "document_sha256": "4eed77de65e9ad5dc7f5a12662c533ec5384bbfa705ce0c242a09929213d9acf",
+            "page": 1,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-max.pdf"
+          },
+          {
+            "document_sha256": "9d77af07e28ab5f5621bca61acabe3e7b53f65478601ab5b1eeba5566a2c288a",
+            "page": 1,
+            "path": "2026/meituan/2026-01_longcat-flash-thinking-2601.pdf"
+          },
+          {
+            "document_sha256": "9d77af07e28ab5f5621bca61acabe3e7b53f65478601ab5b1eeba5566a2c288a",
+            "page": 2,
+            "path": "2026/meituan/2026-01_longcat-flash-thinking-2601.pdf"
+          },
+          {
+            "document_sha256": "4de97fc29c57ede64fef7676db8283b46593224fb950773e9fb6c1b579307c2e",
+            "page": 1,
+            "path": "2026/meituan/2026-03_longcat-flash-prover.pdf"
+          },
+          {
+            "document_sha256": "4de97fc29c57ede64fef7676db8283b46593224fb950773e9fb6c1b579307c2e",
+            "page": 2,
+            "path": "2026/meituan/2026-03_longcat-flash-prover.pdf"
+          },
+          {
+            "document_sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-04_qwen3.pdf"
+          },
+          {
+            "document_sha256": "acd7b587195e42a98987ec2f0214856c76eb994ba5cec2a85a4ea8098fcd0463",
+            "page": 3,
+            "path": "2025/alibaba_qwen/2025-07_qwen3-coder.pdf"
+          },
+          {
+            "document_sha256": "79bccac4edd7924d41c6616a2682e6f7995086b8a4e8e9d61a52dacd5febedfb",
+            "page": 1,
+            "path": "2025/alibaba_qwen/2025-09_qwen3-next.pdf"
+          },
+          {
+            "document_sha256": "4f38096e3dffa489aeb429f85a17e07e0870ad1e8ebd480cb55bf0819515c267",
+            "page": 2,
+            "path": "2025/google/2025-08_gemini-2.5-deep-think.pdf"
+          },
+          {
+            "document_sha256": "ee075d08e67de1148d6437c6c1d481f7894183b8793905a2deb5f62664f49380",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-11_qwen3-vl.pdf"
+          }
+        ],
+        "source": "mixture-of-experts",
+        "supporting_documents": 15,
+        "supporting_pages": 23,
+        "target": "reinforcement-learning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf"
+          },
+          {
+            "document_sha256": "e1046c9114e17cfce6f9acc9c2fad2990a19dc06ae39e5f3e5b50fee6f541604",
+            "page": 1,
+            "path": "2025/allenai/2025-12_olmo-3.pdf"
+          },
+          {
+            "document_sha256": "e1046c9114e17cfce6f9acc9c2fad2990a19dc06ae39e5f3e5b50fee6f541604",
+            "page": 2,
+            "path": "2025/allenai/2025-12_olmo-3.pdf"
+          },
+          {
+            "document_sha256": "e1046c9114e17cfce6f9acc9c2fad2990a19dc06ae39e5f3e5b50fee6f541604",
+            "page": 3,
+            "path": "2025/allenai/2025-12_olmo-3.pdf"
+          },
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 1,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          },
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 2,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          },
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          },
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 2,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          },
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 3,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          },
+          {
+            "document_sha256": "1941a90330f7354d3f2441a9cd1679d545d1b662bf5e556e845e17ccc70ecf72",
+            "page": 2,
+            "path": "2025/quark/2025-08_quarkmed-medical-foundation-model.pdf"
+          },
+          {
+            "document_sha256": "2a2aa5e5d23fd27d073795484db385b8c9df080e2c002a1572a885cda21a4ad0",
+            "page": 1,
+            "path": "2025/stepfun/2025-12_step-deepresearch.pdf"
+          },
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 1,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          },
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 2,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          },
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 3,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          },
+          {
+            "document_sha256": "abfdecdfa35466992bde4e07470b3d4b13e840395733551b8f0717da6eb79506",
+            "page": 2,
+            "path": "2026/bytedance/2026-02_medxiaohe-a-comprehensive-recipe-for-building-medical-mllms.pdf"
+          },
+          {
+            "document_sha256": "73ea5d737b9c7c62a39ed3edefbecb82e5a23681bc2c4167e202eeee7b3d254d",
+            "page": 1,
+            "path": "2026/nvidia/2026-03_nemotron-3-super.pdf"
+          },
+          {
+            "document_sha256": "73ea5d737b9c7c62a39ed3edefbecb82e5a23681bc2c4167e202eeee7b3d254d",
+            "page": 2,
+            "path": "2026/nvidia/2026-03_nemotron-3-super.pdf"
+          },
+          {
+            "document_sha256": "d419444310b6f00e20f9d44ddf1776dab8114c5476b5499486b374e3e17926ed",
+            "page": 2,
+            "path": "2026/snowflake/2026-02_arctic-awm.pdf"
+          },
+          {
+            "document_sha256": "4eed77de65e9ad5dc7f5a12662c533ec5384bbfa705ce0c242a09929213d9acf",
+            "page": 1,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-max.pdf"
+          },
+          {
+            "document_sha256": "0e950e017b6a3c716f57d1f8b70de6af2573eb91d080443e65f492249fde518b",
+            "page": 2,
+            "path": "2025/meituan/2025-10_longcat-flash-omni.pdf"
+          },
+          {
+            "document_sha256": "d730db8544e641f9ec14e9905110dad7ae393a8c8ffa8383c2a64b395e656ff2",
+            "page": 3,
+            "path": "2025/tencent/2025-11_hunyuanvideo-1.5.pdf"
+          },
+          {
+            "document_sha256": "ee075d08e67de1148d6437c6c1d481f7894183b8793905a2deb5f62664f49380",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-11_qwen3-vl.pdf"
+          }
+        ],
+        "source": "reinforcement-learning",
+        "supporting_documents": 14,
+        "supporting_pages": 22,
+        "target": "supervised-fine-tuning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf"
+          },
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 2,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          },
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 3,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          },
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 1,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          },
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 2,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          },
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 3,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          },
+          {
+            "document_sha256": "73ea5d737b9c7c62a39ed3edefbecb82e5a23681bc2c4167e202eeee7b3d254d",
+            "page": 1,
+            "path": "2026/nvidia/2026-03_nemotron-3-super.pdf"
+          },
+          {
+            "document_sha256": "4eed77de65e9ad5dc7f5a12662c533ec5384bbfa705ce0c242a09929213d9acf",
+            "page": 1,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-max.pdf"
+          },
+          {
+            "document_sha256": "ee075d08e67de1148d6437c6c1d481f7894183b8793905a2deb5f62664f49380",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-11_qwen3-vl.pdf"
+          }
+        ],
+        "source": "mixture-of-experts",
+        "supporting_documents": 6,
+        "supporting_pages": 9,
+        "target": "supervised-fine-tuning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf"
+          },
+          {
+            "document_sha256": "44059f4202a2178c89ac8703c0f762be70de3110289aeeed3c9b0768b238b708",
+            "page": 3,
+            "path": "2025/google/2025-02_gemma-1.pdf"
+          },
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 1,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          },
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 2,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          },
+          {
+            "document_sha256": "ee36a0369fc0c9f16d5afb0e8ea03dc35278b3c429dd24ff12f8deeb0a3bc933",
+            "page": 3,
+            "path": "2025/google/2025-06_gemma-3n.pdf"
+          },
+          {
+            "document_sha256": "a80ed05cbe237054010568444cb07b849e2eb5b17cae9f08768e999adce639b7",
+            "page": 3,
+            "path": "2026/google/2026-04_gemma-4.pdf"
+          },
+          {
+            "document_sha256": "b3772a78c4f26c28c8f30a974b8a1c020fcf20b4a239dcccc43e73dbba2db447",
+            "page": 3,
+            "path": "2025/google/2025-08_gemma-3.pdf"
+          }
+        ],
+        "source": "kv-cache",
+        "supporting_documents": 6,
+        "supporting_pages": 7,
+        "target": "mixture-of-experts"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "fafcad388912b4108943b9332399c34e55001e102cb67432a78e32d05db62757",
+            "page": 3,
+            "path": "2025/google/2025-04_gemini-2.0-flash-lite.pdf"
+          },
+          {
+            "document_sha256": "b1575ae4e9dcbc6aef722adab208b9798d26dc39eb2fb63fc7d04bd47b9bd597",
+            "page": 3,
+            "path": "2025/google/2025-04_gemini-2.0-flash.pdf"
+          },
+          {
+            "document_sha256": "247f1ba6fc665333ade40fa8871b668e6f652e285c9561de2c57194183e6cf53",
+            "page": 3,
+            "path": "2025/google/2025-06_gemini-2.5-pro.pdf"
+          },
+          {
+            "document_sha256": "4f38096e3dffa489aeb429f85a17e07e0870ad1e8ebd480cb55bf0819515c267",
+            "page": 3,
+            "path": "2025/google/2025-08_gemini-2.5-deep-think.pdf"
+          },
+          {
+            "document_sha256": "f3221d9458b2fed961c4eb8bef0b33a8164550a7e87b3805278209d12e9f34af",
+            "page": 3,
+            "path": "2025/google/2025-09_gemini-2.5-flash-and-gemini-2.5-flash-image.pdf"
+          },
+          {
+            "document_sha256": "3fd8835ea1b38974d88fab496b89f1d0587e4955ab030b0c844f17652c893a7b",
+            "page": 3,
+            "path": "2025/google/2025-09_gemini-2.5-flash-lite.pdf"
+          }
+        ],
+        "source": "deduplication",
+        "supporting_documents": 6,
+        "supporting_pages": 6,
+        "target": "multimodal-data"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "e1046c9114e17cfce6f9acc9c2fad2990a19dc06ae39e5f3e5b50fee6f541604",
+            "page": 1,
+            "path": "2025/allenai/2025-12_olmo-3.pdf"
+          },
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 3,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          },
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 3,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          },
+          {
+            "document_sha256": "d419444310b6f00e20f9d44ddf1776dab8114c5476b5499486b374e3e17926ed",
+            "page": 3,
+            "path": "2026/snowflake/2026-02_arctic-awm.pdf"
+          },
+          {
+            "document_sha256": "4f38096e3dffa489aeb429f85a17e07e0870ad1e8ebd480cb55bf0819515c267",
+            "page": 3,
+            "path": "2025/google/2025-08_gemini-2.5-deep-think.pdf"
+          },
+          {
+            "document_sha256": "24c70f7aa92fd594c84fbaea9dc2cff86e106cefd97cf02325a863a5c1f08074",
+            "page": 3,
+            "path": "2025/google/2025-11_gemini-3-pro.pdf"
+          }
+        ],
+        "source": "deduplication",
+        "supporting_documents": 6,
+        "supporting_pages": 6,
+        "target": "reinforcement-learning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 2,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          },
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          },
+          {
+            "document_sha256": "08b812d19d83c83dc351078c346828ab7ebb812208fa54db990eaed954195fd0",
+            "page": 3,
+            "path": "2026/internlm/2026-03_intern-s1-pro.pdf"
+          },
+          {
+            "document_sha256": "0aa19d874913ae5f95fc9913aaa9c0cb68f4a8cbba8d2e436ea9b41738e69d3c",
+            "page": 3,
+            "path": "2025/anthropic/2025-08_claude-opus-4.5.pdf"
+          },
+          {
+            "document_sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-04_qwen3.pdf"
+          },
+          {
+            "document_sha256": "ee075d08e67de1148d6437c6c1d481f7894183b8793905a2deb5f62664f49380",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-11_qwen3-vl.pdf"
+          }
+        ],
+        "source": "distillation",
+        "supporting_documents": 5,
+        "supporting_pages": 6,
+        "target": "reinforcement-learning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "abfdecdfa35466992bde4e07470b3d4b13e840395733551b8f0717da6eb79506",
+            "page": 3,
+            "path": "2026/bytedance/2026-02_medxiaohe-a-comprehensive-recipe-for-building-medical-mllms.pdf"
+          },
+          {
+            "document_sha256": "ec75c6a22fc3bd3b7083426079892105511d335f7500319aba55c2bcd8e5a18e",
+            "page": 2,
+            "path": "2025/internlm/2025-08_intern-s1-mini.pdf"
+          },
+          {
+            "document_sha256": "0e950e017b6a3c716f57d1f8b70de6af2573eb91d080443e65f492249fde518b",
+            "page": 2,
+            "path": "2025/meituan/2025-10_longcat-flash-omni.pdf"
+          },
+          {
+            "document_sha256": "4f38096e3dffa489aeb429f85a17e07e0870ad1e8ebd480cb55bf0819515c267",
+            "page": 3,
+            "path": "2025/google/2025-08_gemini-2.5-deep-think.pdf"
+          },
+          {
+            "document_sha256": "ee075d08e67de1148d6437c6c1d481f7894183b8793905a2deb5f62664f49380",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-11_qwen3-vl.pdf"
+          }
+        ],
+        "source": "multimodal-data",
+        "supporting_documents": 5,
+        "supporting_pages": 5,
+        "target": "reinforcement-learning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf"
+          },
+          {
+            "document_sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5",
+            "page": 2,
+            "path": "2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf"
+          },
+          {
+            "document_sha256": "d419444310b6f00e20f9d44ddf1776dab8114c5476b5499486b374e3e17926ed",
+            "page": 2,
+            "path": "2026/snowflake/2026-02_arctic-awm.pdf"
+          },
+          {
+            "document_sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-04_qwen3.pdf"
+          },
+          {
+            "document_sha256": "24c70f7aa92fd594c84fbaea9dc2cff86e106cefd97cf02325a863a5c1f08074",
+            "page": 3,
+            "path": "2025/google/2025-11_gemini-3-pro.pdf"
+          }
+        ],
+        "source": "reinforcement-learning",
+        "supporting_documents": 5,
+        "supporting_pages": 5,
+        "target": "synthetic-data"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "0c70f6417e2c728ba10c1542a3c72f741d25f410b7fba7c8a91d7a4d4a8b4abb",
+            "page": 2,
+            "path": "2025/meta/2025-04_llama-4-scout-maverick.pdf"
+          },
+          {
+            "document_sha256": "08b812d19d83c83dc351078c346828ab7ebb812208fa54db990eaed954195fd0",
+            "page": 3,
+            "path": "2026/internlm/2026-03_intern-s1-pro.pdf"
+          },
+          {
+            "document_sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-04_qwen3.pdf"
+          },
+          {
+            "document_sha256": "ee075d08e67de1148d6437c6c1d481f7894183b8793905a2deb5f62664f49380",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-11_qwen3-vl.pdf"
+          }
+        ],
+        "source": "distillation",
+        "supporting_documents": 4,
+        "supporting_pages": 4,
+        "target": "mixture-of-experts"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf"
+          },
+          {
+            "document_sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5",
+            "page": 2,
+            "path": "2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf"
+          },
+          {
+            "document_sha256": "f6cbaaad52fafa7e07647a739d08b033aa6a26ca3f748519a1b9863b2b58ce00",
+            "page": 1,
+            "path": "2025/meituan/2025-09_longcat-flash.pdf"
+          },
+          {
+            "document_sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-04_qwen3.pdf"
+          }
+        ],
+        "source": "mixture-of-experts",
+        "supporting_documents": 4,
+        "supporting_pages": 4,
+        "target": "synthetic-data"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "a1a33afc04ebc8e6cb625838469c4f4e177937cd0f965fde28917cac1edf2f8e",
+            "page": 1,
+            "path": "2026/meituan/2026-01_longcat-flash-lite.pdf"
+          },
+          {
+            "document_sha256": "a1a33afc04ebc8e6cb625838469c4f4e177937cd0f965fde28917cac1edf2f8e",
+            "page": 2,
+            "path": "2026/meituan/2026-01_longcat-flash-lite.pdf"
+          },
+          {
+            "document_sha256": "a1a33afc04ebc8e6cb625838469c4f4e177937cd0f965fde28917cac1edf2f8e",
+            "page": 3,
+            "path": "2026/meituan/2026-01_longcat-flash-lite.pdf"
+          },
+          {
+            "document_sha256": "73ea5d737b9c7c62a39ed3edefbecb82e5a23681bc2c4167e202eeee7b3d254d",
+            "page": 1,
+            "path": "2026/nvidia/2026-03_nemotron-3-super.pdf"
+          },
+          {
+            "document_sha256": "79bccac4edd7924d41c6616a2682e6f7995086b8a4e8e9d61a52dacd5febedfb",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-09_qwen3-next.pdf"
+          }
+        ],
+        "source": "mixture-of-experts",
+        "supporting_documents": 3,
+        "supporting_pages": 5,
+        "target": "speculative-decoding"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5",
+            "page": 2,
+            "path": "2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf"
+          },
+          {
+            "document_sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5",
+            "page": 3,
+            "path": "2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf"
+          },
+          {
+            "document_sha256": "833c1abb86cf32a62e1037e7d91a8c9735ee18546ed760eb58ba312aeb152e3f",
+            "page": 2,
+            "path": "2026/moonshot/2026-01_kimi-k2.5.pdf"
+          },
+          {
+            "document_sha256": "f6cbaaad52fafa7e07647a739d08b033aa6a26ca3f748519a1b9863b2b58ce00",
+            "page": 2,
+            "path": "2025/meituan/2025-09_longcat-flash.pdf"
+          }
+        ],
+        "source": "mixture-of-experts",
+        "supporting_documents": 3,
+        "supporting_pages": 4,
+        "target": "multi-head-latent-attention"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "e1046c9114e17cfce6f9acc9c2fad2990a19dc06ae39e5f3e5b50fee6f541604",
+            "page": 1,
+            "path": "2025/allenai/2025-12_olmo-3.pdf"
+          },
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 3,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          },
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 3,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          }
+        ],
+        "source": "deduplication",
+        "supporting_documents": 3,
+        "supporting_pages": 3,
+        "target": "supervised-fine-tuning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 2,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          },
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 3,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          },
+          {
+            "document_sha256": "2a2aa5e5d23fd27d073795484db385b8c9df080e2c002a1572a885cda21a4ad0",
+            "page": 3,
+            "path": "2025/stepfun/2025-12_step-deepresearch.pdf"
+          }
+        ],
+        "source": "data-curriculum",
+        "supporting_documents": 2,
+        "supporting_pages": 3,
+        "target": "reinforcement-learning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 2,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          },
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          },
+          {
+            "document_sha256": "ee075d08e67de1148d6437c6c1d481f7894183b8793905a2deb5f62664f49380",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-11_qwen3-vl.pdf"
+          }
+        ],
+        "source": "distillation",
+        "supporting_documents": 2,
+        "supporting_pages": 3,
+        "target": "supervised-fine-tuning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf"
+          },
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 1,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          },
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 2,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          }
+        ],
+        "source": "kv-cache",
+        "supporting_documents": 2,
+        "supporting_pages": 3,
+        "target": "reinforcement-learning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf"
+          },
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 1,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          },
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 2,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          }
+        ],
+        "source": "kv-cache",
+        "supporting_documents": 2,
+        "supporting_pages": 3,
+        "target": "supervised-fine-tuning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 1,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          },
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          },
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 1,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          }
+        ],
+        "source": "pass-at-1",
+        "supporting_documents": 2,
+        "supporting_pages": 3,
+        "target": "reinforcement-learning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 3,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          },
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 3,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          }
+        ],
+        "source": "deduplication",
+        "supporting_documents": 2,
+        "supporting_pages": 2,
+        "target": "mixture-of-experts"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          },
+          {
+            "document_sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-04_qwen3.pdf"
+          }
+        ],
+        "source": "distillation",
+        "supporting_documents": 2,
+        "supporting_pages": 2,
+        "target": "test-time-compute"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-04_qwen3.pdf"
+          },
+          {
+            "document_sha256": "6a8b9df69c4b120a1d36d8df303cc6f9547abe7ab09444906d7e880af35b0887",
+            "page": 1,
+            "path": "2025/alibaba_qwen/2025-09_qwen3-max.pdf"
+          }
+        ],
+        "source": "mixture-of-experts",
+        "supporting_documents": 2,
+        "supporting_pages": 2,
+        "target": "test-time-compute"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "0e950e017b6a3c716f57d1f8b70de6af2573eb91d080443e65f492249fde518b",
+            "page": 2,
+            "path": "2025/meituan/2025-10_longcat-flash-omni.pdf"
+          },
+          {
+            "document_sha256": "ee075d08e67de1148d6437c6c1d481f7894183b8793905a2deb5f62664f49380",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-11_qwen3-vl.pdf"
+          }
+        ],
+        "source": "multimodal-data",
+        "supporting_documents": 2,
+        "supporting_pages": 2,
+        "target": "supervised-fine-tuning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf"
+          },
+          {
+            "document_sha256": "c39a19bc69946d8177da4699a0126e85b35c3bfe1406a24d2b3aaac58e0799d0",
+            "page": 3,
+            "path": "2026/zhipu/2026-02_glm-5.pdf"
+          }
+        ],
+        "source": "reinforcement-learning",
+        "supporting_documents": 2,
+        "supporting_pages": 2,
+        "target": "sparse-attention"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          },
+          {
+            "document_sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-04_qwen3.pdf"
+          }
+        ],
+        "source": "reinforcement-learning",
+        "supporting_documents": 2,
+        "supporting_pages": 2,
+        "target": "test-time-compute"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf"
+          },
+          {
+            "document_sha256": "d419444310b6f00e20f9d44ddf1776dab8114c5476b5499486b374e3e17926ed",
+            "page": 2,
+            "path": "2026/snowflake/2026-02_arctic-awm.pdf"
+          }
+        ],
+        "source": "supervised-fine-tuning",
+        "supporting_documents": 2,
+        "supporting_pages": 2,
+        "target": "synthetic-data"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 1,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          },
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "aime-2024",
+        "supporting_documents": 1,
+        "supporting_pages": 2,
+        "target": "pass-at-1"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 1,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          },
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "aime-2024",
+        "supporting_documents": 1,
+        "supporting_pages": 2,
+        "target": "reinforcement-learning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 1,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          },
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "aime-2024",
+        "supporting_documents": 1,
+        "supporting_pages": 2,
+        "target": "supervised-fine-tuning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 2,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          },
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 3,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          }
+        ],
+        "source": "data-curriculum",
+        "supporting_documents": 1,
+        "supporting_pages": 2,
+        "target": "mixture-of-experts"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 2,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          },
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 3,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          }
+        ],
+        "source": "data-curriculum",
+        "supporting_documents": 1,
+        "supporting_pages": 2,
+        "target": "supervised-fine-tuning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 2,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          },
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "distillation",
+        "supporting_documents": 1,
+        "supporting_pages": 2,
+        "target": "rejection-sampling"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "d419444310b6f00e20f9d44ddf1776dab8114c5476b5499486b374e3e17926ed",
+            "page": 2,
+            "path": "2026/snowflake/2026-02_arctic-awm.pdf"
+          },
+          {
+            "document_sha256": "d419444310b6f00e20f9d44ddf1776dab8114c5476b5499486b374e3e17926ed",
+            "page": 3,
+            "path": "2026/snowflake/2026-02_arctic-awm.pdf"
+          }
+        ],
+        "source": "llm-as-judge",
+        "supporting_documents": 1,
+        "supporting_pages": 2,
+        "target": "reinforcement-learning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 1,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          },
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "pass-at-1",
+        "supporting_documents": 1,
+        "supporting_pages": 2,
+        "target": "supervised-fine-tuning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 2,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          },
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "reinforcement-learning",
+        "supporting_documents": 1,
+        "supporting_pages": 2,
+        "target": "rejection-sampling"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 2,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          },
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "rejection-sampling",
+        "supporting_documents": 1,
+        "supporting_pages": 2,
+        "target": "supervised-fine-tuning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+            "page": 1,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf"
+          },
+          {
+            "document_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf"
+          }
+        ],
+        "source": "sparse-attention",
+        "supporting_documents": 1,
+        "supporting_pages": 2,
+        "target": "supervised-fine-tuning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 1,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "aime-2024",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "codeforces"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "aime-2024",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "distillation"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "aime-2024",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "rejection-sampling"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "aime-2024",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "test-time-compute"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+            "page": 1,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf"
+          }
+        ],
+        "source": "chunked-prefill",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "sparse-attention"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+            "page": 1,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf"
+          }
+        ],
+        "source": "chunked-prefill",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "supervised-fine-tuning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+            "page": 3,
+            "path": "2025/alibaba_qwen/2025-04_qwen3.pdf"
+          }
+        ],
+        "source": "codeforces",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "mixture-of-experts"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 1,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "codeforces",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "pass-at-1"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 1,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "codeforces",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "reinforcement-learning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 1,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "codeforces",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "supervised-fine-tuning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 3,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          }
+        ],
+        "source": "data-curriculum",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "data-mixture"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 3,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          }
+        ],
+        "source": "data-curriculum",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "deduplication"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 3,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          }
+        ],
+        "source": "data-mixture",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "deduplication"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "4caf88137b228c543ac81718b04c25f96d86807848e4da293da0950a916801cd",
+            "page": 3,
+            "path": "2025/google/2025-02_gemma-2.pdf"
+          }
+        ],
+        "source": "data-mixture",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "distillation"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 3,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          }
+        ],
+        "source": "data-mixture",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "mixture-of-experts"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 3,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          }
+        ],
+        "source": "data-mixture",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "reinforcement-learning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 3,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          }
+        ],
+        "source": "data-mixture",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "supervised-fine-tuning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 3,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          }
+        ],
+        "source": "deduplication",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "expert-parallelism"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "d419444310b6f00e20f9d44ddf1776dab8114c5476b5499486b374e3e17926ed",
+            "page": 3,
+            "path": "2026/snowflake/2026-02_arctic-awm.pdf"
+          }
+        ],
+        "source": "deduplication",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "llm-as-judge"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "d730db8544e641f9ec14e9905110dad7ae393a8c8ffa8383c2a64b395e656ff2",
+            "page": 2,
+            "path": "2025/tencent/2025-11_hunyuanvideo-1.5.pdf"
+          }
+        ],
+        "source": "deduplication",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "sparse-attention"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "24c70f7aa92fd594c84fbaea9dc2cff86e106cefd97cf02325a863a5c1f08074",
+            "page": 3,
+            "path": "2025/google/2025-11_gemini-3-pro.pdf"
+          }
+        ],
+        "source": "deduplication",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "synthetic-data"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "6ab3a4f11ec6ef66f9f248862d79190d8b010fa603aff7d61e0ad43483487189",
+            "page": 2,
+            "path": "2025/nvidia/2025-11_nemotron-3-nano-4b.pdf"
+          }
+        ],
+        "source": "distillation",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "kv-cache"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-04_qwen3.pdf"
+          }
+        ],
+        "source": "distillation",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "long-context-data"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "ee075d08e67de1148d6437c6c1d481f7894183b8793905a2deb5f62664f49380",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-11_qwen3-vl.pdf"
+          }
+        ],
+        "source": "distillation",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "multimodal-data"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "distillation",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "pass-at-1"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-04_qwen3.pdf"
+          }
+        ],
+        "source": "distillation",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "synthetic-data"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 3,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          }
+        ],
+        "source": "expert-parallelism",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "mixture-of-experts"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 3,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          }
+        ],
+        "source": "expert-parallelism",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "reinforcement-learning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+            "page": 3,
+            "path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf"
+          }
+        ],
+        "source": "expert-parallelism",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "supervised-fine-tuning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf"
+          }
+        ],
+        "source": "kv-cache",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "sparse-attention"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f6cbaaad52fafa7e07647a739d08b033aa6a26ca3f748519a1b9863b2b58ce00",
+            "page": 3,
+            "path": "2025/meituan/2025-09_longcat-flash.pdf"
+          }
+        ],
+        "source": "kv-cache",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "speculative-decoding"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf"
+          }
+        ],
+        "source": "kv-cache",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "synthetic-data"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "d419444310b6f00e20f9d44ddf1776dab8114c5476b5499486b374e3e17926ed",
+            "page": 2,
+            "path": "2026/snowflake/2026-02_arctic-awm.pdf"
+          }
+        ],
+        "source": "llm-as-judge",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "supervised-fine-tuning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "d419444310b6f00e20f9d44ddf1776dab8114c5476b5499486b374e3e17926ed",
+            "page": 2,
+            "path": "2026/snowflake/2026-02_arctic-awm.pdf"
+          }
+        ],
+        "source": "llm-as-judge",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "synthetic-data"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-04_qwen3.pdf"
+          }
+        ],
+        "source": "long-context-data",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "mixture-of-experts"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-04_qwen3.pdf"
+          }
+        ],
+        "source": "long-context-data",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "reinforcement-learning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-04_qwen3.pdf"
+          }
+        ],
+        "source": "long-context-data",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "synthetic-data"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-04_qwen3.pdf"
+          }
+        ],
+        "source": "long-context-data",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "test-time-compute"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "ee075d08e67de1148d6437c6c1d481f7894183b8793905a2deb5f62664f49380",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-11_qwen3-vl.pdf"
+          }
+        ],
+        "source": "mixture-of-experts",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "multimodal-data"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "2ac01b3fc31dc9638169b3909ac1986e00853f226c63c365c215228a4f514f6a",
+            "page": 3,
+            "path": "2025/openai/2025-08_gpt-oss-120b-20b.pdf"
+          }
+        ],
+        "source": "mixture-of-experts",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "mxfp4"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "c5c80dba13bcfcf45ee16c21d3f5f3f89756688fd7f059b35450bd5c600132c6",
+            "page": 1,
+            "path": "2025/meituan/2025-09_longcat-flash-thinking.pdf"
+          }
+        ],
+        "source": "mixture-of-experts",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "pass-at-1"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf"
+          }
+        ],
+        "source": "mixture-of-experts",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "sparse-attention"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5",
+            "page": 2,
+            "path": "2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf"
+          }
+        ],
+        "source": "multi-head-latent-attention",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "reinforcement-learning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5",
+            "page": 2,
+            "path": "2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf"
+          }
+        ],
+        "source": "multi-head-latent-attention",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "synthetic-data"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "73ea5d737b9c7c62a39ed3edefbecb82e5a23681bc2c4167e202eeee7b3d254d",
+            "page": 2,
+            "path": "2026/nvidia/2026-03_nemotron-3-super.pdf"
+          }
+        ],
+        "source": "mxfp4",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "reinforcement-learning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "73ea5d737b9c7c62a39ed3edefbecb82e5a23681bc2c4167e202eeee7b3d254d",
+            "page": 2,
+            "path": "2026/nvidia/2026-03_nemotron-3-super.pdf"
+          }
+        ],
+        "source": "mxfp4",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "supervised-fine-tuning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "pass-at-1",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "rejection-sampling"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "pass-at-1",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "test-time-compute"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "73ea5d737b9c7c62a39ed3edefbecb82e5a23681bc2c4167e202eeee7b3d254d",
+            "page": 1,
+            "path": "2026/nvidia/2026-03_nemotron-3-super.pdf"
+          }
+        ],
+        "source": "reinforcement-learning",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "speculative-decoding"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "rejection-sampling",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "test-time-compute"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf"
+          }
+        ],
+        "source": "sparse-attention",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "synthetic-data"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "73ea5d737b9c7c62a39ed3edefbecb82e5a23681bc2c4167e202eeee7b3d254d",
+            "page": 1,
+            "path": "2026/nvidia/2026-03_nemotron-3-super.pdf"
+          }
+        ],
+        "source": "speculative-decoding",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "supervised-fine-tuning"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+            "page": 3,
+            "path": "2025/deepseek/2025-01_deepseek-r1.pdf"
+          }
+        ],
+        "source": "supervised-fine-tuning",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "test-time-compute"
+      },
+      {
+        "mentions": [
+          {
+            "document_sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+            "page": 2,
+            "path": "2025/alibaba_qwen/2025-04_qwen3.pdf"
+          }
+        ],
+        "source": "synthetic-data",
+        "supporting_documents": 1,
+        "supporting_pages": 1,
+        "target": "test-time-compute"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "mixture-of-experts",
+        "supporting_documents": 36
+      },
+      {
+        "id": "reinforcement-learning",
+        "supporting_documents": 33
+      },
+      {
+        "id": "supervised-fine-tuning",
+        "supporting_documents": 15
+      },
+      {
+        "id": "deduplication",
+        "supporting_documents": 13
+      },
+      {
+        "id": "multimodal-data",
+        "supporting_documents": 12
+      },
+      {
+        "id": "distillation",
+        "supporting_documents": 8
+      },
+      {
+        "id": "kv-cache",
+        "supporting_documents": 8
+      },
+      {
+        "id": "synthetic-data",
+        "supporting_documents": 6
+      },
+      {
+        "id": "speculative-decoding",
+        "supporting_documents": 4
+      },
+      {
+        "id": "multi-head-latent-attention",
+        "supporting_documents": 3
+      },
+      {
+        "id": "pass-at-1",
+        "supporting_documents": 3
+      },
+      {
+        "id": "sparse-attention",
+        "supporting_documents": 3
+      },
+      {
+        "id": "test-time-compute",
+        "supporting_documents": 3
+      },
+      {
+        "id": "codeforces",
+        "supporting_documents": 2
+      },
+      {
+        "id": "data-curriculum",
+        "supporting_documents": 2
+      },
+      {
+        "id": "data-mixture",
+        "supporting_documents": 2
+      },
+      {
+        "id": "mxfp4",
+        "supporting_documents": 2
+      },
+      {
+        "id": "rejection-sampling",
+        "supporting_documents": 2
+      },
+      {
+        "id": "aime-2024",
+        "supporting_documents": 1
+      },
+      {
+        "id": "chunked-prefill",
+        "supporting_documents": 1
+      },
+      {
+        "id": "expert-parallelism",
+        "supporting_documents": 1
+      },
+      {
+        "id": "llm-as-judge",
+        "supporting_documents": 1
+      },
+      {
+        "id": "long-context-data",
+        "supporting_documents": 1
+      }
+    ],
+    "unique_documents_with_text": 100
+  },
+  "limits": {
+    "archives": 120,
+    "bytes_per_archive": 16777216,
+    "characters_per_page": 18000,
+    "pages_per_archive": 3
+  },
+  "method": "taxonomy aliases in the same sampled PDF page; not adoption",
+  "selection": "Round-robin by archive year and organization; deterministic path order within groups.",
+  "taxonomy_sha256": "598837bd8d4d5668638a730f7dbb4f4db5a04a4b92400a5c69f1f66e497f802b",
+  "version": 1
+}

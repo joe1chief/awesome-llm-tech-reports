@@ -84,7 +84,16 @@ jobs:
         run: uv run python scripts/report_catalog.py build
       - run: make check
       - if: github.event_name == 'pull_request'
-        run: make observatory-check observatory-matrix-check
+        run: |
+          make observatory-check observatory-publish
+          git diff --exit-code -- docs/observatory
+          test -z "$(git status --porcelain --untracked-files=all -- docs/observatory)"
+      - if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: observatory-preview
+          path: docs/observatory/
+          if-no-files-found: error
 
   pages-artifact-check:
     if: github.event_name == 'pull_request'
@@ -162,6 +171,7 @@ jobs:
           uv run --no-sync python scripts/report_catalog.py build
           uv run --no-sync python scripts/report_catalog.py check
           uv run --no-sync python scripts/report_observatory_matrix.py build
+          uv run --no-sync python scripts/report_observatory_archive.py build
           git add -- README.md data docs/observatory assets/diagrams assets/badges docs/data/models.json docs/data/word-cloud.json docs/timeline.html docs/assets/diagrams/technical-word-cloud.svg ':(glob)20*/**/*.pdf' ':(glob)pdf/*.pdf'
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' \

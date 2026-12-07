@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Archive Landscape · Technical Observatory</title>
+<style>
+:root { color-scheme:light; --paper:#faf9f5; --ink:#141413; --navy:#0b1973; --line:#d8d5ce;
+        --muted:#514f49; --tint:#e6ecf7; color:var(--ink); background:var(--paper); }
+* { box-sizing:border-box; }
+body { margin:auto; max-width:1120px; padding:30px clamp(14px,4vw,44px) 60px; font:16px/1.55 system-ui,sans-serif; }
+nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem; }
+a { color:var(--navy); text-underline-offset:3px; }
+header { border-block:1px solid var(--line); margin:25px 0 18px; padding:26px 0; }
+h1,h2 { font-family:Georgia,serif; font-weight:normal; line-height:1.12; }
+h1 { font-size:clamp(2.4rem,7vw,5rem); margin:.14em 0; }
+h2 { font-size:clamp(1.7rem,4vw,2.4rem); margin-bottom:.4em; }
+.kicker { text-transform:uppercase; font: .78rem ui-monospace,monospace; color:var(--navy); letter-spacing:.1em; }
+.lead { max-width:63ch; color:var(--muted); }
+.summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:1px;
+           background:var(--line); border:1px solid var(--line); }
+.summary div { background:white; padding:12px 16px; }
+.summary b { display:block; font:2rem Georgia,serif; color:var(--navy); }
+section { margin-top:38px; }
+.scroll { overflow-x:auto; border:1px solid var(--line); }
+table { border-collapse:collapse; background:white; width:100%; font-size:.88rem; }
+th,td { padding:.65rem .75rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+th { background:#f2f0ea; }
+tbody th { min-width:145px; background:transparent; }
+caption { text-align:left; padding:.6rem .75rem; font-weight:600; }
+.checked { color:#183e24; background:#e7f3e9; }
+.candidate { color:#663b14; background:#f8eedf; }
+.mentioned,.uncertain { background:#ececf7; color:#2f285c; }
+.unknown { color:var(--muted); }
+small,.muted { color:var(--muted); }
+details { border-bottom:1px solid var(--line); padding:.6em .05em; }
+summary { cursor:pointer; font-weight:600; }
+blockquote { margin:8px 0; padding-left:12px; border-left:2px solid var(--line); }
+code { overflow-wrap:anywhere; }
+footer { border-top:1px solid var(--line); margin-top:30px; padding-top:12px; }
+ svg { width:100%; height:auto; background:white; border:1px solid var(--line); }</style>
+<nav><a href="./">← Evidence matrix</a><a href="archive-cooccurrence.json">Download graph data (JSON)</a></nav>
+<header><div class="kicker">Technical Observatory / sampled archive</div><h1>Concept landscape</h1>
+<p class="lead">Two concepts are connected if their vocabulary appears on the same sampled PDF page.
+These are navigation signals, not claims of adoption, causality, or research novelty.</p></header>
+<main>
+<div class="summary"><div><b>111</b>Catalog PDF paths</div>
+<div><b>111</b>Attempted paths</div>
+<div><b>100</b>Distinct PDFs with text</div>
+<div><b>294</b>Pages with text</div></div>
+<section><h2>01 / Co-occurrence preview</h2>
+<p class="muted">Up to eight concepts ranked by distinct PDF support. Circle size shows document count;
+edge width shows shared document count. Only the first 3 pages per sampled archive are eligible.</p>
+<svg viewBox="0 0 810 425" role="img" aria-labelledby="graph-title" xmlns="http://www.w3.org/2000/svg">
+<title id="graph-title">Top sampled concepts; edges are same-page mentions</title>
+<line x1="405" y1="69" x2="559" y2="111" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="6"/>
+<line x1="559" y1="111" x2="623" y2="213" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="6"/>
+<line x1="405" y1="69" x2="623" y2="213" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="6"/>
+<line x1="187" y1="213" x2="405" y2="69" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="6"/>
+<line x1="559" y1="315" x2="405" y2="357" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="6"/>
+<line x1="559" y1="315" x2="559" y2="111" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="6"/>
+<line x1="251" y1="315" x2="559" y2="111" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="6"/>
+<line x1="405" y1="357" x2="559" y2="111" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="6"/>
+<line x1="559" y1="111" x2="251" y2="111" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="6"/>
+<line x1="251" y1="315" x2="405" y2="69" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="5"/>
+<line x1="405" y1="69" x2="251" y2="111" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="5"/>
+<line x1="559" y1="315" x2="623" y2="213" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="4"/>
+<line x1="251" y1="315" x2="623" y2="213" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="3"/>
+<line x1="187" y1="213" x2="559" y2="111" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="3"/>
+<line x1="187" y1="213" x2="623" y2="213" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="3"/>
+<line x1="559" y1="315" x2="405" y2="69" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="3"/>
+<line x1="405" y1="357" x2="623" y2="213" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="3"/>
+<line x1="623" y1="213" x2="251" y2="111" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="3"/>
+<line x1="559" y1="315" x2="251" y2="111" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="2"/>
+<line x1="251" y1="315" x2="187" y2="213" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="2"/>
+<line x1="251" y1="315" x2="405" y2="357" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="2"/>
+<line x1="251" y1="315" x2="251" y2="111" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="2"/>
+<line x1="187" y1="213" x2="251" y2="111" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="2"/>
+<line x1="405" y1="69" x2="405" y2="357" stroke="#8d9cc6" stroke-opacity=".55" stroke-width="2"/>
+<circle cx="405" cy="69" r="28" fill="#0b1973"/>
+<text x="405" y="112" text-anchor="middle" font-size="14" fill="#141413">Mixture of Experts</text>
+<circle cx="559" cy="111" r="28" fill="#0b1973"/>
+<text x="559" y="154" text-anchor="middle" font-size="14" fill="#141413">Reinforcement learning</text>
+<circle cx="623" cy="213" r="24" fill="#0b1973"/>
+<text x="623" y="256" text-anchor="middle" font-size="14" fill="#141413">Supervised fine-tuning</text>
+<circle cx="559" cy="315" r="22" fill="#0b1973"/>
+<text x="559" y="358" text-anchor="middle" font-size="14" fill="#141413">Deduplication</text>
+<circle cx="405" cy="357" r="21" fill="#0b1973"/>
+<text x="405" y="400" text-anchor="middle" font-size="14" fill="#141413">Multimodal data</text>
+<circle cx="251" cy="315" r="17" fill="#0b1973"/>
+<text x="251" y="358" text-anchor="middle" font-size="14" fill="#141413">Distillation</text>
+<circle cx="187" cy="213" r="17" fill="#0b1973"/>
+<text x="187" y="256" text-anchor="middle" font-size="14" fill="#141413">KV cache</text>
+<circle cx="251" cy="111" r="15" fill="#0b1973"/>
+<text x="251" y="154" text-anchor="middle" font-size="14" fill="#141413">Synthetic data</text>
+</svg></section>
+<section><h2>02 / Inspect a connection</h2><div class="scroll" tabindex="0"><table>
+<caption>Top same-page concept pairs</caption><thead><tr><th scope="col">Pair</th><th scope="col">Distinct PDFs</th>
+<th scope="col">Pages</th><th scope="col">Sample evidence location</th></tr></thead>
+<tbody><tr><th scope="row">Mixture of Experts · Reinforcement learning</th><td>15</td><td>23</td><td><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf">Archive, p. 2</a></td></tr><tr><th scope="row">Reinforcement learning · Supervised fine-tuning</th><td>14</td><td>22</td><td><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf">Archive, p. 2</a></td></tr><tr><th scope="row">Mixture of Experts · Supervised fine-tuning</th><td>6</td><td>9</td><td><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf">Archive, p. 2</a></td></tr><tr><th scope="row">KV cache · Mixture of Experts</th><td>6</td><td>7</td><td><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf">Archive, p. 2</a></td></tr><tr><th scope="row">Deduplication · Multimodal data</th><td>6</td><td>6</td><td><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/2025/google/2025-04_gemini-2.0-flash-lite.pdf">Archive, p. 3</a></td></tr><tr><th scope="row">Deduplication · Reinforcement learning</th><td>6</td><td>6</td><td><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/2025/allenai/2025-12_olmo-3.pdf">Archive, p. 1</a></td></tr><tr><th scope="row">Distillation · Reinforcement learning</th><td>5</td><td>6</td><td><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/2025/deepseek/2025-01_deepseek-r1.pdf">Archive, p. 2</a></td></tr><tr><th scope="row">Multimodal data · Reinforcement learning</th><td>5</td><td>5</td><td><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/2026/bytedance/2026-02_medxiaohe-a-comprehensive-recipe-for-building-medical-mllms.pdf">Archive, p. 3</a></td></tr><tr><th scope="row">Reinforcement learning · Synthetic data</th><td>5</td><td>5</td><td><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf">Archive, p. 2</a></td></tr><tr><th scope="row">Distillation · Mixture of Experts</th><td>4</td><td>4</td><td><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/2025/meta/2025-04_llama-4-scout-maverick.pdf">Archive, p. 2</a></td></tr><tr><th scope="row">Mixture of Experts · Synthetic data</th><td>4</td><td>4</td><td><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf">Archive, p. 2</a></td></tr><tr><th scope="row">Mixture of Experts · Speculative decoding</th><td>3</td><td>5</td><td><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/2026/meituan/2026-01_longcat-flash-lite.pdf">Archive, p. 1</a></td></tr><tr><th scope="row">Mixture of Experts · Multi-head latent attention</th><td>3</td><td>4</td><td><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf">Archive, p. 2</a></td></tr><tr><th scope="row">Deduplication · Supervised fine-tuning</th><td>3</td><td>3</td><td><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/2025/allenai/2025-12_olmo-3.pdf">Archive, p. 1</a></td></tr><tr><th scope="row">Data curriculum · Reinforcement learning</th><td>2</td><td>3</td><td><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/2025/meituan/2025-09_longcat-flash-thinking.pdf">Archive, p. 2</a></td></tr><tr><th scope="row">Distillation · Supervised fine-tuning</th><td>2</td><td>3</td><td><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/2025/deepseek/2025-01_deepseek-r1.pdf">Archive, p. 2</a></td></tr></tbody></table></div></section>
+<section><h2>03 / Coverage and limits</h2><p class="muted">Round-robin by archive year and organization; deterministic path order within groups.
+Missing or unsampled files are not negative observations. Local PDF paths only; this is not the full report catalog.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Status</th><th scope="col">Paths</th></tr></thead>
+<tbody><tr><th scope="row">Duplicate Bytes</th><td>1</td></tr><tr><th scope="row">Outside Sample</th><td>0</td></tr><tr><th scope="row">Scanned</th><td>100</td></tr><tr><th scope="row">Size Limit</th><td>10</td></tr></tbody></table></div></section>
+</main><footer>Catalog snapshot SHA-256: <code>97b8b0bd74c3b17099c1d9f84f6a83a15745d9a540b43b70c71649d9ab42c13b</code></footer></html>
