@@ -15,6 +15,7 @@ def build_pages(path, digest, *, other=None):
         (path / name).write_text(f"<!doctype html><p>{digest}</p>")
     (path / DATA_FILES[0]).write_text(json.dumps({"audit": {"catalog_sha256": digest}}))
     (path / DATA_FILES[1]).write_text(json.dumps({"catalog_sha256": other or digest}))
+    (path / DATA_FILES[2]).write_text(json.dumps({"catalog_sha256": digest}))
 
 
 def fail_after_matrix(stage):

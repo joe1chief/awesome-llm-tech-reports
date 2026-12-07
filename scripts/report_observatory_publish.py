@@ -16,9 +16,10 @@ from pypdf import __version__ as parser_version
 from report_catalog import CATALOG, ROOT, put
 
 VIEW = ROOT / "docs/observatory"
-HTML_FILES = ("index.html", "landscape.html")
-DATA_FILES = ("matrix.json", "archive-cooccurrence.json")
-STAGES = (("matrix", "report_observatory_matrix.py"), ("archive", "report_observatory_archive.py"))
+HTML_FILES = ("index.html", "landscape.html", "corpus.html")
+DATA_FILES = ("matrix.json", "archive-cooccurrence.json", "corpus.json")
+STAGES = (("matrix", "report_observatory_matrix.py"), ("archive", "report_observatory_archive.py"),
+          ("corpus", "report_observatory_corpus.py"))
 TIMEOUT_SECONDS = 120
 COPY_FILES = HTML_FILES + DATA_FILES
 MISSING = """<!doctype html><html lang="en"><meta charset="utf-8">
@@ -43,7 +44,8 @@ def snapshot_hash(directory):
         matrix = json.loads((directory / DATA_FILES[0]).read_text(encoding="utf-8"))
         graph = json.loads((directory / DATA_FILES[1]).read_text(encoding="utf-8"))
         left, right = matrix["audit"]["catalog_sha256"], graph["catalog_sha256"]
-        if left != right or not re.fullmatch(r"[a-f0-9]{64}", left):
+        corpus = json.loads((directory / DATA_FILES[2]).read_text(encoding="utf-8"))
+        if left != right or left != corpus["catalog_sha256"] or not re.fullmatch(r"[a-f0-9]{64}", left):
             raise SnapshotError("verify_bundle")
     except (OSError, UnicodeError, KeyError, TypeError, json.JSONDecodeError) as exc:
         raise SnapshotError("verify_bundle") from exc

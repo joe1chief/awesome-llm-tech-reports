@@ -89,3 +89,36 @@ The default-branch publishing workflow restores and saves this disposable
 cache with GitHub Actions. Pull-request validation starts with an empty cache,
 builds a second time, and verifies byte-identical graph JSON and HTML. If the
 cache is missing or unreadable, the archive is rebuilt from source PDFs.
+
+## Core archive screening and first evidence review
+
+[The frozen core register](../data/observatory/corpus.json) is separate from
+automatic archive scanning. The unit is one unique archived PDF identified by
+its content hash, not a release event or an independent experimental result.
+Start with catalog-linked, publisher-origin archived material; group it by
+primary reading question (data, algorithm, infrastructure or evaluation); then
+check the archived title/model binding, remove wrong or ambiguous editions,
+and retain a short source locator and reason for each entry. Selection is
+purposive, balancing reading questions rather than sampling the model market.
+A publisher snapshot is not a formal report. Related releases and publishers
+are not statistically independent.
+
+This edition contains 48 documents (12 per stratum): 22 technical reports,
+9 model cards, 4 system cards and 13 publisher snapshots. A PDF saved from
+the Gemma 3 URL displayed Gemma 4; the Qwen-Image file was Qwen-Image-Layered;
+the original NVIDIA Nano 4B binding did not establish the exact variant; and
+another candidate captured an unrelated announcement. These were not treated
+as eligible originals. The Qwen3.5 catalog-month conflict is explicitly
+flagged and must not be used for chronology. Catalog dates are copied
+metadata, not a source-version or historical acquisition ledger.
+
+The evidence register has 18 scoped, publisher-disclosed records across 15
+screened documents (12 added in this wave across the four domains). The other
+33 documents are screened but await claim review. Checking a quote and its
+scope is not independent replication or human peer review. A corpus label
+alone never enters the evidence matrix or the concept graph as adoption.
+
+The strict Observatory pipeline validates the pinned PDF bytes and screening
+anchors, bundles the corpus page and JSON with the matrix and landscape, and
+checks all three use the same current catalog digest. The frozen corpus
+remains bound to its original archive commit, not to future report links.
