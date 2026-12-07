@@ -840,6 +840,8 @@ def verified_releases(vendor, settings, aliases, rows, entries, since, until):
             row.update(released_on=published, release_url=url)
             if "forms" in evidence:
                 row["forms"] = evidence["forms"]
+            if "weights_status" in evidence:
+                row["weights_status"] = evidence["weights_status"]
             events = [
                 event for event in row.get("release_events", [])
                 if event["released_on"] > published and event["released_on"] not in invalid
@@ -1116,7 +1118,7 @@ def project(rows, settings, root=ROOT, mirror=False):
         output = {
             key: row[key] for key in ("id", "key", "model", "org", "released_on", "release_url", "report")
         }
-        for field in ("forms", "release_events", "hub_task", "total_parameters", "base_model"):
+        for field in ("forms", "release_events", "hub_task", "total_parameters", "base_model", "weights_status"):
             if row.get(field):
                 output[field] = row[field]
         if count := config.get("verified_total_parameters", {}).get(slug(row["model"])):

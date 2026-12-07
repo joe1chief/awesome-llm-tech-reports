@@ -11,6 +11,7 @@ from report_store import Store
 def test_m4_upgrades_existing_launch_page_without_claiming_weights(tmp_path, monkeypatch, backfill_only):
     settings = json.loads(report_watch.SOURCES.read_text())
     backfill = json.loads(report_watch.SOURCES.with_name("report-backfill.json").read_text())
+    backfill = {"minimax": [e for e in backfill["minimax"] if e["model"] == "MiniMax M4"]}
     aliases = json.loads(report_watch.ALIASES.read_text())
     key = "minimax/minimax-m4"
     blog = "https://www.minimax.io/blog/m4"
@@ -36,6 +37,18 @@ def test_m4_upgrades_existing_launch_page_without_claiming_weights(tmp_path, mon
 
     monkeypatch.setattr(report_watch, "scan_hub", lambda *_: ([], {}, [], 0))
     monkeypatch.setattr(report_watch, "scan_official", rescan)
+    # The PDF calls the model open-weight, but weights are not yet downloadable.
+    def extract_pdf(row, *_args):
+        assert row["key"] == key
+        return ({
+            **row["report"],
+            "id": "https://github.com/MiniMax-AI/MiniMax-M4/document/docs/MiniMax_M4_Technical_Report.pdf",
+            "rank": 0,
+            "highlights": "MiniMax M4 is an open-weight multimodal model.",
+        }, [])
+
+    monkeypatch.setattr(report_watch, "body_text", lambda *_: "")
+    monkeypatch.setattr(report_watch, "resolve_report", extract_pdf)
     with Store(str(tmp_path / "m4.sqlite")).lock() as store:
         rows, health = report_watch.scan_reports(
             store, [baseline], settings, aliases, ["minimax"], "2026-12-06", "2026-12-07", 8,
@@ -64,3 +77,11 @@ def test_m4_upgrades_existing_launch_page_without_claiming_weights(tmp_path, mon
     model, = portal_models([row])["models"]
     assert model["link"] == expected_url
     assert "Open Weights" not in model["tags"]
+    assert row["weights_status"] == "not_yet_released"
+    # Later release evidence takes precedence over the launch-time status.
+    later = {**row, "release_events": [{
+        "released_on": "2026-12-12",
+        "release_url": blog,
+        "forms": ["Open weights"],
+    }]}
+    assert "Open Weights" in portal_models([later])["models"][0]["tags"]
