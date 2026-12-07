@@ -16,6 +16,7 @@ def build_pages(path, digest, *, other=None):
     (path / DATA_FILES[0]).write_text(json.dumps({"audit": {"catalog_sha256": digest}}))
     (path / DATA_FILES[1]).write_text(json.dumps({"catalog_sha256": other or digest}))
     (path / DATA_FILES[2]).write_text(json.dumps({"catalog_sha256": digest}))
+    (path / DATA_FILES[3]).write_text(json.dumps({"catalog_sha256": digest}))
 
 
 def fail_after_matrix(stage):
@@ -63,3 +64,28 @@ def test_catalog_commit_precedes_optional_observatory_step_and_deploy_has_fallba
     manual = (root / ".github/workflows/observatory-preview.yml").read_text()
     assert "workflow_dispatch:" in manual and "contents: read" in manual
     assert "persist-credentials: false" in manual and "git push" not in manual and "deploy-pages" not in manual
+
+
+def test_topics_failure_preserves_an_existing_pre_topics_snapshot(tmp_path):
+    build_pages(tmp_path, OLD)
+    (tmp_path / "topics.html").unlink()
+    (tmp_path / "topics.json").unlink()
+    before = (tmp_path / "corpus.json").read_bytes()
+
+    def fail(stage):
+        raise SnapshotError("topics")
+
+    state = publish_snapshot(tmp_path, NEW, fail, strict=False)
+    assert state["state"] == "stale"
+    assert state["published_catalog_sha256"] == OLD
+    assert (tmp_path / "corpus.json").read_bytes() == before
+    assert not (tmp_path / "topics.json").exists()
+    with pytest.raises(SnapshotError, match="verify_bundle"):
+        snapshot_hash(tmp_path)
+
+
+def test_topics_must_share_the_published_catalog_digest(tmp_path):
+    build_pages(tmp_path, OLD)
+    (tmp_path / "topics.json").write_text(json.dumps({"catalog_sha256": NEW}))
+    with pytest.raises(SnapshotError, match="verify_bundle"):
+        snapshot_hash(tmp_path)

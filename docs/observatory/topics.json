@@ -1,0 +1,192 @@
+{
+  "catalog_sha256": "97b8b0bd74c3b17099c1d9f84f6a83a15745d9a540b43b70c71649d9ab42c13b",
+  "comparison_policy": "No cross-report ranking. These are scoped publisher results, not independent replication.",
+  "topics": [
+    {
+      "cases": [
+        {
+          "anchors": [
+            {
+              "page": 15,
+              "quote": "we use a batch size of 1"
+            },
+            {
+              "page": 15,
+              "quote": "from 12.2 minutes (with full attention) to just 109 seconds"
+            }
+          ],
+          "boundary": "This is a within-report stack comparison. It does not isolate sparse attention from the other engine optimizations.",
+          "catalog_id": "2025-01_qwen2_5_1m",
+          "conditions": "1M-token context; batch 1; H20 GPUs; 8-way tensor parallelism.",
+          "id": "qwen-prefill",
+          "label": "Qwen2.5-14B-Instruct-1M",
+          "metric": "Time to first token (TTFT)",
+          "result": "12.2 minutes with full attention; 109 seconds with the optimized stack.",
+          "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf",
+          "source_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83"
+        },
+        {
+          "anchors": [
+            {
+              "page": 2,
+              "quote": "on 8k input sequence lengths and 64k output sequence lengths"
+            },
+            {
+              "page": 2,
+              "quote": "up to 2.2× and 7.5× higher throughput"
+            },
+            {
+              "page": 2,
+              "quote": "on B200 GPUs with vLLM and TRT-LLM"
+            }
+          ],
+          "boundary": "This is a publisher tuning comparison, not a fixed-engine ablation, interactive-latency comparison, or SLO-qualified throughput measurement.",
+          "catalog_id": "2026-03_nemotron_3_super",
+          "conditions": "B200; 8K input and 64K output; best of vLLM or TRT-LLM per model, with different precision settings.",
+          "id": "nemotron-throughput",
+          "label": "Nemotron 3 Super",
+          "metric": "Output tokens/s/GPU",
+          "result": "Up to 2.2× versus GPT-OSS-120B and 7.5× versus Qwen3.5-122B.",
+          "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2026/nvidia/2026-03_nemotron-3-super.pdf",
+          "source_sha256": "73ea5d737b9c7c62a39ed3edefbecb82e5a23681bc2c4167e202eeee7b3d254d"
+        },
+        {
+          "anchors": [
+            {
+              "page": 27,
+              "quote": "under batch size 96 is approximately TPOT = 26 ms"
+            },
+            {
+              "page": 27,
+              "quote": "the theoretical extreme TPOT for LongCat-Flash with SBO"
+            }
+          ],
+          "boundary": "The theoretical figure must not be presented as observed latency. TPOT does not include the first-token wait.",
+          "catalog_id": "2025-09_longcat_flash",
+          "conditions": "Decode-side experiment; batch size 96 per device; the analytical estimate is separate from the measured result.",
+          "id": "longcat-tpot",
+          "label": "LongCat-Flash",
+          "metric": "Time per output token (TPOT)",
+          "result": "Approximately 26 ms measured; 16 ms is the analytical lower-limit estimate for the described configuration.",
+          "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/meituan/2025-09_longcat-flash.pdf",
+          "source_sha256": "f6cbaaad52fafa7e07647a739d08b033aa6a26ca3f748519a1b9863b2b58ce00"
+        }
+      ],
+      "comparison_gate": "Use the same model/weights when isolating one optimization, run on the same GPU count and type, and match engine, precision, workload and load. Report TTFT, TPOT and SLO-qualified throughput separately.",
+      "follow_up": "Run sparse prefill on/off at matched context lengths and load; freeze all other engine flags, then compare quality and TTFT before claiming a serving gain.",
+      "id": "inference-efficiency",
+      "question": "Which part of serving gets faster, and under what load?",
+      "takeaways": [
+        "Qwen measures the wait for the first token on very long inputs; LongCat measures the interval between output tokens. They answer different operational questions.",
+        "NVIDIA’s per-GPU throughput numbers compare configured model stacks; they cannot establish the gain from speculative decoding alone."
+      ],
+      "title": "Inference efficiency"
+    },
+    {
+      "cases": [
+        {
+          "anchors": [
+            {
+              "page": 15,
+              "quote": "best-of-N selection with an internal verifier"
+            },
+            {
+              "page": 16,
+              "quote": "Agentless-Single-Patch (Pass@1) 51.8"
+            },
+            {
+              "page": 16,
+              "quote": "Agentic-Single-Attempt (Pass@1) 65.8"
+            },
+            {
+              "page": 16,
+              "quote": "Agentic-Multi-Attempt (Pass@1) 71.6"
+            }
+          ],
+          "boundary": "Compare as distinct reported setups, not a clean estimate of the harness effect or equivalent model-only scores.",
+          "catalog_id": "2025-07_kimi_k2__open_agentic_intelligence",
+          "conditions": "Non-thinking mode. Agentless single-patch, agentic single-attempt, and best-of-N with an internal verifier are separate protocols.",
+          "id": "kimi-swe",
+          "label": "Kimi K2 Instruct",
+          "metric": "SWE-bench Verified",
+          "result": "51.8% agentless single-patch; 65.8% agentic single-attempt; 71.6% agentic multi-attempt.",
+          "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf",
+          "source_sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5"
+        },
+        {
+          "anchors": [
+            {
+              "page": 16,
+              "quote": "in the Harbor scaffold using the Terminus-2 harness"
+            },
+            {
+              "page": 17,
+              "quote": "59.1% with max effort and no thinking"
+            }
+          ],
+          "boundary": "Do not rank it against Terminal-Bench results from another benchmark release or scaffold.",
+          "catalog_id": "2026-02_claude_sonnet_4_6",
+          "conditions": "Harbor scaffold; Terminus-2 harness; default parser; max effort with no thinking.",
+          "id": "sonnet-terminal",
+          "label": "Claude Sonnet 4.6",
+          "metric": "Terminal-Bench 2.0",
+          "result": "59.1% under this specific published configuration.",
+          "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2026/anthropic/2026-02_claude-sonnet-4.6.pdf",
+          "source_sha256": "672339ab327e8798578b3559e8489561db5ad25e81b427de4e306393108e90b6"
+        },
+        {
+          "anchors": [
+            {
+              "page": 3,
+              "quote": "WebVoyager Official Leaderboard 88.9%"
+            },
+            {
+              "page": 3,
+              "quote": "Measured by Browserbase 79.9%"
+            }
+          ],
+          "boundary": "Keep the provenance separate; this is not a repeat-run variance estimate or a shift caused by an isolated factor.",
+          "catalog_id": "2025-10_gemini_2_5_computer_use",
+          "conditions": "The same model-card column reports two separate score sources: the official leaderboard and Browserbase.",
+          "id": "gemini-webvoyager",
+          "label": "Gemini 2.5 Computer Use",
+          "metric": "WebVoyager",
+          "result": "88.9% on the official leaderboard row; 79.9% on the Browserbase row.",
+          "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/google/2025-10_gemini-2.5-computer-use.pdf",
+          "source_sha256": "b3f56bc303fcffdc7eb76903843f273565a8eb3a686686cd55195fa2816cc39d"
+        },
+        {
+          "anchors": [
+            {
+              "page": 19,
+              "quote": "ADR-Bench (N=70)"
+            },
+            {
+              "page": 19,
+              "quote": "Win-Tie-Loss cases for each comparison"
+            }
+          ],
+          "boundary": "A pairwise expert preference is not interchangeable with an executable test verdict or web-control success rate.",
+          "catalog_id": "2025-12_step_deepresearch",
+          "conditions": "Publisher-organized expert review of Chinese deep-research scenarios; Figure 7 reports N=70.",
+          "id": "step-adr",
+          "label": "Step-DeepResearch",
+          "metric": "ADR-Bench expert pairwise judgment",
+          "result": "Figure 7 reports win/tie/loss counts for each comparison, not task pass rates.",
+          "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/stepfun/2025-12_step-deepresearch.pdf",
+          "source_sha256": "2a2aa5e5d23fd27d073795484db385b8c9df080e2c002a1572a885cda21a4ad0"
+        }
+      ],
+      "comparison_gate": "Freeze benchmark revision and task IDs, then match model access, scaffold, tools, interaction and retry limits, budgets and grader. Retain infrastructure failures and genuine unsuccessful attempts.",
+      "follow_up": "Rerun the same benign task set with one scaffold change at a time; publish task-level verdict transitions and classify infrastructure failures separately.",
+      "id": "agent-evaluation",
+      "question": "Does the score measure the model, the scaffold, or the whole system?",
+      "takeaways": [
+        "Kimi K2’s two SWE-bench Verified modes and Gemini’s two WebVoyager rows show why one benchmark name is not a comparison contract.",
+        "Terminal task success and expert preferences for research reports should remain separate outcome types."
+      ],
+      "title": "Agent evaluation"
+    }
+  ],
+  "version": 1
+}

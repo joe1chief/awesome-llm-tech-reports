@@ -16,10 +16,10 @@ from pypdf import __version__ as parser_version
 from report_catalog import CATALOG, ROOT, put
 
 VIEW = ROOT / "docs/observatory"
-HTML_FILES = ("index.html", "landscape.html", "corpus.html")
-DATA_FILES = ("matrix.json", "archive-cooccurrence.json", "corpus.json")
+HTML_FILES = ("index.html", "landscape.html", "corpus.html", "topics.html")
+DATA_FILES = ("matrix.json", "archive-cooccurrence.json", "corpus.json", "topics.json")
 STAGES = (("matrix", "report_observatory_matrix.py"), ("archive", "report_observatory_archive.py"),
-          ("corpus", "report_observatory_corpus.py"))
+          ("corpus", "report_observatory_corpus.py"), ("topics", "report_observatory_topics.py"))
 TIMEOUT_SECONDS = 120
 COPY_FILES = HTML_FILES + DATA_FILES
 MISSING = """<!doctype html><html lang="en"><meta charset="utf-8">
@@ -36,8 +36,9 @@ class SnapshotError(ValueError):
         super().__init__(f"Observatory snapshot failed during {stage}")
 
 
-def snapshot_hash(directory):
-    for name in HTML_FILES:
+def snapshot_hash(directory, *, allow_pre_topics=False):
+    legacy = allow_pre_topics and not any((directory / name).exists() for name in ("topics.html", "topics.json"))
+    for name in (HTML_FILES[:-1] if legacy else HTML_FILES):
         if not (directory / name).is_file() or "<!doctype html>" not in (directory / name).read_text(encoding="utf-8"):
             raise SnapshotError("verify_bundle")
     try:
@@ -45,7 +46,8 @@ def snapshot_hash(directory):
         graph = json.loads((directory / DATA_FILES[1]).read_text(encoding="utf-8"))
         left, right = matrix["audit"]["catalog_sha256"], graph["catalog_sha256"]
         corpus = json.loads((directory / DATA_FILES[2]).read_text(encoding="utf-8"))
-        if left != right or left != corpus["catalog_sha256"] or not re.fullmatch(r"[a-f0-9]{64}", left):
+        topic_hash = left if legacy else json.loads((directory / DATA_FILES[3]).read_text(encoding="utf-8"))["catalog_sha256"]
+        if left != right or left != corpus["catalog_sha256"] or left != topic_hash or not re.fullmatch(r"[a-f0-9]{64}", left):
             raise SnapshotError("verify_bundle")
     except (OSError, UnicodeError, KeyError, TypeError, json.JSONDecodeError) as exc:
         raise SnapshotError("verify_bundle") from exc
@@ -110,7 +112,7 @@ def publish_snapshot(out, current_hash, build_outputs, *, strict):
                 put(out / name, (staging / name).read_text(encoding="utf-8"))
         else:
             try:
-                shown = snapshot_hash(out)
+                shown = snapshot_hash(out, allow_pre_topics=True)
             except (SnapshotError, OSError, UnicodeError):
                 shown = None
             state = "stale" if shown else "unavailable"

@@ -171,7 +171,7 @@ def render(snapshot):
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Technical Observatory · Evidence and Disclosure</title><style>{STYLES}</style>
-<nav aria-label="Primary"><a href="../">← Technical reports catalog</a><a href="landscape.html">Concept landscape</a><a href="corpus.html">Core reading corpus</a><a href="matrix.json">Download data (JSON)</a></nav>
+<nav aria-label="Primary"><a href="../">← Technical reports catalog</a><a href="landscape.html">Concept landscape</a><a href="corpus.html">Core reading corpus</a><a href="topics.html">Technical briefs</a><a href="matrix.json">Download data (JSON)</a></nav>
 <header><div class="kicker">Field notes / evidence pilot</div><h1>Technical Observatory</h1>
 <p class="lead">What is documented, what is only mentioned, and what is still unknown across data, algorithms,
 infrastructure, and evaluation.</p></header>

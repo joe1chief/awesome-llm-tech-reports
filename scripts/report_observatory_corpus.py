@@ -115,7 +115,7 @@ def render(bundle):
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Core reading corpus · Technical Observatory</title>
 <style>{STYLES}</style><nav aria-label="Primary"><a href="index.html">← Evidence matrix</a>
-<a href="landscape.html">Concept landscape</a><a href="corpus.json">Download corpus (JSON)</a></nav>
+<a href="landscape.html">Concept landscape</a><a href="topics.html">Technical briefs</a><a href="corpus.json">Download corpus (JSON)</a></nav>
 <header><div class="kicker">Technical Observatory / {escape(bundle["sample_id"])}</div><h1>Core reading corpus</h1>
 <p class="lead">A frozen, purposive sample of technical reports, cards and captured publisher documentation.
 Screening verifies the archived document’s identity and reading fit; it does not verify all claims.</p></header>

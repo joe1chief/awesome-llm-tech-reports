@@ -122,3 +122,15 @@ The strict Observatory pipeline validates the pinned PDF bytes and screening
 anchors, bundles the corpus page and JSON with the matrix and landscape, and
 checks all three use the same current catalog digest. The frozen corpus
 remains bound to its original archive commit, not to future report links.
+
+## Technical briefs: inference efficiency and Agent evaluation
+
+[Topic inputs](../data/observatory/topics.json) record seven cases anchored to
+core PDFs. The generator checks both PDF hashes and short page excerpts;
+the test conditions and comparisons are editorial judgments, not scores
+recomputed by CI. Inference separates first-token wait, inter-token latency,
+analytical bounds, and configured per-GPU throughput. Agent evaluation
+separates single-patch, scaffolded attempts, evaluation sources, harnesses,
+and pairwise preferences. The briefs intentionally have no cross-report
+leaderboard. Each topic ends with the variables to fix before a comparison
+and a concrete experiment to run next. No experiments are run in publishing.
