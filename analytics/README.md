@@ -41,3 +41,17 @@ Snapshot: catalog bytes at main commit `2819727e5d1a3db4e7647156c4071137758e568f
 Each fact adds an isolated subject scope (variant, stage, conditions), normalized concept, relation, disclosure status, review status, extraction method, claim, and short exact excerpt with PDF page and section. Measurements, if present, carry value, unit and metric. The executable schema is enforced by `report_observatory.py`: it checks field sets, cross-references, PDF SHA-256, and the literal quote on the pinned page. Wrong model archives, unmatched excerpts and unresolved facts are rejected. `source_checked` means verified against a source, not reviewed by a human or independently reproduced. Human review must be recorded separately.
 
 The six seed facts span three existing archives: Qwen2.5-1M, DeepSeek-R1, and gpt-oss. This is a small implementation sample, not representative coverage or a benchmark. Phase 2 should aggregate only qualified facts, report what remains unknown, and keep within-document method descriptions separate from independently validated results.
+
+## Optional model-assisted extraction (Phase 1)
+
+```sh
+uv run python scripts/report_observatory_llm.py prepare qwen2-5-1m --start-page 7 --end-page 7 > request.json
+# Run with a model of your choice, or paste the request into a chat you control.
+# Save only its JSON response as response.json; the repository does not send it.
+uv run python scripts/report_observatory_llm.py ingest qwen2-5-1m --start-page 7 --end-page 7 \
+  --model-label "your model and version" --response response.json
+```
+
+The optional adapter only prepares explicitly selected pages from pinned local archives. It does not make network requests or use credentials. Its packet digest ties the response to exact source bytes, extracted pages, instructions and taxonomy. Unknown concepts, new pages, fabricated quotes, duplicate rows and attempts to set review or publication status are rejected. Quoted strings are checked against the supplied page text; that does **not** establish that the passage supports the proposed relation. Only separately reviewed entries may enter `evidence.json`.
+
+The [checked pilot](../data/observatory/llm-pilot.json) contains four ChatGPT draft candidates from three selected pages, kept outside the six source-checked facts. It is a smoke test for model-assisted intake, not an extraction quality measurement.

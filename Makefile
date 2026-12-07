@@ -12,6 +12,7 @@ header:
 
 observatory-check:
 	uv run python scripts/report_observatory.py check
+	uv run python scripts/report_observatory_llm.py check-pilot
 
 observatory-audit:
 	uv run python scripts/report_observatory.py audit

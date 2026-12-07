@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "batches": [
+    {
+      "document_id": "qwen2-5-1m",
+      "start_page": 7,
+      "end_page": 7,
+      "model_label": "ChatGPT-assisted pilot (manual submission, no provider API)",
+      "response": {
+        "request_sha256": "73436c65d44cce7daf44585dd0bc334b4be0c6ea0b8d9c781975581861806c5d",
+        "candidates": [
+          {
+            "concept_id": "chunked-prefill",
+            "page": 7,
+            "quote": "integrating chunked prefill, combine these improvements",
+            "proposed_relation": "implements"
+          }
+        ]
+      }
+    },
+    {
+      "document_id": "deepseek-r1",
+      "start_page": 10,
+      "end_page": 10,
+      "model_label": "ChatGPT-assisted pilot (manual submission, no provider API)",
+      "response": {
+        "request_sha256": "98b4f3a27b1deb4cb868a5763e0ef5598655d9b35db2fbc7f87bf3f3f3c5db60",
+        "candidates": [
+          {
+            "concept_id": "reinforcement-learning",
+            "page": 10,
+            "quote": "When reasoning-oriented RL converges",
+            "proposed_relation": "adopts"
+          },
+          {
+            "concept_id": "supervised-fine-tuning",
+            "page": 10,
+            "quote": "to collect SFT",
+            "proposed_relation": "adopts"
+          }
+        ]
+      }
+    },
+    {
+      "document_id": "gpt-oss",
+      "start_page": 3,
+      "end_page": 3,
+      "model_label": "ChatGPT-assisted pilot (manual submission, no provider API)",
+      "response": {
+        "request_sha256": "ce1079da05088c2c0744e2afac16bdc2be6e1494fd598176045799fbaa9b7c76",
+        "candidates": [
+          {
+            "concept_id": "mixture-of-experts",
+            "page": 3,
+            "quote": "The MoE weights are responsible",
+            "proposed_relation": "mentions"
+          }
+        ]
+      }
+    }
+  ]
+}
