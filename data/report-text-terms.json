@@ -1,16 +1,5 @@
 {
   "documents": {
-    "01569e1282ab8ee51f5651050014035d2f9af8e5a7f4246a7863873cc36e9120": {
-      "check_on": "2036-11-10",
-      "revision": "617a08deca84355a8e402ede558e05c9b4659c45364b042f3ca0976b1660d47a",
-      "source": "model card",
-      "terms": [
-        "Fine-tuning",
-        "Reinforcement Learning",
-        "Retrieval",
-        "Supervised Fine-tuning"
-      ]
-    },
     "032ae39a7b474333370bbb3fd9c16650315f44c496698b5221718c524a4a6fed": {
       "check_on": "2036-11-10",
       "revision": "9b882b64ca47e7efb948c61e6a493bfef870331a01aa05595de58de92136b09a",
@@ -77,28 +66,6 @@
         "Text Evaluation",
         "Token Prediction",
         "Vision-Language"
-      ]
-    },
-    "04fa4f552133bbcddc80a1e9a5ea9fa94be8fe431624c921b00a64e7e7b33683": {
-      "check_on": "2036-11-13",
-      "revision": "2b984628227cbe6ca14e99b5886f6dd28db93f043c8971bfaef2c0545290793d",
-      "source": "model card",
-      "terms": [
-        "Block Parallel Decoding",
-        "Code Generation",
-        "Continuous Token Embedding",
-        "Diffusion",
-        "Diffusion Parallel Decoding",
-        "Distillation",
-        "Embeddings",
-        "FlashAttention",
-        "Instruction Tuning",
-        "KV Cache",
-        "Parallel Decoding",
-        "Reasoning",
-        "Supervised Fine-tuning",
-        "Text Generation",
-        "Token Embedding"
       ]
     },
     "0533e59867ff47167a7a335ba0fb25151ebb08189e912f6862355bbc2a3ffee1": {
@@ -197,6 +164,10 @@
         "Vision-Language"
       ]
     },
+    "089a8e90990cb0b6314340941df32342496cf6bdc7c7de9797d033e26a6261c5": {
+      "check_on": "2026-12-14",
+      "revision": "7790316dca72a8fcae85dae7a1219effa5e289d2b18c0885e316b6716041693f"
+    },
     "08b2c97c89629770b8943c536a0f12fbd717b191b2be4fcd3fc7a0b75b2f3380": {
       "check_on": "2036-11-19",
       "revision": "5a24213e65aa8d52d2d5b94d3a5ba37028c7ba8ab8f0685f8d143fbf28a28bac",
@@ -205,17 +176,6 @@
         "Multimodal",
         "Text Vision Evaluation",
         "Vision Evaluation"
-      ]
-    },
-    "0a098c6bdea13f5e7d3b5a7b500bd8b78372fb1c59bb92f1280c8b714efbfc10": {
-      "check_on": "2036-11-10",
-      "revision": "1daf93c6b43b3d8704f1d463fd45a3032c7deb37af96b5e7e0d53d7abfe26fca",
-      "source": "model card",
-      "terms": [
-        "Long Context",
-        "Memory Retrieval",
-        "Reasoning",
-        "Retrieval"
       ]
     },
     "0a0a79ce14b72253dd9af66f7f3f302937d5867d5d6131b97ab1fdc27276e6ee": {
@@ -300,20 +260,6 @@
         "Training Data"
       ]
     },
-    "0b21bb8c1f873f3bdfab1a1576979e1111f6ff2bb148cec9bb6cf979deab456e": {
-      "check_on": "2027-01-03",
-      "revision": "9c19c22b2e050d9052e49ea3f83eea636740ac1f67e934d3bc63c8b3384b6ff0",
-      "source": "model card",
-      "terms": [
-        "Computer Use",
-        "FP8",
-        "Multimodal",
-        "Quantization",
-        "Reasoning",
-        "Tokenizer",
-        "Tool Use"
-      ]
-    },
     "0bfd583a8c5d25acdac2e665aa010c42b2ab0827fa747e4e5d28a56954eec0a0": {
       "check_on": "2036-11-10",
       "revision": "64560a43f7ec970735140dec7f7a5c0aa498d295e921535634fa3a3a70442d55",
@@ -341,29 +287,6 @@
         "Supervised Fine-tuning",
         "Tool Use",
         "Training Data"
-      ]
-    },
-    "0dd3bed5c7dd1c272c8dd6d9d053b51af44b0d51adc15317494c3f0ee0081a56": {
-      "check_on": "2027-01-01",
-      "revision": "d46acf592e6f4b3d4332b3b42bc453e22f24a6b3d68c57a7e29cab02cfe1a1f5",
-      "source": "source page",
-      "terms": [
-        "Agentic Coding",
-        "Chain of Thought",
-        "Computer Use",
-        "Distillation",
-        "Reasoning",
-        "Reinforcement Learning",
-        "Tool Use"
-      ]
-    },
-    "0ec7aca0ae677dfdad04e17e590e138bb53c7e8ddaf5fb877697f0b3d8a6d4e5": {
-      "check_on": "2026-12-31",
-      "revision": "2b682ec5b1df4719443da603ef2aba18b2bdc5cd32071bff16bbe3bcdc41dce7",
-      "source": "model card",
-      "terms": [
-        "Multimodal",
-        "Tokenizer"
       ]
     },
     "0efbb984fb739dea5acd21cab78e2bc9e7186b76fb46e98d05087748d4005332": {
@@ -432,18 +355,24 @@
         "Vision-Language"
       ]
     },
-    "0faffb11441c7b79ac486160e0300b92239df22481f36f0a87018d716990f602": {
-      "check_on": "2036-11-28",
-      "revision": "62f8e8ad9216e6d8bb0ab93912b9cefd921c4ad80bb63920975e9399bd75a4ee",
-      "source": "model card",
+    "121174ab3855a425c56b90ad19b51265b89f760e26bc8d21a3f0c4b4948aaf3b": {
+      "check_on": "2036-12-04",
+      "revision": "a2315491b9f1be80fa273d75b1cb1bb066b11c246dc7185ff5147a8427318a78",
+      "source": "source PDF",
       "terms": [
+        "Adaptive Compression",
+        "Agentic Coding",
+        "Agentic Reasoning",
+        "Computer Use",
         "Fine-tuning",
         "GRPO",
         "Long Context",
-        "Multimodal",
         "Reasoning",
+        "Reinforcement Learning",
         "Retrieval",
-        "Supervised Fine-tuning"
+        "Supervised Fine-tuning",
+        "Tool Use",
+        "Training Data"
       ]
     },
     "1372b4d3eb44d925af63d89d8dab0e76a500862803b509c091457a4776507b47": {
@@ -461,16 +390,6 @@
         "Text Reasoning"
       ]
     },
-    "164cd8972f15c6f321e72446516a7fb596df9ba323a4da9c813c5a71eca5e365": {
-      "check_on": "2036-11-10",
-      "revision": "618b2f9f0957b17ef62334bc2cf5d72653945a99565e446e34a60fe66f70a447",
-      "source": "model card",
-      "terms": [
-        "GRPO",
-        "Training Data",
-        "Vision-Language"
-      ]
-    },
     "166aee8d48f20d2c36c63392d6b45c68e37f6078098e8c31fb049426404bcb70": {
       "check_on": "2036-11-10",
       "revision": "1751446dad05e67b519483024e53902d0dee89e37b487b2da65f03ff4d13cf4a",
@@ -483,14 +402,36 @@
         "Reasoning"
       ]
     },
-    "182d95e4f36fcd03ed1ec9234fa4375e801803761d9beab7b5c7e0a50d13c08c": {
-      "check_on": "2036-11-10",
-      "revision": "8c5a4e0ac6d7ae1f6e0527c6b2383cbb5d6bc6f8df740f0c2b4853003fa9c058",
+    "17ea30d54bdb7965ecf78bb9fecdc0a6e937ede696c3f74b37adb5f8fca73a49": {
+      "check_on": "2036-12-04",
+      "revision": "f391ba5c7ad075b5922f6b7d96cf7977fded86d908665354a28f6add8b169dad",
       "source": "model card",
       "terms": [
-        "GRPO",
-        "Training Data",
-        "Vision-Language"
+        "Diffusion",
+        "Distillation",
+        "Parallel Decoding",
+        "Text Generation"
+      ]
+    },
+    "1ad5b1811c8524ef021435342146f8875c5fb1e476242450dd6e0d179e661343": {
+      "check_on": "2036-12-02",
+      "revision": "6120c5f45a1a74a31034f9ffef138549e36ff26a8bed2a446f21d24c7c9b4e16",
+      "source": "model card",
+      "terms": [
+        "Instruction Tuning",
+        "KV Cache",
+        "Linear Attention",
+        "Long Context",
+        "LoRA",
+        "MLA",
+        "MoE",
+        "Multi-token Prediction",
+        "Position Encoding",
+        "Positional Encoding",
+        "Quantization",
+        "Reasoning",
+        "Speculative Decoding",
+        "Tool Use"
       ]
     },
     "1b798d37e9bb542ed1f2b2fb7e884f16e705731eb52aae9582b844030ff475a9": {
@@ -651,6 +592,35 @@
         "Training Data"
       ]
     },
+    "1f8a05290f02368b6062061541c4c95bbea95fd8bae5e6388318ca7367e154b1": {
+      "check_on": "2027-01-03",
+      "revision": "09333f7324f7ce26b8f0de0f7d83d919113c02ade32af20b35cbfaedf6a639a1",
+      "source": "source PDF",
+      "terms": [
+        "Adaptive Evaluation",
+        "Agentic Coding",
+        "Benchmark Contamination",
+        "Chain of Thought",
+        "Code Generation",
+        "Computer Use",
+        "Expert Multimodal Reasoning",
+        "Fine-tuning",
+        "In-context Learning",
+        "Long Context",
+        "Multimodal",
+        "Multimodal Reasoning",
+        "Post-training",
+        "Pre-training",
+        "Prompt Context",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Safety Evaluation",
+        "Speech Recognition",
+        "Synthetic Data",
+        "Tool Use",
+        "Training Data"
+      ]
+    },
     "246c54c381fa86cc0feb9065365c226a4f7a3782952b02e99410b99c4d6710d3": {
       "check_on": "2026-12-31",
       "revision": "fd74f3a31d51db09f11da2102b702d8feb94cf2765b4a4ab5a30c92137c0b3a4",
@@ -670,23 +640,6 @@
         "Self Distillation",
         "Supervised Fine-tuning",
         "Training Data"
-      ]
-    },
-    "247cd5fa469a8c19ebebabff16214b06cd39956a5e1198bbd59a5bc535ab1d20": {
-      "check_on": "2036-11-24",
-      "revision": "f17c98d59258f6919a30a88e6df5e708a124c51994c48da09e6381a60bd9941c",
-      "source": "model card",
-      "terms": [
-        "Fine-tuning",
-        "FP8",
-        "FP8 Quantization",
-        "Instruction Tuning",
-        "LoRA",
-        "Model FP8 Quantization",
-        "MoE",
-        "Parameter Fine Tuning",
-        "Quantization",
-        "Speculative Decoding"
       ]
     },
     "25258e9bbe36c26e06dd6cb162dac689196d9a4f1e4c01134be7d123841a53cf": {
@@ -736,27 +689,6 @@
         "Training Data"
       ]
     },
-    "271e1bbd8b3863824869c783305839d9b319677ba793e17cc1d51e6fb32655fb": {
-      "check_on": "2027-01-03",
-      "revision": "8eeb7cfa52019980703761a61562d912f6e317d309cc8a2f8e32241b3ddf3796",
-      "source": "model card",
-      "terms": [
-        "Instruction Tuning",
-        "KV Cache",
-        "Linear Attention",
-        "Long Context",
-        "LoRA",
-        "MLA",
-        "MoE",
-        "Multi-token Prediction",
-        "Position Encoding",
-        "Positional Encoding",
-        "Quantization",
-        "Reasoning",
-        "Speculative Decoding",
-        "Tool Use"
-      ]
-    },
     "287149b5b46712d8f580993b98272437b4f171ec4f7379d9ad44169fca390f81": {
       "check_on": "2036-11-13",
       "revision": "b101db72e66a7cc08850b9b282e6565c212d0e3a091ab8f8ac3c4157d3014a64",
@@ -777,17 +709,6 @@
         "Reasoning",
         "Text Generation",
         "Token Embedding"
-      ]
-    },
-    "288857ab4e0eed679b5c7dd158b161f832b2fdb01e38955d7d86bc352a60f08f": {
-      "check_on": "2036-11-10",
-      "revision": "65d50f4f739eaab75dc5c3620520606ec6a588fca70a9dcd74eb59ba61d5dec8",
-      "source": "model card",
-      "terms": [
-        "Long Context",
-        "Memory Retrieval",
-        "Reasoning",
-        "Retrieval"
       ]
     },
     "295e12c792211d89e96df5c6d785e25ffe248d54ebbcf1924f61144414474443": {
@@ -930,6 +851,17 @@
         "Supervised Fine-tuning"
       ]
     },
+    "30385945fbc66695751f3abd0c4c9cc49dbfd68c39493be46231d8584993e4a7": {
+      "check_on": "2036-12-04",
+      "revision": "2d67df41d2c15c4494e092eaa485519fa261c38cca9979c2feb486972e369633",
+      "source": "model card",
+      "terms": [
+        "Diffusion",
+        "Distillation",
+        "Parallel Decoding",
+        "Text Generation"
+      ]
+    },
     "30fbd905f19a5e3e0a0adbd07665dfd662e1e3a72c352a31773821e1bddb9486": {
       "check_on": "2036-11-10",
       "revision": "0ae32452ff6e96bf4db0fd2b99991475a119a00c0c9e06aa0f435c92e34e58d4",
@@ -999,6 +931,38 @@
         "Tool Use"
       ]
     },
+    "31f48a613575d0ed10f29d70fcc71caf78992632fdd307b984ffc4e2bf4e363a": {
+      "check_on": "2036-12-01",
+      "revision": "45e4446cc73a88c8334ee0b7b56e539fd0df89224f282a6a1b17ab8db9a6083c",
+      "source": "model card",
+      "terms": [
+        "Agentic Coding",
+        "Chain of Thought",
+        "Distillation",
+        "Fine-tuning",
+        "Gated Attention",
+        "Grouped Query Attention",
+        "Instruction Tuning",
+        "KV Cache",
+        "Long Context",
+        "LoRA",
+        "MoE",
+        "Multimodal",
+        "Policy Distillation",
+        "Post-training",
+        "Pre-training",
+        "Quantization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Self Evaluation",
+        "Speculative Decoding",
+        "Supervised Fine-tuning",
+        "Text Generation",
+        "Tool Use",
+        "Training Data",
+        "Vision-Language"
+      ]
+    },
     "330eb0a2f1cfe7e36ffdcbc20cb8fdeb0009ab4871af5cc98901cbb94795ada7": {
       "check_on": "2036-11-30",
       "revision": "28440558e1af7b924913e43fbd5f82a824cb4b8b6999db813fd7432e29edd54c",
@@ -1006,6 +970,38 @@
       "terms": [
         "Reasoning",
         "Video Understanding"
+      ]
+    },
+    "3329cb4066045adc924f2664556a8cf8b92c516037612b7b641e48fcd8492885": {
+      "check_on": "2027-01-03",
+      "revision": "115fb2369c7c5e82995c7a77652cd869485791255a8156a6488ae9ff434418b9",
+      "source": "source PDF",
+      "terms": [
+        "Agentic Coding",
+        "Chain of Thought",
+        "Code Generation",
+        "Computer Use",
+        "Fine-tuning",
+        "GRPO",
+        "In-context Learning",
+        "Iterative Optimization",
+        "Iterative Prompt Optimization",
+        "Long Context",
+        "Multimodal",
+        "Offline Evaluation",
+        "Post-training",
+        "Pre-training",
+        "Prompt Optimization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Safety Evaluation",
+        "Sequence Prediction",
+        "Speech Recognition",
+        "Supervised Fine-tuning",
+        "Synthetic Data",
+        "Tokenizer",
+        "Tool Use",
+        "Training Data"
       ]
     },
     "337b01b62f51217a7c3248645e2c03d48886bff80faba5066ce101670ef28936": {
@@ -1053,6 +1049,35 @@
         "Training Data"
       ]
     },
+    "3697b0567278f609c969cd36b3645ee3eee2d5893ed3761209167431922ce7a8": {
+      "check_on": "2036-12-04",
+      "revision": "6dbe30c10a15d7caa5ea7e89376340d4ceff1e6b6eea3b83e8e6a81618673e49",
+      "source": "source PDF",
+      "terms": [
+        "AdamW",
+        "Benchmark Contamination",
+        "Chain of Thought",
+        "Dense Model",
+        "Distillation",
+        "GRPO",
+        "Instruction Reasoning",
+        "Instruction Tuning",
+        "Long Context",
+        "MoE",
+        "Multimodal",
+        "Multimodal Reasoning",
+        "Policy Distillation",
+        "Policy Optimization",
+        "Post-training",
+        "Pre-training",
+        "Quantization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Retrieval",
+        "Text Generation",
+        "Training Data"
+      ]
+    },
     "36affc960bff1ca7381ff79028fec2cc520a72f9802d258eeee9ce513736dfa0": {
       "check_on": "2036-11-10",
       "revision": "89ce82084ba86cc14519638b30009c9c6e54687af7aaa1881c7237287e81645a",
@@ -1092,8 +1117,8 @@
       ]
     },
     "3b9b77d8cfa4253c34ae979c60ebbb1a91a908249f597d9f6cf384b3126758e1": {
-      "check_on": "2027-01-01",
-      "revision": "e8d70fbfe897286153bf3a152388f49219ff44f4826f50434cad37586daf9bd5",
+      "check_on": "2027-01-06",
+      "revision": "340e0e70ced9c9709aea53c2e8976166ba316fc09b38f50d03761e6933f36eda",
       "source": "source page",
       "terms": [
         "Cache Inference",
@@ -1113,30 +1138,6 @@
         "Tool Use",
         "Training Data",
         "Weight Quantization"
-      ]
-    },
-    "3e12850a746526d4f1957284f42f3a954c29e24ceee925f1ee4c96c0adcb1d5f": {
-      "check_on": "2036-11-21",
-      "revision": "c2002f828883151e0e1dd85861aa8357267f46380687912746f5c2f0c74a2169",
-      "source": "model card",
-      "terms": [
-        "Agentic Coding",
-        "Distillation",
-        "Fine-tuning",
-        "FP8",
-        "KV Cache",
-        "Long Context",
-        "MLA",
-        "MoE",
-        "Multi-token Prediction",
-        "Online Distillation",
-        "Post-training",
-        "Quantization",
-        "Reasoning",
-        "Sparse Attention",
-        "Speculative Decoding",
-        "Token Prediction",
-        "Tokenizer"
       ]
     },
     "3e701eed2887d31237c500ee3ca669545886f537520c4d0d301b2bef2ef65d7d": {
@@ -1271,6 +1272,19 @@
         "Video Generation",
         "Video Training",
         "Vision-Language"
+      ]
+    },
+    "45604591897cfb9beb5ad8b57db1a635bb6a16eee35e92846c41fae12262da0b": {
+      "check_on": "2027-01-03",
+      "revision": "5c61ad855a9df37bd8c8ffc2b76c6981e373c7f3d1e94969637b7749b56ed2b4",
+      "source": "source page",
+      "terms": [
+        "FlashAttention",
+        "Long Context",
+        "Multimodal",
+        "Reasoning",
+        "Video Decoding",
+        "Video Understanding"
       ]
     },
     "45e40aaafa12cf5799a60cce88c1b284e9a283680b36cf97ba56d5b6b15ff6ce": {
@@ -1518,6 +1532,33 @@
         "Video Understanding"
       ]
     },
+    "522e51575077ec8fba9e0eb6197e810d9d12dc1ef721ffbe3e8c2297e4c24ab2": {
+      "check_on": "2036-12-01",
+      "revision": "27bd6afb3bb3c98559973921cfd7a62c4ddfaebbc8fac446dd756239cb0ba319",
+      "source": "model card",
+      "terms": [
+        "Autoregressive Generation",
+        "Distillation",
+        "Fine-tuning",
+        "FP8",
+        "Hybrid Attention",
+        "Latent Attention",
+        "Linear Attention",
+        "Long Context",
+        "MLA",
+        "MoE",
+        "Multi-token Prediction",
+        "Policy Distillation",
+        "Pre-training",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Retrieval",
+        "Sparse Attention",
+        "Speculative Decoding",
+        "Supervised Fine-tuning",
+        "Tool Use"
+      ]
+    },
     "525f5e725e1fef39df359e62ff13b63c8861cbc396e88343f8fa9fddd139d922": {
       "check_on": "2036-11-15",
       "revision": "4cb45096b47a5dd8382de23c38337b467e6053751ea73128321b3f5aaf02e4e8",
@@ -1528,6 +1569,32 @@
         "Reasoning",
         "Speech Recognition",
         "Tensor Parallelism"
+      ]
+    },
+    "533daaf53ca33934461c9f72a149018c383024982bc450e5d1ff9c3e791bf65b": {
+      "check_on": "2036-12-01",
+      "revision": "e5927bbd70c1b4db3458ecbba36d44a0bea6814a9c288a16ca71118f1fe1ce58",
+      "source": "model card",
+      "terms": [
+        "Computer Use",
+        "Context Training",
+        "Diffusion",
+        "Embeddings",
+        "Fine-tuning",
+        "FlashAttention",
+        "Long Context",
+        "Long Context Training",
+        "Multimodal",
+        "Reasoning",
+        "Safety Evaluation",
+        "Speech Recognition",
+        "Token Prediction",
+        "Tokenizer",
+        "Tool Use",
+        "Training Data",
+        "Video Understanding",
+        "Vision Grounding",
+        "Vision-Language"
       ]
     },
     "533db992bfb84cdb151080aa447d6ea8af8381c961fea78e27a5c99b085acf00": {
@@ -1602,6 +1669,42 @@
         "Supervised Fine-tuning",
         "Tool Use",
         "Training Data"
+      ]
+    },
+    "53a8e893438732feae02c23078364de73d2f3b7ee5cde9d862730cbeeaa835da": {
+      "check_on": "2036-12-01",
+      "revision": "21750860d9f8480726081614f3c5244c955fc81c962246da35b934b90fecd1ba",
+      "source": "model card",
+      "terms": [
+        "Multimodal",
+        "Vision Evaluation"
+      ]
+    },
+    "543e25ccc925db6a6481dff212f660d81f5897b8b284bc2e58bc17489794eb7a": {
+      "check_on": "2036-12-04",
+      "revision": "61f1f3a214b1d9171bce96080882b772581c5726c17229d897966369cbc90692",
+      "source": "source PDF",
+      "terms": [
+        "Code Generation",
+        "Dynamic Sampling",
+        "Fine-tuning",
+        "Policy Optimization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Retrieval",
+        "Reward Evaluation",
+        "Supervised Fine-tuning",
+        "Test-time Scaling",
+        "Training Data"
+      ]
+    },
+    "5519b258f08a596c265d00727f55886c2eae59c047e54b69ee59a9fd37b93070": {
+      "check_on": "2036-12-01",
+      "revision": "be3393f9c5337657985ebaa908167bd35a6c0418c033620bd28c270f20a59ada",
+      "source": "model card",
+      "terms": [
+        "Multimodal",
+        "Tokenizer"
       ]
     },
     "565d6a650032fe2f59e9184a984b29ff4eb36c5daba8426ec2fa03f72b4b9417": {
@@ -1687,27 +1790,6 @@
         "Speculative Decoding",
         "Vision Position Embedding",
         "Window Attention"
-      ]
-    },
-    "5964d37f50b3a514945a82d423a5d784fe5014c8ad5696f9e44b110c5b209118": {
-      "check_on": "2036-11-10",
-      "revision": "82a221b20af1b99c500dcb153f165fd1e9c1e1896067066ef83d6abecc60acf2",
-      "source": "model card",
-      "terms": [
-        "Agentic Coding",
-        "Context Inference",
-        "Cross Layer Distillation",
-        "Distillation",
-        "In-context Learning",
-        "Layer Distillation",
-        "Long Context",
-        "Long Context Inference",
-        "MLA",
-        "MoE",
-        "Reasoning",
-        "Retrieval",
-        "Sparse Attention",
-        "Tool Use"
       ]
     },
     "5a46959341a5b7b8364fd0502279fe2dc5f3453da194d420e4b4d91dae22a198": {
@@ -1987,6 +2069,37 @@
         "Safety Evaluation"
       ]
     },
+    "64f682d56dcdee02080eb3f372e664824cc568920db0874455066dab333f07e0": {
+      "check_on": "2027-01-03",
+      "revision": "a211ae19ea77aa2b1766d99f0a686b4353a1ea1f1b9ac3483266d5c8b122de0e",
+      "source": "source PDF",
+      "terms": [
+        "Agentic Coding",
+        "Chain of Thought",
+        "Code Generation",
+        "Computer Use",
+        "Fine-tuning",
+        "Instruction Tuning",
+        "Iterative Optimization",
+        "Long Context",
+        "MoE",
+        "Multimodal",
+        "Post-training",
+        "Pre-training",
+        "Prompt Cache",
+        "Prompt Optimization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Retrieval",
+        "Safety Evaluation",
+        "Sequence Generation",
+        "Sequence Prediction",
+        "Speech Recognition",
+        "Synthetic Data",
+        "Tool Use",
+        "Training Data"
+      ]
+    },
     "659b69624cdcadfca098b8fb5f4bde8ec3cb68976a2375c8acdf661af844401c": {
       "check_on": "2036-11-10",
       "revision": "7f11636ec148a0714481844c25acf18fd8860273754c3a00dcbbe2e0ce7481ce",
@@ -2004,6 +2117,17 @@
         "Reasoning",
         "Tool Use",
         "Vision-Language"
+      ]
+    },
+    "65f8a83c067533587828b40db1d621aeee80b4eba12dc581e35815e64a1489f1": {
+      "check_on": "2036-12-04",
+      "revision": "622980cf8305e3366be7a1732d3757a62976c48d2ce276d48b946d3a8ade48f2",
+      "source": "model card",
+      "terms": [
+        "Diffusion",
+        "Distillation",
+        "Parallel Decoding",
+        "Text Generation"
       ]
     },
     "66290f56b5615d28f40a58b869f05e3fe66bd003328b2b12ceb771384c20e3ed": {
@@ -2034,21 +2158,33 @@
         "Supervised Fine-tuning"
       ]
     },
-    "6692f91fe003aca6aa142ec763cb76db4457853b803cb7e2f4e57ec53bc28eea": {
-      "check_on": "2036-11-24",
-      "revision": "86e6fa47ad3d20fb445b1dfdb1b156cf9af2b9aa8a93d6592c86d270cbf87c6d",
+    "66d970916072f956bb8d1e850bddc4dd1c6630e1d9e943017534fb8c20522cb2": {
+      "check_on": "2036-12-01",
+      "revision": "b464f557a2a303b65293d8af0d58d1e8972f9e238c93b41143ccb386481ed00f",
       "source": "model card",
       "terms": [
+        "Agentic Coding",
+        "Agentic Reasoning",
+        "Chain of Thought",
+        "Distillation",
         "Fine-tuning",
         "FP8",
-        "FP8 Quantization",
+        "Function Calling",
+        "GRPO",
         "Instruction Tuning",
-        "LoRA",
-        "Model FP8 Quantization",
-        "MoE",
-        "Parameter Fine Tuning",
-        "Quantization",
-        "Speculative Decoding"
+        "Long Context",
+        "Policy Distillation",
+        "Policy Optimization",
+        "Post-training",
+        "Pre-training",
+        "Reasoning",
+        "Retrieval",
+        "Supervised Fine-tuning",
+        "Synthetic Data",
+        "Token Latency",
+        "Token Reasoning",
+        "Tool Use",
+        "Training Data"
       ]
     },
     "685778d763865fc5d78393a77c532220400bd6205f0bbc39abf7402da6ac404f": {
@@ -2111,8 +2247,8 @@
       ]
     },
     "6abdbaece9063d247d2715447f2ac6041d6be5ebb058119abf9f660eb139e0db": {
-      "check_on": "2027-01-01",
-      "revision": "8ffce9ab6e5cf280445062c03b28acf2554f7a4a15827c9aca7bb169787ffd7f",
+      "check_on": "2027-01-03",
+      "revision": "e23098eff4321409b5abb99bada31d0b66dc935ac4263f57f88862d1e767a7a8",
       "source": "source page",
       "terms": [
         "Chain of Thought",
@@ -2133,21 +2269,60 @@
         "Training Data"
       ]
     },
-    "6adc6bc0ecec8bb188d5d3ce2cc08ee5cb1c0f86404e4bbfd9fab29dad382c09": {
-      "check_on": "2036-11-30",
-      "revision": "c8e2ef6a3f09a59cb9717dec0be0b8b16756fef747c6b019906a4cbffb058572",
-      "source": "model card",
+    "6add711313bc6ef5993c1057d557569270525d17b1205cdb00df3247f76d26e0": {
+      "check_on": "2036-12-04",
+      "revision": "5025eeff0a7d7d88f8be9d36f18c9bfc69d7fa1a9793ea9ad0ba0f9013568b60",
+      "source": "source PDF",
       "terms": [
-        "Audio Understanding",
+        "Agentic Coding",
+        "Cache Compression",
+        "Context Evaluation",
+        "Context Inference",
+        "Context Training",
+        "Cross Layer Attention",
+        "Cross Layer Distillation",
+        "Dense Model",
+        "Distillation",
+        "Embeddings",
+        "Fine-tuning",
+        "FlashAttention",
         "FP8",
+        "FP8 Quantization",
+        "Gradient Accumulation",
+        "Hybrid Sparse Attention",
+        "In-context Learning",
+        "KV Cache",
+        "Latent Attention",
+        "Layer Attention",
+        "Layer Distillation",
+        "Layer Training",
+        "Linear Scaling",
+        "Long Context",
+        "Long Context Evaluation",
+        "Long Context Inference",
+        "Long Context Training",
+        "LoRA",
+        "MLA",
         "MoE",
-        "Multimodal",
+        "Multi-token Prediction",
+        "Pre-training",
         "Quantization",
         "Reasoning",
-        "Reinforcement Learning",
-        "Tensor Parallelism",
-        "Text Generation",
-        "Video Understanding"
+        "Retrieval",
+        "Self Attention",
+        "Sequence Attention",
+        "Sparse Attention",
+        "Sparse Flash Attention",
+        "Sparse Training",
+        "Speculative Decoding",
+        "Streaming Inference",
+        "Supervised Fine-tuning",
+        "Text Retrieval",
+        "Token Latency",
+        "Token Prediction",
+        "Tool Use",
+        "Training Data",
+        "Window Attention"
       ]
     },
     "6bc1d143354b0916575ad61e1e42fd6256b8779533813fbd3146e54bbc0308b8": {
@@ -2326,6 +2501,17 @@
         "Training Data"
       ]
     },
+    "720751128ae10081cd64ded50fc9ffe38621ff95611305fe77bf2a496b4014ce": {
+      "check_on": "2036-12-04",
+      "revision": "abdf174f1dea9977fae73e7f0445d38c3cb7227ee80e0a7aa2c95a4be8c1d906",
+      "source": "model card",
+      "terms": [
+        "Diffusion",
+        "Distillation",
+        "Self Speculative Decoding",
+        "Speculative Decoding"
+      ]
+    },
     "7347fbbaadc0e8f49ad403ed861ccb017235928e60534c31423b3c39d7ace15d": {
       "check_on": "2036-11-10",
       "revision": "b09a99fc4825a1c488e23bd7ef3f56c3828a99fcea9b822b54c822c301f29b61",
@@ -2430,6 +2616,20 @@
         "Reasoning"
       ]
     },
+    "76d58844bb255781b10a162f90301d0cdac3ea3e6790c7abc92c7d9503842336": {
+      "check_on": "2036-12-02",
+      "revision": "71c31c54cf38858910ea48873b18b4b3ef6e6847ab0355b141cd9de5f6063973",
+      "source": "model card",
+      "terms": [
+        "Computer Use",
+        "FP8",
+        "Multimodal",
+        "Quantization",
+        "Reasoning",
+        "Tokenizer",
+        "Tool Use"
+      ]
+    },
     "7775ba16938826b268ddca4b2f210d75548880375c57126d1ef78ac0f1b5d73a": {
       "check_on": "2036-11-10",
       "revision": "6e0ccae84a0296f7be8b661904c69e07969ac48138057b73c4a7b096f4ca765c",
@@ -2461,9 +2661,54 @@
         "Video Generation"
       ]
     },
-    "7993a1284539459b111f01535ccc4c4b9f3ff1715dd4281af31ea6a1dcc3a6e2": {
-      "check_on": "2036-11-11",
-      "revision": "aca6585d0b7d837031edc899313d82a82b4eca983644837eb53ac0cf35c5aaf6",
+    "7a21e7d503d582f137b55d110f45c7578de2272b856308a61621dc5d1299b7bb": {
+      "check_on": "2036-11-10",
+      "revision": "2b20b174a19b06f63adb376660397c251ca206345ba2b5998dc1b8749cc93077",
+      "source": "archive PDF",
+      "terms": [
+        "Long Context",
+        "Multimodal",
+        "Reasoning",
+        "Safety Evaluation",
+        "Training Data"
+      ]
+    },
+    "7bb0d2e7f443c7230f87c615579f9647d1d5ad98197d496b8cef27a830f561c8": {
+      "check_on": "2036-12-01",
+      "revision": "9d6ebc1fba1a0a02b0fe34f681c8417bc6ffb7277d502a393d093a4dc4b560c9",
+      "source": "model card",
+      "terms": [
+        "Agentic Coding",
+        "Chain of Thought",
+        "Distillation",
+        "Fine-tuning",
+        "Gated Attention",
+        "Grouped Query Attention",
+        "Instruction Tuning",
+        "KV Cache",
+        "Long Context",
+        "LoRA",
+        "MoE",
+        "Multimodal",
+        "Policy Distillation",
+        "Post-training",
+        "Pre-training",
+        "Quantization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Self Evaluation",
+        "Speculative Decoding",
+        "Supervised Fine-tuning",
+        "Text Generation",
+        "Tokenizer",
+        "Tool Use",
+        "Training Data",
+        "Vision-Language"
+      ]
+    },
+    "7ce04403e079b1d445f077bda4f9c083d852eac6129af529682d457ce0a71b70": {
+      "check_on": "2036-12-02",
+      "revision": "56a2d1c556d931e246d77de9f1b7276010f0d8b49b2bb8b369855489d8d279df",
       "source": "model card",
       "terms": [
         "Image Training",
@@ -2481,62 +2726,15 @@
         "Training Data"
       ]
     },
-    "7a21e7d503d582f137b55d110f45c7578de2272b856308a61621dc5d1299b7bb": {
-      "check_on": "2036-11-10",
-      "revision": "2b20b174a19b06f63adb376660397c251ca206345ba2b5998dc1b8749cc93077",
-      "source": "archive PDF",
-      "terms": [
-        "Long Context",
-        "Multimodal",
-        "Reasoning",
-        "Safety Evaluation",
-        "Training Data"
-      ]
-    },
-    "7b3eb9340efb5127256b79b49293aadc5b244cb7db5e1ab2ad438e5cf15ea605": {
-      "check_on": "2036-11-28",
-      "revision": "4b350e88cd1a3b24de80b3d9ebf81d8f529f25130250ba088f1fac83cde071ac",
+    "7e9653e3f7d0920aeb15e89376f3e57f38f864559a50c49f307b55fd7a635cc5": {
+      "check_on": "2036-12-04",
+      "revision": "fec33037731aa9da6c074b53cb5d4404faa2987dadb0bfcf2520b28dcbcd45a5",
       "source": "model card",
       "terms": [
-        "Fine-tuning",
-        "GRPO",
-        "Long Context",
-        "Multimodal",
-        "Reasoning",
-        "Retrieval",
-        "Supervised Fine-tuning"
-      ]
-    },
-    "7d653e98ddfa60f99ec3a05c7f814a9cad20a584c0a8fda74845f9f4efcc1c17": {
-      "check_on": "2027-01-03",
-      "revision": "74147efbabab817c0c0f98db8c93228fe84c656ecbbce47c1304e02b3e6a1b59",
-      "source": "source PDF",
-      "terms": [
-        "Agentic Coding",
-        "Chain of Thought",
-        "Code Generation",
-        "Computer Use",
-        "Fine-tuning",
-        "GRPO",
-        "In-context Learning",
-        "Iterative Optimization",
-        "Iterative Prompt Optimization",
-        "Long Context",
-        "Multimodal",
-        "Offline Evaluation",
-        "Post-training",
-        "Pre-training",
-        "Prompt Optimization",
-        "Reasoning",
-        "Reinforcement Learning",
-        "Safety Evaluation",
-        "Sequence Prediction",
-        "Speech Recognition",
-        "Supervised Fine-tuning",
-        "Synthetic Data",
-        "Tokenizer",
-        "Tool Use",
-        "Training Data"
+        "Diffusion",
+        "Distillation",
+        "Parallel Decoding",
+        "Text Generation"
       ]
     },
     "7ebd05a029938b05305cdeae7e5195fca25e528b470a58166c4bedc70bda261d": {
@@ -2606,6 +2804,39 @@
         "Vision-Language"
       ]
     },
+    "83259134891a93a75daa740f7f4948dba25139fbcb13bef32e5043fa5e4a43a9": {
+      "check_on": "2036-12-04",
+      "revision": "ffff5140e3a379bc6c750fe7914286b200a880e9516f02058c11499e64e3443b",
+      "source": "model card",
+      "terms": [
+        "Agentic Coding",
+        "Chain of Thought",
+        "Distillation",
+        "Expert Cache",
+        "Fine-tuning",
+        "Gated Attention",
+        "Grouped Query Attention",
+        "Instruction Tuning",
+        "KV Cache",
+        "Long Context",
+        "LoRA",
+        "MoE",
+        "Multimodal",
+        "Policy Distillation",
+        "Post-training",
+        "Pre-training",
+        "Quantization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Self Evaluation",
+        "Speculative Decoding",
+        "Supervised Fine-tuning",
+        "Text Generation",
+        "Tool Use",
+        "Training Data",
+        "Vision-Language"
+      ]
+    },
     "837d7cc54c3493c462aa025c9847993f63a068ec167c00f9b02d8596ce6718a8": {
       "check_on": "2036-11-10",
       "revision": "41d114ddd863d034d722dc3981a31b92dc2b967d61bced82d493deda888bdd9c",
@@ -2631,31 +2862,47 @@
         "Supervised Fine-tuning"
       ]
     },
-    "863e000dc832cfe69d83d8ceed217048d4b3b8687a21cb2203e9af6b9128270e": {
-      "check_on": "2036-11-29",
-      "revision": "7607eda98786eea320b9923fbbdfe27c07185314058989fae8577997de272d83",
+    "85b8ea3f5f2bcade700e83f32bb480a8a442848ed54cafca202743c15362e0a0": {
+      "check_on": "2036-12-04",
+      "revision": "910ce40cb4221974739bee5271f4337a6bc7e3c3c365a7c36b481956bcc06620",
       "source": "model card",
       "terms": [
-        "FP8",
-        "Multimodal",
-        "Quantization",
-        "Reasoning",
-        "Reinforcement Learning",
+        "Diffusion",
+        "Distillation",
+        "Parallel Decoding",
         "Text Generation"
       ]
     },
-    "899e23701d2b2c732fd495e42bde2e974d9945c90120e839884cc71ada2572b6": {
-      "check_on": "2036-11-28",
-      "revision": "591ebcc792fc613538fcbab763e753a365b9b66967424d743a0665fe804e3eb6",
+    "8ccfc8918559d4cf8257b1498d7cce32aaf824f5b2084ce5b11e06bd2ebc5e0c": {
+      "check_on": "2036-12-01",
+      "revision": "1f31bc0b898944bd0e37bb68b4f3ee367313ad1459ca5a7ccce92cac8f077954",
       "source": "model card",
       "terms": [
+        "Agentic Coding",
+        "Chain of Thought",
+        "Distillation",
         "Fine-tuning",
-        "GRPO",
+        "Gated Attention",
+        "Grouped Query Attention",
+        "Instruction Tuning",
+        "KV Cache",
         "Long Context",
+        "LoRA",
+        "MoE",
         "Multimodal",
+        "Policy Distillation",
+        "Post-training",
+        "Pre-training",
+        "Quantization",
         "Reasoning",
-        "Retrieval",
-        "Supervised Fine-tuning"
+        "Reinforcement Learning",
+        "Self Evaluation",
+        "Speculative Decoding",
+        "Supervised Fine-tuning",
+        "Text Generation",
+        "Tool Use",
+        "Training Data",
+        "Vision-Language"
       ]
     },
     "8cf74c7ad9bf83f53897bc848ca298d049ede2f0aa0a466c3a5e4995e65374fa": {
@@ -2766,6 +3013,16 @@
         "Vision-Language"
       ]
     },
+    "8d344a7a1d0c435e8fcb7569b37658a9258854b1f9db12566f4e67f6cae83f94": {
+      "check_on": "2036-12-04",
+      "revision": "d2e53f7bf16e4792e3ca35829990973ce635ad6db2d4dc4b32bb8582ca982fbc",
+      "source": "source PDF",
+      "terms": [
+        "Instruction Tuning",
+        "MoE",
+        "Reasoning"
+      ]
+    },
     "8dd380e00061622962932283708e5ab0c0f54a194161ca28691ddc6582950e6e": {
       "check_on": "2036-11-10",
       "revision": "9910cdf109a518e035ba18e18011aeeed40e1b414191e01ae1417c316697f823",
@@ -2811,6 +3068,17 @@
         "Agentic Coding",
         "Computer Use",
         "Reasoning"
+      ]
+    },
+    "911b488397b75a726e61fb8ceb4448fa8ff1bbeb82f98a61f72b4a117be26c25": {
+      "check_on": "2036-12-04",
+      "revision": "e9be6986d0b5f6afe8abf4605f628fced2ef319a5d6c278c173a2480d969dac7",
+      "source": "model card",
+      "terms": [
+        "Diffusion",
+        "Distillation",
+        "Parallel Decoding",
+        "Text Generation"
       ]
     },
     "915a0b7e016ae44df78bba2d0ecb7ecfbcd5809545be34363f40112a11d76d61": {
@@ -2891,6 +3159,52 @@
         "Window Attention"
       ]
     },
+    "91d7a2e61d34d03a5b00638de028558ea51d2747d343f3fe298add880811dd13": {
+      "check_on": "2036-12-01",
+      "revision": "594c6351e43f45bd78fd5f10c34b8b7280cae1879ff716c2755a9021cead18aa",
+      "source": "model card",
+      "terms": [
+        "Agentic Coding",
+        "Chain of Thought",
+        "Distillation",
+        "Fine-tuning",
+        "Gated Attention",
+        "Grouped Query Attention",
+        "Instruction Tuning",
+        "KV Cache",
+        "Long Context",
+        "LoRA",
+        "MoE",
+        "Multimodal",
+        "Policy Distillation",
+        "Post-training",
+        "Pre-training",
+        "Quantization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Self Evaluation",
+        "Speculative Decoding",
+        "Supervised Fine-tuning",
+        "Text Generation",
+        "Tool Use",
+        "Training Data",
+        "Vision-Language"
+      ]
+    },
+    "92546d2b5e261ae8470097507154bb9e0edab7155b6031520438d5c99114e0a3": {
+      "check_on": "2036-12-04",
+      "revision": "a33c33d3ca86e94ae7159daed4273e034a62365d435d28346f7a57ea6c9b0170",
+      "source": "source PDF",
+      "terms": [
+        "Distillation",
+        "GRPO",
+        "Image Distillation",
+        "Image Grounding",
+        "Reasoning",
+        "Training Data",
+        "Vision-Language"
+      ]
+    },
     "9343f566d44a4f71eb3db1a766f11f1bf9452c6e59cac0b00315c77034ebc74f": {
       "check_on": "2036-11-24",
       "revision": "7a7dd507ebaf2df0097bca1a296150e659f68fef152692963aa1328282531ede",
@@ -2956,33 +3270,6 @@
         "Tool Use"
       ]
     },
-    "97f75489e3dc2eb5867e227d272f53b36a9fc54c38aa6e34468d83b2834e5dcc": {
-      "check_on": "2026-12-31",
-      "revision": "7b10a08c6d303f9a28a5c6f7c2dee20223a862d9243f3f9be0a9355e3889584f",
-      "source": "model card",
-      "terms": [
-        "Autoregressive Generation",
-        "Distillation",
-        "Fine-tuning",
-        "FP8",
-        "Hybrid Attention",
-        "Latent Attention",
-        "Linear Attention",
-        "Long Context",
-        "MLA",
-        "MoE",
-        "Multi-token Prediction",
-        "Policy Distillation",
-        "Pre-training",
-        "Reasoning",
-        "Reinforcement Learning",
-        "Retrieval",
-        "Sparse Attention",
-        "Speculative Decoding",
-        "Supervised Fine-tuning",
-        "Tool Use"
-      ]
-    },
     "98fa5ac065c6dd76b45c811ae35e1ee033189a89ef0d6bb4b4d24d75a883dbc3": {
       "check_on": "2036-11-10",
       "revision": "3c9f0ad24f0c8db29d2b9e21353f27b8625c94a645bba66aeea298e341a744f5",
@@ -3001,24 +3288,6 @@
         "Reinforcement Learning",
         "Rotary Position Embedding",
         "Tool Use"
-      ]
-    },
-    "991016bdd5c54ce799b599899375ad3c43f0572655adb24ed3e8ce0abe33556a": {
-      "check_on": "2036-11-21",
-      "revision": "dba95ed1c7b2aa27f31904df2add986cc08c5aa112b68b3c06050e88beae5691",
-      "source": "model card",
-      "terms": [
-        "Dense Model",
-        "FlashAttention",
-        "FP8",
-        "Instruction Tuning",
-        "Long Context",
-        "Multimodal",
-        "Quantization",
-        "Reasoning",
-        "Retrieval",
-        "Tensor Parallelism",
-        "Video Understanding"
       ]
     },
     "99d44169d8a8316fd0d436631486680b92b963df54c5f455b71e352bcc9aab03": {
@@ -3054,17 +3323,6 @@
         "Reasoning",
         "Speculative Decoding",
         "Tokenizer"
-      ]
-    },
-    "9bdbed68bbf5a915a4a509fbf490bc14f39ff5928b7896673a84b4a76a4f7b0b": {
-      "check_on": "2036-11-10",
-      "revision": "59c21c65631a42ab2dd12e7012a6f8873b666e6db4f64d538472193ff12a710e",
-      "source": "model card",
-      "terms": [
-        "Long Context",
-        "Memory Retrieval",
-        "Reasoning",
-        "Retrieval"
       ]
     },
     "9d6421c523c8dc458ed54494332207df871e0a29883c7b7878b2e9af98e60a14": {
@@ -3274,19 +3532,9 @@
         "Vision Position Embedding"
       ]
     },
-    "a6c91e7897b88a9e6d0515f230dbb62ae99d244861802d227311db0bda8015b7": {
-      "check_on": "2036-11-10",
-      "revision": "362fb013bb70d7d1c91a0aed9deaae92357428bcbe584f3ed3164faa10dd0ccd",
-      "source": "model card",
-      "terms": [
-        "AdamW",
-        "Code Generation",
-        "Multimodal",
-        "Reinforcement Learning",
-        "Reward Model",
-        "Supervised Fine-tuning",
-        "Vision-Language"
-      ]
+    "a986d1e3c1c13926b58c32fbdfcff18892cd18546fab989b3829dcf0fa9f9bdc": {
+      "check_on": "2026-12-14",
+      "revision": "20bca54eb80ac268006082e95690e14b827d0298e3c3eef2db0e2a84af2e8fe9"
     },
     "aa446eb4aa9e9fadca3e5be11a4a5cef2a5f24238a62b4affd7b58489bb530cc": {
       "check_on": "2036-11-10",
@@ -3317,6 +3565,36 @@
         "Speech Recognition",
         "Supervised Fine-tuning",
         "Training Data"
+      ]
+    },
+    "ac63cb0eb3be0d01a8348950bc4f86075e28771bdbcc43f951061de0944fa589": {
+      "check_on": "2036-12-04",
+      "revision": "99faa50794b6995a8d7147b1956d01585e8810bc7b56d9775c4942f56cf5e9a5",
+      "source": "source PDF",
+      "terms": [
+        "Autoregressive Decoding",
+        "Contrastive Learning",
+        "Dense Model",
+        "Dense Retrieval",
+        "Distillation",
+        "Embeddings",
+        "Gradient Accumulation",
+        "Instruction Tuning",
+        "Long Context",
+        "Multimodal",
+        "Multimodal Embedding",
+        "Policy Distillation",
+        "Position Retrieval",
+        "Post-training",
+        "Pre-training",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Retrieval",
+        "Text Retrieval",
+        "Token Compression",
+        "Tool Routing",
+        "Training Data",
+        "Vision-Language"
       ]
     },
     "ad22325319dd172fc22ee0d537ffd8c214d14b9be6607005148195f096d19e39": {
@@ -3351,7 +3629,7 @@
     },
     "add74e2fa0d003e6420f77e86f52928ea8a4613c9a516102c3cfb56b91be3af8": {
       "check_on": "2027-01-03",
-      "revision": "733be12d2514f813f750e0e9b3d4e8691bb15bbf4fd3f02e6b7421693e0ae067",
+      "revision": "a11531d431812a2418ba36438fa79369b71d2451e3d4d6d5f59b414eaac239e5",
       "source": "source PDF",
       "terms": [
         "Agentic Coding",
@@ -3377,6 +3655,36 @@
         "Synthetic Data",
         "Tool Use",
         "Training Data"
+      ]
+    },
+    "b0191c9d47f8ebae6b2db63433ae334da9e02262232febb245f2c6412eccde3a": {
+      "check_on": "2036-12-04",
+      "revision": "97682c53b8b5dd12d9ec49ba7a16226f0c85fc3d6f575a7357645cc52beb379a",
+      "source": "source PDF",
+      "terms": [
+        "AdamW",
+        "Agentic Coding",
+        "Code Generation",
+        "GRPO",
+        "Image Evaluation",
+        "Image Generation",
+        "Multimodal",
+        "Policy Optimization",
+        "Reinforcement Learning",
+        "Supervised Fine-tuning",
+        "Training Data",
+        "Vision-Language"
+      ]
+    },
+    "b1ec4a0e7519b05ae05935ed2142aabed436866be6e1fe67a714d8cb5f51372e": {
+      "check_on": "2036-12-04",
+      "revision": "d8cf1236d263011161250c0b99d945d390c55e80367548091a01784f2627ee91",
+      "source": "model card",
+      "terms": [
+        "Diffusion",
+        "Distillation",
+        "Parallel Decoding",
+        "Text Generation"
       ]
     },
     "b221a072db217b27a0252e770482eb34ea073bb464c319c1e511e89d08090eaf": {
@@ -3532,6 +3840,127 @@
         "Training Data"
       ]
     },
+    "b473df8343ee1414780885c6439a9de8d8729999dd39feb1564bb097e60122fb": {
+      "check_on": "2027-01-03",
+      "revision": "96058b82611285c6a10f2d9a84a024d2845cf4b57aadbdd9f909d45a49863db5",
+      "source": "source PDF",
+      "terms": [
+        "Agentic Coding",
+        "Benchmark Contamination",
+        "Chain of Thought",
+        "Code Generation",
+        "Computer Use",
+        "Distillation",
+        "Fine-tuning",
+        "In-context Learning",
+        "Instruction Tuning",
+        "Iterative Optimization",
+        "Iterative Prompt Optimization",
+        "Long Context",
+        "Multimodal",
+        "Post-training",
+        "Pre-training",
+        "Prompt Optimization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Retrieval",
+        "Safety Evaluation",
+        "Speech Recognition",
+        "Synthetic Data",
+        "Tokenizer",
+        "Tool Use",
+        "Training Data"
+      ]
+    },
+    "b4b659a16dfb6a0bead89d0888302a8678c73308a16e25178803874d17e20ff8": {
+      "check_on": "2027-01-06",
+      "revision": "77e863c3bf9b968e4fc1830b1a86fe972428a5418bedb6afe66eba317b4f06cd",
+      "source": "source PDF",
+      "terms": [
+        "AdamW",
+        "Adaptive Scaling",
+        "Agentic Coding",
+        "Agentic Post Training",
+        "Block Scaling",
+        "Block Sparse Attention",
+        "Computer Use",
+        "Context Attention",
+        "Context Parallelism",
+        "Context Training",
+        "Cross Layer Reasoning",
+        "Data Parallel Attention",
+        "Diffusion",
+        "Distillation",
+        "Embeddings",
+        "Expert Batching",
+        "Expert Fusion",
+        "Expert Parallelism",
+        "Expert Routing",
+        "Expert Training",
+        "Fine-tuning",
+        "FP4 Quantization",
+        "FP8",
+        "FP8 Quantization",
+        "Gradient Accumulation",
+        "Instruction Tuning",
+        "INT8 Quantization",
+        "Key Compression",
+        "Key Sequence Compression",
+        "KV Cache",
+        "Layer Attention",
+        "Layer Reasoning",
+        "Linear Training",
+        "Long Context",
+        "Long Context Training",
+        "Low Precision Inference",
+        "Low Precision Training",
+        "MoE",
+        "Multi-token Prediction",
+        "Multimodal",
+        "Multimodal Training",
+        "Online Inference",
+        "Parallel Attention",
+        "Pipeline Optimization",
+        "Policy Distillation",
+        "Policy Training",
+        "Position Embedding",
+        "Positional Encoding",
+        "Post-training",
+        "Pre-training",
+        "Precision Inference",
+        "Precision Training",
+        "Quantization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Retrieval",
+        "Rotary Position Embedding",
+        "Self Attention",
+        "Sequence Compression",
+        "Sequence Training",
+        "Sparse Attention",
+        "Speculative Decoding",
+        "Supervised Fine-tuning",
+        "Synthetic Data",
+        "Tensor Parallelism",
+        "Text Generation",
+        "Text Routing",
+        "Token Attention",
+        "Token Compression",
+        "Token Decoding",
+        "Token Generation",
+        "Token Prediction",
+        "Token Routing",
+        "Token Scaling",
+        "Token Value Gradients",
+        "Tool Use",
+        "Training Data",
+        "Value Gradients",
+        "Video Generation",
+        "Video Understanding",
+        "Vision-Language",
+        "Weight Gradients"
+      ]
+    },
     "b50d57f3ac0ad8c62cfbe3188d83c4616eab7aa4984289070cbb7709c5ddb8cc": {
       "check_on": "2036-11-10",
       "revision": "fad034bc6a972ee1bce5d9b9c73f0dee5f6479bc8e3273f45c3208b1d8070662",
@@ -3551,6 +3980,38 @@
         "Reinforcement Learning",
         "Retrieval",
         "Tool Use"
+      ]
+    },
+    "b6e63172e274a273cc793c4f4713a85b021451892510f0dd21e8ff46684ac4ee": {
+      "check_on": "2036-12-01",
+      "revision": "44b29bc8ac6bf43934b27823e92193a4e72681e8aed97751f42f7d737d57f4fb",
+      "source": "model card",
+      "terms": [
+        "Agentic Coding",
+        "Chain of Thought",
+        "Distillation",
+        "Fine-tuning",
+        "Gated Attention",
+        "Grouped Query Attention",
+        "Instruction Tuning",
+        "KV Cache",
+        "Long Context",
+        "LoRA",
+        "MoE",
+        "Multimodal",
+        "Policy Distillation",
+        "Post-training",
+        "Pre-training",
+        "Quantization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Self Evaluation",
+        "Speculative Decoding",
+        "Supervised Fine-tuning",
+        "Text Generation",
+        "Tool Use",
+        "Training Data",
+        "Vision-Language"
       ]
     },
     "b7fa08117c6e5ba659bdda5615b183119781c6ca6833763479a1ff3a4d15bb47": {
@@ -3575,33 +4036,6 @@
         "Synthetic Data",
         "Tool Use",
         "Training Data"
-      ]
-    },
-    "b8dacb31753e8ea455f9e5c216d19e2620d1e3c2d970a32ff6d2b232566ceba7": {
-      "check_on": "2026-12-31",
-      "revision": "ce30019a8decfac0b17fcedb6ec9b7e98d2e568fc637c6789e8a20d8eab65aaa",
-      "source": "model card",
-      "terms": [
-        "Autoregressive Generation",
-        "Distillation",
-        "Fine-tuning",
-        "FP8",
-        "Hybrid Attention",
-        "Latent Attention",
-        "Linear Attention",
-        "Long Context",
-        "MLA",
-        "MoE",
-        "Multi-token Prediction",
-        "Policy Distillation",
-        "Pre-training",
-        "Reasoning",
-        "Reinforcement Learning",
-        "Retrieval",
-        "Sparse Attention",
-        "Speculative Decoding",
-        "Supervised Fine-tuning",
-        "Tool Use"
       ]
     },
     "b8fdd5220b17844b06c28b91d75179beaecd4aae50bd4def67e36c3b04cb4c61": {
@@ -3633,8 +4067,8 @@
       ]
     },
     "b93467bf2dd4ffea71a431e094eccda65d57cecf6d22c8943eb6f490a1c9cbf0": {
-      "check_on": "2026-12-31",
-      "revision": "c15665f611c0a2ba197be1c25b5065a2ee425f864134e86d54180fc115259e3d",
+      "check_on": "2027-01-03",
+      "revision": "23c6feac506940b97741079c6c4d1c4a6fb74ac17b5cd27941d6fb9cd3490633",
       "source": "source page",
       "terms": [
         "Blockwise FP8 Inference",
@@ -3952,17 +4386,6 @@
         "Training Data"
       ]
     },
-    "c34a327604b5be4a7c98002df4365d3ba7ea31a8a315f02f0082d8694e23de2f": {
-      "check_on": "2026-12-13",
-      "revision": "bf4f6831f87cd6637b4e133aab91c0467b0fdfea1064b52027fda2609cdfb20c",
-      "source": "source page",
-      "terms": [
-        "Agentic Coding",
-        "Computer Use",
-        "Prompt Cache",
-        "Reasoning"
-      ]
-    },
     "c4ab50e9b65f4b30807c084266369a49257522767d737e6a423be4741c863beb": {
       "check_on": "2036-11-15",
       "revision": "6a5f09daff534f268712b7fa69651cb80317c6780f30a15f422830654ef79540",
@@ -4108,15 +4531,6 @@
         "Vision-Language"
       ]
     },
-    "c9c3e0e49865b16acb45cb13aa8ea68becbdb7e633deb894ed9682616d6681f9": {
-      "check_on": "2036-11-28",
-      "revision": "ad09909bbf90d956e52786756956114732604f968376efffc0fb476df97db587",
-      "source": "model card",
-      "terms": [
-        "Multimodal",
-        "Vision Evaluation"
-      ]
-    },
     "ca9f74c6dd34a30076e8a42f4a36f2057b3d9834224d8177f8086497749960e1": {
       "check_on": "2026-12-13",
       "revision": "17e47b323a38942428a45da51bfdaeb3888eddd5486703760634348d98bbf147",
@@ -4175,6 +4589,28 @@
         "Training Data"
       ]
     },
+    "cc69aa0d485e941ad7132f5f1aa7fb53d157a661d3021b8aa180073405eb832d": {
+      "check_on": "2036-12-04",
+      "revision": "7f68b0831a98c45321bcb2c69601dcc4709e7cb21639ae1616291ebf68640dff",
+      "source": "model card",
+      "terms": [
+        "Block Parallel Decoding",
+        "Code Generation",
+        "Continuous Token Embedding",
+        "Diffusion",
+        "Diffusion Parallel Decoding",
+        "Distillation",
+        "Embeddings",
+        "FlashAttention",
+        "Instruction Tuning",
+        "KV Cache",
+        "Parallel Decoding",
+        "Reasoning",
+        "Supervised Fine-tuning",
+        "Text Generation",
+        "Token Embedding"
+      ]
+    },
     "cca0a49b60911636364dbc74ae48b89a4607310a13252dfe91f25f18dd584c4b": {
       "check_on": "2036-11-22",
       "revision": "ceac9cbaea4d7f8d7145b7da0347b63900daf2b2b1a55867a98cce3a6fb0f165",
@@ -4197,6 +4633,39 @@
         "Vision-Language"
       ]
     },
+    "cdc0f92e3e19483400d05941b30a63b7294808ecc386989bee078fece5a28604": {
+      "check_on": "2036-12-04",
+      "revision": "c782be5cce9c79da49a856e89aa45ba5099e405421e252fbd4264db5b20ef36d",
+      "source": "model card",
+      "terms": [
+        "Agentic Coding",
+        "Chain of Thought",
+        "Distillation",
+        "Expert Cache",
+        "Fine-tuning",
+        "Gated Attention",
+        "Grouped Query Attention",
+        "Instruction Tuning",
+        "KV Cache",
+        "Long Context",
+        "LoRA",
+        "MoE",
+        "Multimodal",
+        "Policy Distillation",
+        "Post-training",
+        "Pre-training",
+        "Quantization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Self Evaluation",
+        "Speculative Decoding",
+        "Supervised Fine-tuning",
+        "Text Generation",
+        "Tool Use",
+        "Training Data",
+        "Vision-Language"
+      ]
+    },
     "ce3484054f83f3fbcab073b33ea3cc157cb13de1af6381a551cee8cc889ca723": {
       "check_on": "2026-12-13",
       "revision": "86a738a28d23c22927acd1f62348675ac05ccd63e458e93fa63a7cf7f465ae17",
@@ -4210,6 +4679,46 @@
         "Reinforcement Learning",
         "Tool Use",
         "Vision-Language"
+      ]
+    },
+    "cf4bca1fc743f8da084edb0cdfa838c566bce12f3e0e69192dfb9fd66c854bb4": {
+      "check_on": "2036-12-01",
+      "revision": "0a2ed807badd2e5a60f2a2c9f835cb9abb3c058703bc24f603b482f7b5c3ea5c",
+      "source": "model card",
+      "terms": [
+        "Multimodal",
+        "Tokenizer"
+      ]
+    },
+    "d01ddd4901865d8d9bef133933c7ae3b9fef65268c16f54b698fb7970672c1ac": {
+      "check_on": "2027-01-03",
+      "revision": "75cea4f18c28c60f319ea029f0652c4992a2192e545088d6a0d2efd763a0aada",
+      "source": "source PDF",
+      "terms": [
+        "Agentic Coding",
+        "Agentic Evaluation",
+        "Benchmark Contamination",
+        "Chain of Thought",
+        "Computer Use",
+        "Expert Multimodal Reasoning",
+        "Fine-tuning",
+        "In-context Learning",
+        "Instruction Tuning",
+        "Long Context",
+        "Multimodal",
+        "Multimodal Reasoning",
+        "Post-training",
+        "Pre-training",
+        "Prompt Optimization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Reward Model",
+        "Safety Evaluation",
+        "Sequence Prediction",
+        "Speech Recognition",
+        "Synthetic Data",
+        "Tool Use",
+        "Training Data"
       ]
     },
     "d170283db76935dac692295e9f2ae17f195f49dc68e2bd52845f61048cacc1f8": {
@@ -4236,18 +4745,26 @@
         "Training Data"
       ]
     },
-    "d275eef5192c69a80a0d58ccb9745c2de35e139d9948bb050f8cae2cf831e002": {
-      "check_on": "2036-11-22",
-      "revision": "21ab6384a475878273cbce72fdeb11c78a6d37d949af58a72bb1db6271a96661",
+    "d1ebf70958cfe2f5b99a765b293aa82b09a50eff732771444cee31c0b6420c15": {
+      "check_on": "2036-12-04",
+      "revision": "6fd31f6ebf3e1179ff693684d8bc730426dd277fac5cb117586fc6d78aef705c",
       "source": "model card",
       "terms": [
+        "Block Parallel Decoding",
+        "Continuous Token Embedding",
+        "Diffusion",
+        "Distillation",
         "Embeddings",
+        "Fine-tuning",
+        "FlashAttention",
+        "Instruction Tuning",
         "KV Cache",
-        "Multimodal",
-        "Multimodal Retrieval",
-        "Retrieval",
-        "Tokenizer",
-        "Vision-Language"
+        "Parallel Decoding",
+        "Parallel Text Generation",
+        "Pre-training",
+        "Reasoning",
+        "Text Generation",
+        "Token Embedding"
       ]
     },
     "d45ebdaac63c5d9401c82895c99d79d5b5e1ea837cc258753343c8290af02bfc": {
@@ -4288,6 +4805,28 @@
         "Training Data"
       ]
     },
+    "d5657f7423594cdc17ca758be4458661ba4c197318528d4b3258c19bf79e03b8": {
+      "check_on": "2036-12-01",
+      "revision": "0118be39c655e8de8b76e8cc38b95740fa7f0823b0f46117362d2dc05f334138",
+      "source": "model card",
+      "terms": [
+        "Embeddings",
+        "Linear Attention",
+        "Long Context",
+        "MoE",
+        "Multi-token Prediction",
+        "Position Embedding",
+        "Post-training",
+        "Pre-training",
+        "Reasoning",
+        "Rotary Position Embedding",
+        "Sparse Attention",
+        "Token Embedding",
+        "Tokenizer",
+        "Video Understanding",
+        "Vision-Language"
+      ]
+    },
     "d590e295b49fd15ee0a0a99093fc9afa85ea2f073aa5905d72ab882e7e398163": {
       "check_on": "2036-11-10",
       "revision": "6a30f11b07b632f3e9b8a95bf4b1d3a6a17fc1a9e3bfab618c2f89afe55c7da9",
@@ -4300,14 +4839,33 @@
         "Speech Recognition"
       ]
     },
-    "d69b0e2a2d127d53d9e53ca2d52d25e47987822c589e743f273d13954b27445a": {
-      "check_on": "2026-12-13",
-      "revision": "890b9b7760ea83a744f97fafbee28c97013f625282196145d98bbcfa8b578b33",
-      "source": "source page",
+    "d6228b988618c951f2110946ce83b8ab8993b5a3819efc66b370ac2e894365b7": {
+      "check_on": "2036-12-01",
+      "revision": "b7148687599105f4a411b60b368b6e796a2fe139473d1fdcff1f8ae4958cd606",
+      "source": "model card",
       "terms": [
+        "Agentic Coding",
+        "Agentic Reasoning",
+        "Chain of Thought",
+        "Distillation",
+        "Fine-tuning",
+        "FP8",
+        "Function Calling",
+        "GRPO",
+        "Instruction Tuning",
         "Long Context",
-        "Safety Evaluation",
-        "Tokenizer",
+        "Policy Distillation",
+        "Policy Optimization",
+        "Post-training",
+        "Pre-training",
+        "Quantization",
+        "Reasoning",
+        "Retrieval",
+        "Supervised Fine-tuning",
+        "Synthetic Data",
+        "Token Latency",
+        "Token Reasoning",
+        "Tool Use",
         "Training Data"
       ]
     },
@@ -4408,6 +4966,30 @@
         "Tool Use"
       ]
     },
+    "dbf5737f92a5272be1dd2312e414a999ba6c72ae3f404476f9bfb46618006d83": {
+      "check_on": "2036-12-04",
+      "revision": "e296f9539f56835523f836656ccd28e315e27484cbbb4469a5251cc29718c928",
+      "source": "model card",
+      "terms": [
+        "Agentic Coding",
+        "Distillation",
+        "Fine-tuning",
+        "FP8",
+        "KV Cache",
+        "Long Context",
+        "MLA",
+        "MoE",
+        "Multi-token Prediction",
+        "Online Distillation",
+        "Post-training",
+        "Quantization",
+        "Reasoning",
+        "Sparse Attention",
+        "Speculative Decoding",
+        "Token Prediction",
+        "Tokenizer"
+      ]
+    },
     "dc37a18818462816a4cfe8e595c660cb652a71bad20e71a08aed483aeb598499": {
       "check_on": "2036-11-10",
       "revision": "e6a598bd51af2d33aa92164576d83a6e13c18d4f6e7df6f38b20804f8fe7fdc9",
@@ -4500,6 +5082,32 @@
         "Training Data"
       ]
     },
+    "dd1f944ab9118001129cb3c8fb6375010208753ac0018eed915e37040b945944": {
+      "check_on": "2036-12-01",
+      "revision": "833c6ccbbaa593158ce715924505168f89e71e9e93cc185f772073aac65f106f",
+      "source": "model card",
+      "terms": [
+        "Computer Use",
+        "Context Training",
+        "Diffusion",
+        "Embeddings",
+        "Fine-tuning",
+        "FlashAttention",
+        "Long Context",
+        "Long Context Training",
+        "Multimodal",
+        "Reasoning",
+        "Safety Evaluation",
+        "Speech Recognition",
+        "Token Prediction",
+        "Tokenizer",
+        "Tool Use",
+        "Training Data",
+        "Video Understanding",
+        "Vision Grounding",
+        "Vision-Language"
+      ]
+    },
     "dd588eae04d1cebef232ef2b507218aacfad3ba5078f195276b1bd01bf9347ac": {
       "check_on": "2026-12-13",
       "revision": "bb72f9b0145e452c2fe45c68e22e4c43decee46ba3b5dbc8222871244338ce86",
@@ -4516,20 +5124,6 @@
         "Vision-Language"
       ]
     },
-    "ddaf2d49082a8f20cdf1205372943e1a95dafcb9a2fd187be6c159bdb2115691": {
-      "check_on": "2036-11-10",
-      "revision": "2fb5099dc126a91f1abb958bb9c8fc63e910114890ebbc3090990f1926529f42",
-      "source": "model card",
-      "terms": [
-        "AdamW",
-        "Code Generation",
-        "Multimodal",
-        "Reinforcement Learning",
-        "Reward Model",
-        "Supervised Fine-tuning",
-        "Vision-Language"
-      ]
-    },
     "de6906de97b39bd5ca7323c4b35d47c6f5fa2347feedbaa6fcd2c4659bed4ea9": {
       "check_on": "2036-11-10",
       "revision": "ec3785b093d837a565912a5eb7858b9c51ceaf46d7ed7c3883343ccedce07405",
@@ -4540,24 +5134,6 @@
         "Reasoning",
         "Safety Evaluation",
         "Training Data"
-      ]
-    },
-    "df8940a26538f0ed184f18b3b2ad6db76291b981477ae5d4c9469b0d1566a65f": {
-      "check_on": "2036-11-21",
-      "revision": "0464bb4967b1941082ae7386d415fdf416b5487b571ebd00fd4b63780b6630cd",
-      "source": "model card",
-      "terms": [
-        "FlashAttention",
-        "FP8",
-        "Instruction Tuning",
-        "Long Context",
-        "MoE",
-        "Multimodal",
-        "Quantization",
-        "Reasoning",
-        "Retrieval",
-        "Tensor Parallelism",
-        "Video Understanding"
       ]
     },
     "dfa876a54a2df16b901af7d5d98eae674e32f3e96c3e77ba85e114a5b2058a8e": {
@@ -4585,24 +5161,6 @@
       "source": "model card",
       "terms": [
         "Image Generation"
-      ]
-    },
-    "e15a1f3b03de47986d9cbbdca6af299ddee901cfdfa291b7750b3dbea3406c60": {
-      "check_on": "2036-11-21",
-      "revision": "7fb16894e5ec36b4877e6189bd49967d1ddd7b10a7f4828f29a949868b32de29",
-      "source": "model card",
-      "terms": [
-        "Dense Model",
-        "FlashAttention",
-        "FP8",
-        "Instruction Tuning",
-        "Long Context",
-        "Multimodal",
-        "Quantization",
-        "Reasoning",
-        "Retrieval",
-        "Tensor Parallelism",
-        "Video Understanding"
       ]
     },
     "e32bc1d70ec69a31b199da7395b31ca86779b737c7a21e6c83fc467353942db8": {
@@ -4642,40 +5200,15 @@
         "Supervised Fine-tuning"
       ]
     },
-    "e4fd2728732d73ea7408ca6ba443d425703494fd19025d9a4426127ff49d2035": {
-      "check_on": "2036-11-13",
-      "revision": "bcb80d8b81b87f99747e9a6b966178b6fd67e6ebe07414d3f7c3ddc5d661b652",
+    "e635a17533d223726ba21a87bfe69dc7fe64cb5064d071bc265519ea94f42b57": {
+      "check_on": "2036-12-04",
+      "revision": "99e3b71b93aa3354134f87711a47cf3de07342921bad7b09858d7313eeb3cce5",
       "source": "model card",
       "terms": [
-        "Block Parallel Decoding",
-        "Continuous Token Embedding",
         "Diffusion",
         "Distillation",
-        "Embeddings",
-        "Fine-tuning",
-        "FlashAttention",
-        "Instruction Tuning",
-        "KV Cache",
         "Parallel Decoding",
-        "Parallel Text Generation",
-        "Pre-training",
-        "Reasoning",
-        "Text Generation",
-        "Token Embedding"
-      ]
-    },
-    "e7232d52f37fd859a2ad633164226f1c2f18c7af5a6da4e5e7f23ccb8f0263e9": {
-      "check_on": "2027-01-02",
-      "revision": "29d982a0b35194b6f4acb0aa0590e5a1447e0ea31a2457540657a90413905d16",
-      "source": "source page",
-      "terms": [
-        "Agentic Coding",
-        "Computer Use",
-        "Distillation",
-        "Dynamic Evaluation",
-        "Long Context",
-        "Reasoning",
-        "Training Data"
+        "Text Generation"
       ]
     },
     "e9375a24534a44aafc8b0e6509335139be8e6651755a0f02fc4b7a528c2be505": {
@@ -4735,6 +5268,30 @@
         "Synthetic Data",
         "Tool Use",
         "Training Data"
+      ]
+    },
+    "ea3098c78a2fa61a02b7b0bba31df68dc112a4ff8d4c120e85d69f649c3a6b48": {
+      "check_on": "2036-12-04",
+      "revision": "b435b1540d30cb88c47c81b60bd2144c011189e8316d3833e7da1853659678ef",
+      "source": "source PDF",
+      "terms": [
+        "Chain of Thought",
+        "Fine-tuning",
+        "Grouped Query Attention",
+        "GRPO",
+        "Image Inference",
+        "Instruction Tuning",
+        "Long Context",
+        "Multi Image Inference",
+        "Multimodal",
+        "Post-training",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Retrieval",
+        "Supervised Fine-tuning",
+        "Synthetic Data",
+        "Training Data",
+        "Vision-Language"
       ]
     },
     "ebd7b222ca8f02bfe5dac9aaad75f7351da2f3f2cea6e7e278ab13e36559a38e": {
@@ -4849,15 +5406,6 @@
         "Sparse Attention"
       ]
     },
-    "f21e605388ab16d94a54a913008dafb60df58239c594acaabdc5727f8bcea8d3": {
-      "check_on": "2026-12-31",
-      "revision": "759b68130dc86f4767a7617ce1d38648689e6acf9a9f7a819cdd663d9f5f622f",
-      "source": "model card",
-      "terms": [
-        "Multimodal",
-        "Tokenizer"
-      ]
-    },
     "f241b85782fd5cbd51be793c6ee5b674058429c1eeeaf91c1f2e698194e69d5f": {
       "check_on": "2036-11-10",
       "revision": "493d3bd492ffe772fb91dd56c148190b395ca282ceb970430ea783af7a444063",
@@ -4885,6 +5433,17 @@
         "Weight Reasoning"
       ]
     },
+    "f3761a35f4eb1d6547b1e4608760e14150ab3b75a1f56e8227603df80ba747c7": {
+      "check_on": "2036-12-04",
+      "revision": "4535d961e9b58127d4e6e0e5d8ccc775933f7c54e2e2879ccd088b76586ad20c",
+      "source": "model card",
+      "terms": [
+        "Diffusion",
+        "Distillation",
+        "Self Speculative Decoding",
+        "Speculative Decoding"
+      ]
+    },
     "f43eec34d3285968e3e8046823cfcab401497f91fce0f714569bcc9f48091c19": {
       "check_on": "2036-11-10",
       "revision": "8cde0a567836749747d78a4f79c9c7108099c773e3c8c13eb03e2072371aaf87",
@@ -4897,6 +5456,39 @@
         "Safety Evaluation",
         "Tool Use",
         "Training Data"
+      ]
+    },
+    "f660f881ed80e43189b08f5cd678a3eaf5fa0b99c8faafd6f14207d344255bfa": {
+      "check_on": "2036-12-04",
+      "revision": "72cdb9275344917ee0bbbe1c3b233bdb4df82c3b0371bf3836ed74b0a11466eb",
+      "source": "source PDF",
+      "terms": [
+        "Agentic Coding",
+        "Chain of Thought",
+        "Code Generation",
+        "Computer Use",
+        "Distillation",
+        "Fine-tuning",
+        "Function Calling",
+        "GRPO",
+        "Image Encoding",
+        "Image Generation",
+        "Long Context",
+        "Multimodal",
+        "Offline Evaluation",
+        "Policy Optimization",
+        "Post-training",
+        "Pre-training",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Sliding Window Context",
+        "Supervised Fine-tuning",
+        "Text Generation",
+        "Tool Use",
+        "Training Data",
+        "Vision-Language",
+        "Window Context",
+        "Window Reasoning"
       ]
     },
     "fa2f0f77d245f78056a30ed77cbeb2fd81ef799099fd49a89864410064e211e5": {
@@ -4986,41 +5578,6 @@
         "Vision-Language"
       ]
     },
-    "fb1802074040e0ff86d388bdff61cc7cd1503a965c49c4879c97c80faebac296": {
-      "check_on": "2036-11-29",
-      "revision": "f096ffac2d2980c50b7a8c33fb13d641a550cfa06b91cf1aacd98a446b02a511",
-      "source": "model card",
-      "terms": [
-        "Audio Understanding",
-        "FP8",
-        "Multimodal",
-        "Quantization",
-        "Reasoning",
-        "Reinforcement Learning",
-        "Text Generation"
-      ]
-    },
-    "fb8a0ec2338e6ef2505ea42bf189bd3782cf9d9887a2bbd0fdd1eddc6c0f11d2": {
-      "check_on": "2036-11-10",
-      "revision": "d0975dc4c4f46798fa7f36b922287ede6a20f181048bca3eaba0a1a7c8077c78",
-      "source": "model card",
-      "terms": [
-        "Agentic Coding",
-        "Chain of Thought",
-        "Computer Use",
-        "Distillation",
-        "GRPO",
-        "Hybrid Routing",
-        "Long Context",
-        "Multimodal",
-        "Post-training",
-        "Reasoning",
-        "Reinforcement Learning",
-        "Supervised Fine-tuning",
-        "Tool Use",
-        "Vision-Language"
-      ]
-    },
     "fbad38214c2cc2e5ceb7eccbabf0cbb9a84b8ac6d196ab026870f64b20262578": {
       "check_on": "2036-11-10",
       "revision": "906d0c26e78f16b0227448b193944c9632a0b6a217c95d6105e390884776d0a6",
@@ -5096,6 +5653,40 @@
         "Instruction Tuning",
         "Quantization",
         "Reasoning"
+      ]
+    },
+    "fee254e0d01ac723336b6517a463033fbd6709d2653464697ff6d9e214f66ab6": {
+      "check_on": "2036-12-04",
+      "revision": "40e7aed9bac80699946e9b773e6768955cd6625f3d1a27787e043a9fd91dea79",
+      "source": "source PDF",
+      "terms": [
+        "Audio Understanding",
+        "Chain of Thought",
+        "Context Training",
+        "Distillation",
+        "DPO",
+        "Image Evaluation",
+        "Instruction Tuning",
+        "Long Context",
+        "Long Context Training",
+        "LoRA",
+        "Modal Video Evaluation",
+        "Multimodal",
+        "Multimodal Reasoning",
+        "Offline Inference",
+        "Policy Distillation",
+        "Post-training",
+        "Pre-training",
+        "Preference Optimization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Speech Recognition",
+        "Text Evaluation",
+        "Training Data",
+        "Video Evaluation",
+        "Video Training",
+        "Video Understanding",
+        "Vision-Language"
       ]
     }
   },

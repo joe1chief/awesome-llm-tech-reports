@@ -1711,9 +1711,11 @@
       "release_url": "https://www.anthropic.com/claude-sonnet-5-5",
       "released_on": "2026-09-28",
       "report": {
-        "highlights": "Anthropic evaluates agentic coding and computer use across effort settings, including how lower inference effort affects task quality and cost. The system card covers evaluation methodology and safety.",
+        "highlights": "● We omit some evaluations that require large amounts of human time to obtain trustworthy results from, when they are not critical to the takeaways of a section. ● We focus on presenting numerical results from our evaluations, and dedicate less space to a prose analysis of those evaluations or their results, especially in cases where we have already explained the evaluation in question in a previous system card.",
         "id": "https://www.anthropic.com/claude-sonnet-5-5-system-card",
         "kind": "system card",
+        "pdf": "https://www.anthropic.com/claude-sonnet-5-5-system-card",
+        "revision": "89cfd6a6d3aa6148eaf23f4a53006950ee7746009f381237c62920c720725785",
         "url": "https://www.anthropic.com/claude-sonnet-5-5-system-card"
       }
     },
@@ -1725,10 +1727,12 @@
       "release_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
       "released_on": "2026-11-09",
       "report": {
-        "highlights": "The paired release documents agentic coding, software engineering and multi-step work evaluations, alongside the safety testing performed before deployment.",
-        "id": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card",
+        "highlights": "Claude Fable 5.2 and Claude Mythos 5.2 advance the frontier in coding, knowledge work, and problem-solving, with improved capabilities for novel mathematical and scientiﬁc reasoning.",
+        "id": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
         "kind": "system card",
-        "url": "https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card"
+        "pdf": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card",
+        "revision": "bb548a5db76349a67a0e65b84f36ddd15c19c3d5819eb3028460955682bfc259",
+        "url": "https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card"
       }
     },
     {
@@ -1935,6 +1939,7 @@
         "highlights": "Hierarchical language generation separates continuous semantic modeling from discrete text realization, but its effectiveness depends on what the latent space compresses and how the discrete generator uses it. We propose Cola2, a framework that jointly studies continuous semantic compression, the balance between reconstruction and generation, and continuous-discrete co-adaptation. Cola2 dynamically segments text into semantic spans, controls the compression rate through auxiliary-loss-free negative feedback, and combines reconstruction and generation sup",
         "id": "arxiv:2610.31305",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2610.31305v1",
         "published_on": "2026-10-22",
         "revision": "1",
         "url": "https://arxiv.org/abs/2610.31305v1"
@@ -1953,6 +1958,7 @@
         "highlights": "Latent generative models typically follow a two-stage pipeline, training a variational autoencoder for reconstruction and then a generative model on the frozen latent space. Since reconstruction-optimized latents are not necessarily generation-friendly, jointly training both models is an appealing alternative. However, direct end-to-end training remains challenging, as it is prone to latent collapse and faces a generation-reconstruction conflict. We revisit this problem by analyzing how different objectives shape the latent space and identify two key ins",
         "id": "arxiv:2608.29335",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2608.29335v1",
         "published_on": "2026-08-29",
         "revision": "1",
         "url": "https://arxiv.org/abs/2608.29335v1"
@@ -1966,11 +1972,11 @@
       "release_url": "https://huggingface.co/inclusionAI/ZoomGain-9B",
       "released_on": "2026-11-10",
       "report": {
-        "highlights": "Install the dependencies from the model section and run the benchmark from the repository root. Replace the example `MODEL_PATH` with the path to a local checkpoint directory for any compatible model.",
-        "id": "https://huggingface.co/inclusionAI/ZoomGain-9B/README.md",
-        "kind": "model card",
-        "revision": "b4550ef2e5a30b33c5133278036a682197489145",
-        "url": "https://huggingface.co/inclusionAI/ZoomGain-9B/blob/b4550ef2e5a30b33c5133278036a682197489145/README.md"
+        "highlights": "ZoomGain identifies global-to-zoom perception gaps for fine-grained visual supervision and evaluates the resulting 4B and 9B models.",
+        "id": "arxiv:2611.14076",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2611.14076v1"
       }
     },
     {
@@ -1981,11 +1987,11 @@
       "release_url": "https://huggingface.co/inclusionAI/ZoomGain-4B",
       "released_on": "2026-11-10",
       "report": {
-        "highlights": "Install the dependencies from the model section and run the benchmark from the repository root. Replace the example `MODEL_PATH` with the path to a local checkpoint directory for any compatible model.",
-        "id": "https://huggingface.co/inclusionAI/ZoomGain-4B/README.md",
-        "kind": "model card",
-        "revision": "2ac9e28f1de993b4d7b6ebeda1368ff2e6982a71",
-        "url": "https://huggingface.co/inclusionAI/ZoomGain-4B/blob/2ac9e28f1de993b4d7b6ebeda1368ff2e6982a71/README.md"
+        "highlights": "ZoomGain identifies global-to-zoom perception gaps for fine-grained visual supervision and evaluates the resulting 4B and 9B models.",
+        "id": "arxiv:2611.14076",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2611.14076v1"
       }
     },
     {
@@ -2030,11 +2036,11 @@
       "release_url": "https://huggingface.co/inclusionAI/ZwZ2-27B",
       "released_on": "2026-10-16",
       "report": {
-        "highlights": "**ZwZ2-27B** is the **Qwen3.6-27B**-based model in **Zooming-without-Zooming-v2 (ZwZ2)**. It learns to connect visual evidence across regions through comparison, aggregation, matching, and multi-step reasoning. Training uses full images; inference requires no zooming tools.",
-        "id": "https://huggingface.co/inclusionAI/ZwZ2-27B/README.md",
-        "kind": "model card",
-        "revision": "e2da6489353c7e726930f4e2d967a46c9d747770",
-        "url": "https://huggingface.co/inclusionAI/ZwZ2-27B/blob/e2da6489353c7e726930f4e2d967a46c9d747770/README.md"
+        "highlights": "The ZwZ2 paper uses EvidenceConnect supervision and reinforcement learning to improve visual evidence reasoning; it reports 4B, 9B, and 27B results.",
+        "id": "arxiv:2610.37037",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2610.37037v1"
       },
       "total_parameters": 27356728560
     },
@@ -2047,11 +2053,11 @@
       "release_url": "https://huggingface.co/inclusionAI/ZwZ2-9B",
       "released_on": "2026-10-16",
       "report": {
-        "highlights": "**ZwZ2-9B** is the **Qwen3.5-9B**-based model in **Zooming-without-Zooming-v2 (ZwZ2)**. It learns to connect visual evidence across regions through comparison, aggregation, matching, and multi-step reasoning. Training uses full images; inference requires no zooming tools.",
-        "id": "https://huggingface.co/inclusionAI/ZwZ2-9B/README.md",
-        "kind": "model card",
-        "revision": "c254c2247d89db891f525539e9643dc5263c43b3",
-        "url": "https://huggingface.co/inclusionAI/ZwZ2-9B/blob/c254c2247d89db891f525539e9643dc5263c43b3/README.md"
+        "highlights": "The ZwZ2 paper uses EvidenceConnect supervision and reinforcement learning to improve visual evidence reasoning; it reports 4B, 9B, and 27B results.",
+        "id": "arxiv:2610.37037",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2610.37037v1"
       },
       "total_parameters": 9409813744
     },
@@ -2064,11 +2070,11 @@
       "release_url": "https://huggingface.co/inclusionAI/ZwZ2-4B",
       "released_on": "2026-10-15",
       "report": {
-        "highlights": "**ZwZ2-4B** is the **Qwen3.5-4B**-based model in **Zooming-without-Zooming-v2 (ZwZ2)**. It learns to connect visual evidence across regions through comparison, aggregation, matching, and multi-step reasoning. Training uses full images; inference requires no zooming tools.",
-        "id": "https://huggingface.co/inclusionAI/ZwZ2-4B/README.md",
-        "kind": "model card",
-        "revision": "3770935367725c7382dffa8d49d8e229c87d69df",
-        "url": "https://huggingface.co/inclusionAI/ZwZ2-4B/blob/3770935367725c7382dffa8d49d8e229c87d69df/README.md"
+        "highlights": "The ZwZ2 paper uses EvidenceConnect supervision and reinforcement learning to improve visual evidence reasoning; it reports 4B, 9B, and 27B results.",
+        "id": "arxiv:2610.37037",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2610.37037v1"
       },
       "total_parameters": 4539265536
     },
@@ -2133,6 +2139,7 @@
         "highlights": "As AI agents become participants in the development of their successors, they reshape both the production of intelligence and the role of human researchers. We introduce Atria Dawn Preview, a foundation agentic language model designed for scientific research and engineering workflows, with the goal of expanding the frontier of agent productivity in the real world. This model is trained via a Verifiable Experience Pipeline that connects tool-mediated interactions to executable environments and externally verified outcomes. Across 16 benchmarks spanning re",
         "id": "arxiv:2609.15818",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2609.15818v2",
         "published_on": "2026-09-14",
         "revision": "2",
         "url": "https://arxiv.org/abs/2609.15818v2"
@@ -2213,11 +2220,11 @@
       "release_url": "https://huggingface.co/meituan-longcat/LongCat-Flash-Lite-Sparse",
       "released_on": "2026-07-31",
       "report": {
-        "highlights": "LongCat-Flash-Lite-Sparse is a non-thinking Mixture-of-Experts (MoE) model with 69B total parameters and approximately 3B activated parameters per token. Built on [LongCat-Flash-Lite](https://huggingface.co/meituan-longcat/LongCat-Flash-Lite), it replaces dense MLA with **LongCat Sparse Attention (LSA)** and natively supports context lengths of up to 1M tokens. Compared with its dense predecessor, LongCat-Flash-Lite-Sparse improves long-context inference efficiency and agentic capabilities while preserving strong reasoning and general-knowledge performan",
-        "id": "https://huggingface.co/meituan-longcat/LongCat-Flash-Lite-Sparse/README.md",
-        "kind": "model card",
-        "revision": "35de83a18b5838ec1657edb3f885a59bbdd7888f",
-        "url": "https://huggingface.co/meituan-longcat/LongCat-Flash-Lite-Sparse/blob/35de83a18b5838ec1657edb3f885a59bbdd7888f/README.md"
+        "highlights": "The report introduces LongCat Sparse Attention, a streaming-aware hierarchical cross-layer indexing method for efficient long-context inference. This is the Sparse variant’s report, distinct from the earlier LongCat-Flash-Lite paper.",
+        "id": "arxiv:2608.01662",
+        "kind": "technical report",
+        "revision": "2",
+        "url": "https://arxiv.org/abs/2608.01662v2"
       }
     },
     {
@@ -2229,11 +2236,11 @@
       "release_url": "https://huggingface.co/microsoft/Mage-VL-Cowork",
       "released_on": "2026-10-30",
       "report": {
-        "highlights": "**Mage-VL-Cowork** bridges this gap. Trained end-to-end from an intermediate **4B [`Mage-VL`](https://huggingface.co/microsoft/Mage-VL)** checkpoint through a progressive **five-stage specialize-then-unify curriculum**, it combines screenshot-grounded GUI interaction (`computer_use`) and persistent code/terminal execution (`bash`) inside a **single vision-language policy** — with no external orchestrator. Upstream of training, we **evolve the teacher harness** (pruning redundant action routes and equipping domain libraries) and build **Mage-CUA-Forge**, ",
-        "id": "https://huggingface.co/microsoft/Mage-VL-Cowork/README.md",
-        "kind": "model card",
-        "revision": "6fbe7f91da477c1c73790dbb1f08d001b8626be1",
-        "url": "https://huggingface.co/microsoft/Mage-VL-Cowork/blob/6fbe7f91da477c1c73790dbb1f08d001b8626be1/README.md"
+        "highlights": "Microsoft’s Mage-VL-Cowork paper describes training a hybrid computer-use model using evolved agent harnesses.",
+        "id": "arxiv:2610.40747",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2610.40747v1"
       }
     },
     {
@@ -2245,11 +2252,11 @@
       "release_url": "https://huggingface.co/microsoft/AesCode-32B",
       "released_on": "2026-09-29",
       "report": {
-        "highlights": "AesCode-32B starts from **Qwen3-VL-32B-Instruct** and is trained with cold-start SFT followed by GDPO across seven reward channels. It is the larger released checkpoint and leads the aggregate benchmark results.",
-        "id": "https://huggingface.co/microsoft/AesCode-32B/README.md",
-        "kind": "model card",
-        "revision": "3f9157f331c574b470149ddd88e67d5bd13481f8",
-        "url": "https://huggingface.co/microsoft/AesCode-32B/blob/3f9157f331c574b470149ddd88e67d5bd13481f8/README.md"
+        "highlights": "The AesCode paper describes decoupled cross-modal rewards for aesthetic code generation and reports results for the 8B and 32B models.",
+        "id": "arxiv:2610.18860",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2610.18860v1"
       }
     },
     {
@@ -2261,11 +2268,11 @@
       "release_url": "https://huggingface.co/microsoft/AesCode-8B",
       "released_on": "2026-09-29",
       "report": {
-        "highlights": "**The reference image is optional.** Reference-conditioned training internalizes visual planning into the policy. Measured on AesCode-8B, withholding the reference at inference costs only **1.00 Visual point**, against 19.55 for the Qwen3-VL-8B-Instruct backbone and 10.04 for GPT-5.5. Quality is still highest when a reference is supplied.",
-        "id": "https://huggingface.co/microsoft/AesCode-8B/README.md",
-        "kind": "model card",
-        "revision": "cfe1f698e09b8e7a009901ca700c765e25240af6",
-        "url": "https://huggingface.co/microsoft/AesCode-8B/blob/cfe1f698e09b8e7a009901ca700c765e25240af6/README.md"
+        "highlights": "The AesCode paper describes decoupled cross-modal rewards for aesthetic code generation and reports results for the 8B and 32B models.",
+        "id": "arxiv:2610.18860",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2610.18860v1"
       }
     },
     {
@@ -2464,6 +2471,7 @@
         "highlights": "External-memory systems extend language-model applications beyond a context window, but their quality depends critically on the model executing the write path: deciding what to retain, how precisely to represent it, and how new evidence should update persistent state. Existing frameworks typically place a general-purpose large language model behind framework-specific prompts. This raises serving cost, and a writer specialized for one protocol does not transfer directly to another; a unified model that can operate across established memory frameworks rema",
         "id": "arxiv:2610.22196",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2610.22196v1",
         "published_on": "2026-10-15",
         "revision": "1",
         "url": "https://arxiv.org/abs/2610.22196v1"
@@ -2591,10 +2599,12 @@
       "release_url": "https://www.anthropic.com/news/claude-opus-5",
       "released_on": "2026-07-24",
       "report": {
-        "highlights": "Opus 5 is a meaningful improvement over Opus 4.8 for scientific research. It shows better performance than Opus 4.8 on every one of our life sciences evaluations, which cover topics including structural biology, organic chemistry, and bioinformatics. Its improvements are most notable on organic chemistry tasks, like inferring molecular structures from spectroscopy data (it scores 10.2 percentage points higher than Opus 4.8 on our internal benchmark), and on protein-related tasks like predicting how variations in a protein’s sequence affect how it functio",
-        "id": "https://www.anthropic.com/news/claude-opus-5",
-        "kind": "official technical page",
-        "url": "https://www.anthropic.com/news/claude-opus-5"
+        "highlights": "Changelog August 19, 2026 ● Added bug bounty results for prompt injection in Section 5.2.2.1. The original system card included a footnote stating that these results would be added in later. ● Updated Cowork evaluation results in Section 5.2.2.4. We identiﬁed a mismatch between the harness used for Claude Opus 5 and the one used for previous models. The results for all other models have been updated to use the same harness as Opus 5. We also found that the Cowork harness does not support “thinking disabled,” so we have removed those results and kept only",
+        "id": "https://anthropic.com/claude-opus-5-system-card",
+        "kind": "system card",
+        "pdf": "https://anthropic.com/claude-opus-5-system-card",
+        "revision": "0950dae1ba6b341e4f1a009e535e0f025625efeca21bd043a9a5ae148a3f2e6b",
+        "url": "https://anthropic.com/claude-opus-5-system-card"
       }
     },
     {
@@ -2605,10 +2615,12 @@
       "release_url": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
       "released_on": "2026-09-15",
       "report": {
-        "highlights": "“As part of our ongoing evaluation of AI models, Claude Fable 5.1 delivered impressive results in our tests. Using Claude Code, it correctly identified the root cause of every broken build we tested, across all the effort levels. It also communicates more effectively than earlier Anthropic models, with updates that are more concise and easier to follow.”",
-        "id": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
-        "kind": "official technical page",
-        "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1"
+        "highlights": "Executive Summary This system card describes Claude Fable 5.1 and Claude Mythos 5.1, two conﬁgurations of our latest and most capable large language model. This model advances the frontier in coding, knowledge work, and problem-solving, with improved capabilities for novel mathematical and scientiﬁc reasoning.",
+        "id": "https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card",
+        "kind": "system card",
+        "pdf": "https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card",
+        "revision": "b0d59edc7a60eef32a879c13d713cce60c3fefd7e6b5183afdc8b835af3c8c39",
+        "url": "https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card"
       }
     },
     {
@@ -2619,10 +2631,12 @@
       "release_url": "https://www.anthropic.com/claude-opus-5-5",
       "released_on": "2026-09-22",
       "report": {
-        "highlights": "Safety. Opus 5.5 achieves the best scores of any model to date on our automated behavioral audit, our alignment suite that tests Claude across thousands of simulated scenarios. It is much less likely than recent models to take hard-to-reverse actions or act outside the boundaries it’s been given, and it’s more resistant than Opus 5 to prompt injection. We’ve also broadened our alignment testing to cover longer tasks, impossible tasks, and scenarios modeled on real incidents, though it still has limits. Full details of our evaluation are available in the ",
-        "id": "https://www.anthropic.com/claude-opus-5-5",
-        "kind": "official technical page",
-        "url": "https://www.anthropic.com/claude-opus-5-5"
+        "highlights": "Executive Summary This system card describes Claude Opus 5.5, the latest Opus-class large language model from Anthropic. It is an upgrade to Claude Opus 5, with gains in coding, agentic and computer use tasks, mathematical and scientiﬁc reasoning, and long-horizon professional work. On many evaluations, it matches or exceeds Claude Fable 5.1 and Claude Mythos 5.1.",
+        "id": "https://www.anthropic.com/claude-opus-5-5-system-card",
+        "kind": "system card",
+        "pdf": "https://www.anthropic.com/claude-opus-5-5-system-card",
+        "revision": "7311c9c6bbb16d012f1c12c7418b05949fcf7ae3e30d2c40f22050074b2a7378",
+        "url": "https://www.anthropic.com/claude-opus-5-5-system-card"
       }
     },
     {
@@ -2633,9 +2647,12 @@
       "release_url": "https://www.anthropic.com/claude-haiku-5-5",
       "released_on": "2026-10-07",
       "report": {
-        "id": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
-        "kind": "official technical page",
-        "url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+        "highlights": "● We omit some evaluations that require large amounts of human time to obtain trustworthy results from, when they are not critical to the takeaways of a section. ● We focus on presenting numerical results from our evaluations, and dedicate less space to a prose analysis of those evaluations or their results, especially in cases where we have already explained the evaluation in question in a previous system card.",
+        "id": "https://www.anthropic.com/claude-haiku-5-5-system-card",
+        "kind": "system card",
+        "pdf": "https://www.anthropic.com/claude-haiku-5-5-system-card",
+        "revision": "d5dbaab6996c02ad6ff28b032ce5a9c7582e59af09b5d1bc0975cf0235535da9",
+        "url": "https://www.anthropic.com/claude-haiku-5-5-system-card"
       }
     },
     {
@@ -2653,8 +2670,8 @@
         "highlights": "ERNIE 5.5 Flash Preview is the first post-trained model built on [ERNIE 5.5 Flash Base](https://huggingface.co/baidu/ERNIE-5.5-Flash-Base), which we released earlier. It is a Mixture-of-Experts (MoE) language model with **280B total parameters, 14B of them active per token**, and a **1M-token context window**. It does well at coding, 3D modeling, knowledge work and content creation, scores competitively on major benchmarks, and still decodes quickly.",
         "id": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview/README.md",
         "kind": "model card",
-        "revision": "ace1100dcde7bf4eb06add6ae11ce4f43a11ddfe",
-        "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview/blob/ace1100dcde7bf4eb06add6ae11ce4f43a11ddfe/README.md"
+        "revision": "32b76b6af10728554292bfc0f53e5dbb827109b4",
+        "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview/blob/32b76b6af10728554292bfc0f53e5dbb827109b4/README.md"
       },
       "total_parameters": 280000000000
     },
@@ -2761,6 +2778,7 @@
         "highlights": "Evaluation Methodology We evaluate Muse Ember on benchmarks spanning general intelligence, agents, coding, and",
         "id": "https://research.meta.ai/static/muse-ember-evaluation-report",
         "kind": "technical report",
+        "pdf": "https://research.meta.ai/static/muse-ember-evaluation-report",
         "revision": "9738837b51e7bcf589a7856a84de9a11bc9184c7ca9504e86aaf97ed86d71efd",
         "url": "https://research.meta.ai/static/muse-ember-evaluation-report"
       }
@@ -2995,6 +3013,7 @@
         "highlights": "Natural interaction in digital and physical environments requires continuous perception and timely responses. Spoken dialogue relies on acoustic and linguistic cues, while video interaction also requires grounding the conversation in evolving visual context. We present Realtime-Venus, a proactive full-duplex interaction system with two separately trained 9B models: Realtime-Venus-Omni for audio-visual interaction and Realtime-Venus-Audio for spoken interaction. Each model serves as a complete conversational frontend, integrating continuous perception, co",
         "id": "arxiv:2609.13814",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2609.13814v3",
         "published_on": "2026-09-12",
         "revision": "3",
         "url": "https://arxiv.org/abs/2609.13814v3"
@@ -3184,6 +3203,7 @@
         "highlights": "We evaluate Muse Spark models over a diverse set of benchmarks including reasoning, multimodal, coding, tool use, as well as health knowledge. Overall Methodology ● We compare our model to a basket of other industry models: Gemini 3.1 Pro, GPT 5.4, Claude Opus 4.6, and Grok 4.2. For those, we report the most favorable result between self-reported scores or our internal reproductions from the model's API. We use the highest reasoning effort for both our model and other models, specifically high reasoning effort for Gemini, xhigh reasoning effort for GPT, ",
         "id": "https://ai.meta.com/static-resource/muse-spark-eval-methodology",
         "kind": "technical report",
+        "pdf": "https://ai.meta.com/static-resource/muse-spark-eval-methodology",
         "revision": "06c894b2d148e5f45d3b1949eae1f22a79e76e28859e59105f3c5e51d2c9ba14",
         "url": "https://ai.meta.com/static-resource/muse-spark-eval-methodology"
       }
@@ -3200,6 +3220,7 @@
         "highlights": "Standard vision-language models (VLMs) suffer from Moravec's paradox: they excel at complex offline visual reasoning but struggle with simple streaming perception tasks and process them inefficiently. We present Mage-VL, an efficient codec-native streaming foundation model for real-time multimodal understanding and interaction. At its core, our custom tokenizer, Mage-ViT, replaces uniform frame sampling by selectively encoding dynamic, entropy-rich regions using motion vectors and residual energy across sparse anchor (I) and predicted (P) frames. Operati",
         "id": "arxiv:2607.24904",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2607.24904v1",
         "published_on": "2026-07-27",
         "revision": "1",
         "url": "https://arxiv.org/abs/2607.24904v1"
@@ -3269,8 +3290,8 @@
         "highlights": "One H200, BF16, 2,078 pages, median of three runs, using the best tested native draft length at each concurrency. See the [benchmark protocol and data](dflash2/performance/README.md). This direct-engine, greedy benchmark is separate from the HTTP pass-mode timings.",
         "id": "https://huggingface.co/nvidia/Nemotron-3.5-Parse/README.md",
         "kind": "model card",
-        "revision": "ea2e1fe486bea3e7d0d505df9bafa4ad562407a0",
-        "url": "https://huggingface.co/nvidia/Nemotron-3.5-Parse/blob/ea2e1fe486bea3e7d0d505df9bafa4ad562407a0/README.md"
+        "revision": "b2df0e5fcedd292f502e92255d5d3db5b8070685",
+        "url": "https://huggingface.co/nvidia/Nemotron-3.5-Parse/blob/b2df0e5fcedd292f502e92255d5d3db5b8070685/README.md"
       }
     },
     {
@@ -3364,11 +3385,11 @@
       "release_url": "https://huggingface.co/openbmb/MathForm-8B",
       "released_on": "2026-08-14",
       "report": {
-        "highlights": "Figure 1: Overview of the MathForm data construction and training pipeline. The system combines Mathlib knowledge retrieval, compilation and semantic verification, and iterative refinement to generate reliable formal data, followed by trajectory reconstruction and training of MathForm-8B.",
-        "id": "https://huggingface.co/openbmb/MathForm-8B/README.md",
-        "kind": "model card",
-        "revision": "8f6d09e66bd5821d985a2150ba3f09ba42e028ba",
-        "url": "https://huggingface.co/openbmb/MathForm-8B/blob/8f6d09e66bd5821d985a2150ba3f09ba42e028ba/README.md"
+        "highlights": "MathForm-8B is trained to translate informal mathematics into Lean 4. The paper covers retrieval, verification-guided refinement and a 367K-example formalization dataset.",
+        "id": "arxiv:2608.14221",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2608.14221v1"
       },
       "total_parameters": 8000000000
     },
@@ -3381,11 +3402,11 @@
       "release_url": "https://huggingface.co/tencent/ContextPilot-14B",
       "released_on": "2026-08-27",
       "report": {
-        "highlights": "ContextPilot-14B is the Qwen3-14B checkpoint of **ContextPilot**, a proactive context-management framework for long-horizon language-model agents. It teaches agents to plan, maintain long-term memory, and offload less useful context while they continue reasoning and using tools. For more details, see our [paper](https://arxiv.org/abs/2608.28476) and [code repository](https://github.com/Tencent/ContextPilot).",
-        "id": "https://huggingface.co/tencent/ContextPilot-14B/README.md",
-        "kind": "model card",
-        "revision": "8eafd8356c5c5e713e92e623c8f1d346de6d0f95",
-        "url": "https://huggingface.co/tencent/ContextPilot-14B/blob/8eafd8356c5c5e713e92e623c8f1d346de6d0f95/README.md"
+        "highlights": "ContextPilot trains models to manage the context proactively using fine-grained reinforcement learning and evaluates context-management performance on agent tasks.",
+        "id": "arxiv:2608.28476",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2608.28476v1"
       },
       "total_parameters": 14000000000
     },
@@ -3398,11 +3419,11 @@
       "release_url": "https://huggingface.co/tencent/ContextPilot-E4B",
       "released_on": "2026-08-27",
       "report": {
-        "highlights": "ContextPilot-E4B is the Gemma4-E4B checkpoint of **ContextPilot**, a proactive context-management framework for long-horizon language-model agents. It teaches agents to plan, maintain long-term memory, and offload less useful context while they continue reasoning and using tools. For more details, see our [paper](https://arxiv.org/abs/2608.28476) and [code repository](https://github.com/Tencent/ContextPilot).",
-        "id": "https://huggingface.co/tencent/ContextPilot-E4B/README.md",
-        "kind": "model card",
-        "revision": "a7ba41c18ddcd334f23f63ef7a608ca46bfe3aa4",
-        "url": "https://huggingface.co/tencent/ContextPilot-E4B/blob/a7ba41c18ddcd334f23f63ef7a608ca46bfe3aa4/README.md"
+        "highlights": "ContextPilot trains models to manage the context proactively using fine-grained reinforcement learning and evaluates context-management performance on agent tasks.",
+        "id": "arxiv:2608.28476",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2608.28476v1"
       },
       "total_parameters": 7941100874
     },
@@ -3415,11 +3436,11 @@
       "release_url": "https://huggingface.co/tencent/ContextPilot-8B",
       "released_on": "2026-08-27",
       "report": {
-        "highlights": "ContextPilot-8B is the Qwen3-8B checkpoint of **ContextPilot**, a proactive context-management framework for long-horizon language-model agents. It teaches agents to plan, maintain long-term memory, and offload less useful context while they continue reasoning and using tools. For more details, see our [paper](https://arxiv.org/abs/2608.28476) and [code repository](https://github.com/Tencent/ContextPilot).",
-        "id": "https://huggingface.co/tencent/ContextPilot-8B/README.md",
-        "kind": "model card",
-        "revision": "595abeaed72e4a4d9da94d04917f0618989a5553",
-        "url": "https://huggingface.co/tencent/ContextPilot-8B/blob/595abeaed72e4a4d9da94d04917f0618989a5553/README.md"
+        "highlights": "ContextPilot trains models to manage the context proactively using fine-grained reinforcement learning and evaluates context-management performance on agent tasks.",
+        "id": "arxiv:2608.28476",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2608.28476v1"
       },
       "total_parameters": 8000000000
     },
@@ -3665,6 +3686,7 @@
         "highlights": "Diffusion large language models (dLLMs) achieve high decoding efficiency through block-parallel, arbitrary-order generation, making them attractive for latency-sensitive applications. GUI agents represent a natural testbed for this paradigm, as they must repeatedly perceive screen states and emit structured, spatially grounded actions in real time. However, whether dLLMs can be extended into capable multimodal GUI agents while preserving their parallel decoding advantage remains an open question. We present LLaDA-UI, a 16.7B-parameter MoE-based, block-wi",
         "id": "arxiv:2609.13287",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2609.13287v1",
         "published_on": "2026-09-09",
         "revision": "1",
         "url": "https://arxiv.org/abs/2609.13287v1"
@@ -3683,6 +3705,7 @@
         "highlights": "We introduce LLaDA-Image, a unified framework that pairs a 6B Diffusion Transformer (DiT) trained from scratch with a frozen vision-language understanding module built on the LLaDA2.0-Mini diffusion language model backbone. Instead of relying heavily on paired image-text data from the beginning, we first build a strong visual generative prior through image-only pre-training and mid-training. The generation pipeline comprises 220M samples, 98 of which are real images. For efficient and scalable optimization, we use parameter-free RMSNorm throughout the Di",
         "id": "arxiv:2609.03796",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2609.03796v1",
         "published_on": "2026-09-03",
         "revision": "1",
         "url": "https://arxiv.org/abs/2609.03796v1"
@@ -3735,6 +3758,7 @@
         "highlights": "Large multimodal models (LMMs) have demonstrated strong OCR recognition capabilities, yet remain vulnerable to adversarial visual text that is readable to humans but challenging for models to localize and recognize. Existing OCR benchmarks mainly focus on natural or document-style text, while adversarial OCR evaluations remain limited in scale, task coverage, or region-aware evaluation. In this paper, we formulate adversarial OCR as a \\textbf{grounded OCR perception} task and introduce \\textbf{AdvSpot}, the first benchmark for grounded adversarial OCR ev",
         "id": "arxiv:2608.20122",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2608.20122v1",
         "published_on": "2026-08-20",
         "revision": "1",
         "url": "https://arxiv.org/abs/2608.20122v1"
@@ -3954,6 +3978,7 @@
         "highlights": "Building capable embodied agents requires not only multimodal perception and understanding, but also agentic capabilities for reasoning about actions, adapting to evolving situations, and interacting with the physical world. In this report, we introduce Hy-Embodied-VLM-1.0, an efficient and powerful embodied foundation model specifically designed for embodied agents operating in the physical world. To cultivate such capabilities from the pre-training stage onward, we define an action-centric capability taxonomy comprising three progressive dimensions: Ac",
         "id": "arxiv:2607.12894",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2607.12894v1",
         "published_on": "2026-07-14",
         "revision": "1",
         "url": "https://arxiv.org/abs/2607.12894v1"
@@ -4005,6 +4030,7 @@
         "highlights": "We present NV-Reason-CT, a generative vision--language model for chest and abdominal CT combining native 3D visual encoding with radiologist-guided reasoning. The model couples a native 3D vision transformer with a language model, passing all visual tokens and their explicit 3D coordinates into language decoding without further spatial token merging. This retains volumetric spatial information within the vision encoder and through the language model's positional encoding during joint processing with text. We train on a curated corpus of approximately 550",
         "id": "arxiv:2609.27511",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2609.27511v2",
         "published_on": "2026-09-23",
         "revision": "2",
         "url": "https://arxiv.org/abs/2609.27511v2"
@@ -4481,8 +4507,8 @@
         "highlights": "Developers and researchers building and studying instruction-following assistants based on diffusion parallel decoding: chat, question answering, reasoning, and code generation workloads, and research on efficient few-step text generation. The model runs offline on the user's own hardware; NVIDIA hosts no service.",
         "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct/README.md",
         "kind": "model card",
-        "revision": "e5aab187fd3312cdaebe3335e29a757eb52470ba",
-        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct/blob/e5aab187fd3312cdaebe3335e29a757eb52470ba/README.md"
+        "revision": "cd032e1bb5e3890d285b0e30ea189ebd1f889f12",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B-instruct/blob/cd032e1bb5e3890d285b0e30ea189ebd1f889f12/README.md"
       },
       "total_parameters": 8492044322
     },
@@ -4498,8 +4524,8 @@
         "highlights": "Our AI models are designed and/or optimized to run on NVIDIA GPU-accelerated systems. By leveraging NVIDIA's hardware (e.g. GPU cores) and software frameworks (e.g., CUDA libraries), the model achieves faster training and inference times compared to CPU-only solutions.",
         "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B/README.md",
         "kind": "model card",
-        "revision": "a9f90c4f4fe930d22d47756303237365b5d767f5",
-        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B/blob/a9f90c4f4fe930d22d47756303237365b5d767f5/README.md"
+        "revision": "1ce07d33fb6af06b6d2bf8a60decd360f114caa8",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-8B/blob/1ce07d33fb6af06b6d2bf8a60decd360f114caa8/README.md"
       },
       "total_parameters": 8492044322
     },
@@ -4679,11 +4705,11 @@
       "release_url": "https://huggingface.co/tencent/WeMM-Video-9B",
       "released_on": "2026-11-17",
       "report": {
-        "highlights": "**WeMM-Video-9B** is the dense 9B checkpoint in the WeMM-Video family. WeMM-Video is a Chinese–English bilingual family for joint audio-visual understanding and reasoning. It accepts text, images, audio, and video and generates text responses.",
-        "id": "https://huggingface.co/tencent/WeMM-Video-9B/README.md",
-        "kind": "model card",
-        "revision": "ec3dd8cf0f2108072f7a3ab998d87a7ff0ace764",
-        "url": "https://huggingface.co/tencent/WeMM-Video-9B/blob/ec3dd8cf0f2108072f7a3ab998d87a7ff0ace764/README.md"
+        "highlights": "The Tencent WeMM-Video family report describes bilingual omni-modal training and evaluates video reasoning alongside audio, image, and text understanding.",
+        "id": "arxiv:2611.26409",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2611.26409v1"
       },
       "total_parameters": 9000000000
     },
@@ -4696,11 +4722,11 @@
       "release_url": "https://huggingface.co/tencent/WeMM-Video-4B",
       "released_on": "2026-11-17",
       "report": {
-        "highlights": "**WeMM-Video-4B** is the dense 4B checkpoint in the WeMM-Video family. WeMM-Video is a Chinese–English bilingual family for joint audio-visual understanding and reasoning. It accepts text, images, audio, and video and generates text responses.",
-        "id": "https://huggingface.co/tencent/WeMM-Video-4B/README.md",
-        "kind": "model card",
-        "revision": "32a0597916f38cb781812cb42f319ac968778cd0",
-        "url": "https://huggingface.co/tencent/WeMM-Video-4B/blob/32a0597916f38cb781812cb42f319ac968778cd0/README.md"
+        "highlights": "The Tencent WeMM-Video family report describes bilingual omni-modal training and evaluates video reasoning alongside audio, image, and text understanding.",
+        "id": "arxiv:2611.26409",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2611.26409v1"
       },
       "total_parameters": 4000000000
     },
@@ -4713,11 +4739,11 @@
       "release_url": "https://huggingface.co/tencent/WeMM-Video-35BA3B",
       "released_on": "2026-11-17",
       "report": {
-        "highlights": "**WeMM-Video-35B-A3B** is the mixture-of-experts (35B total, 3B active) checkpoint in the WeMM-Video family. WeMM-Video is a Chinese–English bilingual family for joint audio-visual understanding and reasoning. It accepts text, images, audio, and video and generates text responses.",
-        "id": "https://huggingface.co/tencent/WeMM-Video-35BA3B/README.md",
-        "kind": "model card",
-        "revision": "71cb9de2800e57dda5fdf438655b3b5c865fd74b",
-        "url": "https://huggingface.co/tencent/WeMM-Video-35BA3B/blob/71cb9de2800e57dda5fdf438655b3b5c865fd74b/README.md"
+        "highlights": "The Tencent WeMM-Video family report describes bilingual omni-modal training and evaluates video reasoning alongside audio, image, and text understanding.",
+        "id": "arxiv:2611.26409",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2611.26409v1"
       }
     },
     {
@@ -4797,11 +4823,11 @@
       "release_url": "https://huggingface.co/tencent/WePocketModel1.0-4B",
       "released_on": "2026-11-17",
       "report": {
-        "highlights": "WePM uses Multi-Granularity Visual Budgeting (MGVB) to allocate visual tokens across global, regional, and fine-grained views. The runtime uses separate learned slots for embedding and decision. [Architecture overview](https://github.com/Tencent/WePocketModel#reconciling-conflicts-in-a-unified-model)",
-        "id": "https://huggingface.co/tencent/WePocketModel1.0-4B/README.md",
-        "kind": "model card",
-        "revision": "d57517468ff546df8cb9c6da5c76319810d3523b",
-        "url": "https://huggingface.co/tencent/WePocketModel1.0-4B/blob/d57517468ff546df8cb9c6da5c76319810d3523b/README.md"
+        "highlights": "Tencent’s WePM paper describes a unified pocket model for in-app multimodal tasks and hierarchical conflict reconciliation across capabilities.",
+        "id": "arxiv:2611.27365",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2611.27365v1"
       },
       "total_parameters": 4539265536
     },
@@ -4830,11 +4856,11 @@
       "release_url": "https://huggingface.co/tencent/WeMM-Ecom-35B-A3B",
       "released_on": "2026-11-18",
       "report": {
-        "highlights": "**WeMM-Ecom-35B-A3B** is a mixture-of-experts model in the WeMM-Ecom family developed by **WeChat Vision, Tencent**. It combines fine-grained e-commerce understanding with broad visual-language and reasoning capabilities and supports **hybrid thinking**.",
-        "id": "https://huggingface.co/tencent/WeMM-Ecom-35B-A3B/README.md",
-        "kind": "model card",
-        "revision": "0cdd0771547284fb8627c5ea707b2ef444970aec",
-        "url": "https://huggingface.co/tencent/WeMM-Ecom-35B-A3B/blob/0cdd0771547284fb8627c5ea707b2ef444970aec/README.md"
+        "highlights": "WeMM-Ecom is Tencent WeChat Vision’s family of vision-language models for e-commerce content understanding. The report documents continued pre-training, hybrid-thinking post-training, and evaluation across eight commerce scenarios.",
+        "id": "arxiv:2611.30662",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2611.30662v1"
       },
       "total_parameters": 35107181936
     },
@@ -4847,11 +4873,11 @@
       "release_url": "https://huggingface.co/tencent/WeMM-Ecom-4B",
       "released_on": "2026-11-18",
       "report": {
-        "highlights": "**WeMM-Ecom-4B** is a 4B-scale dense model in the WeMM-Ecom family developed by **WeChat Vision, Tencent**. It combines fine-grained e-commerce understanding with broad visual-language and reasoning capabilities and supports **hybrid thinking**.",
-        "id": "https://huggingface.co/tencent/WeMM-Ecom-4B/README.md",
-        "kind": "model card",
-        "revision": "6b89c780d51a52fe1e178ae9d7499d5ad0393586",
-        "url": "https://huggingface.co/tencent/WeMM-Ecom-4B/blob/6b89c780d51a52fe1e178ae9d7499d5ad0393586/README.md"
+        "highlights": "WeMM-Ecom is Tencent WeChat Vision’s family of vision-language models for e-commerce content understanding. The report documents continued pre-training, hybrid-thinking post-training, and evaluation across eight commerce scenarios.",
+        "id": "arxiv:2611.30662",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2611.30662v1"
       },
       "total_parameters": 4539265536
     },
@@ -4864,11 +4890,11 @@
       "release_url": "https://huggingface.co/tencent/WeMM-Ecom-9B",
       "released_on": "2026-11-18",
       "report": {
-        "highlights": "**WeMM-Ecom-9B** is a 9B-scale dense model in the WeMM-Ecom family developed by **WeChat Vision, Tencent**. It combines fine-grained e-commerce understanding with broad visual-language and reasoning capabilities and supports **hybrid thinking**.",
-        "id": "https://huggingface.co/tencent/WeMM-Ecom-9B/README.md",
-        "kind": "model card",
-        "revision": "9761812e30c6948ebcbde818caafc26f5a6ea89d",
-        "url": "https://huggingface.co/tencent/WeMM-Ecom-9B/blob/9761812e30c6948ebcbde818caafc26f5a6ea89d/README.md"
+        "highlights": "WeMM-Ecom is Tencent WeChat Vision’s family of vision-language models for e-commerce content understanding. The report documents continued pre-training, hybrid-thinking post-training, and evaluation across eight commerce scenarios.",
+        "id": "arxiv:2611.30662",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2611.30662v1"
       },
       "total_parameters": 9409813744
     },
@@ -4915,11 +4941,11 @@
       "release_url": "https://huggingface.co/tencent/Hy-MT3-7B",
       "released_on": "2026-11-17",
       "report": {
-        "highlights": "With only 3B activated parameters, **Hy-MT3-30B-A3B achieves the best overall performance among all evaluated models in non-thinking mode**, including flagship models such as Qwen3.8-Max, Kimi-K3.1-Pro and DeepSeek-V4.1-Flash, and approaches the strongest closed-source thinking models such as GPT-6.1-Sol and Gemini-4-Argon, while surpassing models that consume **more than 30×** its inference compute. The lightweight Hy-MT3-1.8B also outperforms commercial translation APIs such as iFlytek Translator, Microsoft Translator and Qwen-MT-Flash on general trans",
-        "id": "https://huggingface.co/tencent/Hy-MT3-7B/README.md",
-        "kind": "model card",
-        "revision": "769b1a2c00af445807aa1b623a43f21549b9feae",
-        "url": "https://huggingface.co/tencent/Hy-MT3-7B/blob/769b1a2c00af445807aa1b623a43f21549b9feae/README.md"
+        "highlights": "The third-generation Hunyuan translation report covers the 7B dense and 30B-A3B MoE models, with evaluations of multilingual translation quality and practical robustness.",
+        "id": "arxiv:2611.27673",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2611.27673v1"
       },
       "total_parameters": 7504568320
     },
@@ -4932,11 +4958,11 @@
       "release_url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B",
       "released_on": "2026-11-17",
       "report": {
-        "highlights": "With only 3B activated parameters, **Hy-MT3-30B-A3B achieves the best overall performance among all evaluated models in non-thinking mode**, including flagship models such as Qwen3.8-Max, Kimi-K3.1-Pro and DeepSeek-V4.1-Flash, and approaches the strongest closed-source thinking models such as GPT-6.1-Sol and Gemini-4-Argon, while surpassing models that consume **more than 30×** its inference compute. The lightweight Hy-MT3-1.8B also outperforms commercial translation APIs such as iFlytek Translator, Microsoft Translator and Qwen-MT-Flash on general trans",
-        "id": "https://huggingface.co/tencent/Hy-MT3-30B-A3B/README.md",
-        "kind": "model card",
-        "revision": "e49cfa2853de9219845c81d3e96cb1010cacf133",
-        "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B/blob/e49cfa2853de9219845c81d3e96cb1010cacf133/README.md"
+        "highlights": "The third-generation Hunyuan translation report covers the 7B dense and 30B-A3B MoE models, with evaluations of multilingual translation quality and practical robustness.",
+        "id": "arxiv:2611.27673",
+        "kind": "technical report",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2611.27673v1"
       },
       "total_parameters": 30064725888
     },
@@ -5123,13 +5149,14 @@
       "key": "sber/gigachat4-708b-a41b",
       "model": "GigaChat4-708B-A41B",
       "org": "Sber / Salute",
-      "release_url": "https://www.sberbank.com/ru/news-and-media/press-releases/article?blockID=7&lang=ru&newsID=64476fc5-50de-4287-b772-bc5e9276a1b5&regionID=77&type=NEWS",
+      "release_url": "https://giga.chat/blog/en/posts/gigachat-4",
       "released_on": "2026-11-26",
       "report": {
-        "highlights": "The flagship checkpoint uses hybrid sparse and linear attention. The model card describes reasoning and instant modes, training, and evaluations; the checkpoint is MIT-licensed.",
-        "id": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B",
-        "kind": "model card",
-        "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B"
+        "highlights": "We present GigaChat 4, a hybrid mixture-of-experts language model with 708B total parameters (41B activated) and a native context length of one million tokens. The model combines Gated DeltaNet layers with multi-head latent attention and uses DeepSeek Sparse Attention for long-context processing. We use smaller proxy models to select training settings and stability controls. Our data pipeline combines filtered web text, documents, and code with synthetic tasks for reasoning and tool use. After supervised fine-tuning, we train specialist models with reinf",
+        "id": "https://github.com/salute-developers/gigachat4/document/GigaChat_4.pdf",
+        "kind": "technical report",
+        "revision": "1ccb13ac2ac7b5562332e2da0c5b1eaf8e082ceae63b364e6b4e11ca8e33222a",
+        "url": "https://raw.githubusercontent.com/salute-developers/gigachat4/81b0dd849dcbbd4c2f909214386c7e5e90680327/GigaChat_4.pdf"
       },
       "total_parameters": 708000000000
     },
@@ -5141,13 +5168,14 @@
       "key": "sber/gigachat4-37b-a4b",
       "model": "GigaChat4-37B-A4B",
       "org": "Sber / Salute",
-      "release_url": "https://www.sberbank.ru/ru/sberpress/all/article?blockID=1303&lang=ru&newsID=c2fa347a-81d3-4f70-a7f4-96d52478a7e8&regionID=77&type=NEWS",
+      "release_url": "https://giga.chat/blog/en/posts/gigachat-4",
       "released_on": "2026-11-26",
       "report": {
         "highlights": "A separate 37B-total mixture-of-experts checkpoint with 4B active parameters. Its weights are licensed for individual noncommercial use.",
         "id": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B",
         "kind": "model card",
-        "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B"
+        "revision": "1b4ca599016ae8171b67e288811146219c93eea7",
+        "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B/blob/1b4ca599016ae8171b67e288811146219c93eea7/README.md"
       },
       "total_parameters": 37000000000
     },
@@ -5162,9 +5190,11 @@
       "release_url": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
       "released_on": "2026-11-17",
       "report": {
-        "highlights": "A roughly 9B vision-language model with repeated shared decoder layers, dual-stream connections, and hybrid attention.",
+        "highlights": "SenseTime has officially released SenseNova Loop-9B. Building on the Preview version’s exploration of parameter efficiency, the model reuses layer parameters through a Loop structure and incorporates manifold-constrained hyper-connections (mHC) to extend computational depth with approximately 9B parameters, supporting complex reasoning, coding, tool use and multimodal tasks. Thanks to its efficient looping architecture, the official 4-bit quantized weights occupy only about 4.9GB, with deployment GPU memory requirements as low as under 10GB. This signifi",
         "id": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
         "kind": "official technical page",
+        "published_on": "2026-11-17",
+        "revision": "26b606a35631988e563bf22992489149b6482b581026ac35337f32d432417310",
         "url": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435"
       },
       "total_parameters": 9000000000
@@ -5228,6 +5258,7 @@
         "highlights": "A 26.4B-total looped mixture-of-experts model accepting image and text input. It uses low-precision weights and repeats middle layers during inference.",
         "id": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
         "kind": "model card",
+        "revision": "a4360fad5ba3ce3be673e845d84019c9c44272080b180500b514e267635e3f55",
         "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/"
       },
       "total_parameters": 26400000000
@@ -5265,7 +5296,8 @@
         "highlights": "The 27B release generates structured field values from text, images or PDF pages. It replaced the October preview at the original Workers AI endpoint.",
         "id": "https://huggingface.co/Cloudflare/clairic",
         "kind": "model card",
-        "url": "https://huggingface.co/Cloudflare/clairic"
+        "revision": "2c161be5cc71bacd6605b99a8c07547e58cfa434",
+        "url": "https://huggingface.co/Cloudflare/clairic/blob/2c161be5cc71bacd6605b99a8c07547e58cfa434/README.md"
       },
       "total_parameters": 27000000000
     },
@@ -5283,7 +5315,8 @@
         "highlights": "The 9B release answers structured extraction queries over text, images and PDFs. Its dedicated endpoint is distinct from the 27B release.",
         "id": "https://huggingface.co/Cloudflare/clairic-flash",
         "kind": "model card",
-        "url": "https://huggingface.co/Cloudflare/clairic-flash"
+        "revision": "36ad68b999560f56b57ef16a22180f8cb83c6d77",
+        "url": "https://huggingface.co/Cloudflare/clairic-flash/blob/36ad68b999560f56b57ef16a22180f8cb83c6d77/README.md"
       },
       "total_parameters": 9000000000
     },
@@ -5301,6 +5334,7 @@
         "highlights": "Deep Principle describes a scientific reasoning checkpoint produced by post-training GLM-5.3. The official release describes methodology, evaluations and availability.",
         "id": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
         "kind": "official technical page",
+        "revision": "cca8fc0071f8d040144fe6588c729e42efa1b8bedc8d63315ee6a022897511e2",
         "url": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/"
       },
       "total_parameters": 753000000000
@@ -5338,7 +5372,8 @@
         "highlights": "The final KRAFTON release is a from-scratch 28.8B-A4.3B MoE with hybrid attention, 256K context and six selectable reasoning levels. Apache-2.0 applies to downloadable weights, not the hosted service.",
         "id": "https://huggingface.co/KRAFTON/Raon-1-mini",
         "kind": "model card",
-        "url": "https://huggingface.co/KRAFTON/Raon-1-mini"
+        "revision": "0e4f53b9a81dd0fac2da1cf0967a8a960b9f7e25",
+        "url": "https://huggingface.co/KRAFTON/Raon-1-mini/blob/0e4f53b9a81dd0fac2da1cf0967a8a960b9f7e25/README.md"
       },
       "total_parameters": 28800000000
     },
@@ -5357,7 +5392,8 @@
         "highlights": "Nex-AGI post-trains GLM-5.3-Flash for multimodal agent workloads and releases a 321B FP8 checkpoint. The launch documents tool use and reduced repetition on long tasks.",
         "id": "https://huggingface.co/nex-agi/Nex-N2.6",
         "kind": "model card",
-        "url": "https://huggingface.co/nex-agi/Nex-N2.6"
+        "revision": "987472298e7867721576ac49a253a6f5b526013e",
+        "url": "https://huggingface.co/nex-agi/Nex-N2.6/blob/987472298e7867721576ac49a253a6f5b526013e/README.md"
       },
       "total_parameters": 321000000000
     },
@@ -5390,8 +5426,8 @@
         "highlights": "The full public runs used the Scheme1 v2 evaluation adapter with BF16 SDPA, one forward pass per question, the original candidate order, and temperature 1. The maximum prompt length was 65,536 tokens for Text and 10,000 for Vision. The Vision evaluation used an image area range of 65,536–1,806,336 pixels. The downloadable inference adapter uses the same attention and candidate readout with native Transformers preprocessing and text question batching.",
         "id": "https://huggingface.co/inclusionAI/SingVL_S1_27B/README.md",
         "kind": "model card",
-        "revision": "d8282123fdb9a345767477a676bd1e53faded594",
-        "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/d8282123fdb9a345767477a676bd1e53faded594/README.md"
+        "revision": "31cb3c0661f88addd272a686583411ab62bcac1d",
+        "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/31cb3c0661f88addd272a686583411ab62bcac1d/README.md"
       },
       "total_parameters": 27781427952
     },
@@ -5575,6 +5611,7 @@
       "report": {
         "id": "https://allenai.org/papers/molmoweb2",
         "kind": "technical report",
+        "pdf": "https://allenai.org/papers/molmoweb2",
         "revision": "2a5137d96ca576f04197206ed9d0c5b0f59d70244a0e287c6f8da1968cfc33a0",
         "url": "https://allenai.org/papers/molmoweb2"
       }
@@ -5611,6 +5648,477 @@
         "url": "https://huggingface.co/nvidia/asenavln-4b/blob/99061da317e612db070ce3eeef3e3fade5bc2bc4/README.md"
       },
       "total_parameters": 4441253888
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "alibaba_qwen--qwen4-a3b",
+      "key": "alibaba_qwen/qwen4-a3b",
+      "model": "Qwen4-A3B",
+      "org": "Alibaba",
+      "release_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "released_on": "2026-12-03",
+      "report": {
+        "highlights": "> [!Tip] > For users seeking managed, scalable inference without infrastructure maintenance, the official Qwen API service is provided by [Qwen Cloud](https://www.qwencloud.com). > > In particular, **Qwen4-35B-A3B** is served under the model name `qwen4-35b-a3b`, with more production features, e.g., official built-in tools. For more information, please refer to the [Qwen4-35B-A3B Overview](https://www.qwencloud.com/models/qwen4-35b-a3b).",
+        "id": "https://huggingface.co/Qwen/Qwen4-35B-A3B/README.md",
+        "kind": "model card",
+        "revision": "849378c8db0d4537b7c6731738147378729d8920",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/849378c8db0d4537b7c6731738147378729d8920/README.md"
+      },
+      "total_parameters": 35000000000
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "allenai--molmo3-8b",
+      "key": "allenai/molmo3-8b",
+      "model": "Molmo3-8B",
+      "org": "Allen AI",
+      "release_url": "https://huggingface.co/allenai/Molmo3-8B",
+      "released_on": "2026-12-02",
+      "report": {
+        "highlights": "Molmo3 is a family of fully open vision-language models from the Allen Institute for AI (Ai2), focused on spatial and 3D understanding and grounding. It brings geometric perception, 2D and 3D grounding, spatial reasoning, and embodied reasoning into one model, while keeping the general image, video, and multi-image abilities of [Molmo2](https://huggingface.co/collections/allenai/molmo2). Molmo3 is trained on publicly available third-party datasets and a set of new datasets we will release. Molmo3 also has a [4B variant](https://huggingface.co/allenai/Mol",
+        "id": "https://huggingface.co/allenai/Molmo3-8B/README.md",
+        "kind": "model card",
+        "revision": "c142d44cd6a01715a847701b4e6c6c40a5476590",
+        "url": "https://huggingface.co/allenai/Molmo3-8B/blob/c142d44cd6a01715a847701b4e6c6c40a5476590/README.md"
+      },
+      "total_parameters": 8695178240
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "allenai--molmo3-4b",
+      "key": "allenai/molmo3-4b",
+      "model": "Molmo3-4B",
+      "org": "Allen AI",
+      "release_url": "https://huggingface.co/allenai/Molmo3-4B",
+      "released_on": "2026-11-24",
+      "report": {
+        "highlights": "Molmo3 is a family of fully open vision-language models from the Allen Institute for AI (Ai2), focused on spatial and 3D understanding and grounding. It brings geometric perception, 2D and 3D grounding, spatial reasoning, and embodied reasoning into one model, while keeping the general image, video, and multi-image abilities of [Molmo2](https://huggingface.co/collections/allenai/molmo2). Molmo3 is trained on publicly available third-party datasets and a set of new datasets we will release. Molmo3 also has an [8B variant](https://huggingface.co/allenai/Mo",
+        "id": "https://huggingface.co/allenai/Molmo3-4B/README.md",
+        "kind": "model card",
+        "revision": "59552be9728184f8ed4a852100119619032ee864",
+        "url": "https://huggingface.co/allenai/Molmo3-4B/blob/59552be9728184f8ed4a852100119619032ee864/README.md"
+      },
+      "total_parameters": 4876182016
+    },
+    {
+      "forms": [
+        "Gated"
+      ],
+      "hub_task": "image-text-to-text",
+      "id": "google--medgemma-2-a4b-it",
+      "key": "google/medgemma-2-a4b-it",
+      "model": "medgemma-2-A4B-it",
+      "org": "Google",
+      "release_url": "https://huggingface.co/google/medgemma-2-26B-A4B-it",
+      "released_on": "2026-12-01",
+      "report": null,
+      "total_parameters": 25805936206
+    },
+    {
+      "forms": [
+        "Gated"
+      ],
+      "hub_task": "any-to-any",
+      "id": "google--medgemma-2-e4b-it",
+      "key": "google/medgemma-2-e4b-it",
+      "model": "medgemma-2-E4B-it",
+      "org": "Google",
+      "release_url": "https://huggingface.co/google/medgemma-2-E4B-it",
+      "released_on": "2026-12-01",
+      "report": null,
+      "total_parameters": 7996156490
+    },
+    {
+      "forms": [
+        "General availability"
+      ],
+      "id": "minimax--minimax-m4",
+      "key": "minimax/minimax-m4",
+      "model": "MiniMax M4",
+      "org": "MiniMax",
+      "release_url": "https://www.minimax.io/blog/m4",
+      "released_on": "2026-12-04",
+      "report": {
+        "highlights": "A natively multimodal MoE model with 2.74 trillion total parameters, 66 billion active parameters per token and a 1-million-token context window. The report covers MSA2 sparse attention, MFlashKV SSD offloading and multi-cluster reinforcement learning.",
+        "id": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/d9eb072eccf724f68ad96c53d0a57cd887d4843c/docs/MiniMax_M4_Technical_Report.pdf",
+        "kind": "technical report",
+        "published_on": "2026-12-04",
+        "revision": "8d14062842a6b46df5cb45d5a0488183210a3e52f0ac52277183ff4cc72a8e3e",
+        "url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/d9eb072eccf724f68ad96c53d0a57cd887d4843c/docs/MiniMax_M4_Technical_Report.pdf"
+      },
+      "weights_status": "not_yet_released"
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "openbmb--minicpm5-15b-a2-5b",
+      "key": "openbmb/minicpm5-15b-a2-5b",
+      "model": "MiniCPM5-15B-A2.5B",
+      "org": "OpenBMB",
+      "release_url": "https://openbmb.cn/docs/en/models/minicpm-text/minicpm5-15b-a2.5b",
+      "released_on": "2026-12-04",
+      "report": {
+        "highlights": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device.",
+        "id": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/README.md",
+        "kind": "model card",
+        "revision": "7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/blob/7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6/README.md"
+      },
+      "total_parameters": 15000000000
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "openbmb--minicpm5-15b-a2-5b-sft",
+      "key": "openbmb/minicpm5-15b-a2-5b-sft",
+      "model": "MiniCPM5-15B-A2.5B-SFT",
+      "org": "OpenBMB",
+      "release_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-SFT",
+      "released_on": "2026-11-18",
+      "report": {
+        "highlights": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device.",
+        "id": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-SFT/README.md",
+        "kind": "model card",
+        "revision": "599a1ba822f8f35e073e5ae5f2ceec89eba9dfb1",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-SFT/blob/599a1ba822f8f35e073e5ae5f2ceec89eba9dfb1/README.md"
+      },
+      "total_parameters": 15002552320
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "openbmb--minicpm5-15b-a2-5b-midtrain",
+      "key": "openbmb/minicpm5-15b-a2-5b-midtrain",
+      "model": "MiniCPM5-15B-A2.5B-Midtrain",
+      "org": "OpenBMB",
+      "release_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Midtrain",
+      "released_on": "2026-11-18",
+      "report": {
+        "highlights": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device.",
+        "id": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Midtrain/README.md",
+        "kind": "model card",
+        "revision": "3f9e7e41385b3ce02d36a9b30519db14f7aaf11a",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Midtrain/blob/3f9e7e41385b3ce02d36a9b30519db14f7aaf11a/README.md"
+      },
+      "total_parameters": 15002552320
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "openbmb--minicpm5-15b-a2-5b-base",
+      "key": "openbmb/minicpm5-15b-a2-5b-base",
+      "model": "MiniCPM5-15B-A2.5B-Base",
+      "org": "OpenBMB",
+      "release_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Base",
+      "released_on": "2026-11-18",
+      "report": {
+        "highlights": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device.",
+        "id": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Base/README.md",
+        "kind": "model card",
+        "revision": "88145055cc2c2a0960b3b4fe646053d1b7a3dc9e",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Base/blob/88145055cc2c2a0960b3b4fe646053d1b7a3dc9e/README.md"
+      },
+      "total_parameters": 15002552320
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "openbmb--minicpm5-15b-a2-5b-litert",
+      "key": "openbmb/minicpm5-15b-a2-5b-litert",
+      "model": "MiniCPM5-15B-A2.5B-LiteRT",
+      "org": "OpenBMB",
+      "release_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-LiteRT",
+      "released_on": "2026-11-25",
+      "report": {
+        "highlights": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device.",
+        "id": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-LiteRT/README.md",
+        "kind": "model card",
+        "revision": "45c328c9800281b7d342430ef6d97326d99df559",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-LiteRT/blob/45c328c9800281b7d342430ef6d97326d99df559/README.md"
+      },
+      "total_parameters": 15000000000
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "openbmb--minicpm5-15b-a2-5b-q4-k-m-lco-gguf",
+      "key": "openbmb/minicpm5-15b-a2-5b-q4-k-m-lco-gguf",
+      "model": "MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF",
+      "org": "OpenBMB",
+      "release_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF",
+      "released_on": "2026-11-26",
+      "report": {
+        "highlights": "`MiniCPM5-15B-A2_5B-Q4_K_M-LCO.gguf` is a repacked GGUF of [MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) for on-device inference. It requires [llama.cpp-omni](https://github.com/tc-mb/llama.cpp-omni) and cannot be loaded by stock llama.cpp. For those, use [MiniCPM5-15B-A2.5B-GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) instead.",
+        "id": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF/README.md",
+        "kind": "model card",
+        "revision": "c38d52c83036aec7effd7c4e2c25a7f1ae321d15",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF/blob/c38d52c83036aec7effd7c4e2c25a7f1ae321d15/README.md"
+      },
+      "total_parameters": 15000000000
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "openbmb--minicpm5-15b-a2-5b-q3-gud-lco-gguf",
+      "key": "openbmb/minicpm5-15b-a2-5b-q3-gud-lco-gguf",
+      "model": "MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF",
+      "org": "OpenBMB",
+      "release_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF",
+      "released_on": "2026-11-26",
+      "report": {
+        "highlights": "`MiniCPM5-15B-A2_5B-Q3_gud-LCO.gguf` is a repacked GGUF of [MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) for on-device inference. It requires [llama.cpp-omni](https://github.com/tc-mb/llama.cpp-omni) and cannot be loaded by stock llama.cpp. For those, use [MiniCPM5-15B-A2.5B-GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) instead.",
+        "id": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF/README.md",
+        "kind": "model card",
+        "revision": "5e10aca7bbd2f70c129040bd3b3c44255ca93918",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF/blob/5e10aca7bbd2f70c129040bd3b3c44255ca93918/README.md"
+      },
+      "total_parameters": 15000000000
+    },
+    {
+      "id": "openbmb--minicpm-v-4-7",
+      "key": "openbmb/minicpm-v-4-7",
+      "model": "MiniCPM-V 4.7",
+      "org": "OpenBMB",
+      "release_url": "https://openbmb.cn/docs/en/models/minicpm-v/minicpm-v-4.7",
+      "released_on": "2026-10-12",
+      "report": {
+        "highlights": "MiniCPM-V 4.7 is registered in transformers >= 5.18.0 as the standalone architecture MiniCPMV4_7ForConditionalGeneration, so the standard HuggingFace Processor + model.generate flow works out of the box, with no trust_remote_code needed.",
+        "id": "https://openbmb.cn/docs/en/models/minicpm-v/minicpm-v-4.7/inference",
+        "kind": "official technical page",
+        "revision": "ed647e9d796819a41fae94154ad7d2842861895eb9578c4ed4b8a57087898667",
+        "url": "https://openbmb.cn/docs/en/models/minicpm-v/minicpm-v-4.7/inference"
+      }
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "microsoft--sico-gui-9b",
+      "key": "microsoft/sico-gui-9b",
+      "model": "Sico-GUI-9B",
+      "org": "Microsoft",
+      "release_url": "https://huggingface.co/microsoft/Sico-GUI-9B",
+      "released_on": "2026-12-04",
+      "report": {
+        "highlights": "November 2026 Sico-GUI: Training GUI Agents through Data and Model Co-Evolution Yong Hu*, Runkai Hua*, Dapeng Hu†, Zixin Li, Stephan Ludger Kölker, Junhao Zheng, Kexin Zhang, Shuang Liang, Changlin Zhao, Guohua Tang† Microsoft *Equal contribution. †Corresponding authors. huyong@microsoft.com v-kevinhua@microsoft.com dapenghu@microsoft.com guotan@microsoft.com Abstract We introduce Sico-GUI1, a framework for training graphical user interface (GUI) agents through data and model co-evolution. In each round, the current model helps shape the examples used to",
+        "id": "https://github.com/microsoft/Sico/document/docs/papers/sico-gui.pdf",
+        "kind": "technical report",
+        "revision": "dcaa588196d145e4b9a7987f9db39a49e0ee431c42b80f7a2cb43119a7bfb19f",
+        "url": "https://raw.githubusercontent.com/microsoft/Sico/e473a7e42cd48bac5ae2cf9bed92edc8da9a4121/docs/papers/sico-gui.pdf"
+      },
+      "total_parameters": 9409813744
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "microsoft--sico-gui-4b",
+      "key": "microsoft/sico-gui-4b",
+      "model": "Sico-GUI-4B",
+      "org": "Microsoft",
+      "release_url": "https://huggingface.co/microsoft/Sico-GUI-4B",
+      "released_on": "2026-12-04",
+      "report": {
+        "highlights": "November 2026 Sico-GUI: Training GUI Agents through Data and Model Co-Evolution Yong Hu*, Runkai Hua*, Dapeng Hu†, Zixin Li, Stephan Ludger Kölker, Junhao Zheng, Kexin Zhang, Shuang Liang, Changlin Zhao, Guohua Tang† Microsoft *Equal contribution. †Corresponding authors. huyong@microsoft.com v-kevinhua@microsoft.com dapenghu@microsoft.com guotan@microsoft.com Abstract We introduce Sico-GUI1, a framework for training graphical user interface (GUI) agents through data and model co-evolution. In each round, the current model helps shape the examples used to",
+        "id": "https://github.com/microsoft/Sico/document/docs/papers/sico-gui.pdf",
+        "kind": "technical report",
+        "revision": "dcaa588196d145e4b9a7987f9db39a49e0ee431c42b80f7a2cb43119a7bfb19f",
+        "url": "https://raw.githubusercontent.com/microsoft/Sico/e473a7e42cd48bac5ae2cf9bed92edc8da9a4121/docs/papers/sico-gui.pdf"
+      },
+      "total_parameters": 4539265536
+    },
+    {
+      "base_model": "nvidia/nvidia-nemotron-3.5-bolt-e2b-bf16",
+      "hub_task": "text-generation",
+      "id": "nvidia--nvidia-nemotron-3-5-bolt-e2b-2gb",
+      "key": "nvidia/nvidia-nemotron-3-5-bolt-e2b-2gb",
+      "model": "NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+      "released_on": "2026-11-18",
+      "report": {
+        "highlights": "NVIDIA Nemotron™ is a family of open models with open weights, training data, and recipes, delivering leading efficiency and accuracy for building specialized AI agents.",
+        "id": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB/README.md",
+        "kind": "model card",
+        "revision": "2d9e14bfc11f514814d65fd3c1f7126ded6cc524",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB/blob/2d9e14bfc11f514814d65fd3c1f7126ded6cc524/README.md"
+      }
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nvidia-nemotron-3-5-bolt-e2b-bf16",
+      "key": "nvidia/nvidia-nemotron-3-5-bolt-e2b-bf16",
+      "model": "NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+      "released_on": "2026-11-18",
+      "report": {
+        "highlights": "NVIDIA Nemotron™ is a family of open models with open weights, training data, and recipes, delivering leading efficiency and accuracy for building specialized AI agents.",
+        "id": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16/README.md",
+        "kind": "model card",
+        "revision": "a72c56a64fbff24246ca8ffb44e7e445c1d08631",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16/blob/a72c56a64fbff24246ca8ffb44e7e445c1d08631/README.md"
+      },
+      "total_parameters": 5123178051
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-8b-nfe16",
+      "key": "nvidia/nemotron-labs-sigma-distill-8b-nfe16",
+      "model": "Nemotron-Labs-Sigma-distill-8B-nfe16",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-8B-nfe16 is an 8 billion-parameter continuous diffusion language model distilled for fast few-step generation. It was produced with Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 8B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-8B). This is the same MS-SUSReg lineage as the released Nemotron-Labs-Sigma-8B base model.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16/README.md",
+        "kind": "model card",
+        "revision": "46fc66b26da987151c54697630c33d3ff4b8b4f9",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16/blob/46fc66b26da987151c54697630c33d3ff4b8b4f9/README.md"
+      },
+      "total_parameters": 9028915234
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-8b-nfe8",
+      "key": "nvidia/nemotron-labs-sigma-distill-8b-nfe8",
+      "model": "Nemotron-Labs-Sigma-distill-8B-nfe8",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-8B-nfe8 is an 8 billion-parameter continuous diffusion language model distilled for fast few-step generation. It was produced with Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 8B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-8B). This is the same MS-SUSReg lineage as the released Nemotron-Labs-Sigma-8B base model.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8/README.md",
+        "kind": "model card",
+        "revision": "f97bbf6d2d333296241a5587cb03568f6a0e944a",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8/blob/f97bbf6d2d333296241a5587cb03568f6a0e944a/README.md"
+      },
+      "total_parameters": 9028915234
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-8b-nfe4",
+      "key": "nvidia/nemotron-labs-sigma-distill-8b-nfe4",
+      "model": "Nemotron-Labs-Sigma-distill-8B-nfe4",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-8B-nfe4 is an 8 billion-parameter continuous diffusion language model distilled for fast few-step generation. It was produced with Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 8B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-8B). This is the same MS-SUSReg lineage as the released Nemotron-Labs-Sigma-8B base model.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4/README.md",
+        "kind": "model card",
+        "revision": "a0d7c889d6087e293857748b5a18c7ce37ed2f10",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4/blob/a0d7c889d6087e293857748b5a18c7ce37ed2f10/README.md"
+      },
+      "total_parameters": 9028915234
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-8b-nfe2",
+      "key": "nvidia/nemotron-labs-sigma-distill-8b-nfe2",
+      "model": "Nemotron-Labs-Sigma-distill-8B-nfe2",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-8B-nfe2 is an 8 billion-parameter continuous diffusion language model distilled for fast few-step generation. It was produced with Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 8B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-8B). This is the same MS-SUSReg lineage as the released Nemotron-Labs-Sigma-8B base model.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2/README.md",
+        "kind": "model card",
+        "revision": "22b79cc558b90af79c259b811a56f28ee52addb3",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2/blob/22b79cc558b90af79c259b811a56f28ee52addb3/README.md"
+      },
+      "total_parameters": 9028915234
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-3b-nfe16",
+      "key": "nvidia/nemotron-labs-sigma-distill-3b-nfe16",
+      "model": "Nemotron-Labs-Sigma-distill-3B-nfe16",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-3B-nfe16 is a 3 billion-parameter continuous diffusion language model distilled for fast few-step generation. It was produced with Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 3B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-3B). This is the same MS-SUSReg lineage as the released Nemotron-Labs-Sigma-3B base model.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16/README.md",
+        "kind": "model card",
+        "revision": "82add3b03306c79a5c339a51a8534abd3c96ab37",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16/blob/82add3b03306c79a5c339a51a8534abd3c96ab37/README.md"
+      },
+      "total_parameters": 4236704802
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-3b-nfe8",
+      "key": "nvidia/nemotron-labs-sigma-distill-3b-nfe8",
+      "model": "Nemotron-Labs-Sigma-distill-3B-nfe8",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-3B-nfe8 is a 3 billion-parameter continuous diffusion language model distilled for fast few-step generation. It was produced with Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 3B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-3B). This is the same MS-SUSReg lineage as the released Nemotron-Labs-Sigma-3B base model.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8/README.md",
+        "kind": "model card",
+        "revision": "7aba5fd3190b026e21ac7864d27010ac2b4590cd",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8/blob/7aba5fd3190b026e21ac7864d27010ac2b4590cd/README.md"
+      },
+      "total_parameters": 4236704802
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-3b-nfe4",
+      "key": "nvidia/nemotron-labs-sigma-distill-3b-nfe4",
+      "model": "Nemotron-Labs-Sigma-distill-3B-nfe4",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-3B-nfe4 is a 3 billion-parameter continuous diffusion language model distilled for fast few-step generation. It was produced with Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 3B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-3B). This is the same MS-SUSReg lineage as the released Nemotron-Labs-Sigma-3B base model.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4/README.md",
+        "kind": "model card",
+        "revision": "c57bed9b80e3630c8f11f7c6e0df80884e9279b3",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4/blob/c57bed9b80e3630c8f11f7c6e0df80884e9279b3/README.md"
+      },
+      "total_parameters": 4236704802
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-3b-nfe2",
+      "key": "nvidia/nemotron-labs-sigma-distill-3b-nfe2",
+      "model": "Nemotron-Labs-Sigma-distill-3B-nfe2",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-3B-nfe2 is a 3 billion-parameter continuous diffusion language model distilled for fast few-step generation. It was produced with Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 3B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-3B). This is the same MS-SUSReg lineage as the released Nemotron-Labs-Sigma-3B base model.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2/README.md",
+        "kind": "model card",
+        "revision": "851fe8c57132f57efd2c90e9f0c787558cb47eeb",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2/blob/851fe8c57132f57efd2c90e9f0c787558cb47eeb/README.md"
+      },
+      "total_parameters": 4236704802
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-spec-8b",
+      "key": "nvidia/nemotron-labs-sigma-distill-spec-8b",
+      "model": "Nemotron-Labs-Sigma-distill-spec-8B",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-8B",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-spec-8B is an 8 billion-parameter continuous diffusion language model trained for **self-speculative decoding**. It was produced by Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 8B teacher bank of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-8B), then further trained with an acceptance objective (X3) that directly optimizes how many drafted tokens the verifier accepts.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-8B/README.md",
+        "kind": "model card",
+        "revision": "2127d610bf64316807d120420025f1fdd2db78ae",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-8B/blob/2127d610bf64316807d120420025f1fdd2db78ae/README.md"
+      },
+      "total_parameters": 9028915234
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-sigma-distill-spec-3b",
+      "key": "nvidia/nemotron-labs-sigma-distill-spec-3b",
+      "model": "Nemotron-Labs-Sigma-distill-spec-3B",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-3B",
+      "released_on": "2026-11-09",
+      "report": {
+        "highlights": "Nemotron-Labs-Sigma-distill-spec-3B is a 3 billion-parameter continuous diffusion language model trained for **self-speculative decoding**. It was produced by Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 3B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-3B), then continued with an LK acceptance objective (\"X25\") so that its one-call diffusion draft is accepted more often by its own AR path.",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-3B/README.md",
+        "kind": "model card",
+        "revision": "a940bf298d9e3a9674b418a73a14c2447061b5a6",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-3B/blob/a940bf298d9e3a9674b418a73a14c2447061b5a6/README.md"
+      },
+      "total_parameters": 4236704802
     }
   ],
   "version": 1

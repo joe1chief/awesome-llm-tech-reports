@@ -12,11 +12,15 @@ Eligible candidates that hit a request failure or a scan budget are stored as sm
 
 Official-index errors distinguish primary and fallback requests without logging query strings. A reachable fallback does not mark the primary scan clean. Guaranteed publisher document indexes (currently Anthropic's system-card table) are resolved separately from release feeds: a card can enrich an existing release but cannot create a release or change its date. The card scan uses the collection floor rather than the latest scan date, checks a changed author URL promptly, and rechecks unchanged URLs at most once a month after success, within the same request budget. Video and image links are not report candidates; extensionless publisher PDFs remain eligible when their contents verify the model identity.
 
-Amazon discovery uses the publisher's AWS news index. Thinking Machines discovery checks its official news and Hub organization. For a verified release, retain the public announcement date rather than treating a Hub repository's creation date as launch. Pin a verified report hosted on GitHub to an immutable commit; any extra verified-document host is for curated backfill evidence only, not automatic crawling.
+Amazon discovery uses the publisher's AWS news index. Thinking Machines discovery checks its official news and Hub organization. For a verified release, retain the public announcement date rather than treating a Hub repository's creation date as launch.
 
 A successful recheck of an existing model card or official page waits seven days before another opportunistic upgrade attempt. First-document checks and failed source lookups retain their previous backoff, so this releases some queue capacity without raising the per-run request budget or dropping due work.
 
 Report retries are split between releases awaiting their first document and releases eligible for an upgrade. When both queues are active, most slots go to first documents. Vendors rotate within each queue, and the cursor is saved together with the release result. The workflow summary reports source coverage separately from deployment, with each source's last clean scan, backlog, and reasons for delays. A successful Pages deployment does not imply complete source coverage.
+
+Reviewed `publisher_documents` entries match an exact catalog model. For GitHub sources, the resolver verifies that the publisher's revision-pinned README links the approved repository path, then downloads the PDF from the same commit. Publisher PDF endpoints may be extensionless. In both cases the document must be complete and its PDF cover or metadata must match the configured subject; catalog variants share a document only when explicitly mapped. A failed or mismatched lookup retains the prior document and reports the failure. The mapped documents use the existing bounded report recheck window; GitHub documents keep a stable identity and a content SHA-256 across revisions.
+
+The site links an archived copy when present, otherwise a direct official or arXiv PDF. Model cards and system cards keep their document labels; a PDF button does not change the document type. No new external PDFs are mirrored by these mappings.
 
 The resolver checks report links in revision-pinned Hugging Face model cards, then matches arXiv papers and checks official vendor sources. A model card or official technical page can serve as the source when a standalone report is unavailable. Releases that still need a stronger source are checked daily for their first 30 days and weekly through day 90.
 
@@ -27,6 +31,8 @@ The [parameter policy](configs/report-parameters.json) currently requires at lea
 Use [configs/report-backfill.json](configs/report-backfill.json) to add dated official evidence for missed releases or correct existing entries. Set `historical` to import an older release outside the replay window, or use `correction` to replace an incorrect date, source, or excerpt. Review redistribution rights before adding an exact PDF URL to a vendor's mirror list. Approved PDFs are stored under the release year and organization and in the flat `pdf/` archive.
 
 When adding a PDF, verify the specific model against the document title, cover, or an explicit model-specific link. Generic labels do not establish identity, and a readable cover takes precedence over a referring label. Use [configs/report-document-repairs.json](configs/report-document-repairs.json) only for verified misattributions: the repair applies to the exact release key and old document ID, including when that ID is still in stored state. It does not overwrite a different report or a local archive.
+
+OpenAI's newsroom feed includes research and customer stories. Retry release or card candidates, not incidental model mentions. A verified Hugging Face card revision can replace a floating link only for the same repository; the release date and URL stay unchanged. A pending source retry reports its stored reason rather than calling every deferral a scan limit.
 
 ## Local commands
 

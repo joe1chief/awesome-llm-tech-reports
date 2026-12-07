@@ -1,4 +1,70 @@
 {
+  "openbmb": [
+    {
+      "model": "MathForm-8B",
+      "featured": false,
+      "released_on": "2026-08-14",
+      "release_url": "https://huggingface.co/openbmb/MathForm-8B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2608.14221v1",
+        "highlights": "MathForm-8B is trained to translate informal mathematics into Lean 4. The paper covers retrieval, verification-guided refinement and a 367K-example formalization dataset."
+      }
+    }
+  ],
+  "microsoft": [
+    {
+      "model": "AesCode-8B",
+      "featured": false,
+      "released_on": "2026-09-29",
+      "release_url": "https://huggingface.co/microsoft/AesCode-8B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2610.18860v1",
+        "highlights": "The AesCode paper describes decoupled cross-modal rewards for aesthetic code generation and reports results for the 8B and 32B models."
+      }
+    },
+    {
+      "model": "AesCode-32B",
+      "featured": false,
+      "released_on": "2026-09-29",
+      "release_url": "https://huggingface.co/microsoft/AesCode-32B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2610.18860v1",
+        "highlights": "The AesCode paper describes decoupled cross-modal rewards for aesthetic code generation and reports results for the 8B and 32B models."
+      }
+    },
+    {
+      "model": "Mage-VL-Cowork",
+      "featured": false,
+      "released_on": "2026-10-30",
+      "release_url": "https://huggingface.co/microsoft/Mage-VL-Cowork",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2610.40747v1",
+        "highlights": "Microsoft’s Mage-VL-Cowork paper describes training a hybrid computer-use model using evolved agent harnesses."
+      }
+    }
+  ],
+  "meituan": [
+    {
+      "model": "LongCat-Flash-Lite-Sparse",
+      "featured": false,
+      "released_on": "2026-07-31",
+      "release_url": "https://huggingface.co/meituan-longcat/LongCat-Flash-Lite-Sparse",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2608.01662v2",
+        "highlights": "The report introduces LongCat Sparse Attention, a streaming-aware hierarchical cross-layer indexing method for efficient long-context inference. This is the Sparse variant’s report, distinct from the earlier LongCat-Flash-Lite paper."
+      }
+    }
+  ],
   "alibaba_qwen": [
     {
       "model": "Qwen3-Coder-Plus",
@@ -354,6 +420,8 @@
     {
       "model": "MiniMax M4",
       "released_on": "2026-12-04",
+      "correction": true,
+      "weights_status": "not_yet_released",
       "release_url": "https://www.minimax.io/blog/m4",
       "forms": [
         "General availability"
@@ -362,7 +430,8 @@
         "kind": "technical report",
         "url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/d9eb072eccf724f68ad96c53d0a57cd887d4843c/docs/MiniMax_M4_Technical_Report.pdf",
         "revision": "8d14062842a6b46df5cb45d5a0488183210a3e52f0ac52277183ff4cc72a8e3e",
-        "highlights": "A natively multimodal MoE model with 2.74T total and 66B active parameters and a 1M-token context window. The report covers MSA2 sparse attention, MFlashKV SSD offloading and multi-cluster reinforcement learning."
+        "published_on": "2026-12-04",
+        "highlights": "A natively multimodal MoE model with 2.74 trillion total parameters, 66 billion active parameters per token and a 1-million-token context window. The report covers MSA2 sparse attention, MFlashKV SSD offloading and multi-cluster reinforcement learning."
       }
     },
     {
@@ -444,6 +513,66 @@
     }
   ],
   "inclusionai": [
+    {
+      "model": "ZoomGain-4B",
+      "featured": false,
+      "released_on": "2026-11-10",
+      "release_url": "https://huggingface.co/inclusionAI/ZoomGain-4B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2611.14076v1",
+        "highlights": "ZoomGain identifies global-to-zoom perception gaps for fine-grained visual supervision and evaluates the resulting 4B and 9B models."
+      }
+    },
+    {
+      "model": "ZoomGain-9B",
+      "featured": false,
+      "released_on": "2026-11-10",
+      "release_url": "https://huggingface.co/inclusionAI/ZoomGain-9B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2611.14076v1",
+        "highlights": "ZoomGain identifies global-to-zoom perception gaps for fine-grained visual supervision and evaluates the resulting 4B and 9B models."
+      }
+    },
+    {
+      "model": "ZwZ2-4B",
+      "featured": false,
+      "released_on": "2026-10-15",
+      "release_url": "https://huggingface.co/inclusionAI/ZwZ2-4B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2610.37037v1",
+        "highlights": "The ZwZ2 paper uses EvidenceConnect supervision and reinforcement learning to improve visual evidence reasoning; it reports 4B, 9B, and 27B results."
+      }
+    },
+    {
+      "model": "ZwZ2-9B",
+      "featured": false,
+      "released_on": "2026-10-16",
+      "release_url": "https://huggingface.co/inclusionAI/ZwZ2-9B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2610.37037v1",
+        "highlights": "The ZwZ2 paper uses EvidenceConnect supervision and reinforcement learning to improve visual evidence reasoning; it reports 4B, 9B, and 27B results."
+      }
+    },
+    {
+      "model": "ZwZ2-27B",
+      "featured": false,
+      "released_on": "2026-10-16",
+      "release_url": "https://huggingface.co/inclusionAI/ZwZ2-27B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2610.37037v1",
+        "highlights": "The ZwZ2 paper uses EvidenceConnect supervision and reinforcement learning to improve visual evidence reasoning; it reports 4B, 9B, and 27B results."
+      }
+    },
     {
       "model": "Invoker-Render 1.0",
       "released_on": "2026-11-18",
@@ -651,7 +780,8 @@
     {
       "model": "GigaChat4-708B-A41B",
       "released_on": "2026-11-26",
-      "release_url": "https://www.sberbank.com/ru/news-and-media/press-releases/article?blockID=7&lang=ru&newsID=64476fc5-50de-4287-b772-bc5e9276a1b5&regionID=77&type=NEWS",
+      "correction": true,
+      "release_url": "https://giga.chat/blog/en/posts/gigachat-4",
       "forms": [
         "Open weights"
       ],
@@ -664,7 +794,8 @@
     {
       "model": "GigaChat4-37B-A4B",
       "released_on": "2026-11-26",
-      "release_url": "https://www.sberbank.ru/ru/sberpress/all/article?blockID=1303&lang=ru&newsID=c2fa347a-81d3-4f70-a7f4-96d52478a7e8&regionID=77&type=NEWS",
+      "correction": true,
+      "release_url": "https://giga.chat/blog/en/posts/gigachat-4",
       "forms": [
         "Open weights"
       ],
@@ -774,6 +905,150 @@
     }
   ],
   "tencent": [
+    {
+      "model": "WeMM-Ecom-4B",
+      "featured": false,
+      "released_on": "2026-11-18",
+      "release_url": "https://huggingface.co/tencent/WeMM-Ecom-4B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2611.30662v1",
+        "highlights": "WeMM-Ecom is Tencent WeChat Vision’s family of vision-language models for e-commerce content understanding. The report documents continued pre-training, hybrid-thinking post-training, and evaluation across eight commerce scenarios."
+      }
+    },
+    {
+      "model": "WeMM-Ecom-9B",
+      "featured": false,
+      "released_on": "2026-11-18",
+      "release_url": "https://huggingface.co/tencent/WeMM-Ecom-9B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2611.30662v1",
+        "highlights": "WeMM-Ecom is Tencent WeChat Vision’s family of vision-language models for e-commerce content understanding. The report documents continued pre-training, hybrid-thinking post-training, and evaluation across eight commerce scenarios."
+      }
+    },
+    {
+      "model": "WeMM-Ecom-35B-A3B",
+      "featured": false,
+      "released_on": "2026-11-18",
+      "release_url": "https://huggingface.co/tencent/WeMM-Ecom-35B-A3B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2611.30662v1",
+        "highlights": "WeMM-Ecom is Tencent WeChat Vision’s family of vision-language models for e-commerce content understanding. The report documents continued pre-training, hybrid-thinking post-training, and evaluation across eight commerce scenarios."
+      }
+    },
+    {
+      "model": "WeMM-Video-4B",
+      "featured": false,
+      "released_on": "2026-11-17",
+      "release_url": "https://huggingface.co/tencent/WeMM-Video-4B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2611.26409v1",
+        "highlights": "The Tencent WeMM-Video family report describes bilingual omni-modal training and evaluates video reasoning alongside audio, image, and text understanding."
+      }
+    },
+    {
+      "model": "WeMM-Video-9B",
+      "featured": false,
+      "released_on": "2026-11-17",
+      "release_url": "https://huggingface.co/tencent/WeMM-Video-9B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2611.26409v1",
+        "highlights": "The Tencent WeMM-Video family report describes bilingual omni-modal training and evaluates video reasoning alongside audio, image, and text understanding."
+      }
+    },
+    {
+      "model": "WeMM-Video-35BA3B",
+      "featured": false,
+      "released_on": "2026-11-17",
+      "release_url": "https://huggingface.co/tencent/WeMM-Video-35BA3B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2611.26409v1",
+        "highlights": "The Tencent WeMM-Video family report describes bilingual omni-modal training and evaluates video reasoning alongside audio, image, and text understanding."
+      }
+    },
+    {
+      "model": "Hy-MT3-7B",
+      "featured": false,
+      "released_on": "2026-11-17",
+      "release_url": "https://huggingface.co/tencent/Hy-MT3-7B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2611.27673v1",
+        "highlights": "The third-generation Hunyuan translation report covers the 7B dense and 30B-A3B MoE models, with evaluations of multilingual translation quality and practical robustness."
+      }
+    },
+    {
+      "model": "Hy-MT3-30B-A3B",
+      "featured": false,
+      "released_on": "2026-11-17",
+      "release_url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2611.27673v1",
+        "highlights": "The third-generation Hunyuan translation report covers the 7B dense and 30B-A3B MoE models, with evaluations of multilingual translation quality and practical robustness."
+      }
+    },
+    {
+      "model": "WePocketModel1.0-4B",
+      "featured": false,
+      "released_on": "2026-11-17",
+      "release_url": "https://huggingface.co/tencent/WePocketModel1.0-4B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2611.27365v1",
+        "highlights": "Tencent’s WePM paper describes a unified pocket model for in-app multimodal tasks and hierarchical conflict reconciliation across capabilities."
+      }
+    },
+    {
+      "model": "ContextPilot-E4B",
+      "featured": false,
+      "released_on": "2026-08-27",
+      "release_url": "https://huggingface.co/tencent/ContextPilot-E4B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2608.28476v1",
+        "highlights": "ContextPilot trains models to manage the context proactively using fine-grained reinforcement learning and evaluates context-management performance on agent tasks."
+      }
+    },
+    {
+      "model": "ContextPilot-8B",
+      "featured": false,
+      "released_on": "2026-08-27",
+      "release_url": "https://huggingface.co/tencent/ContextPilot-8B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2608.28476v1",
+        "highlights": "ContextPilot trains models to manage the context proactively using fine-grained reinforcement learning and evaluates context-management performance on agent tasks."
+      }
+    },
+    {
+      "model": "ContextPilot-14B",
+      "featured": false,
+      "released_on": "2026-08-27",
+      "release_url": "https://huggingface.co/tencent/ContextPilot-14B",
+      "historical": true,
+      "report": {
+        "kind": "technical report",
+        "url": "https://arxiv.org/abs/2608.28476v1",
+        "highlights": "ContextPilot trains models to manage the context proactively using fine-grained reinforcement learning and evaluates context-management performance on agent tasks."
+      }
+    },
     {
       "model": "Hunyuan Hy4",
       "released_on": "2026-11-04",

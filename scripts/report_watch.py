@@ -38,6 +38,7 @@ from report_sources import (
     HUB_FILES,
     HUB,
     Arxiv,
+    REPORT_WORDS,
     Page,
     arxiv_key,
     body_text,
@@ -285,7 +286,8 @@ def try_report(row, settings, arxiv, until, *, card=None, official_body=None, so
     else:
         for key in ("retry_failures", "retry_failed_on"):
             row.pop(key, None)
-    if (not report or report["kind"] in {"model card", "official technical page"} or errors) and age < REPORT_RETRY_DAYS:
+    tracked_pdf = row.get("model") in settings.get("publisher_documents", {})
+    if (not report or report["kind"] in {"model card", "official technical page"} or tracked_pdf or errors) and age < REPORT_RETRY_DAYS:
         minimum = HEALTHY_UPGRADE_RECHECK_DAYS if previous and not errors else (1 if age < 30 else 7)
         delay = max(minimum, retry_delay(row.get("retry_failures", 0)))
         row["retry_on"] = after_days(until, delay)
@@ -581,6 +583,15 @@ def scan_official(vendor, settings, aliases, existing, cursor, since, until, lim
         candidate = official_model(topic, settings, path)
         if NOISE.search(topic) or not candidate or not model_in_scope(candidate, settings):
             continue
+        if url == "https://openai.com/news/rss.xml" and (
+            path.startswith("/business/customer-stories/")
+            or (
+                not MODEL_RELEASE.search(topic) and not REPORT_WORDS.search(label)
+                and words(candidate) != words(label)
+            )
+        ):
+            # The newsroom also includes adoption stories and research mentioning old models.
+            continue
         eligible.add(link)
         hint = entry.get("lastmod") or entry.get("date") or ""
         stamp = hint or (seen[link]["stamp"] if queued else until[:7])
@@ -601,7 +612,7 @@ def scan_official(vendor, settings, aliases, existing, cursor, since, until, lim
         processed += 1
         try:
             body = entry.get("body")
-            if body is None:
+            if not body:
                 if page_limit := settings.get("official_page_byte_limit"):
                     body = fetch(link, hosts, page_limit)[0].decode("utf-8", errors="replace")
                 else:
@@ -834,6 +845,8 @@ def verified_releases(vendor, settings, aliases, rows, entries, since, until):
             row.update(released_on=published, release_url=url)
             if "forms" in evidence:
                 row["forms"] = evidence["forms"]
+            if "weights_status" in evidence:
+                row["weights_status"] = evidence["weights_status"]
             events = [
                 event for event in row.get("release_events", [])
                 if event["released_on"] > published and event["released_on"] not in invalid
@@ -845,7 +858,7 @@ def verified_releases(vendor, settings, aliases, rows, entries, since, until):
         if urlsplit(url).hostname == "huggingface.co" and row["release_url"] != url:
             row["official_url"] = row["release_url"]
         if document := evidence.get("report"):
-            require_host(document["url"], hosts | set(settings.get("verified_document_hosts", ())))
+            require_host(document["url"], hosts)
             if document["kind"] not in {"system card", "technical report", "official technical page", "model card"}:
                 raise ValueError("Invalid verified document kind")
             current = row.get("report") or {}
@@ -856,11 +869,33 @@ def verified_releases(vendor, settings, aliases, rows, entries, since, until):
                 report = {**document, "id": document["url"], "rank": 2}
                 if identity:
                     report.update(id=f"arxiv:{identity[0]}", revision=str(identity[1]))
+                elif verified_model_card_pin(current, report):
+                    report["id"] = current["id"]
+                elif verified_model_card_pin(report, current):
+                    report = current
                 row["report"] = newer_report(current, report)
         if not row.get("report") and not row.get("first_seen"):
             row.update(first_seen=until, retry_on=until)
         changed[row["key"]] = row
     return [row for key, row in changed.items() if rows.get(key) != row]
+
+
+def verified_model_card_pin(current, intended):
+    """Do not let equal report ranks retain a floating alias of a verified card."""
+    if (
+        current.get("kind") != "model card" or intended.get("kind") != "model card"
+        or current.get("revision") or current.get("file")
+        or not HUB_REVISION.fullmatch(intended.get("revision", ""))
+    ):
+        return False
+    repo = hub_repository(current.get("url"), casefold=False)
+    if not repo or repo.casefold() != hub_repository(intended["url"]):
+        return False
+    host = f"{HUB}/{repo}"
+    old = current["url"].rstrip("/")
+    return old in (host, f"{host}/blob/main/README.md") and (
+        urlsplit(intended["url"]).path.endswith(f"/blob/{intended['revision']}/README.md")
+    )
 
 
 def retry_hub_card(row):
@@ -1009,10 +1044,15 @@ def scan_reports(
         if row["key"] not in visible or row["key"].split("/", 1)[0] not in vendors:
             continue
         retry = row.get("retry_on")
-        if not retry and not row.get("report_checked_on") and row["released_on"] >= recent and (
-            (row.get("report") or {}).get("kind") in {None, "model card", "official technical page"}
-        ):
-            retry = row["released_on"]
+        config = settings[row["key"].split("/")[0]]
+        if not retry and row["released_on"] >= recent:
+            if row["model"] in config.get("publisher_documents", {}) and (row.get("report") or {}).get("kind") != "archive":
+                checked = row.get("report_checked_on")
+                retry = after_days(checked, HEALTHY_UPGRADE_RECHECK_DAYS) if checked else row["released_on"]
+            elif not row.get("report_checked_on") and (row.get("report") or {}).get("kind") in {
+                None, "model card", "official technical page",
+            }:
+                retry = row["released_on"]
         if retry and retry <= until:
             due.append((retry, row))
     deferred_retries = max(0, len(due) - limit)
@@ -1083,7 +1123,7 @@ def project(rows, settings, root=ROOT, mirror=False):
         output = {
             key: row[key] for key in ("id", "key", "model", "org", "released_on", "release_url", "report")
         }
-        for field in ("forms", "release_events", "hub_task", "total_parameters", "base_model"):
+        for field in ("forms", "release_events", "hub_task", "total_parameters", "base_model", "weights_status"):
             if row.get(field):
                 output[field] = row[field]
         if count := config.get("verified_total_parameters", {}).get(slug(row["model"])):
@@ -1092,8 +1132,9 @@ def project(rows, settings, root=ROOT, mirror=False):
             report = row["report"]
             public = {
                 key: report[key]
-                for key in ("id", "kind", "url", "highlights", "file", "published_on", "revision")
+                for key in ("id", "kind", "url", "pdf", "highlights", "file", "published_on", "revision")
                 if report.get(key)
+                and (key != "pdf" or report["pdf"] != report["url"] or not report["url"].lower().endswith(".pdf"))
             }
             mirror_urls = config.get("mirror", [])
             if mirror and not public.get("file") and report.get("pdf") in mirror_urls:
@@ -1180,8 +1221,10 @@ def main():
             for summary in summaries:
                 issue = summary.get("error") or ", ".join(summary.get("warnings", []))
                 if issue or summary.get("deferred"):
+                    reasons = ", ".join(f"{reason}: {n}" for reason, n in summary.get("reasons", {}).items())
+                    disposition = f"pending retry ({reasons})" if reasons else "scan limit reached"
                     print(
-                        f"::warning::{summary['source']}: {issue or 'scan limit reached'}, "
+                        f"::warning::{summary['source']}: {issue or disposition}, "
                         f"{summary.get('deferred', 0)} deferred",
                         file=sys.stderr,
                     )

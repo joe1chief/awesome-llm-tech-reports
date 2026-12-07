@@ -115,6 +115,8 @@ def validate(rows, root=ROOT, pdf_manifest=None, check_files=True):
             raise ValueError(f"Invalid release URL for {key}")
         if "total_parameters" in row and (type(row["total_parameters"]) is not int or row["total_parameters"] <= 0):
             raise ValueError(f"Invalid total parameters for {key}")
+        if "weights_status" in row and row["weights_status"] != "not_yet_released":
+            raise ValueError(f"Invalid weights availability for {key}")
         dates = {row["released_on"]}
         for event in row.get("release_events", []):
             day = event["released_on"]
@@ -129,6 +131,8 @@ def validate(rows, root=ROOT, pdf_manifest=None, check_files=True):
             raise ValueError(f"Invalid report type for {key}")
         if not https_url(report["url"]):
             raise ValueError(f"Invalid report URL for {key}")
+        if report.get("pdf") and not https_url(report["pdf"]):
+            raise ValueError(f"Invalid source PDF URL for {key}")
         file = report.get("file")
         if not file:
             continue
@@ -153,6 +157,8 @@ def portal_models(rows):
         has_weights = any("Open weights" in event.get("forms", []) for event in [row, *row.get("release_events", [])])
         if has_weights and "Open Weights" not in tags:
             tags.append("Open Weights")
+        elif not has_weights and row.get("weights_status") == "not_yet_released":
+            tags = [tag for tag in tags if tag != "Open Weights"]
         model = {
             "id": row["id"],
             "date": released[:7],
@@ -167,6 +173,8 @@ def portal_models(rows):
             "is_milestone": is_milestone(row["model"], highlights),
             "tags": tags,
         }
+        if report.get("pdf"):
+            model["pdf_url"] = report["pdf"]
         if len(released) == 10:
             model["released_on"] = released
         if report["kind"] != "archive":
@@ -260,7 +268,7 @@ def build(root=ROOT, check=False, pdf_manifest=None, *, rows=None):
         backfill = json.loads(backfill_path.read_text(encoding="utf-8"))
         featured = {
             (f"{vendor}/{slug(item['model'])}", item["released_on"])
-            for vendor, items in backfill.items() for item in items
+            for vendor, items in backfill.items() for item in items if item.get("featured", True)
         }
     visuals, readme_sections = build_visuals(rows, terms, PORTAL, featured=featured, text_index=term_index(root, terms))
     outputs = {MODELS: json.dumps(dataset, ensure_ascii=False, indent=2) + "\n", **visuals}
