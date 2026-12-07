@@ -227,7 +227,8 @@
     "hosts": [
       "www.minimax.io",
       "www.minimaxi.com",
-      "ir.minimax.io"
+      "ir.minimax.io",
+      "raw.githubusercontent.com"
     ],
     "exclude_models": [
       "^MiniMax[- ]H\\d[- ]Image[- ]PE$"
