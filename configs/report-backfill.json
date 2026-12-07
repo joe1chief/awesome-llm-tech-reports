@@ -323,6 +323,22 @@
   ],
   "minimax": [
     {
+      "model": "MiniMax M4",
+      "released_on": "2026-12-04",
+      "correction": true,
+      "release_url": "https://www.minimax.io/blog/m4",
+      "forms": [
+        "General availability"
+      ],
+      "report": {
+        "kind": "technical report",
+        "url": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/d9eb072eccf724f68ad96c53d0a57cd887d4843c/docs/MiniMax_M4_Technical_Report.pdf",
+        "revision": "8d14062842a6b46df5cb45d5a0488183210a3e52f0ac52277183ff4cc72a8e3e",
+        "published_on": "2026-12-04",
+        "highlights": "A natively multimodal MoE model with 2.74 trillion total parameters, 66 billion active parameters per token and a 1-million-token context window. The report covers MSA2 sparse attention, MFlashKV SSD offloading and multi-cluster reinforcement learning."
+      }
+    },
+    {
       "model": "MiniMax M3",
       "released_on": "2026-06-01",
       "historical": true,
