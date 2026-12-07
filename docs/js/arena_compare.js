@@ -145,9 +145,7 @@ window.ArenaCompare = (function() {
           <a href="${escapeHtml(window.App.officialUrl(m.link))}" target="_blank" rel="noopener noreferrer" style="padding: 8px 14px; font-size: 12px; font-weight: 600; border-radius: 6px; background: var(--orange); color: #fff; text-decoration: none;">
             ${window.App.documentLabel(m)} &rarr;
           </a>
-          <a href="${window.App.getPdfUrl(m.file)}" ${m.file ? "" : "hidden"} target="_blank" rel="noopener noreferrer" style="padding: 8px 14px; font-size: 12px; font-weight: 600; border-radius: 6px; background: var(--card-hover-bg); border: 1px solid var(--border); color: var(--ink); text-decoration: none;">
-            Archived PDF
-          </a>
+          ${window.App.pdfAnchor(m, "padding: 8px 14px; font-size: 12px; font-weight: 600; border-radius: 6px; background: var(--card-hover-bg); border: 1px solid var(--border); color: var(--ink); text-decoration: none;")}
           <button onclick="window.App && window.App.copyCitation('${m.id}')" style="padding: 8px 14px; font-size: 12px; font-weight: 600; border-radius: 6px; background: none; border: 1px solid var(--border); color: var(--ink-dim); cursor: pointer;">
             Cite
           </button>

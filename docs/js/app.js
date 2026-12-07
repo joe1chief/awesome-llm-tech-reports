@@ -172,8 +172,39 @@ window.App = (function() {
   }
 
   function getPdfUrl(filePath) {
-    if (!/^20\d{2}\/[a-z0-9_]+\/[A-Za-z0-9_.()-]+\.pdf$/.test(filePath)) return "";
+    if (!/^(?:20\d{2}\/[a-z0-9_]+|pdf)\/[A-Za-z0-9_.()-]+\.pdf$/.test(filePath)) return "";
     return "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/" + filePath;
+  }
+
+  function modelPdfUrl(model) {
+    const archive = getPdfUrl(model.file);
+    if (archive) return archive;
+    const verified = officialUrl(model.pdf_url);
+    if (verified) return verified;
+    const source = officialUrl(model.link);
+    if (!source) return "";
+    const url = new URL(source);
+    if (url.hostname === "arxiv.org") {
+      const paper = url.pathname.match(/^\/(?:abs|html|pdf)\/(\d{4}\.\d{4,5}(?:v[1-9]\d*)?)(?:\.pdf)?\/?$/);
+      if (paper) return "https://arxiv.org/pdf/" + paper[1];
+    }
+    // The Hub documents a raw /resolve/ endpoint for a /blob/ file URL.
+    if (url.hostname === "huggingface.co" && url.pathname.includes("/blob/")) {
+      const file = url.pathname.match(/^(\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\/blob\/(.+[.]pdf)$/i);
+      if (!file) return "";
+      url.pathname = file[1] + "/resolve/" + file[2];
+      return url.href;
+    }
+    // A GitHub blob is HTML; use only a known raw PDF URL or verified metadata.
+    if (url.hostname === "github.com" && url.pathname.includes("/blob/")) return "";
+    return /\.pdf$/i.test(url.pathname) ? source : "";
+  }
+
+  function pdfAnchor(model, style) {
+    const url = modelPdfUrl(model);
+    if (!url) return "";
+    const label = getPdfUrl(model.file) ? "Archived PDF" : "PDF";
+    return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="${style}">${label}</a>`;
   }
 
   function getLabIcon(org) {
@@ -355,7 +386,7 @@ window.App = (function() {
             <span>${escapeHtml(m.org)} · ${escapeHtml(m.date)}</span>
             <div style="display:flex;gap:12px;">
               <a href="${escapeHtml(officialUrl(m.link))}" target="_blank" rel="noopener noreferrer" style="color:var(--orange);font-weight:600;text-decoration:none;">${documentLabel(m)} &rarr;</a>
-              <a href="${getPdfUrl(m.file)}" ${m.file ? "" : "hidden"} target="_blank" rel="noopener noreferrer" style="color:var(--ink);text-decoration:none;">PDF</a>
+              ${pdfAnchor(m, "color:var(--ink);text-decoration:none;")}
               <button onclick="window.App.copyCitation('${m.id}')" style="background:none;border:none;color:var(--ink-lighter);cursor:pointer;font-size:12px;">Cite</button>
             </div>
           </div>
@@ -396,7 +427,7 @@ window.App = (function() {
         </td>
         <td style="text-align:right;white-space:nowrap;" onclick="event.stopPropagation()">
           <a href="${escapeHtml(officialUrl(m.link))}" target="_blank" rel="noopener noreferrer" style="color:var(--orange);text-decoration:none;font-weight:600;margin-right:10px;">${documentLabel(m)}</a>
-          <a href="${getPdfUrl(m.file)}" ${m.file ? "" : "hidden"} target="_blank" rel="noopener noreferrer" style="color:var(--ink-dim);text-decoration:none;margin-right:10px;">PDF</a>
+          ${pdfAnchor(m, "color:var(--ink-dim);text-decoration:none;margin-right:10px;")}
           <button onclick="window.App.copyCitation('${m.id}')" style="background:none;border:none;color:var(--ink-lighter);cursor:pointer;font-size:12px;">Cite</button>
         </td>
       </tr>
@@ -433,8 +464,10 @@ window.App = (function() {
       officialLinkEl.textContent = documentLabel(model) + " →";
     }
     if (pdfLinkEl) {
-      const pdf = getPdfUrl(model.file);
-      pdfLinkEl.href = pdf;
+      const pdf = modelPdfUrl(model);
+      if (pdf) pdfLinkEl.href = pdf;
+      else pdfLinkEl.removeAttribute("href");
+      pdfLinkEl.textContent = getPdfUrl(model.file) ? "Archived PDF" : "PDF";
       pdfLinkEl.hidden = !pdf;
       pdfLinkEl.style.display = pdf ? "" : "none";
     }
@@ -496,6 +529,8 @@ window.App = (function() {
     closeDrawer,
     copyCitation,
     getPdfUrl,
+    modelPdfUrl,
+    pdfAnchor,
     officialUrl,
     documentLabel,
     escapeHtml,

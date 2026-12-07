@@ -129,6 +129,8 @@ def validate(rows, root=ROOT, pdf_manifest=None, check_files=True):
             raise ValueError(f"Invalid report type for {key}")
         if not https_url(report["url"]):
             raise ValueError(f"Invalid report URL for {key}")
+        if report.get("pdf") and not https_url(report["pdf"]):
+            raise ValueError(f"Invalid source PDF URL for {key}")
         file = report.get("file")
         if not file:
             continue
@@ -167,6 +169,8 @@ def portal_models(rows):
             "is_milestone": is_milestone(row["model"], highlights),
             "tags": tags,
         }
+        if report.get("pdf"):
+            model["pdf_url"] = report["pdf"]
         if len(released) == 10:
             model["released_on"] = released
         if report["kind"] != "archive":

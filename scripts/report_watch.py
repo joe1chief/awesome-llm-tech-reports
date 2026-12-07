@@ -286,7 +286,8 @@ def try_report(row, settings, arxiv, until, *, card=None, official_body=None, so
     else:
         for key in ("retry_failures", "retry_failed_on"):
             row.pop(key, None)
-    if (not report or report["kind"] in {"model card", "official technical page"} or errors) and age < REPORT_RETRY_DAYS:
+    tracked_pdf = row.get("model") in settings.get("publisher_documents", {})
+    if (not report or report["kind"] in {"model card", "official technical page"} or tracked_pdf or errors) and age < REPORT_RETRY_DAYS:
         minimum = HEALTHY_UPGRADE_RECHECK_DAYS if previous and not errors else (1 if age < 30 else 7)
         delay = max(minimum, retry_delay(row.get("retry_failures", 0)))
         row["retry_on"] = after_days(until, delay)
@@ -1036,10 +1037,15 @@ def scan_reports(
         if row["key"] not in visible or row["key"].split("/", 1)[0] not in vendors:
             continue
         retry = row.get("retry_on")
-        if not retry and not row.get("report_checked_on") and row["released_on"] >= recent and (
-            (row.get("report") or {}).get("kind") in {None, "model card", "official technical page"}
-        ):
-            retry = row["released_on"]
+        config = settings[row["key"].split("/")[0]]
+        if not retry and row["released_on"] >= recent:
+            if row["model"] in config.get("publisher_documents", {}) and (row.get("report") or {}).get("kind") != "archive":
+                checked = row.get("report_checked_on")
+                retry = after_days(checked, HEALTHY_UPGRADE_RECHECK_DAYS) if checked else row["released_on"]
+            elif not row.get("report_checked_on") and (row.get("report") or {}).get("kind") in {
+                None, "model card", "official technical page",
+            }:
+                retry = row["released_on"]
         if retry and retry <= until:
             due.append((retry, row))
     deferred_retries = max(0, len(due) - limit)
@@ -1119,8 +1125,9 @@ def project(rows, settings, root=ROOT, mirror=False):
             report = row["report"]
             public = {
                 key: report[key]
-                for key in ("id", "kind", "url", "highlights", "file", "published_on", "revision")
+                for key in ("id", "kind", "url", "pdf", "highlights", "file", "published_on", "revision")
                 if report.get(key)
+                and (key != "pdf" or report["pdf"] != report["url"] or not report["url"].lower().endswith(".pdf"))
             }
             mirror_urls = config.get("mirror", [])
             if mirror and not public.get("file") and report.get("pdf") in mirror_urls:
