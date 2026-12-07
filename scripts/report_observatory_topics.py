@@ -15,6 +15,7 @@ from report_observatory import DATA, load, need, nonempty, normalized, shape, un
 from report_observatory_archive import REPO
 from report_observatory_corpus import MAX_BYTES
 from report_observatory_matrix import STYLES
+import report_observatory_experiments as experiments
 
 TOPIC_IDS = {"inference-efficiency", "agent-evaluation"}
 
@@ -35,13 +36,14 @@ def verify_anchors(row, anchors, root):
         need(normalized(a["quote"]) in pages[n], f"{row['catalog_id']} p. {n}: topic source excerpt not found")
 
 
-def build(authored, corpus, catalog_bytes, root=ROOT, verify=verify_anchors):
+def build(authored, corpus, catalog_bytes, root=ROOT, verify=verify_anchors, ledger=None):
     shape(authored, "version topics", "topic index")
     topics = unique(authored["topics"], "id", "topics")
     need(authored["version"] == 1 and set(topics) == TOPIC_IDS, "Invalid topic set")
     documents = {row["catalog_id"]: row for row in corpus["documents"]}
     seen = set()
     results = []
+    experiment_cases = {}
     for topic in authored["topics"]:
         shape(topic, "id title question takeaways comparison_gate follow_up cases", "topic")
         need(all(nonempty(topic[k]) for k in ("title", "question", "comparison_gate", "follow_up")),
@@ -64,10 +66,14 @@ def build(authored, corpus, catalog_bytes, root=ROOT, verify=verify_anchors):
                 need(type(a["page"]) is int and a["page"] > 0 and nonempty(a["quote"]) and len(a["quote"].split()) <= 14,
                      "Invalid topic quote locator")
             verify(row, anchors, root)
-            cases.append({**item, "source_sha256": row["sha256"],
-                          "source": f'{REPO}/blob/{corpus["archive_commit"]}/{quote(row["archive_path"])}'})
+            case = {**item, "source_sha256": row["sha256"],
+                    "source": f'{REPO}/blob/{corpus["archive_commit"]}/{quote(row["archive_path"])}'}
+            cases.append(case)
+            experiment_cases[item["id"]] = {**case, "document": row}
         results.append({**topic, "cases": cases})
-    return {"version": 1, "catalog_sha256": sha256(catalog_bytes).hexdigest(), "topics": results,
+    return {"version": 1,
+            **({"experiments": experiments.build(ledger, experiment_cases, root, verify)} if ledger is not None else {}),
+            "catalog_sha256": sha256(catalog_bytes).hexdigest(), "topics": results,
             "comparison_policy": "No cross-report ranking. These are scoped publisher results, not independent replication."}
 
 
@@ -88,6 +94,7 @@ def render(data):
                         f'<p>{escape(topic["question"])}</p><ul>{list_items}</ul>{"".join(rows)}'
                         f'<p><b>For a fair comparison:</b> {escape(topic["comparison_gate"])}</p>'
                         f'<p><b>Next experiment:</b> {escape(topic["follow_up"])}</p></section>')
+    ledger_html = experiments.render(data["experiments"]) if "experiments" in data else ""
     nav = " · ".join(f'<a href="#{t["id"]}">{escape(t["title"])}</a>' for t in data["topics"])
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -98,7 +105,7 @@ def render(data):
 <header><div class="kicker">Technical Observatory / topic briefs</div><h1>Technical briefs</h1>
 <p class="lead">Read the metric with its test conditions, not as a standalone number.</p></header>
 <iframe class="snapshot-notice" title="Snapshot freshness" src="status.html"></iframe>
-<main><p>{escape(data["comparison_policy"])}</p><p>{nav}</p>{"".join(sections)}</main></html>
+<main><p>{escape(data["comparison_policy"])}</p><p>{nav}{" · <a href='#experiment-ledger'>Experiment ledger</a>" if ledger_html else ""}</p>{"".join(sections)}{ledger_html}</main></html>
 """
 
 
@@ -107,7 +114,8 @@ def main():
     parser.add_argument("command", choices=("build",))
     parser.add_argument("--output-dir", type=Path, default=ROOT / "docs/observatory")
     args = parser.parse_args()
-    data = build(load(DATA / "topics.json"), load(DATA / "corpus.json"), (ROOT / CATALOG).read_bytes())
+    data = build(load(DATA / "topics.json"), load(DATA / "corpus.json"), (ROOT / CATALOG).read_bytes(),
+                 ledger=load(DATA / "experiments.json"))
     put(args.output_dir / "topics.json", json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
     put(args.output_dir / "topics.html", render(data))
     print(f"Technical briefs: {len(data['topics'])} topics, {sum(len(t['cases']) for t in data['topics'])} cases")

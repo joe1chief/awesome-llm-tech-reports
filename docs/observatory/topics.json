@@ -1,6 +1,499 @@
 {
   "catalog_sha256": "97b8b0bd74c3b17099c1d9f84f6a83a15745d9a540b43b70c71649d9ab42c13b",
   "comparison_policy": "No cross-report ranking. These are scoped publisher results, not independent replication.",
+  "experiments": {
+    "comparison_counts": {
+      "blocked": 8,
+      "within_report_contrast": 1
+    },
+    "comparisons": [
+      {
+        "observations": [
+          "qwen-full",
+          "qwen-optimized"
+        ],
+        "reasons": [],
+        "status": "within_report_contrast"
+      },
+      {
+        "observations": [
+          "qwen-optimized",
+          "longcat-measured"
+        ],
+        "reasons": [
+          "Different metric",
+          "Different experiment or source",
+          "Different protocol"
+        ],
+        "status": "blocked"
+      },
+      {
+        "observations": [
+          "longcat-measured",
+          "longcat-estimate"
+        ],
+        "reasons": [
+          "Different result type"
+        ],
+        "status": "blocked"
+      },
+      {
+        "observations": [
+          "nemotron-v-gpt",
+          "nemotron-v-qwen"
+        ],
+        "reasons": [
+          "Different reference model"
+        ],
+        "status": "blocked"
+      },
+      {
+        "observations": [
+          "kimi-agentless",
+          "kimi-agentic-one"
+        ],
+        "reasons": [
+          "Different output token cap",
+          "Different protocol"
+        ],
+        "status": "blocked"
+      },
+      {
+        "observations": [
+          "kimi-agentic-one",
+          "kimi-agentic-many"
+        ],
+        "reasons": [
+          "Different attempt policy"
+        ],
+        "status": "blocked"
+      },
+      {
+        "observations": [
+          "gemini-leaderboard",
+          "gemini-browserbase"
+        ],
+        "reasons": [
+          "Different score source"
+        ],
+        "status": "blocked"
+      },
+      {
+        "observations": [
+          "kimi-agentic-one",
+          "sonnet-terminal-max"
+        ],
+        "reasons": [
+          "Different experiment or source",
+          "Different attempt policy",
+          "Different benchmark",
+          "Different effort",
+          "Different harness",
+          "Different output token cap",
+          "Different protocol"
+        ],
+        "status": "blocked"
+      },
+      {
+        "observations": [
+          "gemini-leaderboard",
+          "step-sample-n"
+        ],
+        "reasons": [
+          "Different metric",
+          "Different result type",
+          "Different experiment or source",
+          "Different benchmark",
+          "Different protocol",
+          "Different score source"
+        ],
+        "status": "blocked"
+      }
+    ],
+    "observations": [
+      {
+        "arm": "full_attention",
+        "case_id": "qwen-prefill",
+        "conditions": {
+          "batch": 1,
+          "benchmark": null,
+          "gpu": "NVIDIA H20",
+          "input_length_label": "1M",
+          "input_tokens": null,
+          "model": "Qwen2.5-14B-Instruct-1M",
+          "protocol": "Figure 11 long-context test",
+          "tp": 8
+        },
+        "id": "qwen-full",
+        "kind": "measurement",
+        "label": "Full attention",
+        "locator": {
+          "page": 15,
+          "quote": "12.2 minutes (with full attention)"
+        },
+        "metric": "ttft",
+        "normalized": {
+          "unit": "s",
+          "value": 732.0
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf",
+        "source_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+        "unit": "min",
+        "value": 12.2
+      },
+      {
+        "arm": "optimized_stack",
+        "case_id": "qwen-prefill",
+        "conditions": {
+          "batch": 1,
+          "benchmark": null,
+          "gpu": "NVIDIA H20",
+          "input_length_label": "1M",
+          "input_tokens": null,
+          "model": "Qwen2.5-14B-Instruct-1M",
+          "protocol": "Figure 11 long-context test",
+          "tp": 8
+        },
+        "id": "qwen-optimized",
+        "kind": "measurement",
+        "label": "Optimized stack",
+        "locator": {
+          "page": 15,
+          "quote": "to just 109 seconds"
+        },
+        "metric": "ttft",
+        "normalized": {
+          "unit": "s",
+          "value": 109
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf",
+        "source_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+        "unit": "s",
+        "value": 109
+      },
+      {
+        "arm": "vs_gpt_oss",
+        "case_id": "nemotron-throughput",
+        "conditions": {
+          "batch": null,
+          "engine": "Best of vLLM and TRT-LLM per model",
+          "gpu": "NVIDIA B200",
+          "input_length_label": "8k",
+          "input_tokens": null,
+          "model": "Nemotron 3 Super",
+          "output_length_label": "64k",
+          "output_tokens": null,
+          "reference_model": "GPT-OSS-120B",
+          "tp": null
+        },
+        "id": "nemotron-v-gpt",
+        "kind": "reported_upper_ratio",
+        "label": "Versus GPT-OSS-120B",
+        "locator": {
+          "page": 2,
+          "quote": "up to 2.2× and 7.5× higher throughput"
+        },
+        "metric": "per_gpu_throughput_ratio",
+        "normalized": {
+          "unit": "times",
+          "value": 2.2
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2026/nvidia/2026-03_nemotron-3-super.pdf",
+        "source_sha256": "73ea5d737b9c7c62a39ed3edefbecb82e5a23681bc2c4167e202eeee7b3d254d",
+        "unit": "times",
+        "value": 2.2
+      },
+      {
+        "arm": "vs_qwen",
+        "case_id": "nemotron-throughput",
+        "conditions": {
+          "batch": null,
+          "engine": "Best of vLLM and TRT-LLM per model",
+          "gpu": "NVIDIA B200",
+          "input_length_label": "8k",
+          "input_tokens": null,
+          "model": "Nemotron 3 Super",
+          "output_length_label": "64k",
+          "output_tokens": null,
+          "reference_model": "Qwen3.5-122B",
+          "tp": null
+        },
+        "id": "nemotron-v-qwen",
+        "kind": "reported_upper_ratio",
+        "label": "Versus Qwen3.5-122B",
+        "locator": {
+          "page": 2,
+          "quote": "7.5× higher throughput than GPT-OSS-120B and Qwen3.5-122B, respectively"
+        },
+        "metric": "per_gpu_throughput_ratio",
+        "normalized": {
+          "unit": "times",
+          "value": 7.5
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2026/nvidia/2026-03_nemotron-3-super.pdf",
+        "source_sha256": "73ea5d737b9c7c62a39ed3edefbecb82e5a23681bc2c4167e202eeee7b3d254d",
+        "unit": "times",
+        "value": 7.5
+      },
+      {
+        "arm": "measured",
+        "case_id": "longcat-tpot",
+        "conditions": {
+          "batch": 96,
+          "gpu": null,
+          "input_tokens": null,
+          "model": "LongCat-Flash",
+          "protocol": "Section 6.3 decode-side evaluation",
+          "tp": null
+        },
+        "id": "longcat-measured",
+        "kind": "measurement",
+        "label": "Measured (approximate)",
+        "locator": {
+          "page": 27,
+          "quote": "approximately TPOT = 26 ms"
+        },
+        "metric": "tpot",
+        "normalized": {
+          "unit": "ms",
+          "value": 26
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/meituan/2025-09_longcat-flash.pdf",
+        "source_sha256": "f6cbaaad52fafa7e07647a739d08b033aa6a26ca3f748519a1b9863b2b58ce00",
+        "unit": "ms",
+        "value": 26
+      },
+      {
+        "arm": "analytical",
+        "case_id": "longcat-tpot",
+        "conditions": {
+          "batch": 96,
+          "gpu": null,
+          "input_tokens": null,
+          "model": "LongCat-Flash",
+          "protocol": "Section 6.3 decode-side evaluation",
+          "tp": null
+        },
+        "id": "longcat-estimate",
+        "kind": "analytical_estimate",
+        "label": "Analytical estimate (approximate)",
+        "locator": {
+          "page": 27,
+          "quote": "≈ 16 ms, where TPL denotes"
+        },
+        "metric": "tpot",
+        "normalized": {
+          "unit": "ms",
+          "value": 16
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/meituan/2025-09_longcat-flash.pdf",
+        "source_sha256": "f6cbaaad52fafa7e07647a739d08b033aa6a26ca3f748519a1b9863b2b58ce00",
+        "unit": "ms",
+        "value": 16
+      },
+      {
+        "arm": "agentless",
+        "case_id": "kimi-swe",
+        "conditions": {
+          "attempt_policy": "single",
+          "benchmark": "SWE-bench Verified",
+          "model": "Kimi K2 Instruct",
+          "output_token_cap": 16384,
+          "protocol": "Agentless single patch",
+          "repeat_count": null,
+          "task_revision": null,
+          "thinking": "off"
+        },
+        "id": "kimi-agentless",
+        "kind": "measurement",
+        "label": "Agentless, single patch",
+        "locator": {
+          "page": 16,
+          "quote": "Agentless-Single-Patch (Pass@1) 51.8"
+        },
+        "metric": "task_success",
+        "normalized": {
+          "unit": "percent",
+          "value": 51.8
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf",
+        "source_sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5",
+        "unit": "percent",
+        "value": 51.8
+      },
+      {
+        "arm": "agentic_one",
+        "case_id": "kimi-swe",
+        "conditions": {
+          "attempt_policy": "single",
+          "benchmark": "SWE-bench Verified",
+          "model": "Kimi K2 Instruct",
+          "output_token_cap": 8192,
+          "protocol": "Agentic coding",
+          "repeat_count": null,
+          "task_revision": null,
+          "thinking": "off"
+        },
+        "id": "kimi-agentic-one",
+        "kind": "measurement",
+        "label": "Agentic, single attempt",
+        "locator": {
+          "page": 16,
+          "quote": "Agentic-Single-Attempt (Pass@1) 65.8"
+        },
+        "metric": "task_success",
+        "normalized": {
+          "unit": "percent",
+          "value": 65.8
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf",
+        "source_sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5",
+        "unit": "percent",
+        "value": 65.8
+      },
+      {
+        "arm": "agentic_many",
+        "case_id": "kimi-swe",
+        "conditions": {
+          "attempt_policy": "best_of_n_internal_verifier",
+          "benchmark": "SWE-bench Verified",
+          "model": "Kimi K2 Instruct",
+          "output_token_cap": 8192,
+          "protocol": "Agentic coding",
+          "repeat_count": null,
+          "task_revision": null,
+          "thinking": "off"
+        },
+        "id": "kimi-agentic-many",
+        "kind": "measurement",
+        "label": "Agentic, best of N",
+        "locator": {
+          "page": 16,
+          "quote": "Agentic-Multi-Attempt (Pass@1) 71.6"
+        },
+        "metric": "task_success",
+        "normalized": {
+          "unit": "percent",
+          "value": 71.6
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf",
+        "source_sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5",
+        "unit": "percent",
+        "value": 71.6
+      },
+      {
+        "arm": "leaderboard",
+        "case_id": "gemini-webvoyager",
+        "conditions": {
+          "benchmark": "WebVoyager",
+          "harness": null,
+          "model": "Gemini 2.5 Computer Use (10-2025)",
+          "repeat_count": null,
+          "score_source": "Official leaderboard",
+          "task_revision": null
+        },
+        "id": "gemini-leaderboard",
+        "kind": "measurement",
+        "label": "Official leaderboard row",
+        "locator": {
+          "page": 3,
+          "quote": "WebVoyager Official Leaderboard 88.9%"
+        },
+        "metric": "task_success",
+        "normalized": {
+          "unit": "percent",
+          "value": 88.9
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/google/2025-10_gemini-2.5-computer-use.pdf",
+        "source_sha256": "b3f56bc303fcffdc7eb76903843f273565a8eb3a686686cd55195fa2816cc39d",
+        "unit": "percent",
+        "value": 88.9
+      },
+      {
+        "arm": "browserbase",
+        "case_id": "gemini-webvoyager",
+        "conditions": {
+          "benchmark": "WebVoyager",
+          "harness": null,
+          "model": "Gemini 2.5 Computer Use (10-2025)",
+          "repeat_count": null,
+          "score_source": "Browserbase",
+          "task_revision": null
+        },
+        "id": "gemini-browserbase",
+        "kind": "measurement",
+        "label": "Browserbase row",
+        "locator": {
+          "page": 3,
+          "quote": "Measured by Browserbase 79.9%"
+        },
+        "metric": "task_success",
+        "normalized": {
+          "unit": "percent",
+          "value": 79.9
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/google/2025-10_gemini-2.5-computer-use.pdf",
+        "source_sha256": "b3f56bc303fcffdc7eb76903843f273565a8eb3a686686cd55195fa2816cc39d",
+        "unit": "percent",
+        "value": 79.9
+      },
+      {
+        "arm": "max_effort",
+        "case_id": "sonnet-terminal",
+        "conditions": {
+          "benchmark": "Terminal-Bench 2.0",
+          "effort": "max",
+          "harness": "Harbor / Terminus-2",
+          "model": "Claude Sonnet 4.6",
+          "task_revision": null,
+          "thinking": "off"
+        },
+        "id": "sonnet-terminal-max",
+        "kind": "measurement",
+        "label": "Max effort, no thinking",
+        "locator": {
+          "page": 17,
+          "quote": "59.1% with max effort and no thinking"
+        },
+        "metric": "task_success",
+        "normalized": {
+          "unit": "percent",
+          "value": 59.1
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2026/anthropic/2026-02_claude-sonnet-4.6.pdf",
+        "source_sha256": "672339ab327e8798578b3559e8489561db5ad25e81b427de4e306393108e90b6",
+        "unit": "percent",
+        "value": 59.1
+      },
+      {
+        "arm": "figure_7",
+        "case_id": "step-adr",
+        "conditions": {
+          "benchmark": "ADR-Bench",
+          "model": "Step-DeepResearch",
+          "protocol": "Expert pairwise win/tie/loss",
+          "task_revision": null
+        },
+        "id": "step-sample-n",
+        "kind": "sample_size",
+        "label": "Figure 7 comparison sample size",
+        "locator": {
+          "page": 19,
+          "quote": "ADR-Bench (N=70)"
+        },
+        "metric": "comparison_sample_size",
+        "normalized": {
+          "unit": "count",
+          "value": 70
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/stepfun/2025-12_step-deepresearch.pdf",
+        "source_sha256": "2a2aa5e5d23fd27d073795484db385b8c9df080e2c002a1572a885cda21a4ad0",
+        "unit": "count",
+        "value": 70
+      }
+    ],
+    "version": 1
+  },
   "topics": [
     {
       "cases": [

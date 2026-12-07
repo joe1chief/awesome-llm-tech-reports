@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "case_conditions": {
+    "qwen-prefill": {
+      "model": "Qwen2.5-14B-Instruct-1M",
+      "gpu": "NVIDIA H20",
+      "tp": 8,
+      "batch": 1,
+      "input_tokens": null,
+      "benchmark": null,
+      "protocol": "Figure 11 long-context test",
+      "input_length_label": "1M"
+    },
+    "nemotron-throughput": {
+      "model": "Nemotron 3 Super",
+      "gpu": "NVIDIA B200",
+      "tp": null,
+      "batch": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "engine": "Best of vLLM and TRT-LLM per model",
+      "input_length_label": "8k",
+      "output_length_label": "64k"
+    },
+    "longcat-tpot": {
+      "model": "LongCat-Flash",
+      "gpu": null,
+      "tp": null,
+      "batch": 96,
+      "input_tokens": null,
+      "protocol": "Section 6.3 decode-side evaluation"
+    },
+    "kimi-swe": {
+      "model": "Kimi K2 Instruct",
+      "benchmark": "SWE-bench Verified",
+      "task_revision": null,
+      "thinking": "off",
+      "repeat_count": null
+    },
+    "gemini-webvoyager": {
+      "model": "Gemini 2.5 Computer Use (10-2025)",
+      "benchmark": "WebVoyager",
+      "task_revision": null,
+      "harness": null,
+      "repeat_count": null
+    },
+    "sonnet-terminal": {
+      "model": "Claude Sonnet 4.6",
+      "benchmark": "Terminal-Bench 2.0",
+      "task_revision": null,
+      "harness": "Harbor / Terminus-2",
+      "thinking": "off",
+      "effort": "max"
+    },
+    "step-adr": {
+      "model": "Step-DeepResearch",
+      "benchmark": "ADR-Bench",
+      "task_revision": null,
+      "protocol": "Expert pairwise win/tie/loss"
+    }
+  },
+  "observations": [
+    {
+      "id": "qwen-full",
+      "case_id": "qwen-prefill",
+      "metric": "ttft",
+      "kind": "measurement",
+      "value": 12.2,
+      "unit": "min",
+      "arm": "full_attention",
+      "label": "Full attention",
+      "locator": {
+        "page": 15,
+        "quote": "12.2 minutes (with full attention)"
+      },
+      "conditions": {}
+    },
+    {
+      "id": "qwen-optimized",
+      "case_id": "qwen-prefill",
+      "metric": "ttft",
+      "kind": "measurement",
+      "value": 109,
+      "unit": "s",
+      "arm": "optimized_stack",
+      "label": "Optimized stack",
+      "locator": {
+        "page": 15,
+        "quote": "to just 109 seconds"
+      },
+      "conditions": {}
+    },
+    {
+      "id": "nemotron-v-gpt",
+      "case_id": "nemotron-throughput",
+      "metric": "per_gpu_throughput_ratio",
+      "kind": "reported_upper_ratio",
+      "value": 2.2,
+      "unit": "times",
+      "arm": "vs_gpt_oss",
+      "label": "Versus GPT-OSS-120B",
+      "locator": {
+        "page": 2,
+        "quote": "up to 2.2× and 7.5× higher throughput"
+      },
+      "conditions": {
+        "reference_model": "GPT-OSS-120B"
+      }
+    },
+    {
+      "id": "nemotron-v-qwen",
+      "case_id": "nemotron-throughput",
+      "metric": "per_gpu_throughput_ratio",
+      "kind": "reported_upper_ratio",
+      "value": 7.5,
+      "unit": "times",
+      "arm": "vs_qwen",
+      "label": "Versus Qwen3.5-122B",
+      "locator": {
+        "page": 2,
+        "quote": "7.5× higher throughput than GPT-OSS-120B and Qwen3.5-122B, respectively"
+      },
+      "conditions": {
+        "reference_model": "Qwen3.5-122B"
+      }
+    },
+    {
+      "id": "longcat-measured",
+      "case_id": "longcat-tpot",
+      "metric": "tpot",
+      "kind": "measurement",
+      "value": 26,
+      "unit": "ms",
+      "arm": "measured",
+      "label": "Measured (approximate)",
+      "locator": {
+        "page": 27,
+        "quote": "approximately TPOT = 26 ms"
+      },
+      "conditions": {}
+    },
+    {
+      "id": "longcat-estimate",
+      "case_id": "longcat-tpot",
+      "metric": "tpot",
+      "kind": "analytical_estimate",
+      "value": 16,
+      "unit": "ms",
+      "arm": "analytical",
+      "label": "Analytical estimate (approximate)",
+      "locator": {
+        "page": 27,
+        "quote": "≈ 16 ms, where TPL denotes"
+      },
+      "conditions": {}
+    },
+    {
+      "id": "kimi-agentless",
+      "case_id": "kimi-swe",
+      "metric": "task_success",
+      "kind": "measurement",
+      "value": 51.8,
+      "unit": "percent",
+      "arm": "agentless",
+      "label": "Agentless, single patch",
+      "locator": {
+        "page": 16,
+        "quote": "Agentless-Single-Patch (Pass@1) 51.8"
+      },
+      "conditions": {
+        "protocol": "Agentless single patch",
+        "output_token_cap": 16384,
+        "attempt_policy": "single"
+      }
+    },
+    {
+      "id": "kimi-agentic-one",
+      "case_id": "kimi-swe",
+      "metric": "task_success",
+      "kind": "measurement",
+      "value": 65.8,
+      "unit": "percent",
+      "arm": "agentic_one",
+      "label": "Agentic, single attempt",
+      "locator": {
+        "page": 16,
+        "quote": "Agentic-Single-Attempt (Pass@1) 65.8"
+      },
+      "conditions": {
+        "protocol": "Agentic coding",
+        "output_token_cap": 8192,
+        "attempt_policy": "single"
+      }
+    },
+    {
+      "id": "kimi-agentic-many",
+      "case_id": "kimi-swe",
+      "metric": "task_success",
+      "kind": "measurement",
+      "value": 71.6,
+      "unit": "percent",
+      "arm": "agentic_many",
+      "label": "Agentic, best of N",
+      "locator": {
+        "page": 16,
+        "quote": "Agentic-Multi-Attempt (Pass@1) 71.6"
+      },
+      "conditions": {
+        "protocol": "Agentic coding",
+        "output_token_cap": 8192,
+        "attempt_policy": "best_of_n_internal_verifier"
+      }
+    },
+    {
+      "id": "gemini-leaderboard",
+      "case_id": "gemini-webvoyager",
+      "metric": "task_success",
+      "kind": "measurement",
+      "value": 88.9,
+      "unit": "percent",
+      "arm": "leaderboard",
+      "label": "Official leaderboard row",
+      "locator": {
+        "page": 3,
+        "quote": "WebVoyager Official Leaderboard 88.9%"
+      },
+      "conditions": {
+        "score_source": "Official leaderboard"
+      }
+    },
+    {
+      "id": "gemini-browserbase",
+      "case_id": "gemini-webvoyager",
+      "metric": "task_success",
+      "kind": "measurement",
+      "value": 79.9,
+      "unit": "percent",
+      "arm": "browserbase",
+      "label": "Browserbase row",
+      "locator": {
+        "page": 3,
+        "quote": "Measured by Browserbase 79.9%"
+      },
+      "conditions": {
+        "score_source": "Browserbase"
+      }
+    },
+    {
+      "id": "sonnet-terminal-max",
+      "case_id": "sonnet-terminal",
+      "metric": "task_success",
+      "kind": "measurement",
+      "value": 59.1,
+      "unit": "percent",
+      "arm": "max_effort",
+      "label": "Max effort, no thinking",
+      "locator": {
+        "page": 17,
+        "quote": "59.1% with max effort and no thinking"
+      },
+      "conditions": {}
+    },
+    {
+      "id": "step-sample-n",
+      "case_id": "step-adr",
+      "metric": "comparison_sample_size",
+      "kind": "sample_size",
+      "value": 70,
+      "unit": "count",
+      "arm": "figure_7",
+      "label": "Figure 7 comparison sample size",
+      "locator": {
+        "page": 19,
+        "quote": "ADR-Bench (N=70)"
+      },
+      "conditions": {}
+    }
+  ],
+  "pairs": [
+    [
+      "qwen-full",
+      "qwen-optimized"
+    ],
+    [
+      "qwen-optimized",
+      "longcat-measured"
+    ],
+    [
+      "longcat-measured",
+      "longcat-estimate"
+    ],
+    [
+      "nemotron-v-gpt",
+      "nemotron-v-qwen"
+    ],
+    [
+      "kimi-agentless",
+      "kimi-agentic-one"
+    ],
+    [
+      "kimi-agentic-one",
+      "kimi-agentic-many"
+    ],
+    [
+      "gemini-leaderboard",
+      "gemini-browserbase"
+    ],
+    [
+      "kimi-agentic-one",
+      "sonnet-terminal-max"
+    ],
+    [
+      "gemini-leaderboard",
+      "step-sample-n"
+    ]
+  ]
+}

@@ -134,3 +134,22 @@ separates single-patch, scaffolded attempts, evaluation sources, harnesses,
 and pairwise preferences. The briefs intentionally have no cross-report
 leaderboard. Each topic ends with the variables to fix before a comparison
 and a concrete experiment to run next. No experiments are run in publishing.
+
+### Machine-readable experiment ledger
+
+[Experiment inputs](../data/observatory/experiments.json) extend the briefs
+with numerical source locators, explicit result types, source units, relevant
+test conditions, and explicit unknowns. The build checks that each numeric
+literal appears in its cited excerpt and anchors that excerpt to the pinned
+PDF. Canonical units are derived, not copied back into source values. A
+sample size is not a score; an analytical bound is not a measurement;
+a throughput ratio retains its reference model. CI does not rerun the
+experiments or automatically certify that all author-reported conditions
+were equivalent.
+
+The pilot comparison gate permits only the same-report TTFT stack contrast
+with matching known model, device, workload, batch, TP and protocol. It is
+not a single-factor ablation. Other requested pairs preserve reasons for
+blocking, including metric, source, harness, benchmark or retry-policy
+differences. The topic view shows a chart only for the permitted contrast;
+JSON contains every observation and comparison decision.
