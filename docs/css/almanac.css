@@ -1,4 +1,4 @@
-/* v2.2 Mid-Century Cel; offline SVG counterparts live in scripts/report_design.py. */
+/* v2.3 archival almanac; offline SVG counterparts live in scripts/report_design.py. */
 :root {
   --bg-page: #faf9f5;
   --bg-surface: #ffffff;
@@ -31,9 +31,9 @@
   --status-muted-ink: var(--ink-secondary);
   --status-alert-bg: var(--bg-plate-terra);
   --status-alert-ink: var(--accent-terracotta);
-  --font-serif: "Newsreader", "Source Serif 4", "Noto Serif SC", Georgia, serif;
-  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Newsreader", "Source Serif 4", "Noto Serif SC", Georgia, "Songti SC", serif;
+  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --font-lining: "Times New Roman", "Liberation Serif", "IBM Plex Mono", serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -42,11 +42,11 @@
   --dur-micro: 120ms;
   --dur-ui: 180ms;
   --dur-panel: 260ms;
-  --dur-panel-exit: 208ms;
+  --dur-panel-exit: 200ms;
   --dur-plate: 520ms;
   --measure-prose: 66ch;
-  --measure-plate: 816px;
-  --measure-grid: 1152px;
+  --measure-plate: 820px;
+  --measure-grid: 1184px;
   --geometry-corner: 2px;
   /* Aliases for generated Observatory styles; there are no independent colors here. */
   --bg: var(--bg-page);
@@ -81,30 +81,27 @@ h1,h2 { line-height: 1.15; font-weight: 500; letter-spacing: -.02em; }
   font-variant-numeric: lining-nums tabular-nums;
   font-feature-settings: "lnum" 1, "tnum" 1;
 }
-.almanac-colophon {
+.publication-note {
   border-top: 1px solid var(--border-hairline);
   margin: 24px 0 0; padding: 12px 0 0; color: var(--ink-muted);
   font: 400 11px/1.5 var(--font-mono); letter-spacing: .06em;
 }
 .source-chip,.document-chip,.table-tag,.milestone-chip,.org-chip {
   display: inline-block; padding: 3px 7px; border: 1px solid var(--border-hairline); border-radius: var(--geometry-corner);
-  color: var(--accent-cobalt); background: var(--bg-plate);
+  color: var(--ink-secondary); background: var(--bg-subtle);
   font: 500 11px/1.45 var(--font-mono); vertical-align: middle;
 }
-.source-chip { text-decoration: none; white-space: nowrap; }
+a.source-chip, button.source-chip { color: var(--ink-primary); background: var(--bg-surface); text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; }
 button.source-chip { cursor: pointer; }
-.document-chip[data-kind="system-card"] { color: var(--accent-plum); background: var(--bg-plate-plum); }
-.document-chip[data-kind="model-card"],.table-tag { color: var(--ink-secondary); background: var(--bg-subtle); }
-.document-chip[data-kind="technical-page"] { color: var(--accent-steel); background: var(--bg-surface); }
+.document-chip,.table-tag:first-child { color: var(--accent-plum); background: var(--bg-plate-plum); }
 .milestone-chip { color: var(--status-alert-ink); background: var(--status-alert-bg); }
-.org-chip { color: var(--accent-plum); background: var(--bg-plate-plum); }
 .almanac-plot,.almanac-figure { margin: 16px auto; max-width: var(--measure-plate); border: 1px solid var(--border-hairline); border-radius: var(--geometry-corner); background: var(--bg-surface); }
 .almanac-plot { padding: clamp(12px,3vw,28px); }
 .almanac-plot svg,.almanac-figure img { display: block; width: 100%; height: auto; }
 .plot-note,.plot-note summary { font: 400 .76rem/1.5 var(--font-mono); color: var(--ink-secondary); }
 summary,button { cursor: pointer; }
 @media (hover: hover) and (pointer: fine) {
-  .source-chip:hover { border-color: var(--accent-cobalt-vivid); text-decoration: underline; }
+  .source-chip:hover { border-color: var(--ink-muted); text-decoration-thickness: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }

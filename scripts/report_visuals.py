@@ -8,7 +8,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from report_design import (
-    BORDER, COBALT_VIVID, GRID, INK, MUTED, NAVY, PLUM, SECONDARY, SLATE, TERRACOTTA, WHITE, colophon,
+    BORDER, GRID, INK, MUTED, SECONDARY, TERRACOTTA, WHITE,
 )
 from generate_header_figs import Plate, load_fonts
 from report_terms import BODY_SOURCES, latest_year, word_cloud_data
@@ -16,7 +16,6 @@ from report_terms import BODY_SOURCES, latest_year, word_cloud_data
 PREVIEW_LIMIT = 10
 CLOUD_LIMIT = 64
 CLOUD_WIDTH, CLOUD_HEIGHT = 1120, 600
-PALETTE = [NAVY, COBALT_VIVID, PLUM, TERRACOTTA, SLATE, MUTED]
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
@@ -107,7 +106,7 @@ def timeline_svg(year, rows):
             body.append(svg_text(x, y + 5, "No releases", 10, MUTED))
             continue
         for row in shown:
-            color = COBALT_VIVID if row.get("report") else TERRACOTTA
+            color = INK if row.get("report") else TERRACOTTA
             fill = color if row.get("report") else WHITE
             published = row["released_on"]
             name_lines = textwrap.wrap(row["model"], width=21)
@@ -143,7 +142,7 @@ def timeline_svg(year, rows):
     pending = sum(not row.get("report") for row in rows)
     parts.extend([
         svg_line(left, notes_y, right, notes_y),
-        f'<circle cx="{left+3}" cy="{notes_y+19}" r="3" fill="{COBALT_VIVID}"/>',
+        f'<circle cx="{left+3}" cy="{notes_y+19}" r="3" fill="{INK}"/>',
         svg_text(left + 14, notes_y + 23, "DOCUMENT AVAILABLE", 12, mono=True),
         f'<circle cx="{left+210}" cy="{notes_y+19}" r="3" fill="{WHITE}" stroke="{TERRACOTTA}" stroke-width="1.5"/>',
         svg_text(left + 221, notes_y + 23, "DOCUMENT PENDING", 12, mono=True),
@@ -220,9 +219,9 @@ def wordcloud_svg(year, counts, coverage):
         if len(layout) >= min(CLOUD_LIMIT, len(counts)):
             break
     displayed = []
-    for index, (term, size, (x, y, right, _)) in enumerate(layout):
+    for term, size, (x, y, right, _) in layout:
         displayed.append(term)
-        parts.append(svg_text(x + 6, y + size, term, size, PALETTE[index % len(PALETTE)], max_width=right - x - 12))
+        parts.append(svg_text(x + 6, y + size, term, size, INK, max_width=right - x - 12))
     if not displayed:
         parts.append(svg_text(30, 160, "No terms available for this year yet.", 15, MUTED))
     parts.append(svg_line(29, height - 41, 1091, height - 41))
@@ -260,7 +259,7 @@ h2{font-size:2rem;margin:.3em 0} h3{margin:0 0 14px}
 .month{min-width:0;padding:10px 12px;border-left:1px solid var(--border-hairline)}
 article{border-left:2px solid var(--accent-steel);padding:0 0 0 8px;margin:0 0 15px}
 article a{color:var(--accent-cobalt);font-weight:600;overflow-wrap:anywhere}
-.kicker{display:block;color:var(--accent-cobalt);font:500 .74rem/1.5 var(--font-mono)}
+.kicker{display:block;color:var(--ink-muted);font:500 .74rem/1.5 var(--font-mono)}
 .note{font-size:.83rem;color:var(--ink-muted);margin:4px 0}
 @media(max-width:1050px){.months{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.months{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.month{border-top:1px solid var(--border-hairline)}}
@@ -292,7 +291,7 @@ article a{color:var(--accent-cobalt);font-weight:600;overflow-wrap:anywhere}
                 parts.append("</article>")
             parts.append("</section>")
         parts.append("</div></section>")
-    return "\n".join([*parts, "</main>", f"<footer>{colophon()}</footer>", "</body></html>", ""])
+    return "\n".join([*parts, "</main>", "</body></html>", ""])
 
 
 def build_visuals(rows, glossary, portal, *, featured=(), text_index=None):

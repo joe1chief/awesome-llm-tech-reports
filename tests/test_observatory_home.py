@@ -36,13 +36,14 @@ def test_pages_share_the_almanac_tokens():
     assert (DOCS / asset).read_bytes() == (DOCS.parent / "assets/source/durer-northern-sky-ink.png").read_bytes()
 
 
-def test_archival_imprint_and_provenance_are_generated_in_the_published_views():
+def test_views_preserve_provenance_without_a_static_imprint():
     for path in ("index.html", "timeline.html", "observatory/index.html", "observatory/landscape.html",
                  "observatory/corpus.html", "observatory/topics.html"):
         contents = (DOCS / path).read_text(encoding="utf-8")
         assert "ex-libris.svg" not in contents
-        assert 'class="almanac-colophon"' in contents
-        assert "ARCHIVAL EDITION · REV 2026.12" in contents
+        assert 'class="almanac-colophon"' not in contents
+        assert "ARCHIVAL EDITION" not in contents
+    assert "https://www.nga.gov/artworks/43181-northern-celestial-hemisphere" in (DOCS / "index.html").read_text()
     landscape = (DOCS / "observatory/landscape.html").read_text(encoding="utf-8")
     assert landscape.index('class="almanac-plot"') < landscape.index('MORE INFO')
     assert 'class="source-chip" href="archive-cooccurrence.json"' in landscape

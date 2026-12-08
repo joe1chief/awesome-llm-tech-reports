@@ -17,9 +17,3 @@ PLUM_WASH = "#f1eef4"
 TERRACOTTA = "#b54b3c"
 TERRACOTTA_WASH = "#faf0ed"
 GRID = "#ece9e2"
-
-COLOPHON = "ARCHIVAL EDITION · REV 2026.12 · SET IN NEWSREADER, NOTO SERIF SC & IBM PLEX MONO"
-
-
-def colophon():
-    return f'<p class="almanac-colophon"><span>{COLOPHON.replace("&", "&amp;")}</span></p>'
