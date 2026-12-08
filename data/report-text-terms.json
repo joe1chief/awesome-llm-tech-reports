@@ -399,19 +399,6 @@
         "Vision-Language"
       ]
     },
-    "1081334c8ba206b189b17df92b6368551be836b5ec554d4e3d19312d1175da32": {
-      "check_on": "2036-12-05",
-      "revision": "2f6c8ccb7f086fe64687404437a96b51eb10648af52ad60c619ec79041475e6f",
-      "source": "model card",
-      "terms": [
-        "Fine-tuning",
-        "GRPO",
-        "Long Context",
-        "Reasoning",
-        "Supervised Fine-tuning",
-        "Training Data"
-      ]
-    },
     "121174ab3855a425c56b90ad19b51265b89f760e26bc8d21a3f0c4b4948aaf3b": {
       "check_on": "2036-12-04",
       "revision": "a2315491b9f1be80fa273d75b1cb1bb066b11c246dc7185ff5147a8427318a78",
@@ -1596,6 +1583,19 @@
         "Agentic Coding",
         "Reasoning",
         "Speculative Decoding"
+      ]
+    },
+    "4fb6d87930ee37e7e8e94c595a38a3d72c23301605fe75b65bafce52017c06b9": {
+      "check_on": "2036-12-05",
+      "revision": "536dd207cf167ff1cf1e88cca61d3dcd95ef5c74970ab7889f48f904b5fdf868",
+      "source": "model card",
+      "terms": [
+        "Fine-tuning",
+        "GRPO",
+        "Long Context",
+        "Reasoning",
+        "Supervised Fine-tuning",
+        "Training Data"
       ]
     },
     "513a1ea67ff1f83ba8195a3e5198dff206b644ed0b332cc0aff4547e4b7bdfa8": {
@@ -2869,6 +2869,20 @@
         "Video Understanding"
       ]
     },
+    "817129cb8c8f6052e358b3834eeb8c1506e6e54182efa32517f4ef97ea46cd42": {
+      "check_on": "2036-12-05",
+      "revision": "7dc62b369d361c23aa61ae54e44f457462c5f71261d25be61dba775de34a1071",
+      "source": "model card",
+      "terms": [
+        "Context Evaluation",
+        "Instruction Tuning",
+        "Long Context",
+        "MoE",
+        "Post-training",
+        "Reasoning",
+        "Reward Model"
+      ]
+    },
     "826dbad86846bb80ae72b9cfbfc9cab8decbd2a0e78bdc26d236697fc1a78d5e": {
       "check_on": "2036-11-19",
       "revision": "f1a0251101c7c5066f55c09d8e9843c5ed33c654d22e8761e6c24992462f5734",
@@ -3450,29 +3464,6 @@
         "Training Data"
       ]
     },
-    "9f9faa80f492c10febf0dda43fc937790e639ed233d22d02f0c85512ef3cebbe": {
-      "check_on": "2036-12-05",
-      "revision": "a9b0963b07b64f587527590acf6733590a2f0eae4006f7b8caa73988a682d1fa",
-      "source": "model card",
-      "terms": [
-        "Embeddings",
-        "Linear Attention",
-        "Long Context",
-        "MoE",
-        "Multi-token Prediction",
-        "Position Embedding",
-        "Post-training",
-        "Pre-training",
-        "Reasoning",
-        "Rotary Position Embedding",
-        "Sparse Attention",
-        "Token Embedding",
-        "Token Prediction",
-        "Tokenizer",
-        "Video Understanding",
-        "Vision-Language"
-      ]
-    },
     "a0221fd5163fc01f23225052f3130ac4ce2582b125d1b06b68bfb633a90265af": {
       "check_on": "2026-12-28",
       "revision": "a7dea7c70a69a265765b81c56962717a06446eb2b8041c04544b024e2706de1f",
@@ -3625,6 +3616,29 @@
         "Tool Use",
         "Training Data",
         "Vision Position Embedding"
+      ]
+    },
+    "a9849ccc1f78e17639aab58503024dd59c99fd75997c20b13541bf93b6abd9fa": {
+      "check_on": "2036-12-05",
+      "revision": "69a6969920611625ca082ca4b7993f51cab9913a889246c228b9b1e2a02c14be",
+      "source": "model card",
+      "terms": [
+        "Embeddings",
+        "Linear Attention",
+        "Long Context",
+        "MoE",
+        "Multi-token Prediction",
+        "Position Embedding",
+        "Post-training",
+        "Pre-training",
+        "Reasoning",
+        "Rotary Position Embedding",
+        "Sparse Attention",
+        "Token Embedding",
+        "Token Prediction",
+        "Tokenizer",
+        "Video Understanding",
+        "Vision-Language"
       ]
     },
     "a986d1e3c1c13926b58c32fbdfcff18892cd18546fab989b3829dcf0fa9f9bdc": {
@@ -4798,6 +4812,16 @@
         "Reasoning",
         "Synthetic Data",
         "Tool Use",
+        "Training Data"
+      ]
+    },
+    "ce85933c1e99a22570f1975d7a92d80008988025d1fd75b7fa9864f39c6228c1": {
+      "check_on": "2036-12-05",
+      "revision": "378096c2c06d478dc05db05a9544bb6a678dd66912bc94c1064b3fb955d38b0e",
+      "source": "model card",
+      "terms": [
+        "Cross Attention",
+        "Embeddings",
         "Training Data"
       ]
     },
