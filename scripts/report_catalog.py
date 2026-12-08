@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 from generate_header_figs import build_header_figs
 from parse_readme import README_TABLE_HEADER, build_dataset, classify_camp, extract_tags, is_milestone, parse_models
+from report_excerpt import editorial_excerpt
 from report_terms import term_index
 from report_visuals import build_visuals
 
@@ -168,7 +169,7 @@ def portal_models(rows):
             "month": int(released[5:7]),
             "org": row["org"],
             "model": row["model"],
-            "highlights": highlights,
+            "highlights": editorial_excerpt(highlights),
             "link": report["url"],
             "file": report.get("file", ""),
             "camp": classify_camp(row["org"]),

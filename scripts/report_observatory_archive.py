@@ -243,12 +243,12 @@ def graph_svg(topology, labels, limit=8):
         x2, y2 = pos[e["target"]]
         width = min(6, 1 + e["supporting_documents"])
         elements.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" '
-                        f'stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="{width}"/>')
+                        f'stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="{width}"/>')
     for node in nodes:
         key = node["id"]
         x, y = pos[key]
         n = node["supporting_documents"]
-        elements.append(f'<circle cx="{x}" cy="{y}" r="{min(28, 9+n)}" fill="var(--accent-navy)"/>')
+        elements.append(f'<circle cx="{x}" cy="{y}" r="{min(28, 9+n)}" fill="var(--accent-cobalt-vivid)"/>')
         elements.append(f'<text x="{x}" y="{y+43}" text-anchor="middle" '
                         f'font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">{escape(labels[key])}</text>')
     elements.append("</svg>")

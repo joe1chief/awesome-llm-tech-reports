@@ -75,7 +75,7 @@ def status_page(status):
     return f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Observatory snapshot status</title><link rel="stylesheet" href="../css/almanac.css">
 <style>body{{margin:0;background:{labels[state]};color:var(--ink-primary);font:14px/1.25 var(--font-sans);padding:9px 12px;}}
-p{{margin:.22em 0 0;}} a{{color:var(--accent-navy)}}</style>
+p{{margin:.22em 0 0;}} a{{color:var(--accent-cobalt)}}</style>
 <strong id="state">{title}</strong><p id="note">{note}</p>
 <p>Catalog: <code id="catalog">{current}</code> · Shown: <code>{shown}</code>{escape(details)}
  · <a href="status.json" target="_top">JSON</a></p>
