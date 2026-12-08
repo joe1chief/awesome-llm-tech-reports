@@ -106,7 +106,7 @@ def render(data):
         nav += ' · <a href="#research-register">Research questions</a>'
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Technical briefs · Technical Observatory</title><link rel="stylesheet" href="../css/almanac.css">
+<title>Technical briefs · Technical Observatory</title><link rel="stylesheet" href="../css/almanac-fonts.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="../css/almanac.css">
 <style>{STYLES} article {{border-top:1px solid var(--line); padding:.75rem 0;}} summary {{cursor:pointer;}}</style>
 <body class="almanac-reading">
 <nav><a href="index.html">← Evidence matrix</a><a href="corpus.html">Core reading corpus</a>
