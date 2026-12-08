@@ -35,7 +35,7 @@ def prepare_glyphs(fonts_dir):
         font = TTFont(fonts_dir / (filename + ".ttf"))
         glyphs, cmap = font.getGlyphSet(), font.getBestCmap()
         paths = {}
-        for char in characters:
+        for char in characters + ("Ü" if role == "mono" else ""):
             glyph = glyphs[cmap[ord(char)]]
             pen = SVGPathPen(glyphs)
             glyph.draw(pen)

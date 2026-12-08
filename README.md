@@ -2,18 +2,16 @@
   <img src="assets/diagrams/banner.svg" alt="Awesome LLM Technical Reports: A living technical almanac" width="100%">
 </p>
 
-[Live catalog](https://joe1chief.github.io/awesome-llm-tech-reports/#archive) · [Release timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) · [Technical Observatory](https://joe1chief.github.io/awesome-llm-tech-reports/observatory/) · [PDF archive](pdf/) · [Citation](#citation)
+<p align="center">
+  <a href="https://joe1chief.github.io/awesome-llm-tech-reports/#archive"><img src="assets/badges/catalog.svg" alt="Live catalog"></a>
+  <a href="https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html"><img src="assets/badges/timeline.svg" alt="Release timeline"></a>
+  <a href="pdf/"><img src="assets/badges/pdfs.svg" alt="PDF archive by organization"></a>
+  <a href="REPORT_AUTOMATION.md"><img src="assets/badges/method.svg" alt="Methodology"></a>
+</p>
 
-<details>
-<summary>Fig. 1. How reports enter the catalog</summary>
+![Fig. 1. How model releases are discovered, verified, and archived](assets/diagrams/fig1_overview.svg)
 
-![Pipeline and counts for configured sources, documented releases, pending releases and archived PDFs](assets/diagrams/fig1_overview.svg)
-
-</details>
-
-The catalog follows model cards, vendor blogs, arXiv papers, and standalone PDFs. Fig. 1 shows how the pipeline matches them to releases and which documents it archives.
-
-**Catalog coverage** · 2025-01 to 2026-12 · 375 documented models · 111 archived PDFs
+[Technical Observatory](https://joe1chief.github.io/awesome-llm-tech-reports/observatory/) · [Citation](#citation)
 
 ## Project Scope
 
