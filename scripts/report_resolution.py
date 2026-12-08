@@ -7,6 +7,7 @@ from io import BytesIO
 from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urljoin, urlsplit
 
+from report_excerpt import abstract_prose, editorial_excerpt, source_text
 from report_identity import document_priority
 from report_sources import (
     ARXIV,
@@ -30,7 +31,6 @@ INCIDENT_DOCUMENT = re.compile(r"\bincident\b", re.I)
 CARD_KIND = re.compile(r"\b(system|model)[-_ ]+card\b", re.I)
 PAPER_CITATION = re.compile(r"\b(?:paper|report)\s+(?:of|for|on)\s+|(?:技术报告|论文)\s*[：:]", re.I)
 DIRECT_REPORT_LINK = re.compile(r"^\s*(?:read|see|view)\s+(?:the |our )?(?:technical report|system card)\s*:", re.I)
-STRUCTURAL_EXCERPT = re.compile(r"^(?:---|\||!\[|[0-9]+\.\s|[+-]\s|\x60\x60\x60)")
 ACCESS_CHALLENGE = re.compile(
     r"verif(?:y|ies|ying) you are (?:not a bot|human)|checking your browser|access denied|just a moment", re.I
 )
@@ -89,16 +89,7 @@ def report_from_arxiv(entry, model, org, priority, affiliated, *, direct=False):
 
 
 def technical_excerpt(body):
-    body = re.sub(r"\A\s*---[^\n]*\n.*?\n---[^\n]*(?:\n|$)", "", body, count=1, flags=re.S)
-    body = re.sub(r"(?ms)^(\x60{3,}|~{3,})[^\n]*\n.*?^\1[ \t]*$", "", body)
-    for paragraph in re.split(r"\n\s*\n", body):
-        paragraph = re.sub(r"(?m)^#{1,6}[ \t]+[^\n]*\n?", "", paragraph)
-        if STRUCTURAL_EXCERPT.match(paragraph.lstrip()):
-            continue
-        sample = clean(paragraph)
-        if len(sample) >= 100 and TECHNICAL_WORDS.search(sample):
-            return sample
-    return ""
+    return editorial_excerpt(body, qualifies=lambda sample: len(sample) >= 100 and TECHNICAL_WORDS.search(sample))
 
 
 def document_subject(model, text):
@@ -143,10 +134,8 @@ def pdf_evidence(payload):
     # Do not use arbitrary body mentions as subject evidence.
     cover = [clean(line, 160) for line in first.splitlines() if line.strip()][:3]
     cover_titles = [clean(title, 200), " ".join(cover[:2]), *cover]
-    abstract = re.search(
-        r"\babstract\s+(.{100,1200}?)(?:\n\s*1[.\s]+introduction|\n\s*introduction|$)", text, re.I | re.S
-    )
-    return cover_titles, clean(abstract[1]) if abstract else technical_excerpt(text)
+    summary = abstract_prose(source_text(text))
+    return cover_titles, summary if len(summary) >= 100 else technical_excerpt(text)
 
 
 def vendor_document(url, title, model, hosts, *, explicit=False, provided=None, pdf_only=False):

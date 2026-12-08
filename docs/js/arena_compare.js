@@ -71,7 +71,7 @@ window.ArenaCompare = (function() {
     const modal = document.getElementById("arena-compare-modal");
     if (!modal) return;
 
-    modal.style.display = "flex";
+    window.App.openDialog(modal.id);
 
     const selectA = document.getElementById("compare-select-a");
     const selectB = document.getElementById("compare-select-b");
@@ -96,8 +96,7 @@ window.ArenaCompare = (function() {
   }
 
   function closeCompareModal() {
-    const modal = document.getElementById("arena-compare-modal");
-    if (modal) modal.style.display = "none";
+    window.App.closeDialog("arena-compare-modal");
   }
 
   function renderComparison() {
@@ -105,60 +104,24 @@ window.ArenaCompare = (function() {
     if (!container) return;
 
     if (!modelA || !modelB) {
-      container.innerHTML = `
-        <div style="text-align: center; padding: 48px 0; color: var(--ink-lighter);">
-          <p style="font-size: 15px; font-weight: 500;">Select two models to compare their highlights and sources.</p>
-        </div>
-      `;
+      container.innerHTML = '<p class="empty-state">Select two models to compare their highlights and sources.</p>';
       return;
     }
 
-    const escapeHtml = window.App.escapeHtml;
+    const { escapeHtml, excerpt, documentTags, sourceActions } = window.App;
     const renderCard = (m, label) => `
-      <div class="compare-card" style="padding: 20px; border: 1px solid var(--border); background: var(--card-bg); display: flex; flex-direction: column; gap: 16px;">
-        <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
-          <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--accent-navy); font-family: var(--font-mono);">${label}</span>
-          ${m.is_milestone ? '<span class="tl-badge">★ Milestone</span>' : ''}
-        </div>
-        
-        <div>
-          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
-            <span class="tl-badge" style="background: rgba(8,12,38,0.06); color: var(--ink);">${escapeHtml(m.org)}</span>
-            <span style="font-family: var(--font-mono); font-size: 12px; color: var(--ink-lighter);">${escapeHtml(m.date)}</span>
-          </div>
-          <h4 style="font-size: 20px; font-weight: 700; color: var(--ink);">${escapeHtml(m.model)}</h4>
-        </div>
+      <article class="compare-card">
+        <header>
+          <p class="dialog-caption">${label} · ${escapeHtml(m.org)} · ${escapeHtml(m.date)}</p>
+          <h3>${escapeHtml(m.model)}</h3>
+          ${documentTags(m)}
+        </header>
+        <div class="document-tags">${m.tags.map(t => `<span class="table-tag">${escapeHtml(t)}</span>`).join("")}</div>
+        <p class="dialog-quote">${escapeHtml(excerpt(m))}</p>
+        ${sourceActions(m)}
+      </article>`;
 
-        <div>
-          <h5 style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--ink-lighter); letter-spacing: 0.05em; margin-bottom: 6px;">Topics</h5>
-          <div style="display: flex; flex-wrap: wrap; gap: 4px;">
-            ${m.tags.map(t => `<span class="table-tag">${escapeHtml(t)}</span>`).join('')}
-          </div>
-        </div>
-
-        <div>
-          <h5 style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--ink-lighter); letter-spacing: 0.05em; margin-bottom: 6px;">Highlights</h5>
-          <p style="font-size: 13.5px; color: var(--ink-dim); line-height: 1.6; background: var(--card-hover-bg); padding: 14px; border-radius: 2px; border: 1px solid var(--border);">${escapeHtml(m.highlights || "No catalog excerpt available.")}</p>
-        </div>
-
-        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px;">
-          <a href="${escapeHtml(window.App.officialUrl(m.link))}" target="_blank" rel="noopener noreferrer" style="padding: 8px 14px; font-size: 12px; font-weight: 600; border-radius: 2px; background: var(--orange); color: #fff; text-decoration: none;">
-            ${window.App.documentLabel(m)} &rarr;
-          </a>
-          ${window.App.pdfAnchor(m, "padding: 8px 14px; font-size: 12px; font-weight: 600; border-radius: 2px; background: var(--card-hover-bg); border: 1px solid var(--border); color: var(--ink); text-decoration: none;")}
-          <button onclick="window.App && window.App.copyCitation('${m.id}')" style="padding: 8px 14px; font-size: 12px; font-weight: 600; border-radius: 2px; background: none; border: 1px solid var(--border); color: var(--ink-dim); cursor: pointer;">
-            Cite
-          </button>
-        </div>
-      </div>
-    `;
-
-    container.innerHTML = `
-      <div class="compare-cards" style="gap: 16px;">
-        ${renderCard(modelA, "Model A")}
-        ${renderCard(modelB, "Model B")}
-      </div>
-    `;
+    container.innerHTML = `<div class="compare-cards">${renderCard(modelA, "Model A")}${renderCard(modelB, "Model B")}</div>`;
   }
 
   return {

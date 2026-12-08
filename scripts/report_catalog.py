@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 from generate_header_figs import build_header_figs
 from parse_readme import README_TABLE_HEADER, build_dataset, classify_camp, extract_tags, is_milestone, parse_models
+from report_excerpt import editorial_excerpt
 from report_terms import term_index
 from report_visuals import build_visuals
 
@@ -168,7 +169,7 @@ def portal_models(rows):
             "month": int(released[5:7]),
             "org": row["org"],
             "model": row["model"],
-            "highlights": highlights,
+            "highlights": editorial_excerpt(highlights),
             "link": report["url"],
             "file": report.get("file", ""),
             "camp": classify_camp(row["org"]),
@@ -194,28 +195,18 @@ def md_cell(value):
     return MARKDOWN_CELL.sub(r"\\\1", safe)
 
 
-def update_readme(text, dataset, visual_sections, rows):
+def update_readme(text, visual_sections, rows):
     models = sorted(
         (row for row in rows if row.get("report")), key=lambda row: row["released_on"], reverse=True
     )
-    date_range = dataset["stats"]["date_range"]
-    first, last = date_range["start"], date_range["end"]
     archives = {}
-    files = set()
     for model in models:
         if not (file := model["report"].get("file")):
             continue
-        files.add(file)
         path = Path(file).parent
         if len(path.parts) == 2:
             _, years = archives.setdefault(path.name, (model["org"], set()))
             years.add(path.parent.name)
-    text = re.sub(
-        r"(?m)^\*\*Catalog coverage\*\*.*$",
-        f"**Catalog coverage** · {first} to {last} · {len(models)} documented models · {len(files)} archived PDFs",
-        text,
-        count=1,
-    )
     start, stop = text.index("## Release Timeline\n"), text.index("## Star History\n")
     sections = [
         visual_sections, "",
@@ -275,7 +266,7 @@ def build(root=ROOT, check=False, pdf_manifest=None, *, rows=None):
     visuals, readme_sections = build_visuals(rows, terms, PORTAL, featured=featured, text_index=term_index(root, terms))
     outputs = {MODELS: json.dumps(dataset, ensure_ascii=False, indent=2) + "\n", **visuals, **build_header_figs(rows, root)}
     outputs[README] = update_readme(
-        (root / README).read_text(encoding="utf-8"), dataset, readme_sections, rows
+        (root / README).read_text(encoding="utf-8"), readme_sections, rows
     )
     if publishing:
         outputs[CATALOG] = json_text({"version": 1, "releases": rows})

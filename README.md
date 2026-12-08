@@ -3,25 +3,15 @@
 </p>
 
 <p align="center">
-  <em>Model releases, system cards, and technical reports in one continuously maintained almanac.</em>
-</p>
-
-<p align="center">
   <a href="https://joe1chief.github.io/awesome-llm-tech-reports/#archive"><img src="assets/badges/catalog.svg" alt="Live catalog"></a>
   <a href="https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html"><img src="assets/badges/timeline.svg" alt="Release timeline"></a>
-  <a href="#company-quick-links"><img src="assets/badges/pdfs.svg" alt="PDF archive"></a>
+  <a href="pdf/"><img src="assets/badges/pdfs.svg" alt="PDF archive by organization"></a>
   <a href="REPORT_AUTOMATION.md"><img src="assets/badges/method.svg" alt="Methodology"></a>
 </p>
 
-<p align="center">
-  <img src="assets/diagrams/fig1_overview.svg" alt="Fig. 1. Release sources and current counts for configured sources, documented releases, pending releases and archived PDFs" width="100%">
-</p>
+![Fig. 1. How model releases are discovered, verified, and archived](assets/diagrams/fig1_overview.svg)
 
-The catalog follows model cards, vendor blogs, arXiv papers, and standalone PDFs. Fig. 1 shows how the pipeline matches them to releases and which documents it archives.
-
-[Model index](#model-index-folded-by-year) · [Technical word cloud](#technical-word-cloud) · [Project scope](#project-scope) · [Citation](#citation) · [Technical Observatory](https://joe1chief.github.io/awesome-llm-tech-reports/observatory/) · [Observatory data](docs/observatory/)
-
-**Catalog coverage** · 2025-01 to 2026-12 · 375 documented models · 111 archived PDFs
+[Technical Observatory](https://joe1chief.github.io/awesome-llm-tech-reports/observatory/) · [Citation](#citation)
 
 ## Project Scope
 
@@ -472,6 +462,9 @@ Archived PDFs by organization and year. The [flat PDF archive](pdf/) contains th
 
 ## Star History
 
+<details>
+<summary>Show star history chart</summary>
+
 <a href="https://star-history.com/#joe1chief/awesome-llm-tech-reports&amp;Date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=joe1chief/awesome-llm-tech-reports&amp;type=Date&amp;theme=dark" />
@@ -479,6 +472,8 @@ Archived PDFs by organization and year. The [flat PDF archive](pdf/) contains th
     <img src="https://api.star-history.com/svg?repos=joe1chief/awesome-llm-tech-reports&amp;type=Date&amp;theme=light" alt="Star History Chart for Awesome LLM Technical Reports" />
   </picture>
 </a>
+
+</details>
 
 ---
 
@@ -502,7 +497,5 @@ If you use this catalog in your work, please cite the repository. To reference a
 *Colophon.* The cover adapts Albrecht Dürer’s *The Northern Celestial Hemisphere* (1515), National Gallery of Art, NGA 43181. Scan via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_The_Northern_Celestial_Hemisphere,_1515,_NGA_43181.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The original woodcut maps the night sky; this almanac maps the technical record of model releases.
 
 ---
-
-<img src="docs/assets/ex-libris.svg" width="24" height="24" alt="Archival seal">
 
 `ARCHIVAL EDITION · REV 2026.12 · SET IN NEWSREADER, NOTO SERIF SC & IBM PLEX MONO`

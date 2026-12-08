@@ -7,14 +7,16 @@ import textwrap
 from datetime import date, timedelta
 from pathlib import Path
 
-from report_design import GRID, INK, MUTED, NAVY, PAPER, SECONDARY, SLATE, WHITE, colophon, favicon
+from report_design import (
+    BORDER, COBALT_VIVID, GRID, INK, MUTED, NAVY, PLUM, SECONDARY, SLATE, TERRACOTTA, WHITE, colophon,
+)
 from generate_header_figs import Plate, load_fonts
 from report_terms import BODY_SOURCES, word_cloud_data
 
 PREVIEW_LIMIT = 10
 CLOUD_LIMIT = 64
 CLOUD_WIDTH, CLOUD_HEIGHT = 1120, 600
-PALETTE = [NAVY, INK, SLATE, SECONDARY]
+PALETTE = [NAVY, COBALT_VIVID, PLUM, TERRACOTTA, SLATE, MUTED]
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
@@ -26,7 +28,7 @@ def svg_start(width, height, title, description):
     return [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
         f"<title>{escape(title)}</title><desc>{escape(description)}</desc>",
-        f'<rect width="{width}" height="{height}" fill="{WHITE}"/>',
+        f'<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" fill="{WHITE}" stroke="{BORDER}" rx="2"/>',
     ]
 
 
@@ -105,11 +107,12 @@ def timeline_svg(year, rows):
             body.append(svg_text(x, y + 5, "No releases", 10, MUTED))
             continue
         for row in shown:
-            color = NAVY if row.get("report") else SLATE
+            color = COBALT_VIVID if row.get("report") else TERRACOTTA
+            fill = color if row.get("report") else WHITE
             published = row["released_on"]
             name_lines = textwrap.wrap(row["model"], width=21)
             body.append(svg_line(x + 3, y, x + 3, y + 26 + 13 * (len(name_lines) - 1)))
-            body.append(f'<circle cx="{x + 3}" cy="{y}" r="3.5" fill="{color}" stroke="{PAPER}" stroke-width="1"/>')
+            body.append(f'<circle cx="{x + 3}" cy="{y}" r="3.5" fill="{fill}" stroke="{color}" stroke-width="1.5"/>')
             org = textwrap.shorten(row["org"], width=19, placeholder="...")
             badge = next((item for item in row.get("forms", []) if item), "")
             body.append(svg_text(x + 13, y + 3, f"{published}  {org}", 9, color, mono=True, max_width=columns - 21))
@@ -135,14 +138,14 @@ def timeline_svg(year, rows):
     ])
     for index, (value, label) in enumerate(year_stats(rows)):
         x = 1430 + index * 131
-        parts.extend([svg_text(x, 78, value, 32, serif=True), svg_text(x, 101, label, 11, MUTED)])
+        parts.extend([svg_text(x, 78, value, 32, mono=True), svg_text(x, 101, label, 11, MUTED)])
     busiest = max(range(12), key=lambda index: len(groups[index]))
     pending = sum(not row.get("report") for row in rows)
     parts.extend([
         svg_line(left, notes_y, right, notes_y),
-        f'<circle cx="{left+3}" cy="{notes_y+19}" r="3" fill="{NAVY}"/>',
+        f'<circle cx="{left+3}" cy="{notes_y+19}" r="3" fill="{COBALT_VIVID}"/>',
         svg_text(left + 14, notes_y + 23, "DOCUMENT AVAILABLE", 12, mono=True),
-        f'<circle cx="{left+210}" cy="{notes_y+19}" r="3" fill="{SLATE}"/>',
+        f'<circle cx="{left+210}" cy="{notes_y+19}" r="3" fill="{WHITE}" stroke="{TERRACOTTA}" stroke-width="1.5"/>',
         svg_text(left + 221, notes_y + 23, "DOCUMENT PENDING", 12, mono=True),
         svg_text(left, notes_y + 42, f"Busiest month: {MONTHS[busiest]} ({len(groups[busiest])} releases)", 13),
         svg_text(570, notes_y + 42, f"{pending} releases awaiting documentation", 13),
@@ -242,23 +245,22 @@ def timeline_html(by_year):
 <title>Model Release Timeline | Awesome LLM Technical Reports</title>
 <meta name="description" content="Browse cataloged model releases by month with links to official announcements and technical documentation.">
 <link rel="stylesheet" href="css/almanac.css">
-FAVICON
 <style>
 :root{color:var(--ink-primary);background:var(--bg-page);font:15px/1.5 var(--font-sans)}
 body{max-width:var(--measure-grid);margin:0 auto;padding:clamp(16px,4vw,48px)}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 header a{color:var(--ink-muted)} h1,h2,h3{font-family:var(--font-serif);font-weight:400}
 h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1;margin:.45em 0 .2em}
-header{border-block:1px solid var(--border-strong);padding:22px 0}
+header{border-block:1px solid var(--border-hairline);padding:22px 0}
 h2{font-size:2rem;margin:.3em 0} h3{margin:0 0 14px}
 .year{margin:42px 0;border-top:1px solid var(--border-hairline);padding-top:16px}
 .stats{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 16px;color:var(--ink-muted)}
-.stats strong{font:1.5rem var(--font-serif);color:var(--ink-primary)}
+.stats strong{font-size:1.5rem;color:var(--ink-primary)}
 .months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:auto;padding-bottom:14px}
 .month{min-width:0;padding:10px 12px;border-left:1px solid var(--border-hairline)}
-article{border-left:2px solid var(--accent-slate);padding:0 0 0 8px;margin:0 0 15px}
-article a{font-weight:650;overflow-wrap:anywhere}
-.kicker{display:block;color:var(--accent-navy);font:500 .74rem/1.5 var(--font-mono)}
+article{border-left:2px solid var(--accent-steel);padding:0 0 0 8px;margin:0 0 15px}
+article a{color:var(--accent-cobalt);font-weight:600;overflow-wrap:anywhere}
+.kicker{display:block;color:var(--accent-cobalt);font:500 .74rem/1.5 var(--font-mono)}
 .note{font-size:.83rem;color:var(--ink-muted);margin:4px 0}
 @media(max-width:1050px){.months{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.months{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.month{border-top:1px solid var(--border-hairline)}}
@@ -267,7 +269,7 @@ article a{font-weight:650;overflow-wrap:anywhere}
 <header><a class="almanac-mastlink" href="./">← Living Technical Almanac</a> · <a class="almanac-mastlink" href="observatory/">Technical Observatory</a><h1>Model release timeline</h1>
 <p class="note">Browse releases by month. The timeline includes distinct release stages and releases awaiting documentation.</p>
 <p class="note">The 72-day count uses day-level dates and appears when the latest release in the year has a known day.</p></header>
-<main>""".replace("FAVICON", favicon())
+<main>"""
     ]
     for year, rows in by_year.items():
         parts.append(f'<section class="year"><h2>{year}</h2><div class="stats">')

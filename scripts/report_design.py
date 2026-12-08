@@ -2,23 +2,24 @@
 
 PAPER = "#faf9f5"
 WHITE = "#ffffff"
-INK = "#14171f"
-SECONDARY = "#4b5563"
-MUTED = "#717886"
-NAVY = "#141b34"
-SLATE = "#4f6b9b"
-PLATE = "#eef2f8"
-TINT = "#e8edf5"
-BORDER = "#dddad0"
-GRID = "#eceae2"
+INK = "#181619"
+SECONDARY = "#4a4e54"
+MUTED = "#626971"
+NAVY = "#1b4d89"
+SLATE = "#3e6c84"
+PLATE = "#eaf1f8"
+TINT = "#eaf1f8"
+BORDER = "#ddd9d0"
+COBALT_VIVID = "#2470c4"
+STEEL_MID = "#6b9bb3"
+PLUM = "#5c4c69"
+PLUM_WASH = "#f1eef4"
+TERRACOTTA = "#b54b3c"
+TERRACOTTA_WASH = "#faf0ed"
+GRID = "#ece9e2"
 
 COLOPHON = "ARCHIVAL EDITION · REV 2026.12 · SET IN NEWSREADER, NOTO SERIF SC & IBM PLEX MONO"
 
 
-def favicon(prefix=""):
-    return f'<link rel="icon" href="{prefix}assets/ex-libris.svg" type="image/svg+xml">'
-
-
-def colophon(prefix=""):
-    return (f'<p class="almanac-colophon"><img src="{prefix}assets/ex-libris.svg" width="24" height="24" alt="">'
-            f'<span>{COLOPHON.replace("&", "&amp;")}</span></p>')
+def colophon():
+    return f'<p class="almanac-colophon"><span>{COLOPHON.replace("&", "&amp;")}</span></p>'

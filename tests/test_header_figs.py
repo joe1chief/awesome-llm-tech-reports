@@ -1,4 +1,3 @@
-import base64
 from xml.etree import ElementTree as ET
 
 from generate_header_figs import ROOT, build_header_figs, metrics, overview_stats
@@ -22,24 +21,17 @@ def test_header_figures_are_deterministic_self_contained_and_linked():
     figures = build_header_figs(rows)
     assert figures == build_header_figs(list(reversed(rows)))
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    assert readme.index("banner.svg") < readme.index("assets/badges/") < readme.index("fig1_overview.svg")
+    assert readme.index("banner.svg") < readme.index("fig1_overview.svg")
     for path, contents in figures.items():
-        assert str(path) in readme
+        if path.parent.name != "badges":
+            assert str(path) in readme
         svg = ET.fromstring(contents)
-        if path.name == "ex-libris.svg":
-            assert contents == (ROOT / "assets/source/ex-libris.svg").read_text(encoding="utf-8")
-            continue
         assert svg.get("role") == "img"
         ids = {element.get("id") for element in svg.iter() if element.get("id")}
         for element in svg.iter():
             assert not element.tag.endswith("}text")
             if href := element.get("href"):
-                if href.startswith("data:image/svg+xml;base64,"):
-                    embedded = base64.b64decode(href.split(",", 1)[1], validate=True)
-                    assert embedded == (ROOT / "docs/assets/ex-libris.svg").read_bytes()
-                    ET.fromstring(embedded)
-                else:
-                    assert href.startswith("data:image/png;base64,") or href.removeprefix("#") in ids
+                assert href.startswith("data:image/png;base64,") or href.removeprefix("#") in ids
     banner_path = next(path for path in figures if path.name == "banner.svg")
     assert "Living technical almanac." in figures[banner_path]
     assert all(f"{label}: {value}" in figures[banner_path] for label, value in metrics(rows))
@@ -59,3 +51,30 @@ def test_overview_counts_unique_configured_sources_and_current_holdings():
     assert overview_stats(rows, config) == {
         "hub_orgs": 1, "official_feeds": 2, "documented": 2, "awaiting": 1, "releases": 3, "events": 4, "pdfs": 1
     }
+
+
+def test_revision_22_plate_colors_and_badge_meanings():
+    ns = {"svg": "http://www.w3.org/2000/svg"}
+    rows = read_catalog()
+    assets = build_header_figs(rows)
+    header = {path.name: ET.fromstring(raw) for path, raw in assets.items()}
+    for raw in assets.values():
+        assert "#141b34" not in raw.lower()
+    for title in ("banner.svg", "fig1_overview.svg"):
+        outer = header[title].find("svg:rect", ns)
+        assert outer.get("stroke") == "#ddd9d0"
+        assert outer.get("fill") == "#faf9f5"
+        assert outer.get("rx") == "2"
+    banner = header["banner.svg"]
+    assert len(banner.findall(".//svg:image", ns)) == 1  # Woodcut only; never a seal.
+    assert banner.find("svg:svg", ns).get("viewBox") == "13 53 673 682"
+    assert header["method.svg"].find("svg:desc", ns).text == "METHODOLOGY"
+    assert header["catalog.svg"].find("svg:desc", ns).text == f"LIVE CATALOG: {len(rows)} RELEASES"
+    for badge in ("catalog.svg", "timeline.svg", "pdfs.svg", "method.svg"):
+        assert header[badge].get("height") == "26"
+    for color in ("#eaf1f8", "#f1eef4", "#faf0ed", "#2470c4", "#5c4c69", "#b54b3c"):
+        assert color in {rect.get("fill") for rect in header["fig1_overview.svg"].findall("svg:rect", ns)}
+    readme = (ROOT / "README.md").read_text(encoding="utf-8").split("## Project Scope")[0]
+    assert readme.index("banner.svg") < readme.index("assets/badges/") < readme.index("fig1_overview.svg")
+    assert readme.count("assets/badges/") == 4
+    assert "Catalog coverage" not in readme

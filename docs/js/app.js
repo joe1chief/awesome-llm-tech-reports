@@ -77,6 +77,68 @@ window.App = (function() {
     }[model.report_kind] || "Archived document";
   }
 
+  function documentKind(model) {
+    return { "technical report": "technical-report", "system card": "system-card",
+      "model card": "model-card", "official technical page": "technical-page" }[model.report_kind] || "archive";
+  }
+
+  function documentTags(model) {
+    return `<div class="document-tags">
+      <span class="document-chip" data-kind="${documentKind(model)}">${documentLabel(model)}</span>
+      ${model.is_milestone ? '<span class="milestone-chip">★ Milestone</span>' : ""}
+    </div>`;
+  }
+
+  function excerpt(model) {
+    return model.highlights || "No excerpt available. See the source document.";
+  }
+
+  function sourceActions(model) {
+    const url = officialUrl(model.link);
+    const official = url ? `<a class="source-chip" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${documentLabel(model)} →</a>` : "";
+    return `<div class="source-actions">${official}${pdfAnchor(model)}
+      <button type="button" class="source-chip" onclick="window.App.openCitation('${model.id}', this)">Cite</button>
+    </div>`;
+  }
+
+  const dialogMotion = new WeakMap();
+
+  function animateDialog(dialog, panel, frames, duration) {
+    const style = getComputedStyle(dialog);
+    const ms = Number.parseFloat(style.getPropertyValue(duration));
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !panel?.animate || !ms) return null;
+    dialogMotion.get(dialog)?.cancel();
+    const animation = panel.animate(frames, { duration: ms, easing: style.getPropertyValue("--ease-out").trim() });
+    dialogMotion.set(dialog, animation);
+    return animation;
+  }
+
+  function openDialog(id, origin = document.activeElement) {
+    const dialog = document.getElementById(id);
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    const panel = dialog.firstElementChild;
+    if (origin?.getBoundingClientRect && panel) {
+      const trigger = origin.getBoundingClientRect(), box = panel.getBoundingClientRect();
+      const anchor = (n, d) => Math.max(0, Math.min(100, d ? 100 * n / d : 50));
+      panel.style.transformOrigin = `${anchor(trigger.left + trigger.width / 2 - box.left, box.width)}% ${anchor(trigger.top + trigger.height / 2 - box.top, box.height)}%`;
+    }
+    animateDialog(dialog, panel, [{ opacity: 0, transform: "scale(.96)" }, { opacity: 1, transform: "scale(1)" }], "--dur-panel");
+  }
+
+  function closeDialog(id) {
+    const dialog = document.getElementById(id);
+    if (!dialog?.open || dialog.dataset.closing) return;
+    const animation = animateDialog(dialog, dialog.firstElementChild,
+      [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.96)" }], "--dur-panel-exit");
+    if (!animation) { dialog.close(); return; }
+    dialog.dataset.closing = "true";
+    animation.finished.catch(() => {}).then(() => {
+      delete dialog.dataset.closing;
+      if (dialog.open) dialog.close();
+    });
+  }
+
   function renderOverview() {
     const stats = dataset.stats;
     const { start, end } = stats.date_range;
@@ -100,18 +162,15 @@ window.App = (function() {
       const documentDate = model => model.document_published_on || model.released_on || model.date;
       const latest = [...dataset.models].sort((left, right) => documentDate(right).localeCompare(documentDate(left)));
       container.innerHTML = latest.slice(0, 3).map(model => `
-        <button class="hero-blog-card report-preview" type="button" data-model-id="${model.id}">
-          <span class="hero-blog-card-body">
-            <span class="hero-blog-card-tag hero-blog-card-tag--tech">${documentLabel(model)}</span>
-            <span class="hero-blog-card-title">${escapeHtml(model.model)}</span>
-            <span class="hero-blog-card-excerpt">${escapeHtml(model.highlights)}</span>
-            <span class="hero-blog-card-meta">${escapeHtml(model.org)} · ${escapeHtml(documentDate(model))}</span>
-          </span>
-        </button>
+        <article class="hero-blog-card">
+          ${documentTags(model)}
+          <h3 class="hero-blog-card-title">${escapeHtml(model.model)}</h3>
+          <p class="hero-blog-card-excerpt clamp-excerpt">${escapeHtml(excerpt(model))}</p>
+          <div class="hero-blog-card-meta"><span>${escapeHtml(model.org)} · ${escapeHtml(documentDate(model))}</span>
+            <button type="button" class="source-chip" onclick="window.App.openDrawer('${model.id}', this)">View Spec →</button>
+          </div>
+        </article>
       `).join("");
-      container.querySelectorAll("[data-model-id]").forEach(button => {
-        button.addEventListener("click", () => openDrawer(button.dataset.modelId));
-      });
     }
   }
 
@@ -128,12 +187,12 @@ window.App = (function() {
       });
     }
 
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeDrawer();
-        if (window.ArenaCompare) window.ArenaCompare.closeCompareModal();
-      }
-    });
+    for (const dialog of document.querySelectorAll("dialog.lmsys-modal-overlay")) {
+      dialog.addEventListener("cancel", event => {
+        event.preventDefault();
+        closeDialog(dialog.id);
+      });
+    }
   }
 
   function searchLab(labName) {
@@ -200,11 +259,11 @@ window.App = (function() {
     return /\.pdf$/i.test(url.pathname) ? source : "";
   }
 
-  function pdfAnchor(model, style) {
+  function pdfAnchor(model) {
     const url = modelPdfUrl(model);
     if (!url) return "";
     const label = getPdfUrl(model.file) ? "Archived PDF" : "PDF";
-    return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="${style}">${label}</a>`;
+    return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="source-chip">${label}</a>`;
   }
 
   function getLabIcon(org) {
@@ -231,19 +290,15 @@ window.App = (function() {
       const isLeft = idx % 2 === 0;
 
       const cardHtml = `
-        <a class="tl-card" onclick="window.App.openDrawer('${m.id}')">
-          <div class="tl-name-row">
-            <span class="tl-name">${escapeHtml(m.model)}</span>
-            <span class="tl-graduated">${escapeHtml(m.date)}</span>
+        <article class="tl-card">
+          ${documentTags(m)}
+          <h3 class="tl-name">${escapeHtml(m.model)}</h3>
+          <p class="tl-desc clamp-excerpt">${escapeHtml(excerpt(m))}</p>
+          <div class="tl-meta"><span>${escapeHtml(m.org)} · ${escapeHtml(m.date)}</span>
+            <button type="button" class="source-chip" onclick="window.App.openDrawer('${m.id}', this)">View Spec →</button>
           </div>
-          <p class="tl-desc">${escapeHtml(m.highlights)}</p>
-          <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--ink-lighter);margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
-            <span style="font-weight:600;color:var(--ink);">${escapeHtml(m.org)}</span>
-            <span style="color:var(--orange);font-weight:500;">View Spec &rarr;</span>
-          </div>
-        </a>
+        </article>
       `;
-
       if (isLeft) {
         html += `
           <div class="tl-row">
@@ -292,24 +347,21 @@ window.App = (function() {
       const models = dataset.models.filter(m => m.tags.includes(cat.tag)).slice(0, cat.limit);
 
       container.innerHTML = models.map(m => `
-        <a class="project-card" onclick="window.App.openDrawer('${m.id}')">
+        <article class="project-card">
           <div class="project-card-top">
-            <div class="project-card-icon">
-              ${getLabIcon(m.org)}
-            </div>
+            ${getLabIcon(m.org)}
             <div class="project-card-info">
-              <div class="project-card-name-row">
-                <span class="project-card-name">${escapeHtml(m.model)}</span>
-                ${m.is_milestone ? '<span class="project-card-badge">★ Milestone</span>' : ''}
-              </div>
-              <p class="project-card-desc">${escapeHtml(m.highlights)}</p>
+              ${documentTags(m)}
+              <h4 class="project-card-name">${escapeHtml(m.model)}</h4>
+              <p class="project-card-desc clamp-excerpt">${escapeHtml(excerpt(m))}</p>
             </div>
           </div>
           <div class="project-card-footer">
             <span class="project-card-model-info">${escapeHtml(m.org)} · ${escapeHtml(m.date)}</span>
+            <button type="button" class="source-chip" onclick="window.App.openDrawer('${m.id}', this)">View Spec →</button>
           </div>
-        </a>
-      `).join('');
+        </article>
+      `).join("");
     });
   }
 
@@ -332,7 +384,7 @@ window.App = (function() {
     ];
 
     container.innerHTML = tabs.map(t => `
-      <button onclick="window.App.setArchiveCategory('${t.id}')" aria-pressed="${state.archiveCategory === t.id}" class="blog-tab ${state.archiveCategory === t.id ? 'active' : ''}">
+      <button type="button" onclick="window.App.setArchiveCategory('${t.id}')" aria-pressed="${state.archiveCategory === t.id}" class="blog-tab ${state.archiveCategory === t.id ? 'active' : ''}">
         ${t.label}
       </button>
     `).join('');
@@ -359,40 +411,28 @@ window.App = (function() {
       list = list.filter(m =>
         m.model.toLowerCase().includes(q) ||
         m.org.toLowerCase().includes(q) ||
-        m.highlights.toLowerCase().includes(q) ||
+        (m.highlights || "").toLowerCase().includes(q) ||
         m.date.toLowerCase().includes(q) ||
         m.tags.some(t => t.toLowerCase().includes(q))
       );
     }
 
     if (list.length === 0) {
-      container.innerHTML = `<div style="text-align:center;padding:48px 0;color:var(--ink-lighter);">No model documents matched your query.</div>`;
+      container.innerHTML = `<p class="empty-state">No model documents matched your query.</p>`;
       return;
     }
 
     container.innerHTML = list.map(m => `
-      <div class="blog-item-full" onclick="window.App.openDrawer('${m.id}')">
-        <div class="blog-item-info">
-          <div class="blog-item-tag-row">
-            <span class="blog-item-tag ${m.is_milestone ? 'blog-item-tag--news' : 'blog-item-tag--tech'}">
-              ${m.is_milestone ? '★ Milestone' : documentLabel(m)}
-            </span>
-          </div>
-          <h3 class="blog-item-title">${escapeHtml(m.model)}</h3>
-          <p class="blog-item-excerpt" style="font-size:14px;color:var(--ink-dim);line-height:1.6;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
-            ${escapeHtml(m.highlights)}
-          </p>
-          <div class="blog-item-meta" style="font-size:12px;color:var(--ink-lighter);margin-top:10px;display:flex;align-items:center;justify-content:space-between;" onclick="event.stopPropagation()">
-            <span>${escapeHtml(m.org)} · ${escapeHtml(m.date)}</span>
-            <div style="display:flex;gap:12px;">
-              <a href="${escapeHtml(officialUrl(m.link))}" target="_blank" rel="noopener noreferrer" style="color:var(--orange);font-weight:600;text-decoration:none;">${documentLabel(m)} &rarr;</a>
-              ${pdfAnchor(m, "color:var(--ink);text-decoration:none;")}
-              <button onclick="window.App.copyCitation('${m.id}')" style="background:none;border:none;color:var(--ink-lighter);cursor:pointer;font-size:12px;">Cite</button>
-            </div>
-          </div>
+      <article class="blog-item-full">
+        ${documentTags(m)}
+        <h3 class="blog-item-title"><button type="button" class="catalog-model-button" onclick="window.App.openDrawer('${m.id}', this)">${escapeHtml(m.model)}</button></h3>
+        <p class="blog-item-excerpt clamp-excerpt">${escapeHtml(excerpt(m))}</p>
+        <div class="blog-item-meta">
+          <span>${escapeHtml(m.org)} · ${escapeHtml(m.date)}</span>
+          ${sourceActions(m)}
         </div>
-      </div>
-    `).join('');
+      </article>
+    `).join("");
   }
 
   /* ==========================================================================
@@ -406,43 +446,26 @@ window.App = (function() {
     if (countEl) countEl.textContent = `${dataset.models.length} documented models`;
 
     tbody.innerHTML = dataset.models.map(m => `
-      <tr onclick="window.App.openDrawer('${m.id}')">
-        <td>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span style="font-weight:600;color:var(--ink);">${escapeHtml(m.model)}</span>
-            ${m.is_milestone ? '<span style="color:var(--orange);font-weight:700;">★</span>' : ''}
-          </div>
-        </td>
-        <td><span class="project-card-badge" style="background:rgba(8,12,38,0.06);color:var(--ink);">${escapeHtml(m.org)}</span></td>
-        <td style="font-family:var(--font-mono);font-size:12px;color:var(--ink-lighter);white-space:nowrap;">${escapeHtml(m.date)}</td>
-        <td style="max-width:380px;">
-          <p style="font-size:13px;color:var(--ink-dim);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0;">
-            ${escapeHtml(m.highlights)}
-          </p>
-        </td>
-        <td style="max-width:200px;">
-          <div style="display:flex;flex-wrap:wrap;gap:4px;">
-            ${m.tags.slice(0, 2).map(t => `<span style="font-size:11px;padding:2px 6px;border-radius:2px;background:var(--bg-subtle);color:var(--ink-dim);border:1px solid var(--border);">${escapeHtml(t)}</span>`).join('')}
-          </div>
-        </td>
-        <td style="text-align:right;white-space:nowrap;" onclick="event.stopPropagation()">
-          <a href="${escapeHtml(officialUrl(m.link))}" target="_blank" rel="noopener noreferrer" style="color:var(--orange);text-decoration:none;font-weight:600;margin-right:10px;">${documentLabel(m)}</a>
-          ${pdfAnchor(m, "color:var(--ink-dim);text-decoration:none;margin-right:10px;")}
-          <button onclick="window.App.copyCitation('${m.id}')" style="background:none;border:none;color:var(--ink-lighter);cursor:pointer;font-size:12px;">Cite</button>
-        </td>
+      <tr>
+        <td><button type="button" class="catalog-model-button" onclick="window.App.openDrawer('${m.id}', this)">${escapeHtml(m.model)}</button>
+          ${m.is_milestone ? '<span class="milestone-chip">★ Milestone</span>' : ''}</td>
+        <td><span class="org-chip">${escapeHtml(m.org)}</span></td>
+        <td class="mono">${escapeHtml(m.date)}</td>
+        <td><p class="clamp-excerpt">${escapeHtml(excerpt(m))}</p></td>
+        <td><div class="document-tags">${m.tags.slice(0, 2).map(t => `<span class="table-tag">${escapeHtml(t)}</span>`).join("")}</div></td>
+        <td>${sourceActions(m)}</td>
       </tr>
-    `).join('');
+    `).join("");
   }
 
   /* ==========================================================================
      5. Model Spec Sheet Drawer
      ========================================================================== */
-  function openDrawer(modelId) {
+  function openDrawer(modelId, trigger) {
     const model = dataset.models.find(m => m.id === modelId);
     if (!model) return;
     state.currentModel = model;
 
-    const drawer = document.getElementById("model-spec-drawer");
     const titleEl = document.getElementById("drawer-title");
     const orgEl = document.getElementById("drawer-org");
     const dateEl = document.getElementById("drawer-date");
@@ -452,15 +475,18 @@ window.App = (function() {
     const pdfLinkEl = document.getElementById("drawer-pdf-link");
     const bibtexEl = document.getElementById("drawer-bibtex");
 
-    if (titleEl) titleEl.textContent = model.model + (model.is_milestone ? " ★" : "");
+    if (titleEl) titleEl.textContent = model.model;
     if (orgEl) orgEl.textContent = model.org;
     if (dateEl) dateEl.textContent = model.released_on || model.date;
     if (tagsEl) {
-      tagsEl.innerHTML = model.tags.map(t => `<span class="project-card-badge" style="background:rgba(8,12,38,0.06);color:var(--ink-dim);">${escapeHtml(t)}</span>`).join('');
+      tagsEl.innerHTML = model.tags.map(t => `<span class="table-tag">${escapeHtml(t)}</span>`).join('');
     }
-    if (highlightsEl) highlightsEl.textContent = model.highlights || "No catalog excerpt available. See the source document.";
+    if (highlightsEl) highlightsEl.textContent = excerpt(model);
     if (officialLinkEl) {
-      officialLinkEl.href = officialUrl(model.link);
+      const url = officialUrl(model.link);
+      if (url) officialLinkEl.href = url;
+      else officialLinkEl.removeAttribute("href");
+      officialLinkEl.hidden = !url;
       officialLinkEl.textContent = documentLabel(model) + " →";
     }
     if (pdfLinkEl) {
@@ -469,17 +495,26 @@ window.App = (function() {
       else pdfLinkEl.removeAttribute("href");
       pdfLinkEl.textContent = getPdfUrl(model.file) ? "Archived PDF" : "PDF";
       pdfLinkEl.hidden = !pdf;
-      pdfLinkEl.style.display = pdf ? "" : "none";
     }
     if (bibtexEl) bibtexEl.textContent = generateBibtex(model);
 
-    if (drawer) drawer.style.display = "flex";
+    openDialog("model-spec-drawer", trigger);
   }
 
   function closeDrawer() {
-    const drawer = document.getElementById("model-spec-drawer");
-    if (drawer) drawer.style.display = "none";
+    closeDialog("model-spec-drawer");
   }
+
+  function openCitation(modelId, trigger) {
+    const model = dataset.models.find(m => m.id === modelId);
+    if (!model) return;
+    document.getElementById("citation-bibtex").textContent = generateBibtex(model);
+    document.getElementById("citation-feedback").textContent = "";
+    document.getElementById("citation-copy").onclick = () => copyCitation(modelId, "citation-feedback");
+    openDialog("citation-modal", trigger);
+  }
+
+  function closeCitation() { closeDialog("citation-modal"); }
 
   function generateBibtex(model) {
     const citeKey = `${model.org.replace(/[^a-zA-Z]/g, '').toLowerCase()}${model.year}${model.model.replace(/[^a-zA-Z0-9]/g, '').toLowerCase()}`;
@@ -494,16 +529,17 @@ window.App = (function() {
 }`;
   }
 
-  function copyCitation(modelId) {
+  function copyCitation(modelId, feedbackId) {
     const model = dataset.models.find(m => m.id === modelId) || state.currentModel;
     if (!model) return;
 
     const bibtex = generateBibtex(model);
+    const feedback = document.getElementById(feedbackId);
+    const message = value => { if (feedback) feedback.textContent = value; else showToast(value); };
+    if (!navigator.clipboard?.writeText) { message("Clipboard unavailable. Select and copy the BibTeX text."); return; }
     navigator.clipboard.writeText(bibtex).then(() => {
-      showToast(`Copied BibTeX citation for ${model.model}!`);
-    }).catch(() => {
-      showToast("Failed to copy citation to clipboard.");
-    });
+      message("BibTeX copied.");
+    }).catch(() => { message("Clipboard unavailable. Select and copy the BibTeX text."); });
   }
 
   function showToast(message) {
@@ -512,7 +548,7 @@ window.App = (function() {
 
     const toast = document.createElement("div");
     toast.className = "lmsys-toast";
-    toast.textContent = `📑 ${message}`;
+    toast.textContent = message;
 
     container.appendChild(toast);
     setTimeout(() => {
@@ -528,6 +564,13 @@ window.App = (function() {
     openDrawer,
     closeDrawer,
     copyCitation,
+    openCitation,
+    closeCitation,
+    openDialog,
+    closeDialog,
+    excerpt,
+    documentTags,
+    sourceActions,
     getPdfUrl,
     modelPdfUrl,
     pdfAnchor,

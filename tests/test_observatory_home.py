@@ -9,10 +9,12 @@ def test_observatory_has_a_homepage_section_and_local_destinations():
     _, section = home.split('id="technical-observatory"', 1)
     section = section.split("</section>", 1)[0]
     assert ">Technical Observatory</h2>" in section
-    for link in ("observatory/", "observatory/landscape.html", "observatory/corpus.html", "observatory/topics.html"):
-        assert f'href="{link}"' in section
-        target = DOCS / (link + "index.html" if link.endswith("/") else link)
-        assert target.is_file()
+    assert 'href="observatory/"' in section
+    observatory = DOCS / "observatory" / "index.html"
+    contents = observatory.read_text(encoding="utf-8")
+    for link in ("landscape.html", "corpus.html", "topics.html"):
+        assert f'href="{link}"' in contents
+        assert (observatory.parent / link).is_file()
 
 
 def test_pages_share_the_almanac_tokens():
@@ -22,7 +24,7 @@ def test_pages_share_the_almanac_tokens():
     for path in ("index.html", "landscape.html", "corpus.html", "topics.html", "status.html"):
         assert 'href="../css/almanac.css"' in (DOCS / "observatory" / path).read_text(encoding="utf-8")
     asset = "assets/diagrams/durer-northern-sky-ink.png"
-    assert f'src="{asset}"' in (DOCS / "index.html").read_text(encoding="utf-8")
+    assert f'href="{asset}"' in (DOCS / "index.html").read_text(encoding="utf-8")
     assert (DOCS / asset).read_bytes() == (DOCS.parent / "assets/source/durer-northern-sky-ink.png").read_bytes()
 
 
@@ -30,10 +32,28 @@ def test_archival_imprint_and_provenance_are_generated_in_the_published_views():
     for path in ("index.html", "timeline.html", "observatory/index.html", "observatory/landscape.html",
                  "observatory/corpus.html", "observatory/topics.html"):
         contents = (DOCS / path).read_text(encoding="utf-8")
-        prefix = "../" if "/" in path else ""
-        assert f'<link rel="icon" href="{prefix}assets/ex-libris.svg"' in contents
+        assert "ex-libris.svg" not in contents
         assert 'class="almanac-colophon"' in contents
         assert "ARCHIVAL EDITION · REV 2026.12" in contents
     landscape = (DOCS / "observatory/landscape.html").read_text(encoding="utf-8")
     assert landscape.index('class="almanac-plot"') < landscape.index('MORE INFO')
     assert 'class="source-chip" href="archive-cooccurrence.json"' in landscape
+
+
+def test_midcentury_palette_and_motion_are_shared_by_pages():
+    css = (DOCS / "css" / "almanac.css").read_text(encoding="utf-8")
+    for token in ("--accent-cobalt: #1b4d89", "--accent-plum: #5c4c69", "--bg-plate-terra: #faf0ed",
+                  "--ink-primary: #181619", "--accent-steel-soft: #6b9bb3",
+                  "font-variant-numeric: lining-nums tabular-nums",
+                  "(prefers-reduced-motion: reduce)", "(hover: hover) and (pointer: fine)"):
+        assert token in css
+    for f in (p for p in DOCS.rglob("*") if p.suffix in {".html", ".css", ".svg", ".js"}):
+        content = f.read_text(encoding="utf-8").lower()
+        for value in ("#141b34", "#4f6b9b", "#14171f", "#eef2f8", "#e8edf5", "#000000",
+                      "transition: all", "transition:all", "scale(0)"):
+            assert value not in content, f
+    home = (DOCS / "index.html").read_text(encoding="utf-8")
+    for dialog in ("arena-compare-modal", "model-spec-drawer", "citation-modal"):
+        assert f'<dialog id="{dialog}"' in home
+    assert home.count("<h1>") == 1
+    assert "ex-libris" not in home

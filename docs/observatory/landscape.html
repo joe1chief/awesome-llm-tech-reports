@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Archive Landscape · Technical Observatory</title><link rel="stylesheet" href="../css/almanac.css"><link rel="icon" href="../assets/ex-libris.svg" type="image/svg+xml">
+<title>Archive Landscape · Technical Observatory</title><link rel="stylesheet" href="../css/almanac.css">
 <style>
-:root { color-scheme:light; --paper:var(--bg-page); --ink:var(--ink-primary); --navy:var(--accent-navy); --line:var(--border-hairline);
+:root { color-scheme:light; --paper:var(--bg-page); --ink:var(--ink-primary); --navy:var(--accent-cobalt); --line:var(--border-hairline);
         --muted:var(--ink-secondary); --tint:var(--bg-plate); color:var(--ink); background:var(--paper); }
 * { box-sizing:border-box; }
 body { margin:auto; max-width:var(--measure-grid); padding:30px clamp(14px,4vw,44px) 60px; font:16px/1.55 var(--font-sans); }
@@ -17,18 +17,18 @@ h2 { font-size:clamp(1.7rem,4vw,2.4rem); margin-bottom:.4em; }
 .summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px;
            background:var(--line); border:1px solid var(--line); }
 .snapshot-notice { display:block; width:100%; height:92px; border:0; margin:0 0 16px; }
-.summary div { background:white; padding:12px 16px; }
-.summary b { display:block; font:2rem var(--font-serif); color:var(--navy); }
+.summary div { background:var(--bg-surface); padding:12px 16px; }
+.summary b { display:block; font-size:2rem; line-height:1.2; color:var(--navy); }
 section { margin-top:32px; }
 @media (max-width:550px) { .summary { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 .scroll { overflow-x:auto; border:1px solid var(--line); }
-table { border-collapse:collapse; background:white; width:100%; font-size:.88rem; }
+table { border-collapse:collapse; background:var(--bg-surface); width:100%; font-size:.88rem; }
 th,td { padding:.65rem .75rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
 th { background:var(--bg-subtle); }
 tbody th { min-width:145px; background:transparent; }
 caption { text-align:left; padding:.6rem .75rem; font-weight:600; }
-.checked { color:var(--accent-navy); background:var(--accent-slate-soft); }
-.candidate { color:var(--ink-secondary); background:var(--bg-subtle); }
+.checked { color:var(--accent-cobalt); background:var(--bg-plate); }
+.candidate { color:var(--accent-plum); background:var(--bg-plate-plum); }
 .mentioned,.uncertain { background:var(--bg-subtle); color:var(--status-muted-ink); }
 .unknown { color:var(--muted); }
 small,.muted { color:var(--muted); }
@@ -52,45 +52,45 @@ These are navigation signals, not claims of adoption, causality, or research nov
 <section><h2>01 / Co-occurrence preview</h2>
 <figure class="almanac-plot"><svg viewBox="0 0 810 425" role="img" aria-labelledby="graph-title" xmlns="http://www.w3.org/2000/svg">
 <title id="graph-title">Top sampled concepts; edges are same-page mentions</title>
-<line x1="405" y1="69" x2="559" y2="111" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="6"/>
-<line x1="559" y1="111" x2="623" y2="213" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="6"/>
-<line x1="405" y1="69" x2="623" y2="213" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="6"/>
-<line x1="187" y1="213" x2="405" y2="69" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="6"/>
-<line x1="559" y1="315" x2="405" y2="357" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="6"/>
-<line x1="559" y1="315" x2="559" y2="111" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="6"/>
-<line x1="251" y1="315" x2="559" y2="111" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="6"/>
-<line x1="405" y1="357" x2="559" y2="111" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="6"/>
-<line x1="559" y1="111" x2="251" y2="111" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="6"/>
-<line x1="251" y1="315" x2="405" y2="69" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="5"/>
-<line x1="405" y1="69" x2="251" y2="111" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="5"/>
-<line x1="559" y1="315" x2="623" y2="213" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="4"/>
-<line x1="251" y1="315" x2="623" y2="213" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="3"/>
-<line x1="187" y1="213" x2="559" y2="111" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="3"/>
-<line x1="187" y1="213" x2="623" y2="213" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="3"/>
-<line x1="559" y1="315" x2="405" y2="69" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="3"/>
-<line x1="405" y1="357" x2="623" y2="213" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="3"/>
-<line x1="623" y1="213" x2="251" y2="111" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="3"/>
-<line x1="559" y1="315" x2="251" y2="111" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="2"/>
-<line x1="251" y1="315" x2="187" y2="213" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="2"/>
-<line x1="251" y1="315" x2="405" y2="357" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="2"/>
-<line x1="251" y1="315" x2="251" y2="111" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="2"/>
-<line x1="187" y1="213" x2="251" y2="111" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="2"/>
-<line x1="405" y1="69" x2="405" y2="357" stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="2"/>
-<circle cx="405" cy="69" r="28" fill="var(--accent-navy)"/>
+<line x1="405" y1="69" x2="559" y2="111" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="6"/>
+<line x1="559" y1="111" x2="623" y2="213" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="6"/>
+<line x1="405" y1="69" x2="623" y2="213" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="6"/>
+<line x1="187" y1="213" x2="405" y2="69" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="6"/>
+<line x1="559" y1="315" x2="405" y2="357" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="6"/>
+<line x1="559" y1="315" x2="559" y2="111" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="6"/>
+<line x1="251" y1="315" x2="559" y2="111" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="6"/>
+<line x1="405" y1="357" x2="559" y2="111" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="6"/>
+<line x1="559" y1="111" x2="251" y2="111" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="6"/>
+<line x1="251" y1="315" x2="405" y2="69" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="5"/>
+<line x1="405" y1="69" x2="251" y2="111" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="5"/>
+<line x1="559" y1="315" x2="623" y2="213" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="4"/>
+<line x1="251" y1="315" x2="623" y2="213" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="3"/>
+<line x1="187" y1="213" x2="559" y2="111" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="3"/>
+<line x1="187" y1="213" x2="623" y2="213" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="3"/>
+<line x1="559" y1="315" x2="405" y2="69" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="3"/>
+<line x1="405" y1="357" x2="623" y2="213" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="3"/>
+<line x1="623" y1="213" x2="251" y2="111" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="3"/>
+<line x1="559" y1="315" x2="251" y2="111" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="2"/>
+<line x1="251" y1="315" x2="187" y2="213" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="2"/>
+<line x1="251" y1="315" x2="405" y2="357" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="2"/>
+<line x1="251" y1="315" x2="251" y2="111" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="2"/>
+<line x1="187" y1="213" x2="251" y2="111" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="2"/>
+<line x1="405" y1="69" x2="405" y2="357" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="2"/>
+<circle cx="405" cy="69" r="28" fill="var(--accent-cobalt-vivid)"/>
 <text x="405" y="112" text-anchor="middle" font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">Mixture of Experts</text>
-<circle cx="559" cy="111" r="28" fill="var(--accent-navy)"/>
+<circle cx="559" cy="111" r="28" fill="var(--accent-cobalt-vivid)"/>
 <text x="559" y="154" text-anchor="middle" font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">Reinforcement learning</text>
-<circle cx="623" cy="213" r="24" fill="var(--accent-navy)"/>
+<circle cx="623" cy="213" r="24" fill="var(--accent-cobalt-vivid)"/>
 <text x="623" y="256" text-anchor="middle" font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">Supervised fine-tuning</text>
-<circle cx="559" cy="315" r="22" fill="var(--accent-navy)"/>
+<circle cx="559" cy="315" r="22" fill="var(--accent-cobalt-vivid)"/>
 <text x="559" y="358" text-anchor="middle" font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">Deduplication</text>
-<circle cx="405" cy="357" r="21" fill="var(--accent-navy)"/>
+<circle cx="405" cy="357" r="21" fill="var(--accent-cobalt-vivid)"/>
 <text x="405" y="400" text-anchor="middle" font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">Multimodal data</text>
-<circle cx="251" cy="315" r="17" fill="var(--accent-navy)"/>
+<circle cx="251" cy="315" r="17" fill="var(--accent-cobalt-vivid)"/>
 <text x="251" y="358" text-anchor="middle" font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">Distillation</text>
-<circle cx="187" cy="213" r="17" fill="var(--accent-navy)"/>
+<circle cx="187" cy="213" r="17" fill="var(--accent-cobalt-vivid)"/>
 <text x="187" y="256" text-anchor="middle" font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">KV cache</text>
-<circle cx="251" cy="111" r="15" fill="var(--accent-navy)"/>
+<circle cx="251" cy="111" r="15" fill="var(--accent-cobalt-vivid)"/>
 <text x="251" y="154" text-anchor="middle" font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">Synthetic data</text>
 </svg></figure>
 <p class="plot-note">● DISTINCT PDFs · — SAME-PAGE CONNECTIONS</p>
@@ -106,4 +106,4 @@ edge width shows shared document count. Only the first 3 pages per sampled archi
 Missing or unsampled files are not negative observations. Local PDF paths only; this is not the full report catalog.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Status</th><th scope="col">Paths</th></tr></thead>
 <tbody><tr><th scope="row">Duplicate Bytes</th><td>1</td></tr><tr><th scope="row">Outside Sample</th><td>0</td></tr><tr><th scope="row">Scanned</th><td>100</td></tr><tr><th scope="row">Size Limit</th><td>10</td></tr></tbody></table></div></section>
-</main><footer>Catalog snapshot SHA-256: <code>d8c5192eeac6da767a3766080287b316f88dde024b894d3b157f6101272b3e57</code><p class="almanac-colophon"><img src="../assets/ex-libris.svg" width="24" height="24" alt=""><span>ARCHIVAL EDITION · REV 2026.12 · SET IN NEWSREADER, NOTO SERIF SC &amp; IBM PLEX MONO</span></p></footer></body></html>
+</main><footer>Catalog snapshot SHA-256: <code>d8c5192eeac6da767a3766080287b316f88dde024b894d3b157f6101272b3e57</code><p class="almanac-colophon"><span>ARCHIVAL EDITION · REV 2026.12 · SET IN NEWSREADER, NOTO SERIF SC &amp; IBM PLEX MONO</span></p></footer></body></html>

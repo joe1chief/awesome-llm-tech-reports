@@ -6,19 +6,11 @@
   <title>Awesome LLM Technical Reports</title>
   <meta name="description" content="Track large language and multimodal model releases, browse technical reports and model cards, and explore terms extracted from source documents."/>
 
-  <!-- Google Fonts: Inter -->
-
-  <!-- Official LMSYS Stylesheet -->
-  <link rel="stylesheet" href="css/lmsys.css"/>
-  <!-- Extension Stylesheet -->
-  <link rel="stylesheet" href="css/style.css"/>
   <link rel="stylesheet" href="css/almanac.css"/>
-  <link rel="icon" href="assets/ex-libris.svg" type="image/svg+xml">
-
+  <link rel="stylesheet" href="css/lmsys.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
 </head>
 <body class="almanac-home" id="top">
-
-  <!-- Navigation Bar (LMSYS exact) -->
   <nav class="site-header" aria-label="Site navigation">
     <div class="nav-inner">
       <a class="nav-logo" href="./">
@@ -26,34 +18,23 @@
       </a>
 
       <ul class="nav-links-group">
-        <li><a href="#featured">Recent</a></li>
-        <li><a href="#timeline">Timeline</a></li>
-        <li><a href="#word-cloud">Word cloud</a></li>
+        <li><a href="#archive">Catalog</a></li>
+        <li><a href="timeline.html">Timeline</a></li>
         <li><a href="#technical-observatory">Observatory</a></li>
-        <li><a href="#catalog">Topics</a></li>
-        <li><a href="#archive">Search</a></li>
-        <li><a href="#leaderboard">Index</a></li>
       </ul>
 
       <div class="nav-icons">
-        <button class="almanac-compare" onclick="window.ArenaCompare && window.ArenaCompare.openCompareModal()">
+        <button type="button" id="compare-trigger" class="almanac-compare" onclick="window.ArenaCompare && window.ArenaCompare.openCompareModal()">
           Compare
         </button>
-        <a href="https://github.com/joe1chief/awesome-llm-tech-reports" target="_blank" rel="noopener noreferrer" class="nav-icon" title="GitHub">
+        <a href="https://github.com/joe1chief/awesome-llm-tech-reports" target="_blank" rel="noopener noreferrer" class="nav-icon" aria-label="GitHub" title="GitHub">
           <svg viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
         </a>
       </div>
     </div>
   </nav>
 
-  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
-    <filter id="engraving-ink" color-interpolation-filters="sRGB">
-      <feFlood flood-color="var(--accent-navy)" result="ink"/>
-      <feComposite in="ink" in2="SourceAlpha" operator="in"/>
-    </filter>
-  </svg>
   <main>
-    <!-- Hero Section (LMSYS exact wordmark & typography) -->
     <div class="hero">
       <header class="almanac-masthead">
         <div>
@@ -62,10 +43,23 @@
           <p class="hero-desc">A living record of model releases, technical reports, system cards, and model cards.</p>
         </div>
         <figure class="almanac-sky">
-          <img src="assets/diagrams/durer-northern-sky-ink.png" width="699" height="745" alt="Engraved constellation chart of the northern sky"/>
+          <svg viewBox="13 53 673 682" role="img" aria-labelledby="sky-title" xmlns="http://www.w3.org/2000/svg">
+            <title id="sky-title">Engraved constellation chart of the northern sky</title>
+            <defs>
+              <filter id="engraving-ink" color-interpolation-filters="sRGB">
+                <feComponentTransfer in="SourceAlpha" result="midtone-alpha"><feFuncA type="linear" slope="1.42" intercept="-.17"/></feComponentTransfer>
+                <feFlood flood-color="var(--accent-steel-soft)" result="steel"/>
+                <feComposite in="steel" in2="midtone-alpha" operator="in" result="midtones"/>
+                <feComponentTransfer in="SourceAlpha" result="dense-alpha"><feFuncA type="linear" slope="2.2" intercept="-.55"/></feComponentTransfer>
+                <feFlood flood-color="var(--accent-cobalt)" result="cobalt"/>
+                <feComposite in="cobalt" in2="dense-alpha" operator="in" result="deep-ink"/>
+                <feMerge><feMergeNode in="midtones"/><feMergeNode in="deep-ink"/></feMerge>
+              </filter>
+            </defs>
+            <image href="assets/diagrams/durer-northern-sky-ink.png" width="699" height="745" filter="url(#engraving-ink)"/>
+          </svg>
           <figcaption>PLATE 01 · <a href="https://www.nga.gov/artworks/43181-northern-celestial-hemisphere">Albrecht Dürer, Northern Celestial Hemisphere, 1515</a></figcaption>
-          <img class="plate-seal" src="assets/ex-libris.svg" width="24" height="24" alt="">
-        </figure>
+          </figure>
       </header>
 
       <section class="observatory-home" id="technical-observatory" aria-labelledby="technical-observatory-title">
@@ -73,15 +67,13 @@
           <h2 class="hero-section-title" id="technical-observatory-title">Technical Observatory</h2>
           <p>Explore what model reports disclose about data, algorithms, infrastructure, and evaluation.</p>
         </div>
-        <ul class="observatory-home-links">
-          <li><a class="observatory-home-primary" href="observatory/">Evidence matrix</a></li>
-          <li><a href="observatory/landscape.html">Concept landscape</a></li>
-          <li><a href="observatory/corpus.html">Source corpus</a></li>
-          <li><a href="observatory/topics.html">Technical briefs</a></li>
-        </ul>
+        <div class="observatory-home-links">
+          <a class="observatory-home-primary" href="observatory/">Evidence matrix</a>
+          <a class="observatory-link" href="observatory/landscape.html">Concept landscape</a>
+          <a class="observatory-link" href="observatory/corpus.html">Source corpus</a>
+          <a class="observatory-link" href="observatory/topics.html">Technical briefs</a>
+        </div>
       </section>
-
-      <!-- LMSYS Exact Stats Row -->
       <div class="hero-stats">
         <div class="hero-stat">
           <span class="hero-stat-value" id="summary-documents">—</span>
@@ -100,8 +92,6 @@
           <span class="hero-stat-label">Milestones</span>
         </div>
       </div>
-
-      <!-- Featured Milestone Reports ("Latest Blog" on LMSYS homepage) -->
       <section class="hero-latest-blog" id="featured">
         <div class="hero-section-header">
           <h2 class="hero-section-title">Recent Model Documents</h2>
@@ -114,16 +104,85 @@
       </section>
     </div>
 
-    <!-- Projects Section: LMSYS Alternating Timeline -->
+    <section class="blog-page" id="archive">
+      <div class="blog-header">
+        <h2 class="blog-title">Search Model Documents</h2>
+        <div class="almanac-search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input id="archive-search-input" class="blog-search-input" type="search" aria-label="Search model documents" placeholder="Search names, labs, or highlights"/>
+        </div>
+      </div>
+
+      <!-- Filter Tabs (All, Reasoning, Coding, Vision, Audio, Video, Medical, Open Weights) -->
+      <div class="blog-tabs" id="archive-filter-tabs">
+      </div>
+      <div class="blog-list-full" id="archive-list-container">
+      </div>
+    </section>
+    <section class="blog-page" id="leaderboard">
+      <div class="hero-section-header">
+        <h2 class="hero-section-title">Model Index</h2>
+        <span id="table-results-count"></span>
+      </div>
+
+      <div class="leaderboard-table-wrapper" tabindex="0" role="region" aria-label="Scrollable model index">
+        <table class="lmsys-leaderboard-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Organization</th>
+              <th>Release Date</th>
+              <th>Highlights</th>
+              <th>Topics</th>
+              <th>Sources</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-table-body">
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="projects-page" id="catalog">
+      <div class="projects-page-header">
+        <h2>Browse by Topic</h2>
+      </div>
+
+      <!-- Category 1: Reasoning & CoT -->
+      <div class="projects-category">
+        <h3 class="projects-category-title">Reasoning</h3>
+        <div class="projects-grid" id="catalog-grid-reasoning"></div>
+      </div>
+
+      <!-- Category 2: Agentic & Coding -->
+      <div class="projects-category">
+        <h3 class="projects-category-title">Agents &amp; Coding</h3>
+        <div class="projects-grid" id="catalog-grid-agent"></div>
+      </div>
+
+      <!-- Category 3: Multimodal & Vision -->
+      <div class="projects-category">
+        <h3 class="projects-category-title">Multimodal &amp; Vision-Language</h3>
+        <div class="projects-grid" id="catalog-grid-multimodal"></div>
+      </div>
+
+      <!-- Category 4: Medical & Science -->
+      <div class="projects-category">
+        <h3 class="projects-category-title">Medicine &amp; Science</h3>
+        <div class="projects-grid" id="catalog-grid-medical"></div>
+      </div>
+    </section>
+    <section class="home-sponsors" id="labs">
+      <h2 class="hero-section-title">Browse by Organization</h2>
+      <p class="sponsors-text" id="catalog-organizations"></p>
+    </section>
     <section class="projects-section" id="timeline">
-      <div class="hero-section-header" style="max-width:960px;margin:0 auto 32px">
+      <div class="hero-section-header">
         <h2 class="hero-section-title">Release Milestones</h2>
         <a class="see-all-btn" href="timeline.html">View full release timeline</a>
       </div>
 
       <!-- The Alternating Timeline Container -->
       <div class="timeline" id="timeline-flow-container">
-        <!-- Rendered by JS matching exact LMSYS .tl-row structure -->
       </div>
     </section>
 
@@ -136,190 +195,77 @@
         <img src="assets/diagrams/technical-word-cloud.svg" alt="Technical terms sized by the number of distinct model documents mentioning them" width="1120" height="600" loading="lazy"/>
         <figcaption>PLATE II · Technical terms by distinct source document frequency.</figcaption>
       </figure>
-      <details class="plot-note"><summary>MORE INFO ⓘ</summary>
+      <details class="plot-note">
+        <summary>MORE INFO ⓘ</summary>
         <p>The SVG footer gives the number of distinct documents and how many contributed source text. If source text is unavailable, the catalog excerpt is used. This is not a measure of industry adoption.</p>
-        <p><a class="source-chip" href="data/word-cloud.json">Counts (JSON)</a> <a class="source-chip" href="data/catalog-version.json">Catalog version</a></p>
+        <p><a class="source-chip" href="data/catalog-version.json">Catalog version</a></p>
       </details>
     </section>
 
-    <!-- Projects Page Section: Categorized Catalog (LMSYS /projects exact layout) -->
-    <section class="projects-page" id="catalog" style="padding-top: 40px;">
-      <div class="projects-page-header">
-        <h2 style="font-family:var(--font-inter),sans-serif;font-size:clamp(28px,4vw,36px);font-weight:700;letter-spacing:-.025em;color:var(--ink);margin-bottom:8px">Browse by Topic</h2>
-      </div>
-
-      <!-- Category 1: Reasoning & CoT -->
-      <div class="projects-category">
-        <div class="projects-category-title">Reasoning</div>
-        <div class="projects-grid" id="catalog-grid-reasoning"></div>
-      </div>
-
-      <!-- Category 2: Agentic & Coding -->
-      <div class="projects-category">
-        <div class="projects-category-title">Agents &amp; Coding</div>
-        <div class="projects-grid" id="catalog-grid-agent"></div>
-      </div>
-
-      <!-- Category 3: Multimodal & Vision -->
-      <div class="projects-category">
-        <div class="projects-category-title">Multimodal &amp; Vision-Language</div>
-        <div class="projects-grid" id="catalog-grid-multimodal"></div>
-      </div>
-
-      <!-- Category 4: Medical & Science -->
-      <div class="projects-category">
-        <div class="projects-category-title">Medicine &amp; Science</div>
-        <div class="projects-grid" id="catalog-grid-medical"></div>
-      </div>
-    </section>
-
-    <!-- Searchable Archive Section (LMSYS /blog exact layout) -->
-    <section class="blog-page" id="archive" style="padding-top: 40px;">
-      <div class="blog-header">
-        <h2 class="blog-title" style="color: var(--ink);">Search Model Documents</h2>
-        <div class="almanac-search" style="position:relative">
-          <svg style="position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;fill:none;stroke:var(--ink-lighter);stroke-width:2;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input id="archive-search-input" class="blog-search-input" type="search" aria-label="Search model documents" placeholder="Search names, labs, or highlights"/>
-        </div>
-      </div>
-
-      <!-- Filter Tabs (All, Reasoning, Coding, Vision, Audio, Video, Medical, Open Weights) -->
-      <div class="blog-tabs" id="archive-filter-tabs">
-        <!-- Rendered by JS -->
-      </div>
-
-      <!-- Full List of Reports (LMSYS blog-item-full) -->
-      <div class="blog-list-full" id="archive-list-container">
-        <!-- Rendered by JS -->
-      </div>
-    </section>
-
-    <!-- Leaderboard Table Section (Arena Table) -->
-    <section class="blog-page" id="leaderboard" style="padding-top: 20px;">
-      <div class="hero-section-header">
-        <h2 class="hero-section-title">Model Index</h2>
-        <span id="table-results-count" style="font-size:13px;color:var(--ink-lighter);font-family:var(--font-mono);"></span>
-      </div>
-
-      <div class="leaderboard-table-wrapper">
-        <table class="lmsys-leaderboard-table">
-          <thead>
-            <tr>
-              <th>Model</th>
-              <th>Organization</th>
-              <th>Release Date</th>
-              <th>Highlights</th>
-              <th>Topics</th>
-              <th style="text-align: right;">Sources</th>
-            </tr>
-          </thead>
-          <tbody id="leaderboard-table-body">
-            <!-- Rendered by JS -->
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Labs & Organizations Tracked (LMSYS "Our Sponsors & Partners" exact style) -->
-    <section class="home-sponsors" id="labs">
-      <h2 class="hero-section-title">Browse by Organization</h2>
-      <p class="sponsors-text" id="catalog-organizations"></p>
-      <div style="display:flex;justify-content:center">
-        <a class="sponsor-cta-btn" href="https://github.com/joe1chief/awesome-llm-tech-reports" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
-      </div>
-    </section>
   </main>
 
-  <!-- LMSYS Head-to-Head Compare Modal (Arena Diff) -->
-  <div id="arena-compare-modal" class="lmsys-modal-overlay" style="display: none;">
+  <dialog id="arena-compare-modal" class="lmsys-modal-overlay" aria-labelledby="compare-heading">
     <div class="lmsys-modal">
-      <div class="lmsys-modal-header">
-        <h3 style="font-size: 18px; font-weight: 700; color: var(--ink); margin: 0;">Compare Model Documents</h3>
-        <button onclick="window.ArenaCompare.closeCompareModal()" aria-label="Close comparison" style="background: none; border: none; font-size: 22px; color: var(--ink-lighter); cursor: pointer; padding: 4px 8px;">✕</button>
+      <header class="lmsys-modal-header">
+        <h2 id="compare-heading">Compare Model Documents</h2>
+        <button type="button" class="dialog-close" onclick="window.ArenaCompare.closeCompareModal()" aria-label="Close comparison">×</button>
+      </header>
+      <div class="dialog-panel">
+        <p class="dialog-caption">Presets</p>
+        <div id="compare-presets" class="compare-presets"></div>
       </div>
-
-      <div style="padding: 12px 28px; border-bottom: 1px solid var(--border); background: var(--bg-subtle); display: flex; align-items: center; gap: 8px; overflow-x: auto;">
-        <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--ink-lighter); letter-spacing: 0.05em; flex-shrink: 0;">Presets:</span>
-        <div id="compare-presets" style="display: flex; align-items: center; gap: 8px;"></div>
+      <div class="dialog-panel compare-selectors">
+        <div><label class="dialog-caption" for="compare-select-a">Model A</label><select id="compare-select-a"></select></div>
+        <div><label class="dialog-caption" for="compare-select-b">Model B</label><select id="compare-select-b"></select></div>
       </div>
+      <div class="lmsys-modal-body" id="compare-content-matrix"></div>
+    </div>
+  </dialog>
 
-      <div class="compare-selectors" style="padding: 18px 28px; gap: 20px; border-bottom: 1px solid var(--border);">
-        <div>
-          <label for="compare-select-a" style="display: block; font-size: 12px; font-weight: 600; color: var(--orange); text-transform: uppercase; margin-bottom: 6px;">Model A</label>
-          <select id="compare-select-a" style="width: 100%; padding: 9px 12px; border-radius: 2px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-size: 13.5px;"></select>
+  <dialog id="model-spec-drawer" class="lmsys-modal-overlay" aria-labelledby="drawer-title">
+    <div class="lmsys-modal">
+      <header class="lmsys-modal-header">
+        <div><p class="dialog-caption"><span id="drawer-org"></span> · <span id="drawer-date"></span></p><h2 id="drawer-title"></h2></div>
+        <button type="button" class="dialog-close" onclick="window.App.closeDrawer()" aria-label="Close document">×</button>
+      </header>
+      <div class="lmsys-modal-body">
+        <section><h3 class="dialog-caption">Topics</h3><div id="drawer-tags" class="document-tags"></div></section>
+        <section><h3 class="dialog-caption">Document highlights</h3><p id="drawer-highlights" class="dialog-quote"></p></section>
+        <div class="source-actions">
+          <a id="drawer-official-link" class="source-chip" target="_blank" rel="noopener noreferrer">Official document →</a>
+          <a id="drawer-pdf-link" class="source-chip" target="_blank" rel="noopener noreferrer" hidden>PDF</a>
         </div>
-        <div>
-          <label for="compare-select-b" style="display: block; font-size: 12px; font-weight: 600; color: var(--accent-navy); text-transform: uppercase; margin-bottom: 6px;">Model B</label>
-          <select id="compare-select-b" style="width: 100%; padding: 9px 12px; border-radius: 2px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-size: 13.5px;"></select>
-        </div>
-      </div>
-
-      <div class="lmsys-modal-body" id="compare-content-matrix">
-        <!-- Rendered by JS -->
+        <section><h3 class="dialog-caption">BibTeX</h3><pre id="drawer-bibtex" class="dialog-code mono"></pre></section>
+        <div class="source-actions"><button type="button" class="source-chip" onclick="window.App.copyCitation(null, 'drawer-copy-feedback')">Copy BibTeX</button></div>
+        <p id="drawer-copy-feedback" role="status" class="dialog-caption"></p>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- Model Detail Spec Drawer (LMSYS Spec Sheet) -->
-  <div id="model-spec-drawer" class="lmsys-modal-overlay" style="display: none;">
-    <div class="lmsys-modal" style="max-width: 680px;">
-      <div class="lmsys-modal-header">
-        <div>
-          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
-            <span id="drawer-org" class="tl-graduated" style="margin: 0;">Org</span>
-            <span id="drawer-date" style="font-size: 12px; color: var(--ink-lighter); font-family: var(--font-mono);">Date</span>
-          </div>
-          <h3 id="drawer-title" style="font-size: 22px; font-weight: 700; color: var(--ink); margin: 0;">Model Name</h3>
-        </div>
-        <button onclick="window.App.closeDrawer()" aria-label="Close document" style="background: none; border: none; font-size: 22px; color: var(--ink-lighter); cursor: pointer; padding: 4px 8px;">✕</button>
-      </div>
-
-      <div class="lmsys-modal-body" style="display: flex; flex-direction: column; gap: 20px;">
-        <div>
-          <h4 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-lighter); margin-bottom: 8px;">Topics</h4>
-          <div id="drawer-tags" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
-        </div>
-
-        <div>
-          <h4 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-lighter); margin-bottom: 8px;">Document Highlights</h4>
-          <p id="drawer-highlights" style="font-size: 14.5px; color: var(--ink-dim); line-height: 1.65; background: var(--bg-subtle); padding: 18px; border-radius: 2px; border: 1px solid var(--border); margin: 0;"></p>
-        </div>
-
-        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <a id="drawer-official-link" href="#" target="_blank" rel="noopener noreferrer" style="flex: 1; padding: 12px 18px; border-radius: 2px; background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 600; text-align: center; text-decoration: none;">
-            Official document &rarr;
-          </a>
-          <a id="drawer-pdf-link" href="#" target="_blank" rel="noopener noreferrer" style="flex: 1; padding: 12px 18px; border-radius: 2px; background: var(--bg-surface); border: 1px solid var(--border); color: var(--ink); font-size: 13.5px; font-weight: 600; text-align: center; text-decoration: none;">
-            Archived PDF
-          </a>
-        </div>
-
-        <div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
-            <h4 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-lighter); margin: 0;">BibTeX</h4>
-            <button onclick="window.App.copyCitation()" style="background: none; border: none; color: var(--orange); font-size: 12px; font-weight: 600; cursor: pointer;">Copy BibTeX</button>
-          </div>
-          <pre id="drawer-bibtex" style="padding: 14px; border-radius: 2px; background: var(--bg-subtle); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--ink); overflow-x: auto; line-height: 1.5; margin: 0;"></pre>
-        </div>
+  <dialog id="citation-modal" class="lmsys-modal-overlay" aria-labelledby="citation-title">
+    <div class="lmsys-modal">
+      <header class="lmsys-modal-header">
+        <h2 id="citation-title">Cite document</h2>
+        <button type="button" class="dialog-close" onclick="window.App.closeCitation()" aria-label="Close citation">×</button>
+      </header>
+      <div class="lmsys-modal-body">
+        <pre id="citation-bibtex" class="dialog-code mono"></pre>
+        <div class="source-actions"><button id="citation-copy" type="button" class="source-chip">Copy BibTeX</button></div>
+        <p id="citation-feedback" role="status" class="dialog-caption"></p>
       </div>
     </div>
-  </div>
-
-  <!-- Toast Container -->
-  <div id="toast-container"></div>
-
-  <!-- Footer (LMSYS exact) -->
+  </dialog>
+  <div id="toast-container" role="status"></div>
   <footer>
-    <div style="font-size:14px;color:var(--ink-lighter);">
+    <div>
       Awesome LLM Technical Reports
     </div>
     <ul class="foot-links">
       <li><a href="https://github.com/joe1chief/awesome-llm-tech-reports" target="_blank" rel="noopener noreferrer">GitHub</a></li>
       <li><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/REPORT_AUTOMATION.md">How the catalog updates</a></li>
-      <li><a href="https://www.lmsys.org" target="_blank" rel="noopener noreferrer">Design inspiration</a></li>
-      <li><a href="#top">Back to top ↑</a></li>
+      <li><a href="#top">Back to top</a></li>
     </ul>
-    <p class="almanac-colophon"><img src="assets/ex-libris.svg" width="24" height="24" alt=""><span>ARCHIVAL EDITION · REV 2026.12 · SET IN NEWSREADER, NOTO SERIF SC &amp; IBM PLEX MONO</span></p>
+    <p class="almanac-colophon"><span>ARCHIVAL EDITION · REV 2026.12 · SET IN NEWSREADER, NOTO SERIF SC &amp; IBM PLEX MONO</span></p>
   </footer>
 
   <!-- Scripts -->

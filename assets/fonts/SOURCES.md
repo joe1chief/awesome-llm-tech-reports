@@ -1,7 +1,7 @@
 # Offline README figure lettering
 
 The generated GitHub README figures draw the ASCII glyph outlines stored in
-`header-glyphs.json`, plus en dash and middle dot. This avoids relying on GitHub
+`header-glyphs.json`, plus en dash, middle dot, and a mono Ü for the engraving credit. This avoids relying on GitHub
 SVG image rendering to download live fonts. Other characters use the viewer's
 fallback fonts. Pages configure the matching web families plus Noto Serif SC
 and Noto Sans SC for Chinese.
