@@ -298,3 +298,18 @@ explicitly, or supply `--max-cost-usd` if you want a cap for that run. A blank
 manual live workflow input means uncapped, still bounded by the document count
 and job timeout. Usage accounting stays on either way. The archived pilot
 report still records the limits used for that historical trial.
+
+### Resume only incomplete documents
+
+`--resume-incomplete` starts from the checked-in pilot manifest and validates its
+output digests and catalog bindings. It selects only incomplete document IDs;
+it never replaces missing IDs with new papers. The earlier completed cohort
+is not submitted again or overwritten. Use `--dry-run --resume-incomplete
+--offline` for a zero-API preflight. An explicit live resume still requires
+`--no-cost-cap` or `--max-cost-usd`.
+
+The manual Actions entry also supports `resume`. It holds the additional,
+gate-checked output under `.cache/phase2_resume/` and uploads only that output
+as an artifact. This is deliberately not a raw cache upload or an automatic
+merge into the checked-in pilot or live site. A new runner will start the
+selected incomplete documents from their beginnings if it has no cache.

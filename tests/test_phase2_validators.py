@@ -113,3 +113,77 @@ def test_quoted_author_cue_must_be_in_concept_sentence():
     q = "We use RMSNorm. Other authors discuss GQA."
     result = run(doc(("Methods", q)), facts=[usage(q)])
     assert result["rejected"][0]["code"] == "adoption_not_explicit"
+
+
+def test_numeric_anchor_gate_is_opt_in_and_preserves_literal_provenance():
+    quote = "It supports a context window of up to 128K tokens"
+    d = doc(("Architecture", quote))
+    payload = {"experiments": [item(quote, metric="context_length", value=128, unit="K tokens",
+                                   conditions={"scope": "context window"})]}
+    legacy = run(d, **payload)
+    strict = validate_response(d, payload, CONCEPTS, {UA}, numeric_anchors=True)
+    assert legacy["rejected"][0]["code"] == "unsupported_unit"
+    assert strict["experiments"][0]["value"] == 128000
+    assert strict["evidence"][0]["verbatim_quote"] == quote
+    assert strict["experiments"][0]["conditions"] == {}
+
+
+def test_paired_elided_parameter_unit_requires_total_and_active_in_same_quote():
+    q = "The model comprises 397 billion total parameters, just 17 billion are activated per forward pass."
+    a = item(q, metric="active_params", value=17, unit="billion parameters",
+             conditions={"scope": "activated per forward pass"})
+    b = item(q, metric="total_params", value=397, unit="billion parameters",
+             conditions={"scope": "total parameters"})
+    d = doc(("Architecture", q))
+    result = validate_response(d, {"experiments": [a, b]}, CONCEPTS, {UA}, numeric_anchors=True)
+    assert {r["value"] for r in result["experiments"]} == {17000000000, 397000000000}
+    assert not reconcile_conflicts([], result["experiments"])[2]
+    clipped = {**a, "verbatim_quote": "just 17 billion are activated per forward pass."}
+    result = validate_response(d, {"experiments": [clipped]}, CONCEPTS, {UA}, numeric_anchors=True)
+    assert result["rejected"][0]["code"] == "numeric_anchor_missing_or_ambiguous"
+
+
+def test_new_numeric_anchors_reject_unverified_true_scope_and_wrong_unit():
+    q = "It supports a context window of up to 128K tokens."
+    d = doc(("Architecture", q))
+    base = item(q, metric="context_length", value=128, unit="K tokens", conditions={"scope": "context window"})
+    items = [{**base, "conditions": {"scope": "audio encoder only"}},
+             {**base, "unit": "K parameters"}, {**base, "value": 125}]
+    result = validate_response(d, {"experiments": items}, CONCEPTS, {UA}, numeric_anchors=True)
+    assert not result["experiments"]
+    assert [r["code"] for r in result["rejected"]] == [
+        "unverified_numeric_scope", "metric_unit_mismatch", "numeric_anchor_missing_or_ambiguous",
+    ]
+
+
+def test_parameters_with_active_above_total_remain_quarantined():
+    q = "The model comprises 8 billion total parameters, just 9 billion are activated per forward pass."
+    d = doc(("Architecture", q))
+    items = [item(q, metric=m, value=v, unit="B", conditions={"scope": scope})
+             for m, v, scope in (("active_params", 9, "activated per forward pass"),
+                                 ("total_params", 8, "total parameters"))]
+    result = validate_response(d, {"experiments": items}, CONCEPTS, {UA}, numeric_anchors=True)
+    _, kept, rejected = reconcile_conflicts([], result["experiments"])
+    assert len(result["experiments"]) == 2 and not kept
+    assert {r["code"] for r in rejected} == {"active_params_exceed_total"}
+
+
+def test_full_model_learnable_scope_is_not_lost_or_extrapolated():
+    q = "The full model contains 9.34B learnable parameters and uses bfloat16 precision."
+    d = doc(("Configuration", q))
+    p = item(q, metric="total_params", value=9.34, unit="B",
+             conditions={"scope": "full model learnable parameters"})
+    out = validate_response(d, {"experiments": [p, {**p, "conditions": {}}]}, CONCEPTS, {UA},
+                            numeric_anchors=True)
+    assert [r["value"] for r in out["experiments"]] == [9340000000]
+    assert out["experiments"][0]["conditions"] == {"parameter_scope": "learnable parameters"}
+    assert out["rejected"][0]["code"] == "unverified_numeric_scope"
+
+
+def test_active_params_never_borrows_from_different_sentence():
+    from analytics.extraction.validators import _anchor_amounts
+
+    bad = "Our model has 397B total parameters, just enough for training. For another model, 17B are activated per token."
+    paired = "although it comprises 397 billion total parameters, just 17 billion are activated per forward pass"
+    assert not _anchor_amounts("active_params", bad)
+    assert _anchor_amounts("active_params", paired) == {17_000_000_000}

@@ -4,11 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Offline preflight (no model calls), or explicitly start live extraction"
+        description: "Offline (no calls), live (new cohort), or resume (only prior incomplete IDs)"
         type: choice
         options:
           - offline
           - live
+          - resume
         default: offline
       max_cost_usd:
         description: "Optional live-only dollar cap; leave blank to run without a dollar cap"
@@ -42,9 +43,10 @@ jobs:
           uv run --group phase2-pdf python -m analytics.extraction.pipeline
           --offline --dry-run --max-docs 40 --concurrency 4
       - name: Analyze the reviewed cohort
-        if: inputs.mode == 'live'
+        if: inputs.mode == 'live' || inputs.mode == 'resume'
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          PHASE2_MODE: ${{ inputs.mode }}
           MAX_COST_USD: ${{ inputs.max_cost_usd }}
         run: |
           set -euo pipefail
@@ -52,9 +54,13 @@ jobs:
             echo "::error::LLM_API_KEY has not been configured for the phase2-extraction environment."
             exit 1
           fi
-          rm -f data/extracted/{facts,evidence,experiments}.jsonl data/extracted/manifest.json
-          rm -f reports/phase2_extraction_report.md data/staging/candidate_concepts.jsonl data/quarantine/rejected.jsonl
           args=(--max-docs 40 --concurrency 4)
+          if [ "$PHASE2_MODE" = resume ]; then
+            args+=(--resume-incomplete)
+          else
+            rm -f data/extracted/{facts,evidence,experiments}.jsonl data/extracted/manifest.json
+            rm -f reports/phase2_extraction_report.md data/staging/candidate_concepts.jsonl data/quarantine/rejected.jsonl
+          fi
           if [ -n "${MAX_COST_USD:-}" ]; then
             args+=(--max-cost-usd "$MAX_COST_USD")
           else
@@ -71,4 +77,13 @@ jobs:
             data/extracted/
             data/staging/candidate_concepts.jsonl
             data/quarantine/rejected.jsonl
+          if-no-files-found: error
+
+      - name: Upload only additional reviewed outputs
+        if: inputs.mode == 'resume'
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase2-resume-${{ github.run_id }}-${{ github.run_attempt }}
+          include-hidden-files: true
+          path: .cache/phase2_resume/
           if-no-files-found: error

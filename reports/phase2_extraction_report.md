@@ -4,19 +4,22 @@
 - Selected 40 Tier 1/2 documents; parsed 40/40; completed extraction 35/40.
 - Historical live run: 299 completed response receipts. The runner network policy interrupted the run before its billing summary. Per-request token counts and estimated historical charge are unavailable for these legacy cache entries. The live dispatch cap was USD 5. The token and cost figures below apply **only to zero-cost recovery**, not the live run.
 - API calls: 0; cache hits: 293; reported input/output tokens: 0/0.
-- Estimated token charge USD 0; held for usage not returned USD 0; cap USD 0. This is not an invoice; no cache discount is assumed.
+- Estimated token charge USD 0; held for usage not returned USD 0; cap USD 0. Estimates are not invoices. No cache discount is assumed.
 - Quote pass rate of locateable attempts: first pass 513/585 (87.7%), correction 111/117 (94.9%).
-- First pass: 15 passed all gates, 582 rejected (72 exact-quote misses).
+- First pass: 19 passed all gates, 578 rejected (72 exact-quote misses).
 - Correction: 66/111 batches clear; 2 rows passed all gates, 6 exact-quote misses remained.
+- Semantic reconciliation: 2 repeated same-document claim rows merged, 1 ambiguous acronym or missing-evidence claims isolated.
 - Quote matches verify source text, not scientific correctness or independent replication. No item is marked human-reviewed.
 
 ## Accepted records
 
-- facts: 11
-- evidence: 12
-- experiments: 0
+- facts: 8
+- evidence: 13
+- experiments: 3
 - candidates: 2
-- rejected: 566
+- rejected: 564
+- Numeric records by metric: `active_params` 1; `total_params` 2.
+- Distinguish architecture disclosures from measured benchmark performance; a context limit does not establish attainable accuracy at that length.
 
 ## Safely quarantined error examples
 
@@ -24,11 +27,11 @@
 - `concept_not_in_quote`: 86
 - `quote_not_found_in_section`: 58
 - `adoption_not_explicit`: 52
-- `numeric_value_or_unit_not_in_quote`: 39
+- `numeric_value_or_unit_not_in_quote`: 35
 - `unsupported_unit`: 27
-- `unknown_condition`: 15
 - `metric_unit_mismatch`: 13
 - `unknown_concept`: 13
+- `unknown_condition`: 13
 - `incorrect_section_path`: 10
 - `unsupported_metric`: 8
 - `condition_not_in_quote`: 6

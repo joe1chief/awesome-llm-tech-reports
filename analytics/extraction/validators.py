@@ -322,6 +322,116 @@ def _experiment(item, quote, section, context):
     return metric, (int(value) if value == value.to_integral_value() else float(value)), dim, conditions
 
 
+# Opt-in new admission rules; the original gate remains byte-identical in
+# legacy replay so that an old correction request's cache identity can be rebuilt.
+_GENERIC_SCOPES = {
+    "total_params": {"total parameters", "total parameter count"},
+    "active_params": {"active parameters", "activated parameters", "activated per forward pass"},
+    "context_length": {"context window", "maximum context length"},
+}
+_SCALE_TOKEN = r"thousand|million|billion|trillion|[kmbt]"
+_SOURCE_AMOUNT = rf"(?<![\w.+<>-])(?P<num>{NUMBER})\s*(?:-\s*)?(?P<scale>{_SCALE_TOKEN})?"
+
+
+def _scaled_match(match):
+    return _decimal(match["num"]) * MULT[(match["scale"] or "").lower()]
+
+
+def _anchored_value(item, dim):
+    unit = _norm(_text(item.get("unit"), 80)).casefold()
+    m = re.fullmatch(rf"({_SCALE_TOKEN})(?:[ -]+(?:parameters?|params?|tokens?))?", unit)
+    value = item.get("value")
+    if m:
+        if ("token" in unit) != (dim == "tokens") and ("token" in unit or "param" in unit):
+            raise Reject("metric_unit_mismatch")
+        n = _decimal(value) * MULT[m[1]]
+    else:
+        canonical, scale = _dimension(unit)
+        if canonical != dim:
+            raise Reject("metric_unit_mismatch")
+        m = re.fullmatch(rf"({NUMBER})\s*({_SCALE_TOKEN})", str(value).strip(), re.I)
+        n = _decimal(m[1]) * MULT[m[2].lower()] if m else _decimal(value) * scale
+    if n <= 0 or n != n.to_integral_value():
+        raise Reject("numeric_bounds")
+    return n
+
+
+def _anchor_amounts(metric, quote):
+    quote = _norm(quote)
+    if metric == "total_params":
+        explicit = [
+            rf"{_SOURCE_AMOUNT}\s+total\s+(?:parameters?|params?)\b",
+            rf"full\s+model (?:has|contains|comprises)\s+{_SOURCE_AMOUNT}\s+(?:learnable |trainable )?parameters?\b",
+            rf"(?:total\s+(?:number of\s+)?(?:parameters?|params?)|(?:full\s+)?model (?:has|contains|comprises))"
+            rf"\s*(?:is|of|:)?\s*{_SOURCE_AMOUNT}(?:\s+(?:parameters?|params?)\b|$)",
+        ]
+    elif metric == "active_params":
+        explicit = [
+            rf"{_SOURCE_AMOUNT}\s+(?:active|activated)\s+(?:parameters?|params?)\b",
+            rf"(?:active|activated)\s+(?:parameters?|params?)\s*(?:is|of|:)?\s*{_SOURCE_AMOUNT}\b",
+        ]
+        # The active count must immediately follow the paired total. Do not
+        # borrow an active number from another clause or another model.
+        total_amount = _SOURCE_AMOUNT.replace("(?P<num>", "(?:").replace("(?P<scale>", "(?:")
+        explicit.append(
+            rf"{total_amount}\s+total\s+(?:parameters?|params?)\s*[,;]\s*"
+            rf"(?:of which|and|just|only)\s+(?:only\s+)?{_SOURCE_AMOUNT}\s+"
+            rf"(?:are\s+)?activated\s+per\s+(?:forward pass|token)\b"
+        )
+    else:
+        explicit = [
+            rf"(?:context (?:window|length)|sequence length)\s*(?:(?:of|is|:|by default|up to)\s*)*"
+            rf"{_SOURCE_AMOUNT}\s+tokens?\b",
+            rf"{_SOURCE_AMOUNT}\s+(?:tokens?\s+)?context (?:window|length)\b",
+            rf"context (?:window|length)\s+(?:expand\w*|extend\w*|from)\s*"
+            rf"(?:from\s+)?{NUMBER}\s*(?:{_SCALE_TOKEN})?\s*(?:tokens?)?\s+to\s+"
+            rf"{_SOURCE_AMOUNT}\s+tokens?\b",
+        ]
+    return {_scaled_match(m) for pattern in explicit for m in re.finditer(pattern, quote, re.I)}
+
+
+def _anchored_experiment(item, quote, section, context):
+    metric = _metric_name(item.get("metric"))
+    metric = "context_length" if metric == "context_window" else metric
+    if metric not in _GENERIC_SCOPES:
+        return _experiment(item, quote, section, context)
+    try:
+        return _experiment(item, quote, section, context)
+    except Reject as old:
+        if str(old) not in {
+            "unsupported_unit", "invalid_numeric_value", "unknown_condition", "numeric_value_or_unit_not_in_quote",
+            "numeric_role_ambiguous",
+        }:
+            raise
+    if RELATED.search(" / ".join(section["section_path"])) or CUES["baseline"].search(context):
+        raise Reject("measurement_not_subject_result")
+    if re.search(r"(?<!\w)(?:hypothetical|estimate|estimated|estimate of|rather than|not stated)(?!\w)", context, re.I):
+        raise Reject("measurement_not_subject_result")
+    dim = "tokens" if metric == "context_length" else "parameters"
+    value = _anchored_value(item, dim)
+    if value not in _anchor_amounts(metric, quote):
+        raise Reject("numeric_anchor_missing_or_ambiguous")
+    conditions = item.get("conditions", {})
+    if not isinstance(conditions, dict):
+        raise Reject("invalid_conditions")
+    conditions = dict(conditions)
+    scope = conditions.pop("scope", None)
+    # Only discard a redundant restatement of the metric, never a true scope
+    # such as 'encoder only', a model name, a stage, or a hardware qualifier.
+    normalized_scope = _norm(_text(scope, 100)).casefold() if scope is not None else None
+    subset = {}
+    if metric == "total_params" and _term(quote, "learnable parameters") and normalized_scope is None:
+        raise Reject("unverified_numeric_scope")
+    if metric == "total_params" and normalized_scope == "full model learnable parameters":
+        # Total learnable parameters are not necessarily every stored weight.
+        if not re.search(r"\bfull\s+model\b", quote, re.I) or not _term(quote, "learnable parameters"):
+            raise Reject("unverified_numeric_scope")
+        subset["parameter_scope"] = "learnable parameters"
+    elif normalized_scope is not None and normalized_scope not in _GENERIC_SCOPES[metric]:
+        raise Reject("unverified_numeric_scope")
+    return metric, int(value), dim, {**_conditions({"conditions": conditions}, quote), **subset}
+
+
 def _reject(doc_id, collection, index, code, item_id=None):
     result = {"doc_id": doc_id, "collection": collection, "index": index, "code": code}
     if item_id:
@@ -330,7 +440,7 @@ def _reject(doc_id, collection, index, code, item_id=None):
 
 
 def validate_response(document, payload, concepts, allowed_release_units, *, allowed_variant_ids=None,
-                      variant_to_unit=None):
+                      variant_to_unit=None, numeric_anchors=False):
     """Return admissible rows and redacted reject receipts. Call on cached data too."""
     result = {key: [] for key in (*FIELDS, "evidence", "rejected")}
     doc_id = document["doc_id"]
@@ -406,7 +516,8 @@ def validate_response(document, payload, concepts, allowed_release_units, *, all
                     data = {**common, "record_type": "adoption_fact", "fact_id": rid, "concept_id": code,
                             "stance": stance}
                 elif field == "experiments":
-                    metric, value, dim, conditions = _experiment(item, quote, section, context)
+                    check = _anchored_experiment if numeric_anchors else _experiment
+                    metric, value, dim, conditions = check(item, quote, section, context)
                     rid = _id("exp", unit, variant, metric, value, dim, conditions, ev_id)
                     data = {**common, "record_type": "experiment", "experiment_id": rid,
                             "metric": metric, "value": value, "unit": dim, "conditions": conditions}

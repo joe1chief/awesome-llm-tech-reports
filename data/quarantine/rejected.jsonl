@@ -160,8 +160,6 @@
 {"attempt":0,"chunk":0,"code":"incorrect_section_path","collection":"facts","doc_id":"doc:634ce998dda7a9f59ac7d735","index":4,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"incorrect_section_path","collection":"facts","doc_id":"doc:634ce998dda7a9f59ac7d735","index":5,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"invalid_numeric_value","collection":"experiments","doc_id":"doc:d93efbf8d2ab2b600592246a","index":1,"stage":"closed","status":"unresolved_after_correction"}
-{"attempt":0,"chunk":0,"code":"invalid_numeric_value","collection":"experiments","doc_id":"doc:d93efbf8d2ab2b600592246a","index":2,"stage":"closed","status":"unresolved_after_correction"}
-{"attempt":0,"chunk":0,"code":"invalid_numeric_value","collection":"experiments","doc_id":"doc:d93efbf8d2ab2b600592246a","index":3,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"metric_not_supported_by_quote","collection":"experiments","doc_id":"doc:6d08afc5995052d305d99841","index":4,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"metric_not_supported_by_quote","collection":"experiments","doc_id":"doc:7f2c775fbcbcbdfa07458cf6","index":2,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"metric_unit_mismatch","collection":"experiments","doc_id":"doc:0baa2acaf0cb8f7040f6fb9a","index":1,"stage":"closed","status":"unresolved_after_correction"}
@@ -176,11 +174,11 @@
 {"attempt":0,"chunk":0,"code":"metric_unit_mismatch","collection":"experiments","doc_id":"doc:bfdeb2b372152a96aac6ee36","index":2,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"missing_citation_signal","collection":"facts","doc_id":"doc:b21146d964c4d663aef608a4","index":0,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"missing_explicit_ablation_rejection","collection":"facts","doc_id":"doc:21b75b3729e591604482ac0d","index":6,"stage":"closed","status":"unresolved_after_correction"}
+{"attempt":0,"chunk":0,"code":"numeric_anchor_missing_or_ambiguous","collection":"experiments","doc_id":"doc:21b75b3729e591604482ac0d","index":4,"stage":"closed","status":"unresolved_after_correction"}
+{"attempt":0,"chunk":0,"code":"numeric_anchor_missing_or_ambiguous","collection":"experiments","doc_id":"doc:21b75b3729e591604482ac0d","index":5,"stage":"closed","status":"unresolved_after_correction"}
+{"attempt":0,"chunk":0,"code":"numeric_anchor_missing_or_ambiguous","collection":"experiments","doc_id":"doc:d93efbf8d2ab2b600592246a","index":3,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"numeric_value_or_unit_not_in_quote","collection":"experiments","doc_id":"doc:0baa2acaf0cb8f7040f6fb9a","index":0,"stage":"closed","status":"unresolved_after_correction"}
-{"attempt":0,"chunk":0,"code":"numeric_value_or_unit_not_in_quote","collection":"experiments","doc_id":"doc:21b75b3729e591604482ac0d","index":4,"stage":"closed","status":"unresolved_after_correction"}
-{"attempt":0,"chunk":0,"code":"numeric_value_or_unit_not_in_quote","collection":"experiments","doc_id":"doc:21b75b3729e591604482ac0d","index":5,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"numeric_value_or_unit_not_in_quote","collection":"experiments","doc_id":"doc:2aaa428be736f6a62af251a9","index":2,"stage":"closed","status":"unresolved_after_correction"}
-{"attempt":0,"chunk":0,"code":"numeric_value_or_unit_not_in_quote","collection":"experiments","doc_id":"doc:2d5d3fff72594379377e7f55","index":1,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"numeric_value_or_unit_not_in_quote","collection":"experiments","doc_id":"doc:4ee0380ab462152c965019ee","index":0,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"numeric_value_or_unit_not_in_quote","collection":"experiments","doc_id":"doc:659272b8abe67d75eef09cd4","index":0,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"numeric_value_or_unit_not_in_quote","collection":"experiments","doc_id":"doc:659272b8abe67d75eef09cd4","index":1,"stage":"closed","status":"unresolved_after_correction"}
@@ -255,8 +253,6 @@
 {"attempt":0,"chunk":0,"code":"unknown_condition","collection":"experiments","doc_id":"doc:21b75b3729e591604482ac0d","index":1,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"unknown_condition","collection":"experiments","doc_id":"doc:21b75b3729e591604482ac0d","index":2,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"unknown_condition","collection":"experiments","doc_id":"doc:21b75b3729e591604482ac0d","index":3,"stage":"closed","status":"unresolved_after_correction"}
-{"attempt":0,"chunk":0,"code":"unknown_condition","collection":"experiments","doc_id":"doc:2d5d3fff72594379377e7f55","index":0,"stage":"closed","status":"unresolved_after_correction"}
-{"attempt":0,"chunk":0,"code":"unknown_condition","collection":"experiments","doc_id":"doc:2d5d3fff72594379377e7f55","index":2,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"unknown_condition","collection":"experiments","doc_id":"doc:5c5c753f91d9883bb4afe037","index":0,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"unknown_condition","collection":"experiments","doc_id":"doc:5c5c753f91d9883bb4afe037","index":1,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"unknown_condition","collection":"experiments","doc_id":"doc:5c5c753f91d9883bb4afe037","index":3,"stage":"closed","status":"unresolved_after_correction"}
@@ -276,6 +272,8 @@
 {"attempt":0,"chunk":0,"code":"unsupported_unit","collection":"experiments","doc_id":"doc:bbdc8ae7bb9d8c039b558a40","index":1,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"unsupported_unit","collection":"experiments","doc_id":"doc:bbdc8ae7bb9d8c039b558a40","index":2,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":0,"code":"unsupported_unit","collection":"experiments","doc_id":"doc:f41919f5de1ce8f5ef5dc652","index":0,"stage":"closed","status":"unresolved_after_correction"}
+{"attempt":0,"chunk":0,"code":"unverified_numeric_scope","collection":"experiments","doc_id":"doc:2d5d3fff72594379377e7f55","index":2,"stage":"closed","status":"unresolved_after_correction"}
+{"attempt":0,"chunk":0,"code":"unverified_numeric_scope","collection":"experiments","doc_id":"doc:d93efbf8d2ab2b600592246a","index":2,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":1,"code":"adoption_not_explicit","collection":"facts","doc_id":"doc:10d5a94d741b6929a1fe56fb","index":0,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":1,"code":"adoption_not_explicit","collection":"facts","doc_id":"doc:10d5a94d741b6929a1fe56fb","index":1,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":1,"code":"adoption_not_explicit","collection":"facts","doc_id":"doc:7df1ce29afba929a244bae8a","index":1,"stage":"closed","status":"unresolved_after_correction"}
@@ -385,7 +383,6 @@
 {"attempt":0,"chunk":1,"code":"numeric_value_or_unit_not_in_quote","collection":"experiments","doc_id":"doc:89fed5c9b4e2281854ce8933","index":5,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":1,"code":"numeric_value_or_unit_not_in_quote","collection":"experiments","doc_id":"doc:943d6628002b87ebee1089c3","index":0,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":1,"code":"numeric_value_or_unit_not_in_quote","collection":"experiments","doc_id":"doc:943d6628002b87ebee1089c3","index":1,"stage":"closed","status":"unresolved_after_correction"}
-{"attempt":0,"chunk":1,"code":"numeric_value_or_unit_not_in_quote","collection":"experiments","doc_id":"doc:943d6628002b87ebee1089c3","index":4,"stage":"closed","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":1,"code":"quote_not_found_in_section","collection":"candidates","doc_id":"doc:7df1ce29afba929a244bae8a","index":0,"stage":"open","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":1,"code":"quote_not_found_in_section","collection":"candidates","doc_id":"doc:89fed5c9b4e2281854ce8933","index":1,"stage":"open","status":"unresolved_after_correction"}
 {"attempt":0,"chunk":1,"code":"quote_not_found_in_section","collection":"experiments","doc_id":"doc:2aaa428be736f6a62af251a9","index":3,"stage":"closed","status":"unresolved_after_correction"}
@@ -564,3 +561,4 @@
 {"attempt":1,"chunk":3,"code":"incorrect_section_path","collection":"candidates","doc_id":"doc:89fed5c9b4e2281854ce8933","index":1,"stage":"open"}
 {"attempt":1,"chunk":3,"code":"incorrect_section_path","collection":"candidates","doc_id":"doc:89fed5c9b4e2281854ce8933","index":2,"stage":"open"}
 {"attempt":1,"chunk":3,"code":"quote_not_found_in_section","collection":"candidates","doc_id":"doc:62f9d534ec225f7d12f0109d","index":0,"stage":"open"}
+{"code":"ambiguous_or_missing_acronym_evidence","collection":"facts","doc_id":"doc:7df1ce29afba929a244bae8a","index":null,"item_id":"fact:fd98df110f9fc7092f2682f7"}

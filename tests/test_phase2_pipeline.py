@@ -172,3 +172,50 @@ def test_manual_workflow_contains_no_scheduled_or_pull_request_trigger():
     assert "default" not in workflow["on"]["workflow_dispatch"]["inputs"]["max_cost_usd"]
     assert workflow["permissions"] == {"contents": "read"}
     assert raw.count("${{ secrets.LLM_API_KEY }}") == 1
+
+
+def test_resume_reuses_prior_ids_and_never_substitutes_papers(tmp_path, monkeypatch):
+    from hashlib import sha256
+
+    root = Path(tmp_path)
+    names = ("data/extracted/facts.jsonl", "data/extracted/evidence.jsonl",
+             "data/extracted/experiments.jsonl", "data/staging/candidate_concepts.jsonl",
+             "data/quarantine/rejected.jsonl")
+    for filename in names:
+        path = root / filename
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"")
+    (root / "data/catalog.json").write_bytes(b"catalog fixture")
+    manifest = {
+        "documents": [{"doc_id": "one", "extraction": "complete"}, {"doc_id": "two", "extraction": "incomplete"}],
+        "catalog_sha256": sha256(b"catalog fixture").hexdigest(),
+        "output_sha256": {name: sha256(b"").hexdigest() for name in names},
+    }
+    receipt = root / "data/extracted/manifest.json"
+    receipt.write_text(json.dumps(manifest))
+    monkeypatch.setattr(pipeline, "pilot_documents", lambda *_: [({"doc_id": key}, SCOPE) for key in ("one", "two", "new")])
+    selected, binding = pipeline.incomplete_documents(root, 40)
+    assert [row["doc_id"] for row, _ in selected] == ["two"]
+    assert binding == sha256(receipt.read_bytes()).hexdigest()
+    manifest["documents"][1]["doc_id"] = "missing"
+    receipt.write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="no longer binds"):
+        pipeline.incomplete_documents(root, 40)
+
+
+def test_conflicting_acronym_is_quarantined_and_evidence_is_deduplicated():
+    from analytics.extraction.semantics import reconcile_document_facts
+
+    concepts = [{"concept_id": "grpo", "canonical_name": "Group Relative Policy Optimization", "aliases": ["GRPO"]}]
+    row = {"doc_id": "d", "release_unit_id": "ru:d", "variant_id": None, "concept_id": "grpo",
+           "stance": "adopted_production"}
+    sources = [
+        {"evidence_id": "drop", "verbatim_quote": "We use Generative Reward Preference Optimization (GRPO)."},
+        {"evidence_id": "one", "verbatim_quote": "We use Group Relative Policy Optimization (GRPO)."},
+        {"evidence_id": "two", "verbatim_quote": "The model was trained using GRPO."},
+    ]
+    facts = [{**row, "fact_id": f"f:{ref}", "evidence_ids": [ref]} for ref in ("drop", "one", "two")]
+    checked, rejected = reconcile_document_facts(facts, sources, concepts)
+    assert len(checked) == 1 and checked[0]["evidence_ids"] == ["one", "two"]
+    assert rejected[0]["item_id"] == "f:drop"
+    assert reconcile_document_facts(facts[::-1], sources[::-1], concepts) == (checked, rejected)

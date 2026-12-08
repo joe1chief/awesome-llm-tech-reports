@@ -14,6 +14,7 @@ from analytics.extraction.llm_extractor import (
     Budget, BudgetExceeded, Config, Extractor, ProviderError, atomic_json, canonical, digest,
 )
 from analytics.extraction.parser import ParserError, parse_document
+from analytics.extraction.semantics import reconcile_document_facts
 from analytics.extraction.taxonomy import load_taxonomy
 from analytics.extraction.validators import reconcile_conflicts, validate_response
 from analytics.schemas import DisclosureTier
@@ -103,6 +104,36 @@ def pilot_documents(root, limit):
     return result
 
 
+def incomplete_documents(root, limit):
+    """Return only incomplete IDs from the checked prior receipt; never substitute other documents."""
+    path = root / "data/extracted/manifest.json"
+    content = path.read_bytes()
+    manifest = json.loads(content)
+    expected = manifest.get("output_sha256")
+    if not isinstance(expected, dict) or set(expected) != {
+        "data/extracted/facts.jsonl", "data/extracted/evidence.jsonl",
+        "data/extracted/experiments.jsonl", "data/staging/candidate_concepts.jsonl",
+        "data/quarantine/rejected.jsonl",
+    }:
+        raise ValueError("A prior checked extraction manifest is required for resuming")
+    for name, pin in expected.items():
+        if sha256((root / name).read_bytes()).hexdigest() != pin:
+            raise ValueError("Prior extraction output hash mismatch")
+    by_id = {d["doc_id"]: (d, scope) for d, scope in pilot_documents(root, 500)}
+    records = manifest.get("documents")
+    if not isinstance(records, list) or not records:
+        raise ValueError("Prior extraction manifest has no document outcomes")
+    ids = [r["doc_id"] for r in records]
+    if len(ids) != len(set(ids)) or any(doc_id not in by_id for doc_id in ids):
+        raise ValueError("Prior extraction cohort no longer binds to this Phase 1 snapshot")
+    previous = manifest.get("catalog_sha256")
+    current = sha256((root / "data/catalog.json").read_bytes()).hexdigest()
+    if previous is not None and previous != current:
+        raise ValueError("Prior extraction belongs to a different catalog snapshot")
+    pending = [by_id[r["doc_id"]] for r in records if r.get("extraction") != "complete"]
+    return pending[:limit], sha256(content).hexdigest()
+
+
 def chunks(sections):
     """Send each parsed section in full, splitting only oversized sections with overlap."""
     parts, current, used = [], [], 0
@@ -190,7 +221,7 @@ def verify(document, payload, keys, concepts, scope, *, normalize_aliases=True):
                 valid[key].append(row)
     checked = validate_response(
         document, {key: valid.get(key, []) for key in (*CLOSED, *OPEN)}, concepts,
-        set(subjects.values()), allowed_variant_ids=set(subjects),
+        set(subjects.values()), allowed_variant_ids=set(subjects), numeric_anchors=normalize_aliases,
     )
     for key in BUCKETS:
         out[key].extend(checked[key])
@@ -236,7 +267,6 @@ def extract_document(extractor, document, scope, taxonomy, *, replay_legacy=Fals
             metrics["initial_quote_pass"] += checked.get("quote_pass", 0)
             metrics["initial_valid"] += sum(len(checked[k]) for k in ("facts", "experiments", "candidates"))
             metrics["initial_rejected"] += len(checked["rejected"])
-            metrics["initial_quote_rejected"] += sum("quote" in str(r.get("code", "")) for r in checked["rejected"])
             if not correction_receipts:
                 merge(totals, checked)
                 continue
@@ -263,7 +293,6 @@ def extract_document(extractor, document, scope, taxonomy, *, replay_legacy=Fals
             metrics["retry_batches_clear"] += not fixed["rejected"]
             metrics["retry_valid"] += sum(len(fixed[k]) for k in ("facts", "experiments", "candidates"))
             metrics["retry_rejected"] += len(fixed["rejected"])
-            metrics["retry_quote_rejected"] += sum("quote" in str(r.get("code", "")) for r in fixed["rejected"])
             # Explicitly preserve an initial rejected receipt if the retry omitted or failed to correct it.
             accepted = sum(len(fixed[k]) for k in ("facts", "experiments", "candidates"))
             merge(totals, checked, include_rejected=False)
@@ -302,11 +331,18 @@ def report(result, outcomes, budget, counters, *, mode, selected):
         f"- Correction: {counters['retry_batches_clear']}/{counters['retry_batches']} batches clear; "
         f"{counters['retry_valid']} rows passed all gates, "
         f"{counters['retry_quote_checked'] - counters['retry_quote_pass']} exact-quote misses remained.",
+        f"- Semantic reconciliation: {counters['duplicate_scope_rows_merged']} repeated same-document claim rows merged, "
+        f"{counters['explicit_semantic_conflicts']} ambiguous acronym or missing-evidence claims isolated.",
         "- Quote matches verify source text, not scientific correctness or independent replication. "
         "No item is marked human-reviewed.", "",
         "## Accepted records", "",
     ]
     lines.extend(f"- {key}: {len(result[key])}" for key in BUCKETS)
+    if result["experiments"]:
+        breakdown = Counter(row["metric"] for row in result["experiments"])
+        lines.append("- Numeric records by metric: " + "; ".join(f"`{k}` {v}" for k, v in sorted(breakdown.items())) + ".")
+        lines.append("- Distinguish architecture disclosures from measured benchmark performance; "
+                     "a context limit does not establish attainable accuracy at that length.")
     lines.extend(["", "## Safely quarantined error examples", ""])
     counts = Counter(str(row.get("code")) for row in result["rejected"])
     lines.extend(f"- `{code}`: {n}" for code, n in counts.most_common(12))
@@ -344,10 +380,15 @@ def write_text(path, content):
 def run(root, args, *, extractor_factory=Extractor):
     recover = getattr(args, "recover_pilot", False)
     cache_only = getattr(args, "cache_only", False) or recover
+    resume = getattr(args, "resume_incomplete", False)
     config = Config.from_env(require_key=not (args.dry_run or cache_only))
     budget = Budget(0 if cache_only or args.dry_run else args.max_cost_usd)
     taxonomy = load_taxonomy(root / "data/taxonomy/seed_taxonomy.yaml")
-    selected = pilot_documents(root, args.max_docs)
+    if resume:
+        selected, resumed_from = incomplete_documents(root, args.max_docs)
+    else:
+        selected, resumed_from = pilot_documents(root, args.max_docs), None
+    output_root = root / ".cache/phase2_resume" if resume else root
     extractor = extractor_factory(root, config, budget)
 
     def one(entry):
@@ -375,15 +416,20 @@ def run(root, args, *, extractor_factory=Extractor):
             print(canonical(ledger), flush=True)
     for key in BUCKETS:
         combined[key] = distinct(combined[key])
-    facts, experiments, conflicts = reconcile_conflicts(combined["facts"], combined["experiments"])
+    merged, semantic_rejections = reconcile_document_facts(combined["facts"], combined["evidence"], taxonomy["concepts"])
+    counters["duplicate_scope_rows_merged"] = len(combined["facts"]) - len(merged) - len(semantic_rejections)
+    counters["explicit_semantic_conflicts"] = len(semantic_rejections)
+    facts, experiments, conflicts = reconcile_conflicts(merged, combined["experiments"])
     combined["facts"], combined["experiments"] = facts, experiments
     kept = {ref for k in ("facts", "experiments", "candidates")
             for row in combined[k] for ref in row["evidence_ids"]}
     combined["evidence"] = [row for row in combined["evidence"] if row["evidence_id"] in kept]
-    combined["rejected"] = distinct(combined["rejected"] + conflicts)
+    combined["rejected"] = distinct(combined["rejected"] + semantic_rejections + conflicts)
     summary = budget.receipt()
     mode = ("offline/dry run, no model requests" if args.dry_run else
             "cache-only replay, no new model requests" if cache_only else "live OpenAI-compatible API")
+    if resume:
+        mode += "; incomplete documents only, no cohort substitutions"
     if recover:
         mode = "interrupted live pilot recovered by replaying authentic cached responses; no new requests"
     text = report(combined, outcomes, summary, counters, mode=mode, selected=len(selected))
@@ -413,12 +459,14 @@ def run(root, args, *, extractor_factory=Extractor):
         text += f"\nCache replay byte-match: {len(equal)}/{len(destinations)} materialized JSONL files.\n"
         write_text(root / ".cache/phase2_cache_replay.md", text)
     elif args.dry_run:
-        write_text(root / ".cache/phase2_dry_run.md", text)
+        write_text(root / (".cache/phase2_resume" if resume else ".cache") / "phase2_dry_run.md", text)
     else:
         for key, dest in destinations.items():
-            write_text(root / dest, serialized[key])
-        write_text(root / "reports/phase2_extraction_report.md", text)
-        atomic_json(root / "data/extracted/manifest.json", {
+            write_text(output_root / dest, serialized[key])
+        write_text(output_root / "reports/phase2_extraction_report.md", text)
+        atomic_json(output_root / "data/extracted/manifest.json", {
+            "resumed_from_manifest_sha256": resumed_from,
+            "catalog_sha256": sha256((root / "data/catalog.json").read_bytes()).hexdigest(),
             **summary, "model": config.model, "documents": outcomes, "taxonomy_sha256": digest(taxonomy),
             "historical_live": ({
                 "completed_response_receipts": receipts, "dispatch_budget_cap_usd": "5",
@@ -445,7 +493,11 @@ def main():
     mode.add_argument("--recover-pilot", action="store_true",
                       help="materialize the interrupted initial pilot from same-source cache only; no API traffic")
     parser.add_argument("--offline", action="store_true", help="use only cached and archived sources")
+    parser.add_argument("--resume-incomplete", action="store_true",
+                        help="select only incomplete IDs from the checked pilot and keep the old outputs")
     args = parser.parse_args()
+    if args.resume_incomplete and (args.cache_only or args.recover_pilot):
+        parser.error("resume accepts live or dry-run mode only")
     try:
         cap = Decimal(args.max_cost_usd) if args.max_cost_usd is not None else None
     except InvalidOperation:
