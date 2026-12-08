@@ -302,7 +302,9 @@ report still records the limits used for that historical trial.
 ### Resume only incomplete documents
 
 `--resume-incomplete` starts from the checked-in pilot manifest and validates its
-output digests and catalog bindings. It selects only incomplete document IDs;
+output digests and pins the Phase 1 catalog used by that pilot, even if the
+public catalog has since refreshed. A changed parsed source fingerprint is
+reported and not submitted. It selects only incomplete document IDs;
 it never replaces missing IDs with new papers. The earlier completed cohort
 is not submitted again or overwritten. Use `--dry-run --resume-incomplete
 --offline` for a zero-API preflight. An explicit live resume still requires

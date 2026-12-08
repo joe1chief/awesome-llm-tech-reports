@@ -60,11 +60,12 @@ def load_jsonl(path):
     return [json.loads(row) for row in path.read_text(encoding="utf-8").splitlines() if row.strip()]
 
 
-def pilot_documents(root, limit):
+def pilot_documents(root, limit, *, frozen_catalog_hash=None):
     base = root / "data/normalized"
     manifest = json.loads((base / "manifest.json").read_text())
-    if sha256((root / "data/catalog.json").read_bytes()).hexdigest() != manifest["catalog_sha256"]:
-        raise ValueError("Phase 1 snapshot is stale; rebuild it before selecting documents")
+    target_hash = frozen_catalog_hash or sha256((root / "data/catalog.json").read_bytes()).hexdigest()
+    if target_hash != manifest["catalog_sha256"]:
+        raise ValueError("Phase 1 data is not the required catalog snapshot")
     for name in ("documents.jsonl", "model_variants.jsonl"):
         if sha256((base / name).read_bytes()).hexdigest() != manifest["output_sha256"][name]:
             raise ValueError("Phase 1 output hash mismatch")
@@ -119,19 +120,20 @@ def incomplete_documents(root, limit):
     for name, pin in expected.items():
         if sha256((root / name).read_bytes()).hexdigest() != pin:
             raise ValueError("Prior extraction output hash mismatch")
-    by_id = {d["doc_id"]: (d, scope) for d, scope in pilot_documents(root, 500)}
+    frozen = manifest.get("catalog_sha256") or sha256((root / "data/catalog.json").read_bytes()).hexdigest()
+    by_id = {d["doc_id"]: (d, scope) for d, scope in pilot_documents(root, 500, frozen_catalog_hash=frozen)}
     records = manifest.get("documents")
     if not isinstance(records, list) or not records:
         raise ValueError("Prior extraction manifest has no document outcomes")
     ids = [r["doc_id"] for r in records]
     if len(ids) != len(set(ids)) or any(doc_id not in by_id for doc_id in ids):
         raise ValueError("Prior extraction cohort no longer binds to this Phase 1 snapshot")
-    previous = manifest.get("catalog_sha256")
-    current = sha256((root / "data/catalog.json").read_bytes()).hexdigest()
-    if previous is not None and previous != current:
-        raise ValueError("Prior extraction belongs to a different catalog snapshot")
-    pending = [by_id[r["doc_id"]] for r in records if r.get("extraction") != "complete"]
-    return pending[:limit], sha256(content).hexdigest()
+    pending = []
+    for row in records:
+        if row.get("extraction") != "complete":
+            document, scope = by_id[row["doc_id"]]
+            pending.append(({**document, "resume_source_sha256": row.get("source_sha256")}, scope))
+    return pending[:limit], sha256(content).hexdigest(), frozen
 
 
 def chunks(sections):
@@ -385,9 +387,10 @@ def run(root, args, *, extractor_factory=Extractor):
     budget = Budget(0 if cache_only or args.dry_run else args.max_cost_usd)
     taxonomy = load_taxonomy(root / "data/taxonomy/seed_taxonomy.yaml")
     if resume:
-        selected, resumed_from = incomplete_documents(root, args.max_docs)
+        selected, resumed_from, catalog_hash = incomplete_documents(root, args.max_docs)
     else:
         selected, resumed_from = pilot_documents(root, args.max_docs), None
+        catalog_hash = sha256((root / "data/catalog.json").read_bytes()).hexdigest()
     output_root = root / ".cache/phase2_resume" if resume else root
     extractor = extractor_factory(root, config, budget)
 
@@ -399,7 +402,12 @@ def run(root, args, *, extractor_factory=Extractor):
         except ParserError:
             ledger["parser"] = "failed"
             return ledger, empty_result(), Counter()
-        ledger.update(parser="parsed", source_kind=parsed.get("source_kind"), sections=len(parsed["sections"]))
+        ledger.update(parser="parsed", source_kind=parsed.get("source_kind"), sections=len(parsed["sections"]),
+                      source_sha256=parsed["source_sha256"], parser_version=parsed["parser_version"])
+        old_hash = raw.get("resume_source_sha256")
+        if old_hash is not None and old_hash != parsed["source_sha256"]:
+            ledger["extraction"] = "source_changed_since_previous_parse"
+            return ledger, empty_result(), Counter()
         if args.dry_run:
             return ledger, empty_result(), Counter()
         items, metrics, error = extract_document(extractor, parsed, scope, taxonomy, replay_legacy=recover)
@@ -466,7 +474,7 @@ def run(root, args, *, extractor_factory=Extractor):
         write_text(output_root / "reports/phase2_extraction_report.md", text)
         atomic_json(output_root / "data/extracted/manifest.json", {
             "resumed_from_manifest_sha256": resumed_from,
-            "catalog_sha256": sha256((root / "data/catalog.json").read_bytes()).hexdigest(),
+            "catalog_sha256": catalog_hash,
             **summary, "model": config.model, "documents": outcomes, "taxonomy_sha256": digest(taxonomy),
             "historical_live": ({
                 "completed_response_receipts": receipts, "dispatch_budget_cap_usd": "5",

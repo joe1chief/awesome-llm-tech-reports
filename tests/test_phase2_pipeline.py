@@ -95,6 +95,8 @@ def test_uncorrected_quote_does_not_write_any_evidence(tmp_path):
 
 
 def test_dry_run_never_calls_provider_or_writes_formal_results(tmp_path, monkeypatch):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/catalog.json").write_text("mocked catalog")
     monkeypatch.delenv("LLM_API_KEY", raising=False)
     monkeypatch.setattr(pipeline, "pilot_documents", lambda root, limit: [({"doc_id": REPORT["doc_id"]}, SCOPE)])
     monkeypatch.setattr(pipeline, "load_taxonomy", lambda path: ONTOLOGY)
@@ -185,7 +187,7 @@ def test_resume_reuses_prior_ids_and_never_substitutes_papers(tmp_path, monkeypa
         path = root / filename
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(b"")
-    (root / "data/catalog.json").write_bytes(b"catalog fixture")
+    (root / "data/catalog.json").write_bytes(b"new live catalog fixture")
     manifest = {
         "documents": [{"doc_id": "one", "extraction": "complete"}, {"doc_id": "two", "extraction": "incomplete"}],
         "catalog_sha256": sha256(b"catalog fixture").hexdigest(),
@@ -193,8 +195,14 @@ def test_resume_reuses_prior_ids_and_never_substitutes_papers(tmp_path, monkeypa
     }
     receipt = root / "data/extracted/manifest.json"
     receipt.write_text(json.dumps(manifest))
-    monkeypatch.setattr(pipeline, "pilot_documents", lambda *_: [({"doc_id": key}, SCOPE) for key in ("one", "two", "new")])
-    selected, binding = pipeline.incomplete_documents(root, 40)
+    def select(current, limit, *, frozen_catalog_hash):
+        assert current == root and limit == 500
+        assert frozen_catalog_hash == manifest["catalog_sha256"]
+        return [({"doc_id": key}, SCOPE) for key in ("one", "two", "new")]
+
+    monkeypatch.setattr(pipeline, "pilot_documents", select)
+    selected, binding, frozen = pipeline.incomplete_documents(root, 40)
+    assert frozen == manifest["catalog_sha256"]
     assert [row["doc_id"] for row, _ in selected] == ["two"]
     assert binding == sha256(receipt.read_bytes()).hexdigest()
     manifest["documents"][1]["doc_id"] = "missing"
