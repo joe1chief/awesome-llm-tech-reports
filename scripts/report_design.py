@@ -15,10 +15,5 @@ GRID = "#eceae2"
 COLOPHON = "ARCHIVAL EDITION · REV 2026.12 · SET IN NEWSREADER, NOTO SERIF SC & IBM PLEX MONO"
 
 
-def favicon(prefix=""):
-    return f'<link rel="icon" href="{prefix}assets/ex-libris.svg" type="image/svg+xml">'
-
-
-def colophon(prefix=""):
-    return (f'<p class="almanac-colophon"><img src="{prefix}assets/ex-libris.svg" width="24" height="24" alt="">'
-            f'<span>{COLOPHON.replace("&", "&amp;")}</span></p>')
+def colophon():
+    return f'<p class="almanac-colophon"><span>{COLOPHON.replace("&", "&amp;")}</span></p>'

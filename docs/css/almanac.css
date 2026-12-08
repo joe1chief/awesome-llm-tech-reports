@@ -174,7 +174,7 @@
   font: 600 .78rem/1 var(--font-mono);
 }
 .almanac-home :is(.tl-date,.tl-dot) { font-family: var(--font-mono); color: var(--accent-navy); background: var(--bg-plate); box-shadow: none; }
-.almanac-home :is(.see-all-btn,.observatory-home-links a,.sponsor-cta-btn,.blog-tab,.almanac-compare,.catalog-action,.compare-preset) {
+.almanac-home :is(.see-all-btn,.observatory-home-primary,.sponsor-cta-btn,.blog-tab,.almanac-compare,.catalog-action,.compare-preset) {
   border: 1px solid var(--border);
   border-radius: var(--geometry-corner);
   box-shadow: none;
@@ -185,13 +185,13 @@
   cursor: pointer;
 }
 @media (hover: hover) {
-.almanac-home :is(.see-all-btn,.observatory-home-links a,.sponsor-cta-btn,.blog-tab,.almanac-compare,.catalog-action,.compare-preset):hover {
+.almanac-home :is(.see-all-btn,.observatory-home-primary,.sponsor-cta-btn,.blog-tab,.almanac-compare,.catalog-action,.compare-preset):hover {
   border-color: var(--accent-slate);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 }
-.almanac-home :is(.blog-tab.active,.almanac-compare,.observatory-home-links .observatory-home-primary) {
+.almanac-home :is(.blog-tab.active,.almanac-compare,.observatory-home-primary) {
   color: var(--bg-page);
   background: var(--accent-navy);
   border-color: var(--accent-navy);
@@ -287,7 +287,6 @@
 }
 .almanac-colophon img { width: 24px; height: 24px; flex: none; }
 .almanac-sky { position: relative; }
-.almanac-sky .plate-seal { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; margin: 0; }
 .source-chip, .almanac-reading .source-chip {
   display: inline-block; padding: 2px 6px; border: 1px solid var(--border-hairline); border-radius: var(--geometry-corner);
   background: var(--accent-slate-soft); color: var(--accent-navy);
@@ -338,8 +337,7 @@
   .almanac-home .nav-links-group { gap: 16px; }
 }
 .almanac-home .observatory-home { gap: 16px; padding: 16px; text-align: left; }
-.almanac-home .observatory-home-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.almanac-home .observatory-home-links a { display: inline-block; }
+.almanac-home .observatory-home-primary { display: inline-block; }
 .almanac-home .almanac-sky > img:first-child { filter: url(#engraving-ink); }
 @media (max-width: 760px) {
   .almanac-home .observatory-home { padding: 12px; }

@@ -7,7 +7,7 @@ import textwrap
 from datetime import date, timedelta
 from pathlib import Path
 
-from report_design import GRID, INK, MUTED, NAVY, PAPER, SECONDARY, SLATE, WHITE, colophon, favicon
+from report_design import GRID, INK, MUTED, NAVY, PAPER, SECONDARY, SLATE, WHITE, colophon
 from generate_header_figs import Plate, load_fonts
 from report_terms import BODY_SOURCES, word_cloud_data
 
@@ -242,7 +242,6 @@ def timeline_html(by_year):
 <title>Model Release Timeline | Awesome LLM Technical Reports</title>
 <meta name="description" content="Browse cataloged model releases by month with links to official announcements and technical documentation.">
 <link rel="stylesheet" href="css/almanac.css">
-FAVICON
 <style>
 :root{color:var(--ink-primary);background:var(--bg-page);font:15px/1.5 var(--font-sans)}
 body{max-width:var(--measure-grid);margin:0 auto;padding:clamp(16px,4vw,48px)}
@@ -267,7 +266,7 @@ article a{font-weight:650;overflow-wrap:anywhere}
 <header><a class="almanac-mastlink" href="./">← Living Technical Almanac</a> · <a class="almanac-mastlink" href="observatory/">Technical Observatory</a><h1>Model release timeline</h1>
 <p class="note">Browse releases by month. The timeline includes distinct release stages and releases awaiting documentation.</p>
 <p class="note">The 72-day count uses day-level dates and appears when the latest release in the year has a known day.</p></header>
-<main>""".replace("FAVICON", favicon())
+<main>"""
     ]
     for year, rows in by_year.items():
         parts.append(f'<section class="year"><h2>{year}</h2><div class="stats">')

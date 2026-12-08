@@ -89,11 +89,10 @@ class Plate:
                 "\n".join(self.elements) + "\n</svg>\n")
 
 
-def cover(fonts, image, rows, seal):
+def cover(fonts, image, rows):
     p = Plate(fonts)
     p.rect(.5, .5, 1199, 319, PAPER, BORDER)
     p.rect(27.5, 23.5, 371, 273, PLATE, BORDER)
-    p.add(f'<image x="366" y="32" width="24" height="24" href="data:image/svg+xml;base64,{seal}"/>')
     p.rule(286.5, 24, 286.5, 296)
     p.add(f'<defs><filter id="engraving-ink" color-interpolation-filters="sRGB"><feFlood flood-color="{NAVY}" '
           'result="ink"/><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter></defs>')
@@ -218,10 +217,8 @@ def build_header_figs(rows, root=ROOT):
         "method": stats["hub_orgs"] + stats["official_feeds"],
     }
     image = base64.b64encode((root / "assets/source/durer-northern-sky-ink.png").read_bytes()).decode("ascii")
-    seal = (root / "assets/source/ex-libris.svg").read_text(encoding="utf-8")
     return {
-        DIAGRAMS / "banner.svg": cover(fonts, image, rows, base64.b64encode(seal.encode()).decode()),
-        Path("docs/assets/ex-libris.svg"): seal,
+        DIAGRAMS / "banner.svg": cover(fonts, image, rows),
         DIAGRAMS / "fig1_overview.svg": overview(fonts, stats),
         **{BADGES / f"{key}.svg": badge(fonts, label, counts[key])
            for key, label in BADGE_LABELS.items()},

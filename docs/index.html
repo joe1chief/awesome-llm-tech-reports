@@ -13,9 +13,7 @@
   <!-- Extension Stylesheet -->
   <link rel="stylesheet" href="css/style.css"/>
   <link rel="stylesheet" href="css/almanac.css"/>
-  <link rel="icon" href="assets/ex-libris.svg" type="image/svg+xml">
-
-</head>
+  </head>
 <body class="almanac-home" id="top">
 
   <!-- Navigation Bar (LMSYS exact) -->
@@ -26,13 +24,9 @@
       </a>
 
       <ul class="nav-links-group">
-        <li><a href="#featured">Recent</a></li>
-        <li><a href="#timeline">Timeline</a></li>
-        <li><a href="#word-cloud">Word cloud</a></li>
+        <li><a href="#archive">Catalog</a></li>
+        <li><a href="timeline.html">Timeline</a></li>
         <li><a href="#technical-observatory">Observatory</a></li>
-        <li><a href="#catalog">Topics</a></li>
-        <li><a href="#archive">Search</a></li>
-        <li><a href="#leaderboard">Index</a></li>
       </ul>
 
       <div class="nav-icons">
@@ -64,8 +58,7 @@
         <figure class="almanac-sky">
           <img src="assets/diagrams/durer-northern-sky-ink.png" width="699" height="745" alt="Engraved constellation chart of the northern sky"/>
           <figcaption>PLATE 01 · <a href="https://www.nga.gov/artworks/43181-northern-celestial-hemisphere">Albrecht Dürer, Northern Celestial Hemisphere, 1515</a></figcaption>
-          <img class="plate-seal" src="assets/ex-libris.svg" width="24" height="24" alt="">
-        </figure>
+          </figure>
       </header>
 
       <section class="observatory-home" id="technical-observatory" aria-labelledby="technical-observatory-title">
@@ -73,12 +66,7 @@
           <h2 class="hero-section-title" id="technical-observatory-title">Technical Observatory</h2>
           <p>Explore what model reports disclose about data, algorithms, infrastructure, and evaluation.</p>
         </div>
-        <ul class="observatory-home-links">
-          <li><a class="observatory-home-primary" href="observatory/">Evidence matrix</a></li>
-          <li><a href="observatory/landscape.html">Concept landscape</a></li>
-          <li><a href="observatory/corpus.html">Source corpus</a></li>
-          <li><a href="observatory/topics.html">Technical briefs</a></li>
-        </ul>
+        <a class="observatory-home-primary" href="observatory/">Explore the Observatory</a>
       </section>
 
       <!-- LMSYS Exact Stats Row -->
@@ -114,66 +102,6 @@
       </section>
     </div>
 
-    <!-- Projects Section: LMSYS Alternating Timeline -->
-    <section class="projects-section" id="timeline">
-      <div class="hero-section-header" style="max-width:960px;margin:0 auto 32px">
-        <h2 class="hero-section-title">Release Milestones</h2>
-        <a class="see-all-btn" href="timeline.html">View full release timeline</a>
-      </div>
-
-      <!-- The Alternating Timeline Container -->
-      <div class="timeline" id="timeline-flow-container">
-        <!-- Rendered by JS matching exact LMSYS .tl-row structure -->
-      </div>
-    </section>
-
-    <section class="projects-section" id="word-cloud">
-      <div class="hero-section-header">
-        <h2 class="hero-section-title">Technical Word Cloud</h2>
-        <a class="see-all-btn" href="data/word-cloud.json">Term counts and source coverage</a>
-      </div>
-      <figure class="almanac-figure">
-        <img src="assets/diagrams/technical-word-cloud.svg" alt="Technical terms sized by the number of distinct model documents mentioning them" width="1120" height="600" loading="lazy"/>
-        <figcaption>PLATE II · Technical terms by distinct source document frequency.</figcaption>
-      </figure>
-      <details class="plot-note"><summary>MORE INFO ⓘ</summary>
-        <p>The SVG footer gives the number of distinct documents and how many contributed source text. If source text is unavailable, the catalog excerpt is used. This is not a measure of industry adoption.</p>
-        <p><a class="source-chip" href="data/word-cloud.json">Counts (JSON)</a> <a class="source-chip" href="data/catalog-version.json">Catalog version</a></p>
-      </details>
-    </section>
-
-    <!-- Projects Page Section: Categorized Catalog (LMSYS /projects exact layout) -->
-    <section class="projects-page" id="catalog" style="padding-top: 40px;">
-      <div class="projects-page-header">
-        <h2 style="font-family:var(--font-inter),sans-serif;font-size:clamp(28px,4vw,36px);font-weight:700;letter-spacing:-.025em;color:var(--ink);margin-bottom:8px">Browse by Topic</h2>
-      </div>
-
-      <!-- Category 1: Reasoning & CoT -->
-      <div class="projects-category">
-        <div class="projects-category-title">Reasoning</div>
-        <div class="projects-grid" id="catalog-grid-reasoning"></div>
-      </div>
-
-      <!-- Category 2: Agentic & Coding -->
-      <div class="projects-category">
-        <div class="projects-category-title">Agents &amp; Coding</div>
-        <div class="projects-grid" id="catalog-grid-agent"></div>
-      </div>
-
-      <!-- Category 3: Multimodal & Vision -->
-      <div class="projects-category">
-        <div class="projects-category-title">Multimodal &amp; Vision-Language</div>
-        <div class="projects-grid" id="catalog-grid-multimodal"></div>
-      </div>
-
-      <!-- Category 4: Medical & Science -->
-      <div class="projects-category">
-        <div class="projects-category-title">Medicine &amp; Science</div>
-        <div class="projects-grid" id="catalog-grid-medical"></div>
-      </div>
-    </section>
-
-    <!-- Searchable Archive Section (LMSYS /blog exact layout) -->
     <section class="blog-page" id="archive" style="padding-top: 40px;">
       <div class="blog-header">
         <h2 class="blog-title" style="color: var(--ink);">Search Model Documents</h2>
@@ -220,14 +148,72 @@
       </div>
     </section>
 
+    <!-- Projects Page Section: Categorized Catalog (LMSYS /projects exact layout) -->
+    <section class="projects-page" id="catalog" style="padding-top: 40px;">
+      <div class="projects-page-header">
+        <h2 style="font-family:var(--font-inter),sans-serif;font-size:clamp(28px,4vw,36px);font-weight:700;letter-spacing:-.025em;color:var(--ink);margin-bottom:8px">Browse by Topic</h2>
+      </div>
+
+      <!-- Category 1: Reasoning & CoT -->
+      <div class="projects-category">
+        <div class="projects-category-title">Reasoning</div>
+        <div class="projects-grid" id="catalog-grid-reasoning"></div>
+      </div>
+
+      <!-- Category 2: Agentic & Coding -->
+      <div class="projects-category">
+        <div class="projects-category-title">Agents &amp; Coding</div>
+        <div class="projects-grid" id="catalog-grid-agent"></div>
+      </div>
+
+      <!-- Category 3: Multimodal & Vision -->
+      <div class="projects-category">
+        <div class="projects-category-title">Multimodal &amp; Vision-Language</div>
+        <div class="projects-grid" id="catalog-grid-multimodal"></div>
+      </div>
+
+      <!-- Category 4: Medical & Science -->
+      <div class="projects-category">
+        <div class="projects-category-title">Medicine &amp; Science</div>
+        <div class="projects-grid" id="catalog-grid-medical"></div>
+      </div>
+    </section>
+
+    <!-- Searchable Archive Section (LMSYS /blog exact layout) -->
     <!-- Labs & Organizations Tracked (LMSYS "Our Sponsors & Partners" exact style) -->
     <section class="home-sponsors" id="labs">
       <h2 class="hero-section-title">Browse by Organization</h2>
       <p class="sponsors-text" id="catalog-organizations"></p>
-      <div style="display:flex;justify-content:center">
-        <a class="sponsor-cta-btn" href="https://github.com/joe1chief/awesome-llm-tech-reports" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
+    </section>
+    <!-- Projects Section: LMSYS Alternating Timeline -->
+    <section class="projects-section" id="timeline">
+      <div class="hero-section-header" style="max-width:960px;margin:0 auto 32px">
+        <h2 class="hero-section-title">Release Milestones</h2>
+        <a class="see-all-btn" href="timeline.html">View full release timeline</a>
+      </div>
+
+      <!-- The Alternating Timeline Container -->
+      <div class="timeline" id="timeline-flow-container">
+        <!-- Rendered by JS matching exact LMSYS .tl-row structure -->
       </div>
     </section>
+
+    <section class="projects-section" id="word-cloud">
+      <div class="hero-section-header">
+        <h2 class="hero-section-title">Technical Word Cloud</h2>
+        <a class="see-all-btn" href="data/word-cloud.json">Term counts and source coverage</a>
+      </div>
+      <details class="plot-note">
+        <summary>Show technical word cloud</summary>
+        <figure class="almanac-figure">
+        <img src="assets/diagrams/technical-word-cloud.svg" alt="Technical terms sized by the number of distinct model documents mentioning them" width="1120" height="600" loading="lazy"/>
+        <figcaption>PLATE II · Technical terms by distinct source document frequency.</figcaption>
+        </figure>
+        <p>The SVG footer gives the number of distinct documents and how many contributed source text. If source text is unavailable, the catalog excerpt is used. This is not a measure of industry adoption.</p>
+        <p><a class="source-chip" href="data/catalog-version.json">Catalog version</a></p>
+      </details>
+    </section>
+
   </main>
 
   <!-- LMSYS Head-to-Head Compare Modal (Arena Diff) -->
@@ -316,10 +302,9 @@
     <ul class="foot-links">
       <li><a href="https://github.com/joe1chief/awesome-llm-tech-reports" target="_blank" rel="noopener noreferrer">GitHub</a></li>
       <li><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/REPORT_AUTOMATION.md">How the catalog updates</a></li>
-      <li><a href="https://www.lmsys.org" target="_blank" rel="noopener noreferrer">Design inspiration</a></li>
-      <li><a href="#top">Back to top ↑</a></li>
+      <li><a href="#top">Back to top</a></li>
     </ul>
-    <p class="almanac-colophon"><img src="assets/ex-libris.svg" width="24" height="24" alt=""><span>ARCHIVAL EDITION · REV 2026.12 · SET IN NEWSREADER, NOTO SERIF SC &amp; IBM PLEX MONO</span></p>
+    <p class="almanac-colophon"><span>ARCHIVAL EDITION · REV 2026.12 · SET IN NEWSREADER, NOTO SERIF SC &amp; IBM PLEX MONO</span></p>
   </footer>
 
   <!-- Scripts -->

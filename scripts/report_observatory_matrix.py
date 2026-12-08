@@ -7,7 +7,7 @@ from html import escape
 import json
 from pathlib import Path
 
-from report_design import colophon, favicon
+from report_design import colophon
 from report_catalog import CATALOG, ROOT, https_url, put
 from report_observatory import DATA, DOMAINS, build_audit, check_evidence, load, read_catalog
 from report_observatory_llm import data_context, load_responses
@@ -172,7 +172,7 @@ def render(snapshot):
                         f'Archived PDF p. {ev["page"]} · {escape(ev["section"])}. {escape(scope["conditions"])}</p></details>')
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Technical Observatory · Evidence and Disclosure</title><link rel="stylesheet" href="../css/almanac.css">{favicon("../")}<style>{STYLES}</style>
+<title>Technical Observatory · Evidence and Disclosure</title><link rel="stylesheet" href="../css/almanac.css"><style>{STYLES}</style>
 <body class="almanac-reading">
 <nav aria-label="Primary"><a class="almanac-mastlink" href="../">← Technical reports catalog</a><a href="landscape.html">Concept landscape</a><a href="corpus.html">Core reading corpus</a><a href="topics.html">Technical briefs</a><a href="matrix.json">Download data (JSON)</a></nav>
 <header><div class="kicker">Field notes / evidence pilot</div><h1>Technical Observatory</h1>
@@ -198,7 +198,7 @@ An LLM draft is a page-checked candidate awaiting semantic review. Unknown does 
 <section><h2>04 / Source-checked records</h2><p class="muted">{counts["source_checked_facts"]} source-checked facts;
 {counts["unreviewed_llm_candidates"]} model drafts are excluded from this section. Publisher statements are not independent replications.</p>
 {"".join(evidence)}</section>
-</main><footer>Catalog snapshot SHA-256: <code>{audit["catalog_sha256"]}</code>{colophon("../")}</footer>
+</main><footer>Catalog snapshot SHA-256: <code>{audit["catalog_sha256"]}</code>{colophon()}</footer>
 </body></html>
 """
 
