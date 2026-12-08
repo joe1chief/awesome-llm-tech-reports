@@ -7,7 +7,12 @@
 :is(.almanac-compare,.observatory-home-primary,.blog-tab.active) { background: var(--accent-cobalt); border-color: var(--accent-cobalt); color: var(--bg-page); }
 :is(.almanac-compare,.observatory-home-primary,.blog-tab,.see-all-btn):active { transform: scale(.98); }
 @media (hover: hover) and (pointer: fine) {
-  :is(.almanac-compare,.observatory-home-primary):hover { background: var(--accent-cobalt-vivid); border-color: var(--accent-cobalt-vivid); }
+  :is(.almanac-compare,.observatory-home-primary) { position: relative; isolation: isolate; }
+  :is(.almanac-compare,.observatory-home-primary)::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+    background: var(--accent-cobalt-vivid); opacity: 0; transition: opacity var(--dur-micro) var(--ease-out);
+  }
+  :is(.almanac-compare,.observatory-home-primary):hover::after { opacity: 1; }
   :is(.observatory-link,.see-all-btn,.blog-tab,.compare-preset):hover { border-color: var(--accent-cobalt-vivid); }
 }
 body:has(dialog[open]) { overflow: hidden; }

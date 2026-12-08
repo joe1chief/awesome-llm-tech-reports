@@ -236,7 +236,8 @@
           <a id="drawer-pdf-link" class="source-chip" target="_blank" rel="noopener noreferrer" hidden>PDF</a>
         </div>
         <section><h3 class="dialog-caption">BibTeX</h3><pre id="drawer-bibtex" class="dialog-code mono"></pre></section>
-        <div class="source-actions"><button type="button" class="source-chip" onclick="window.App.copyCitation()">Copy BibTeX</button></div>
+        <div class="source-actions"><button type="button" class="source-chip" onclick="window.App.copyCitation(null, 'drawer-copy-feedback')">Copy BibTeX</button></div>
+        <p id="drawer-copy-feedback" role="status" class="dialog-caption"></p>
       </div>
     </div>
   </dialog>
