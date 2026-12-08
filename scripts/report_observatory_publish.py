@@ -24,9 +24,11 @@ TIMEOUT_SECONDS = 120
 COPY_FILES = HTML_FILES + DATA_FILES
 MISSING = """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Observatory snapshot unavailable</title><h1>No verified Observatory snapshot available</h1>
+<title>Observatory snapshot unavailable</title>
+<link rel="stylesheet" href="../css/almanac.css">
+<body class="almanac-reading"><h1>No verified Observatory snapshot available</h1>
 <p>The report catalog can still be updated independently.</p>
-<p><a href="status.html">Details and snapshot status</a> · <a href="../">Technical reports catalog</a></p></html>
+<p><a href="status.html">Details and snapshot status</a> · <a href="../">Technical reports catalog</a></p></body></html>
 """
 
 
@@ -66,12 +68,12 @@ def status_page(status):
         title = "No verified Observatory snapshot"
         note = "The Observatory refresh failed before a usable snapshot was available."
     details = (" · " + str(status["failure_stage"])) if status["failure_stage"] else ""
-    labels = {"current": "#e7f3e9", "stale": "#f8eedf", "unavailable": "#f8eedf"}
+    labels = {"current": "var(--bg-plate)", "stale": "var(--bg-subtle)", "unavailable": "var(--bg-subtle)"}
     current = status["catalog_sha256_current"][:12]
     shown = (status["published_catalog_sha256"] or "none")[:12]
     return f"""<!doctype html><html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Observatory snapshot status</title>
-<style>body{{margin:0;background:{labels[state]};color:#141413;font:14px/1.25 system-ui,sans-serif;padding:9px 12px;}}
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Observatory snapshot status</title><link rel="stylesheet" href="../css/almanac.css">
+<style>body{{margin:0;background:{labels[state]};color:var(--ink-primary);font:14px/1.25 var(--font-sans);padding:9px 12px;}}
 p{{margin:.22em 0 0;}} a{{color:#0b1973}}</style>
 <strong id="state">{title}</strong><p id="note">{note}</p>
 <p>Catalog: <code id="catalog">{current}</code> · Shown: <code>{shown}</code>{escape(details)}
@@ -84,7 +86,7 @@ if (/^https?:$/.test(location.protocol)) {{
     if (!/^[a-f0-9]{{64}}$/.test(hash ?? "")) return;
     document.getElementById("catalog").textContent = hash.slice(0,12);
     if (shown && hash !== shown) {{
-      document.body.style.background = "#f8eedf";
+      document.body.style.background = "var(--bg-subtle)";
       document.getElementById("state").textContent = "Showing a previous verified snapshot";
       document.getElementById("note").textContent = "The catalog is newer than these Observatory views.";
     }}

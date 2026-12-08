@@ -206,3 +206,64 @@ body {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Observatory entry on the catalog homepage. Detail URLs remain standalone. */
+@media (min-width: 761px) {
+  .site-header {
+    padding-inline: clamp(20px, 4vw, 80px);
+  }
+
+  .site-header .nav-links-group {
+    gap: clamp(10px, 2vw, 28px);
+  }
+}
+
+.observatory-home {
+  display: grid;
+  gap: 12px;
+  max-width: 960px;
+  margin: -20px auto 32px;
+  padding: 16px clamp(14px, 3vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #f8f9fd;
+  text-align: left;
+  scroll-margin-top: 86px;
+}
+
+.observatory-home p {
+  max-width: 65ch;
+  margin-top: 4px;
+  color: var(--ink-dim);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.observatory-home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.observatory-home-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 8px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.observatory-home-links a:hover {
+  border-color: var(--ink);
+}
+
+.observatory-home-links .observatory-home-primary {
+  background: var(--ink);
+  color: var(--bg);
+}

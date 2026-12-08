@@ -4,25 +4,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Model Release Timeline | Awesome LLM Technical Reports</title>
 <meta name="description" content="Browse cataloged model releases by month with links to official announcements and technical documentation.">
+<link rel="stylesheet" href="css/almanac.css">
 <style>
-:root{color:#201f1b;background:#f8f7f2;font:15px/1.5 Inter,system-ui,sans-serif}
+:root{color:var(--ink-primary);background:var(--bg-page);font:15px/1.5 var(--font-sans)}
 body{max-width:1680px;margin:0 auto;padding:clamp(18px,4vw,52px)}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
-header a{color:#716b60} h1,h2,h3{font-family:Georgia,serif;font-weight:400}
+header a{color:var(--ink-muted)} h1,h2,h3{font-family:var(--font-serif);font-weight:400}
 h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1;margin:.45em 0 .2em}
+header{border-block:1px solid var(--border-strong);padding:22px 0}
 h2{font-size:2rem;margin:.3em 0} h3{margin:0 0 14px}
-.year{margin:42px 0;border-top:1px solid #dcd6c8;padding-top:16px}
-.stats{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 16px;color:#716b60}
-.stats strong{font:1.5rem Georgia,serif;color:#201f1b}
-.months{display:grid;grid-template-columns:repeat(12,minmax(142px,1fr));overflow:auto;padding-bottom:14px}
-.month{min-width:0;padding:10px 12px;border-left:1px solid #dcd6c8}
-article{border-left:2px solid var(--brand);padding:0 0 0 8px;margin:0 0 15px}
+.year{margin:42px 0;border-top:1px solid var(--border-hairline);padding-top:16px}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 16px;color:var(--ink-muted)}
+.stats strong{font:1.5rem var(--font-serif);color:var(--ink-primary)}
+.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:auto;padding-bottom:14px}
+.month{min-width:0;padding:10px 12px;border-left:1px solid var(--border-hairline)}
+article{border-left:2px solid var(--accent-slate);padding:0 0 0 8px;margin:0 0 15px}
 article a{font-weight:650;overflow-wrap:anywhere}
-.kicker{display:block;color:var(--brand);font-size:.74rem}
-.note{font-size:.83rem;color:#716b60;margin:4px 0}
-@media(max-width:650px){.months{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.month{border-top:1px solid #dcd6c8}}
+.kicker{display:block;color:var(--accent-navy);font:500 .74rem/1.5 var(--font-mono)}
+.note{font-size:.83rem;color:var(--ink-muted);margin:4px 0}
+@media(max-width:1050px){.months{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.months{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.month{border-top:1px solid var(--border-hairline)}}
 </style>
-<header><a href="./">Technical reports</a><h1>Model release timeline</h1>
+<body class="almanac-reading almanac-timeline">
+<header><a class="almanac-mastlink" href="./">← Living Technical Almanac</a> · <a class="almanac-mastlink" href="observatory/">Technical Observatory</a><h1>Model release timeline</h1>
 <p class="note">Browse releases by month. The timeline includes distinct release stages and releases awaiting documentation.</p>
 <p class="note">The 72-day count uses day-level dates and appears when the latest release in the year has a known day.</p></header>
 <main>
@@ -900,4 +904,4 @@ article a{font-weight:650;overflow-wrap:anywhere}
 </section>
 </div></section>
 </main>
-</html>
+</body></html>

@@ -7,36 +7,35 @@
   <meta name="description" content="Track large language and multimodal model releases, browse technical reports and model cards, and explore terms extracted from source documents."/>
 
   <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
 
   <!-- Official LMSYS Stylesheet -->
   <link rel="stylesheet" href="css/lmsys.css"/>
   <!-- Extension Stylesheet -->
   <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/almanac.css"/>
 
 </head>
-<body id="top">
+<body class="almanac-home" id="top">
 
   <!-- Navigation Bar (LMSYS exact) -->
-  <nav>
+  <nav class="site-header" aria-label="Site navigation">
     <div class="nav-inner">
       <a class="nav-logo" href="./">
-        <span class="nav-logo-text">LLM<span>REPORTS</span></span>
+        <span class="nav-logo-text">LLM Reports</span>
       </a>
 
       <ul class="nav-links-group">
         <li><a href="#featured">Recent</a></li>
         <li><a href="#timeline">Timeline</a></li>
         <li><a href="#word-cloud">Word cloud</a></li>
+        <li><a href="#technical-observatory">Observatory</a></li>
         <li><a href="#catalog">Topics</a></li>
         <li><a href="#archive">Search</a></li>
         <li><a href="#leaderboard">Index</a></li>
       </ul>
 
       <div class="nav-icons">
-        <button onclick="window.ArenaCompare && window.ArenaCompare.openCompareModal()" style="display:inline-flex;align-items:center;gap:6px;padding:6px 16px;border-radius:100px;font-size:13px;font-weight:600;color:#fff;background:var(--ink);border:none;cursor:pointer;margin-right:8px;">
+        <button class="almanac-compare" onclick="window.ArenaCompare && window.ArenaCompare.openCompareModal()">
           Compare
         </button>
         <a href="https://github.com/joe1chief/awesome-llm-tech-reports" target="_blank" rel="noopener noreferrer" class="nav-icon" title="GitHub">
@@ -49,12 +48,30 @@
   <main>
     <!-- Hero Section (LMSYS exact wordmark & typography) -->
     <div class="hero">
-      <h1 class="hero-wordmark" aria-label="Awesome LLM Technical Reports">
-        <span class="hero-lmsys">LLM</span><span class="hero-org">REPORTS</span>
-      </h1>
-      <p class="hero-desc">
-        Track large language and multimodal model releases and find their technical reports, system cards, and model cards. The catalog checks for updates every eight hours. <a class="pg-link" href="observatory/">Explore evidence and disclosure →</a>
-      </p>
+      <header class="almanac-masthead">
+        <div>
+          <p class="almanac-eyebrow">Living Technical Almanac · Scheduled every 8 hours</p>
+          <h1>Awesome LLM<br/>Technical Reports</h1>
+          <p class="hero-desc">A living record of model releases, technical reports, system cards, and model cards.</p>
+        </div>
+        <figure class="almanac-sky">
+          <img src="assets/diagrams/durer-northern-sky-ink.png" width="699" height="745" alt="Engraved constellation chart of the northern sky"/>
+          <figcaption>PLATE I · <a href="https://www.nga.gov/artworks/43181-northern-celestial-hemisphere">Albrecht Dürer, Northern Celestial Hemisphere, 1515</a></figcaption>
+        </figure>
+      </header>
+
+      <section class="observatory-home" id="technical-observatory" aria-labelledby="technical-observatory-title">
+        <div>
+          <h2 class="hero-section-title" id="technical-observatory-title">Technical Observatory</h2>
+          <p>Explore what model reports disclose about data, algorithms, infrastructure, and evaluation.</p>
+        </div>
+        <ul class="observatory-home-links">
+          <li><a class="observatory-home-primary" href="observatory/">Evidence matrix</a></li>
+          <li><a href="observatory/landscape.html">Concept landscape</a></li>
+          <li><a href="observatory/corpus.html">Source corpus</a></li>
+          <li><a href="observatory/topics.html">Technical briefs</a></li>
+        </ul>
+      </section>
 
       <!-- LMSYS Exact Stats Row -->
       <div class="hero-stats">
@@ -107,7 +124,10 @@
         <h2 class="hero-section-title">Technical Word Cloud</h2>
         <a class="see-all-btn" href="data/word-cloud.json">Term counts and source coverage</a>
       </div>
-      <img src="assets/diagrams/technical-word-cloud.svg" alt="Technical terms sized by the number of distinct model documents mentioning them" width="1120" height="600" loading="lazy"/>
+      <figure class="almanac-figure">
+        <img src="assets/diagrams/technical-word-cloud.svg" alt="Technical terms sized by the number of distinct model documents mentioning them" width="1120" height="600" loading="lazy"/>
+        <figcaption>PLATE II · Technical terms by distinct source document frequency.</figcaption>
+      </figure>
     </section>
 
     <!-- Projects Page Section: Categorized Catalog (LMSYS /projects exact layout) -->
@@ -145,7 +165,7 @@
     <section class="blog-page" id="archive" style="padding-top: 40px;">
       <div class="blog-header">
         <h2 class="blog-title" style="color: var(--ink);">Search Model Documents</h2>
-        <div style="position:relative">
+        <div class="almanac-search" style="position:relative">
           <svg style="position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;fill:none;stroke:var(--ink-lighter);stroke-width:2;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           <input id="archive-search-input" class="blog-search-input" type="search" aria-label="Search model documents" placeholder="Search names, labs, or highlights"/>
         </div>
@@ -211,14 +231,14 @@
         <div id="compare-presets" style="display: flex; align-items: center; gap: 8px;"></div>
       </div>
 
-      <div style="padding: 18px 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; border-bottom: 1px solid var(--border);">
+      <div class="compare-selectors" style="padding: 18px 28px; gap: 20px; border-bottom: 1px solid var(--border);">
         <div>
           <label for="compare-select-a" style="display: block; font-size: 12px; font-weight: 600; color: var(--orange); text-transform: uppercase; margin-bottom: 6px;">Model A</label>
-          <select id="compare-select-a" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-size: 13.5px;"></select>
+          <select id="compare-select-a" style="width: 100%; padding: 9px 12px; border-radius: 2px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-size: 13.5px;"></select>
         </div>
         <div>
-          <label for="compare-select-b" style="display: block; font-size: 12px; font-weight: 600; color: #2563eb; text-transform: uppercase; margin-bottom: 6px;">Model B</label>
-          <select id="compare-select-b" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-size: 13.5px;"></select>
+          <label for="compare-select-b" style="display: block; font-size: 12px; font-weight: 600; color: var(--accent-navy); text-transform: uppercase; margin-bottom: 6px;">Model B</label>
+          <select id="compare-select-b" style="width: 100%; padding: 9px 12px; border-radius: 2px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-size: 13.5px;"></select>
         </div>
       </div>
 
@@ -250,14 +270,14 @@
 
         <div>
           <h4 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-lighter); margin-bottom: 8px;">Document Highlights</h4>
-          <p id="drawer-highlights" style="font-size: 14.5px; color: var(--ink-dim); line-height: 1.65; background: rgba(8, 12, 38, 0.02); padding: 18px; border-radius: 10px; border: 1px solid var(--border); margin: 0;"></p>
+          <p id="drawer-highlights" style="font-size: 14.5px; color: var(--ink-dim); line-height: 1.65; background: rgba(8, 12, 38, 0.02); padding: 18px; border-radius: 2px; border: 1px solid var(--border); margin: 0;"></p>
         </div>
 
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-          <a id="drawer-official-link" href="#" target="_blank" rel="noopener noreferrer" style="flex: 1; padding: 12px 18px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 600; text-align: center; text-decoration: none;">
+          <a id="drawer-official-link" href="#" target="_blank" rel="noopener noreferrer" style="flex: 1; padding: 12px 18px; border-radius: 2px; background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 600; text-align: center; text-decoration: none;">
             Official document &rarr;
           </a>
-          <a id="drawer-pdf-link" href="#" target="_blank" rel="noopener noreferrer" style="flex: 1; padding: 12px 18px; border-radius: 8px; background: #fff; border: 1px solid var(--border); color: var(--ink); font-size: 13.5px; font-weight: 600; text-align: center; text-decoration: none;">
+          <a id="drawer-pdf-link" href="#" target="_blank" rel="noopener noreferrer" style="flex: 1; padding: 12px 18px; border-radius: 2px; background: #fff; border: 1px solid var(--border); color: var(--ink); font-size: 13.5px; font-weight: 600; text-align: center; text-decoration: none;">
             Archived PDF
           </a>
         </div>
@@ -267,7 +287,7 @@
             <h4 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-lighter); margin: 0;">BibTeX</h4>
             <button onclick="window.App.copyCitation()" style="background: none; border: none; color: var(--orange); font-size: 12px; font-weight: 600; cursor: pointer;">Copy BibTeX</button>
           </div>
-          <pre id="drawer-bibtex" style="padding: 14px; border-radius: 8px; background: rgba(8, 12, 38, 0.02); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--ink); overflow-x: auto; line-height: 1.5; margin: 0;"></pre>
+          <pre id="drawer-bibtex" style="padding: 14px; border-radius: 2px; background: rgba(8, 12, 38, 0.02); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--ink); overflow-x: auto; line-height: 1.5; margin: 0;"></pre>
         </div>
       </div>
     </div>

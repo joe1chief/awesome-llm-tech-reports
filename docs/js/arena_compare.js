@@ -49,7 +49,7 @@ window.ArenaCompare = (function() {
         const right = allModels.find(model => model.model.toLowerCase() === nameB.toLowerCase());
         if (!left || !right) return;
         const btn = document.createElement("button");
-        btn.style.cssText = "padding: 4px 12px; font-size: 12px; border-radius: 100px; background: rgba(234, 106, 16, 0.08); color: var(--orange); border: 1px solid rgba(234, 106, 16, 0.25); cursor: pointer; white-space: nowrap; font-weight: 500;";
+        btn.className = "compare-preset";
         btn.textContent = `${left.model} vs ${right.model}`;
         btn.onclick = () => openCompareModal(left.id, right.id);
         presetsContainer.appendChild(btn);
@@ -114,10 +114,10 @@ window.ArenaCompare = (function() {
     }
 
     const escapeHtml = window.App.escapeHtml;
-    const renderCard = (m, label, accentColor) => `
-      <div style="padding: 24px; border-radius: 12px; border: 1px solid var(--border); background: var(--card-bg); display: flex; flex-direction: column; gap: 16px;">
+    const renderCard = (m, label) => `
+      <div class="compare-card" style="padding: 20px; border: 1px solid var(--border); background: var(--card-bg); display: flex; flex-direction: column; gap: 16px;">
         <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 12px;">
-          <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: ${accentColor};">${label}</span>
+          <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--accent-navy); font-family: var(--font-mono);">${label}</span>
           ${m.is_milestone ? '<span class="tl-badge">★ Milestone</span>' : ''}
         </div>
         
@@ -138,15 +138,15 @@ window.ArenaCompare = (function() {
 
         <div>
           <h5 style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--ink-lighter); letter-spacing: 0.05em; margin-bottom: 6px;">Highlights</h5>
-          <p style="font-size: 13.5px; color: var(--ink-dim); line-height: 1.6; background: var(--card-hover-bg); padding: 14px; border-radius: 8px; border: 1px solid var(--border);">${escapeHtml(m.highlights || "No catalog excerpt available.")}</p>
+          <p style="font-size: 13.5px; color: var(--ink-dim); line-height: 1.6; background: var(--card-hover-bg); padding: 14px; border-radius: 2px; border: 1px solid var(--border);">${escapeHtml(m.highlights || "No catalog excerpt available.")}</p>
         </div>
 
-        <div style="display: flex; gap: 10px; margin-top: auto; padding-top: 10px;">
-          <a href="${escapeHtml(window.App.officialUrl(m.link))}" target="_blank" rel="noopener noreferrer" style="padding: 8px 14px; font-size: 12px; font-weight: 600; border-radius: 6px; background: var(--orange); color: #fff; text-decoration: none;">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 10px;">
+          <a href="${escapeHtml(window.App.officialUrl(m.link))}" target="_blank" rel="noopener noreferrer" style="padding: 8px 14px; font-size: 12px; font-weight: 600; border-radius: 2px; background: var(--orange); color: #fff; text-decoration: none;">
             ${window.App.documentLabel(m)} &rarr;
           </a>
-          ${window.App.pdfAnchor(m, "padding: 8px 14px; font-size: 12px; font-weight: 600; border-radius: 6px; background: var(--card-hover-bg); border: 1px solid var(--border); color: var(--ink); text-decoration: none;")}
-          <button onclick="window.App && window.App.copyCitation('${m.id}')" style="padding: 8px 14px; font-size: 12px; font-weight: 600; border-radius: 6px; background: none; border: 1px solid var(--border); color: var(--ink-dim); cursor: pointer;">
+          ${window.App.pdfAnchor(m, "padding: 8px 14px; font-size: 12px; font-weight: 600; border-radius: 2px; background: var(--card-hover-bg); border: 1px solid var(--border); color: var(--ink); text-decoration: none;")}
+          <button onclick="window.App && window.App.copyCitation('${m.id}')" style="padding: 8px 14px; font-size: 12px; font-weight: 600; border-radius: 2px; background: none; border: 1px solid var(--border); color: var(--ink-dim); cursor: pointer;">
             Cite
           </button>
         </div>
@@ -154,9 +154,9 @@ window.ArenaCompare = (function() {
     `;
 
     container.innerHTML = `
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-        ${renderCard(modelA, "Model A", "var(--orange)")}
-        ${renderCard(modelB, "Model B", "#6366f1")}
+      <div class="compare-cards" style="gap: 16px;">
+        ${renderCard(modelA, "Model A")}
+        ${renderCard(modelB, "Model B")}
       </div>
     `;
   }
