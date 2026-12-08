@@ -11,3 +11,6 @@ docs/plans/
 
 # Local report analysis intermediates
 /.cache/
+
+# Local LLM credentials are never tracked
+/.env.local

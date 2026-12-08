@@ -243,7 +243,7 @@ uv run --group phase2-pdf python -m analytics.extraction.pipeline \
 # Inject LLM_API_KEY into the process with the local secret manager.
 # Do not add it to shell history, tracked files, or GitHub logs.
 uv run --group phase2-pdf python -m analytics.extraction.pipeline \
-  --max-docs 40 --max-cost-usd 5 --concurrency 4
+  --max-docs 40 --no-cost-cap --concurrency 4
 
 # Recheck cached evidence and compare the five output files without spending.
 uv run --group phase2-pdf python -m analytics.extraction.pipeline --cache-only --max-docs 40
@@ -278,3 +278,23 @@ uv run --group phase2-pdf python -m analytics.extraction.pipeline --cache-only -
   Observatory. The presence of a quotation does not establish its scope or
   correctness beyond the checked rules. No work here changes Pages, the
   canonical catalog, or the eight-hour scheduler.
+
+### Secret injection and manual workflow
+
+`.env.example` contains only non-secret defaults. The CLI reads the process
+environment: inject `LLM_API_KEY` with your local secret manager. If you use a
+local dotenv file, `.env.local` is ignored and is not loaded automatically.
+Never copy a credential into the template, workflow file, or PR.
+
+On GitHub, configure a **secret**, not a plain variable: in Settings →
+Environments → `phase2-extraction`, add `LLM_API_KEY`. Restrict deployment
+branches to the protected default branch and use environment approval where
+available. The Phase 2 workflow is manual, starts in offline mode by default,
+and only passes the key to the explicitly selected live step. It neither runs
+on the catalog schedule nor commits or deploys its outputs.
+
+There is no default dollar cap. For a live run, choose `--no-cost-cap`
+explicitly, or supply `--max-cost-usd` if you want a cap for that run. A blank
+manual live workflow input means uncapped, still bounded by the document count
+and job timeout. Usage accounting stays on either way. The archived pilot
+report still records the limits used for that historical trial.

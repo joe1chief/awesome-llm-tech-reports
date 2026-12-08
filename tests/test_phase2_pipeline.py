@@ -148,3 +148,27 @@ def test_billing_receipt_survives_process_restart(tmp_path):
         Extractor(tmp_path, CONFIG, Budget("1"), Mock()).call(
             REPORT, "taxonomy", "system", {}, stage="closed", attempt=0
         )
+
+
+def test_no_default_dollar_cap_and_live_choice_required(monkeypatch, capsys):
+    import sys
+    monkeypatch.setattr(sys, "argv", ["pipeline"])
+    with pytest.raises(SystemExit):
+        pipeline.main()
+    assert "explicit --no-cost-cap or --max-cost-usd" in capsys.readouterr().err
+    unbounded = Budget(None)
+    unbounded.reserve(Decimal("6"))
+    unbounded.finish(Decimal("6"), CONFIG, None)
+    assert unbounded.receipt()["budget_usd"] is None
+    assert unbounded.uncertain == 6
+
+
+def test_manual_workflow_contains_no_scheduled_or_pull_request_trigger():
+    import yaml
+    raw = (Path(__file__).resolve().parents[1] / ".github/workflows/phase2-extraction.yml").read_text()
+    workflow = yaml.load(raw, Loader=yaml.BaseLoader)
+    assert set(workflow["on"]) == {"workflow_dispatch"}
+    assert workflow["on"]["workflow_dispatch"]["inputs"]["mode"]["default"] == "offline"
+    assert "default" not in workflow["on"]["workflow_dispatch"]["inputs"]["max_cost_usd"]
+    assert workflow["permissions"] == {"contents": "read"}
+    assert raw.count("${{ secrets.LLM_API_KEY }}") == 1

@@ -103,8 +103,8 @@ class Budget:
     """Atomic reservations cover concurrent dispatch and unknown billed attempts."""
 
     def __init__(self, cap):
-        self.cap = Decimal(str(cap))
-        if not self.cap.is_finite() or self.cap < 0:
+        self.cap = None if cap is None else Decimal(str(cap))
+        if self.cap is not None and (not self.cap.is_finite() or self.cap < 0):
             raise ValueError("Budget must be finite and nonnegative")
         self.spent = self.reserved = self.uncertain = Decimal(0)
         self.input_tokens = self.output_tokens = self.calls = self.cache_hits = 0
@@ -112,7 +112,7 @@ class Budget:
 
     def reserve(self, amount):
         with self._lock:
-            if self.spent + self.uncertain + self.reserved + amount > self.cap:
+            if self.cap is not None and self.spent + self.uncertain + self.reserved + amount > self.cap:
                 raise BudgetExceeded("budget reservation would exceed cap")
             self.reserved += amount
             self.calls += 1
@@ -135,7 +135,7 @@ class Budget:
 
     def receipt(self):
         return {
-            "budget_usd": str(self.cap), "estimated_billed_usd": str(self.spent),
+            "budget_usd": None if self.cap is None else str(self.cap), "estimated_billed_usd": str(self.spent),
             "unreported_usage_reserve_usd": str(self.uncertain),
             "input_tokens": self.input_tokens, "output_tokens": self.output_tokens,
             "api_calls": self.calls, "cache_hits": self.cache_hits,

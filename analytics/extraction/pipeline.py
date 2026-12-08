@@ -293,8 +293,9 @@ def report(result, outcomes, budget, counters, *, mode, selected):
         f"- API calls: {budget['api_calls']}; cache hits: {budget['cache_hits']}; reported input/output "
         f"tokens: {budget['input_tokens']}/{budget['output_tokens']}.",
         f"- Estimated token charge USD {budget['estimated_billed_usd']}; held for usage not returned "
-        f"USD {budget['unreported_usage_reserve_usd']}; cap USD {budget['budget_usd']}. "
-        "This is not an invoice; no cache discount is assumed.",
+        f"USD {budget['unreported_usage_reserve_usd']}; "
+        + (f"cap USD {budget['budget_usd']}. " if budget["budget_usd"] is not None else "no dollar cap set. ")
+        + "Estimates are not invoices. No cache discount is assumed.",
         f"- Quote pass rate of locateable attempts: first pass {quote_rate('initial')}, correction {quote_rate('retry')}.",
         f"- First pass: {counters['initial_valid']} passed all gates, {counters['initial_rejected']} rejected "
         f"({counters['initial_quote_checked'] - counters['initial_quote_pass']} exact-quote misses).",
@@ -344,7 +345,7 @@ def run(root, args, *, extractor_factory=Extractor):
     recover = getattr(args, "recover_pilot", False)
     cache_only = getattr(args, "cache_only", False) or recover
     config = Config.from_env(require_key=not (args.dry_run or cache_only))
-    budget = Budget(0 if cache_only else args.max_cost_usd)
+    budget = Budget(0 if cache_only or args.dry_run else args.max_cost_usd)
     taxonomy = load_taxonomy(root / "data/taxonomy/seed_taxonomy.yaml")
     selected = pilot_documents(root, args.max_docs)
     extractor = extractor_factory(root, config, budget)
@@ -434,7 +435,9 @@ def run(root, args, *, extractor_factory=Extractor):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--max-docs", type=int, default=40)
-    parser.add_argument("--max-cost-usd", default="5")
+    cost = parser.add_mutually_exclusive_group()
+    cost.add_argument("--max-cost-usd", help="optional explicit cost cap")
+    cost.add_argument("--no-cost-cap", action="store_true", help="explicitly permit live calls without a dollar cap")
     parser.add_argument("--concurrency", type=int, default=4)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true")
@@ -444,11 +447,18 @@ def main():
     parser.add_argument("--offline", action="store_true", help="use only cached and archived sources")
     args = parser.parse_args()
     try:
-        cap = Decimal(args.max_cost_usd)
+        cap = Decimal(args.max_cost_usd) if args.max_cost_usd is not None else None
     except InvalidOperation:
         parser.error("invalid cost cap")
-    if not 1 <= args.max_docs <= 500 or not 1 <= args.concurrency <= 8 or not cap.is_finite() or cap < 0:
+    if not 1 <= args.max_docs <= 500 or not 1 <= args.concurrency <= 8 or (
+        cap is not None and (not cap.is_finite() or cap < 0)
+    ):
         parser.error("invalid doc count, concurrency, or cost cap")
+    zero_cost = args.dry_run or args.cache_only or args.recover_pilot
+    if not zero_cost and cap is None and not args.no_cost_cap:
+        parser.error("live mode requires an explicit --no-cost-cap or --max-cost-usd")
+    if zero_cost and args.no_cost_cap:
+        parser.error("the no-cost-cap option is only for live runs")
     lock = ROOT / ".cache/phase2.lock"
     lock.parent.mkdir(parents=True, exist_ok=True)
     with lock.open("a", encoding="utf-8") as out:
