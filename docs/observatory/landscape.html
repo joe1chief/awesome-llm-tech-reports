@@ -12,13 +12,13 @@ header { border-block:1px solid var(--line); margin:25px 0 18px; padding:26px 0;
 h1,h2 { font-family:var(--font-serif); font-weight:normal; line-height:1.12; }
 h1 { font-size:clamp(2.4rem,7vw,5rem); margin:.14em 0; }
 h2 { font-size:clamp(1.7rem,4vw,2.4rem); margin-bottom:.4em; }
-.kicker { text-transform:uppercase; font: .78rem var(--font-mono); color:var(--navy); letter-spacing:.06em; }
+.kicker { text-transform:uppercase; font: .78rem var(--font-mono); color:var(--ink-muted); letter-spacing:.06em; }
 .lead { max-width:var(--measure-prose); color:var(--muted); }
-.summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px;
+.summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px;
            background:var(--line); border:1px solid var(--line); }
 .snapshot-notice { display:block; width:100%; height:92px; border:0; margin:0 0 16px; }
 .summary div { background:var(--bg-surface); padding:12px 16px; }
-.summary b { display:block; font-size:2rem; line-height:1.2; color:var(--navy); }
+.summary b { display:block; font-size:2rem; line-height:1.2; color:var(--ink-primary); }
 section { margin-top:32px; }
 @media (max-width:550px) { .summary { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 .scroll { overflow-x:auto; border:1px solid var(--line); }
@@ -27,7 +27,7 @@ th,td { padding:.65rem .75rem; border-bottom:1px solid var(--line); text-align:l
 th { background:var(--bg-subtle); }
 tbody th { min-width:145px; background:transparent; }
 caption { text-align:left; padding:.6rem .75rem; font-weight:600; }
-.checked { color:var(--accent-cobalt); background:var(--bg-plate); }
+.checked { color:var(--ink-primary); background:var(--bg-surface); }
 .candidate { color:var(--accent-plum); background:var(--bg-plate-plum); }
 .mentioned,.uncertain { background:var(--bg-subtle); color:var(--status-muted-ink); }
 .unknown { color:var(--muted); }
@@ -76,21 +76,21 @@ These are navigation signals, not claims of adoption, causality, or research nov
 <line x1="251" y1="315" x2="251" y2="111" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="2"/>
 <line x1="187" y1="213" x2="251" y2="111" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="2"/>
 <line x1="405" y1="69" x2="405" y2="357" stroke="var(--accent-steel)" stroke-opacity=".82" stroke-width="2"/>
-<circle cx="405" cy="69" r="28" fill="var(--accent-cobalt-vivid)"/>
+<circle cx="405" cy="69" r="28" fill="var(--ink-secondary)"/>
 <text x="405" y="112" text-anchor="middle" font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">Mixture of Experts</text>
-<circle cx="559" cy="111" r="28" fill="var(--accent-cobalt-vivid)"/>
+<circle cx="559" cy="111" r="28" fill="var(--ink-secondary)"/>
 <text x="559" y="154" text-anchor="middle" font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">Reinforcement learning</text>
-<circle cx="623" cy="213" r="24" fill="var(--accent-cobalt-vivid)"/>
+<circle cx="623" cy="213" r="24" fill="var(--ink-secondary)"/>
 <text x="623" y="256" text-anchor="middle" font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">Supervised fine-tuning</text>
-<circle cx="559" cy="315" r="22" fill="var(--accent-cobalt-vivid)"/>
+<circle cx="559" cy="315" r="22" fill="var(--ink-secondary)"/>
 <text x="559" y="358" text-anchor="middle" font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">Deduplication</text>
-<circle cx="405" cy="357" r="21" fill="var(--accent-cobalt-vivid)"/>
+<circle cx="405" cy="357" r="21" fill="var(--ink-secondary)"/>
 <text x="405" y="400" text-anchor="middle" font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">Multimodal data</text>
-<circle cx="251" cy="315" r="17" fill="var(--accent-cobalt-vivid)"/>
+<circle cx="251" cy="315" r="17" fill="var(--ink-secondary)"/>
 <text x="251" y="358" text-anchor="middle" font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">Distillation</text>
-<circle cx="187" cy="213" r="17" fill="var(--accent-cobalt-vivid)"/>
+<circle cx="187" cy="213" r="17" fill="var(--ink-secondary)"/>
 <text x="187" y="256" text-anchor="middle" font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">KV cache</text>
-<circle cx="251" cy="111" r="15" fill="var(--accent-cobalt-vivid)"/>
+<circle cx="251" cy="111" r="15" fill="var(--ink-secondary)"/>
 <text x="251" y="154" text-anchor="middle" font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">Synthetic data</text>
 </svg></figure>
 <p class="plot-note">● DISTINCT PDFs · — SAME-PAGE CONNECTIONS</p>
@@ -106,4 +106,4 @@ edge width shows shared document count. Only the first 3 pages per sampled archi
 Missing or unsampled files are not negative observations. Local PDF paths only; this is not the full report catalog.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Status</th><th scope="col">Paths</th></tr></thead>
 <tbody><tr><th scope="row">Duplicate Bytes</th><td>1</td></tr><tr><th scope="row">Outside Sample</th><td>0</td></tr><tr><th scope="row">Scanned</th><td>100</td></tr><tr><th scope="row">Size Limit</th><td>10</td></tr></tbody></table></div></section>
-</main><footer>Catalog snapshot SHA-256: <code>6f515d8aee6e579c58c2554e5d19c54a85df8e14f065bd67863c0963e7bee021</code><p class="almanac-colophon"><span>ARCHIVAL EDITION · REV 2026.12 · SET IN NEWSREADER, NOTO SERIF SC &amp; IBM PLEX MONO</span></p></footer></body></html>
+</main><footer>Catalog snapshot SHA-256: <code>6f515d8aee6e579c58c2554e5d19c54a85df8e14f065bd67863c0963e7bee021</code></footer></body></html>

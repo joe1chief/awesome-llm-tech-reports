@@ -17,7 +17,6 @@ from urllib.parse import quote
 from pypdf import PdfReader, __version__ as parser_version
 from pypdf.errors import PyPdfError
 
-from report_design import colophon
 from report_catalog import CATALOG, PDF_PATH, ROOT, put, read_catalog
 from report_observatory import DATA, mention_candidates, validate_taxonomy
 from report_observatory_matrix import STYLES
@@ -248,7 +247,7 @@ def graph_svg(topology, labels, limit=8):
         key = node["id"]
         x, y = pos[key]
         n = node["supporting_documents"]
-        elements.append(f'<circle cx="{x}" cy="{y}" r="{min(28, 9+n)}" fill="var(--accent-cobalt-vivid)"/>')
+        elements.append(f'<circle cx="{x}" cy="{y}" r="{min(28, 9+n)}" fill="var(--ink-secondary)"/>')
         elements.append(f'<text x="{x}" y="{y+43}" text-anchor="middle" '
                         f'font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">{escape(labels[key])}</text>')
     elements.append("</svg>")
@@ -296,7 +295,7 @@ edge width shows shared document count. Only the first {data["limits"]["pages_pe
 Missing or unsampled files are not negative observations. Local PDF paths only; this is not the full report catalog.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Status</th><th scope="col">Paths</th></tr></thead>
 <tbody>{state_rows}</tbody></table></div></section>
-</main><footer>Catalog snapshot SHA-256: <code>{data["catalog_sha256"]}</code>{colophon()}</footer></body></html>
+</main><footer>Catalog snapshot SHA-256: <code>{data["catalog_sha256"]}</code></footer></body></html>
 """
 
 

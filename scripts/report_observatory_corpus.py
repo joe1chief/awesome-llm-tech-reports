@@ -10,7 +10,6 @@ from urllib.parse import quote
 
 from pypdf import PdfReader
 
-from report_design import colophon
 from report_catalog import CATALOG, PDF_PATH, ROOT, https_url, put
 from report_observatory import DATA, DOMAINS, day, load, need, nonempty, normalized, shape
 from report_observatory_archive import REPO
@@ -130,7 +129,7 @@ Screening verifies the archived document’s identity and reading fit; it does n
 independent replications nor representative of all models. Dates are catalog metadata, not archive public availability.
 Use the pinned PDF to inspect the screening anchor and follow evidence records for individually checked claims.</p>
 <nav aria-label="Corpus strata">{jumps}{"<a href='#historical-coverage'>Historical coverage</a>" if timeline else ""}</nav>
-</section>{timeline}{"".join(sections)}</main><footer>{colophon()}</footer></body></html>
+</section>{timeline}{"".join(sections)}</main></body></html>
 """
 
 

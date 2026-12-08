@@ -13,7 +13,6 @@ from tempfile import TemporaryDirectory
 
 from pypdf import __version__ as parser_version
 
-from report_design import colophon
 from report_catalog import CATALOG, ROOT, put
 
 VIEW = ROOT / "docs/observatory"
@@ -23,13 +22,13 @@ STAGES = (("matrix", "report_observatory_matrix.py"), ("archive", "report_observ
           ("corpus", "report_observatory_corpus.py"), ("topics", "report_observatory_topics.py"))
 TIMEOUT_SECONDS = 120
 COPY_FILES = HTML_FILES + DATA_FILES
-MISSING = f"""<!doctype html><html lang="en"><meta charset="utf-8">
+MISSING = """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Observatory snapshot unavailable</title>
 <link rel="stylesheet" href="../css/almanac-fonts.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="../css/almanac.css">
 <body class="almanac-reading"><h1>No verified Observatory snapshot available</h1>
 <p>The report catalog can still be updated independently.</p>
-<p><a href="status.html">Details and snapshot status</a> · <a href="../">Technical reports catalog</a></p><footer>{colophon()}</footer></body></html>
+<p><a href="status.html">Details and snapshot status</a> · <a href="../">Technical reports catalog</a></p></body></html>
 """
 
 

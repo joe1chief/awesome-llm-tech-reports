@@ -85,7 +85,7 @@ window.App = (function() {
   function documentTags(model) {
     return `<div class="document-tags">
       <span class="document-chip" data-kind="${documentKind(model)}">${documentLabel(model)}</span>
-      ${model.is_milestone ? '<span class="milestone-chip">★ Milestone</span>' : ""}
+      ${model.is_milestone ? '<span class="milestone-chip">Milestone</span>' : ""}
     </div>`;
   }
 
@@ -167,7 +167,7 @@ window.App = (function() {
           <h3 class="hero-blog-card-title">${escapeHtml(model.model)}</h3>
           <p class="hero-blog-card-excerpt clamp-excerpt">${escapeHtml(excerpt(model))}</p>
           <div class="hero-blog-card-meta"><span>${escapeHtml(model.org)} · ${escapeHtml(documentDate(model))}</span>
-            <button type="button" class="source-chip" onclick="window.App.openDrawer('${model.id}', this)">View Spec →</button>
+            <button type="button" class="source-chip" onclick="window.App.openDrawer('${model.id}', this)">Document details →</button>
           </div>
         </article>
       `).join("");
@@ -269,7 +269,7 @@ window.App = (function() {
   function getLabIcon(org) {
     const code = LAB_ICONS[org] || org.slice(0, 2).toUpperCase();
     return `
-      <div class="org-stamp">
+      <div class="org-monogram">
         ${escapeHtml(code)}
       </div>
     `;
@@ -295,7 +295,7 @@ window.App = (function() {
           <h3 class="tl-name">${escapeHtml(m.model)}</h3>
           <p class="tl-desc clamp-excerpt">${escapeHtml(excerpt(m))}</p>
           <div class="tl-meta"><span>${escapeHtml(m.org)} · ${escapeHtml(m.date)}</span>
-            <button type="button" class="source-chip" onclick="window.App.openDrawer('${m.id}', this)">View Spec →</button>
+            <button type="button" class="source-chip" onclick="window.App.openDrawer('${m.id}', this)">Document details →</button>
           </div>
         </article>
       `;
@@ -358,7 +358,7 @@ window.App = (function() {
           </div>
           <div class="project-card-footer">
             <span class="project-card-model-info">${escapeHtml(m.org)} · ${escapeHtml(m.date)}</span>
-            <button type="button" class="source-chip" onclick="window.App.openDrawer('${m.id}', this)">View Spec →</button>
+            <button type="button" class="source-chip" onclick="window.App.openDrawer('${m.id}', this)">Document details →</button>
           </div>
         </article>
       `).join("");
@@ -393,6 +393,7 @@ window.App = (function() {
   function setArchiveCategory(catId) {
     state.archiveCategory = catId;
     renderArchiveFilterTabs();
+    document.querySelector('#archive-filter-tabs [aria-pressed="true"]')?.focus({ preventScroll: true });
     renderArchiveList();
   }
 
@@ -448,7 +449,7 @@ window.App = (function() {
     tbody.innerHTML = dataset.models.map(m => `
       <tr>
         <td><button type="button" class="catalog-model-button" onclick="window.App.openDrawer('${m.id}', this)">${escapeHtml(m.model)}</button>
-          ${m.is_milestone ? '<span class="milestone-chip">★ Milestone</span>' : ''}</td>
+          ${m.is_milestone ? '<span class="milestone-chip">Milestone</span>' : ''}</td>
         <td><span class="org-chip">${escapeHtml(m.org)}</span></td>
         <td class="mono">${escapeHtml(m.date)}</td>
         <td><p class="clamp-excerpt">${escapeHtml(excerpt(m))}</p></td>

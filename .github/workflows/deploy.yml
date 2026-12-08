@@ -50,11 +50,16 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
+      - name: Package Pages with a deployment receipt
+        run: |
+          cp -R docs "$RUNNER_TEMP/catalog-pages"
+          python3 scripts/report_pages_receipt.py "$RUNNER_TEMP/catalog-pages/index.html"
+
       - name: Upload Pages Artifact
         id: upload
         uses: actions/upload-pages-artifact@v4
         with:
-          path: 'docs/'
+          path: ${{ runner.temp }}/catalog-pages
           # A rerun must not collide with artifacts from earlier attempts.
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
