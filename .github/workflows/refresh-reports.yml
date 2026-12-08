@@ -14,6 +14,8 @@ on:
       - docs/css/**
       - docs/assets/**
       - docs/data/**
+      - docs/observatory/**
+      - data/observatory/**
       - data/catalog.json
       - data/report-text-terms.json
       - assets/fonts/**
@@ -50,6 +52,8 @@ on:
       - configs/**
       - tests/**
       - data/catalog.json
+      - data/observatory/**
+      - analytics/**
       - data/report-text-terms.json
       - docs/**
       - assets/diagrams/**
@@ -79,6 +83,26 @@ jobs:
       - if: github.event_name == 'push'
         run: uv run python scripts/report_catalog.py build
       - run: make check
+      - name: Verify Observatory cold and warm builds
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          OBSERVATORY_ARCHIVE_CACHE: ${{ runner.temp }}/observatory-cache-test.json
+        run: |
+          make observatory-check observatory-publish
+          preview="$RUNNER_TEMP/observatory-warm"
+          uv run --no-sync python scripts/report_observatory_archive.py build --output-dir "$preview" | tee "$RUNNER_TEMP/observatory-warm.log"
+          grep -Eq "Archive cache: [1-9][0-9]* reused" "$RUNNER_TEMP/observatory-warm.log"
+          cmp docs/observatory/archive-cooccurrence.json "$preview/archive-cooccurrence.json"
+          cmp docs/observatory/landscape.html "$preview/landscape.html"
+          git diff --exit-code -- docs/observatory
+          test -z "$(git status --porcelain --untracked-files=all -- docs/observatory)"
+      - if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: observatory-preview
+          path: docs/observatory/
+          if-no-files-found: error
 
   pages-artifact-check:
     if: github.event_name == 'pull_request'
@@ -114,7 +138,7 @@ jobs:
     permissions:
       contents: write
     outputs:
-      published_ref: ${{ steps.publish.outputs.ref }}
+      published_ref: ${{ steps.observatory.outputs.ref || steps.publish.outputs.ref }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -155,7 +179,7 @@ jobs:
         run: |
           uv run --no-sync python scripts/report_catalog.py build
           uv run --no-sync python scripts/report_catalog.py check
-          git add -- README.md data assets/diagrams assets/badges docs/data/models.json docs/data/word-cloud.json docs/timeline.html docs/assets/diagrams/technical-word-cloud.svg ':(glob)20*/**/*.pdf' ':(glob)pdf/*.pdf'
+          git add -- README.md data assets/diagrams assets/badges docs/data/models.json docs/data/catalog-version.json docs/data/word-cloud.json docs/timeline.html docs/assets/diagrams/technical-word-cloud.svg ':(glob)20*/**/*.pdf' ':(glob)pdf/*.pdf'
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' \
                 -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
@@ -163,6 +187,47 @@ jobs:
             git push
           fi
           printf 'ref=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore Observatory archive metadata
+        if: steps.publish.outcome == 'success'
+        uses: actions/cache/restore@v5
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/observatory-archive-cache.json
+          key: observatory-archive-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: observatory-archive-v1-${{ runner.os }}-
+
+      - name: Publish Observatory snapshot or status
+        if: steps.publish.outcome == 'success'
+        id: observatory
+        timeout-minutes: 6
+        continue-on-error: true
+        env:
+          OBSERVATORY_ARCHIVE_CACHE: ${{ runner.temp }}/observatory-archive-cache.json
+        run: |
+          uv run --no-sync python scripts/report_observatory_publish.py isolate
+          git add -A -- docs/observatory
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit -m 'Refresh Observatory snapshot or status'
+            git push
+          fi
+          printf 'ref=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if test -s "$OBSERVATORY_ARCHIVE_CACHE" &&
+             uv run --no-sync python -c 'import json; assert json.load(open("docs/observatory/status.json"))["state"] == "current"'; then
+            echo 'cache_ready=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Save Observatory archive metadata
+        if: steps.observatory.outcome == 'success' && steps.observatory.outputs.cache_ready == 'true'
+        uses: actions/cache/save@v5
+        timeout-minutes: 2
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/observatory-archive-cache.json
+          key: observatory-archive-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
 
   deploy:
     needs: refresh

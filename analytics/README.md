@@ -1,0 +1,194 @@
+# Foundation Model Observatory: Phase 1
+
+This module adds an evidence layer alongside the release catalog. It neither changes catalog entries nor runs automatic extraction or prediction on the live site.
+
+| Stage | Output | Release gate |
+| --- | --- | --- |
+| 1. Evidence foundation | Catalog audit, four-domain taxonomy, v1 evidence contract, checked source samples | Immutable cited bytes, correct model scope, quote resolves at cited PDF page |
+| 2. Descriptive analytics | Four-domain evidence and disclosure matrices | Explicit denominators and missingness; publisher reports are not independent results |
+| 3. Temporal graphs | Mention co-occurrences and evidence-backed relations as separate layers | Reproducible time cuts and versioned evidence |
+| 4. Topics | Inference efficiency and agent evaluation | Each assertion links to the evidence layer |
+| 5–7. Research radar and evaluation | Candidate hypotheses, time-split baselines and prospective evaluation | Hypotheses never enter the factual graph; frozen inputs and no leakage |
+
+Inspired by [*Predicting new research directions in materials science using large language models and concept graphs*](https://doi.org/10.1038/s42256-026-01206-y): keep extraction, concept normalization, and prediction separable. Co-occurrence is only a mention signal. It is not adoption, evidence of a mechanism, or a claim of novelty.
+
+## Reproduce
+
+```sh
+make observatory-audit
+make observatory-check
+uv run python scripts/report_observatory.py candidates qwen2-5-1m --max-pages 8
+```
+
+The audit and validator are offline. The extraction sample emits alias matches from existing pinned archives, bounded by PDF size and page count. Its output is **unreviewed mentions** on stdout; it cannot write evidence, run queries against providers, or call a model. Neither this candidate output nor the current word cloud may be counted as technique adoption.
+
+## Catalog baseline
+
+Snapshot: catalog bytes at main commit `2819727e5d1a3db4e7647156c4071137758e568f` (SHA-256 `97b8b0bd74c3b17099c1d9f84f6a83a15745d9a540b43b70c71649d9ab42c13b`). The audit recomputes against whatever catalog is checked out and reports its hash. A release row is the unit; follow-up events and models outside the catalog are not included.
+
+- **375** release rows: **371** link a catalog document, **4** do not.
+- **346** distinct catalog document identifiers, not a deduplicated external corpus or a PDF count.
+- **111** distinct referenced local PDF paths; this does not count duplicate flat-archive links or publisher-hosted PDFs.
+- **165/375** have a recorded total parameter count. The remaining **210** are unknown to the catalog, not evidence that the authors never disclosed it.
+- Report types: 111 archived PDFs, 65 technical-report links, 158 model-card links, 16 system-card links, 21 official technical pages. Presence here says nothing about current upstream URL health or specific technology coverage.
+
+## Evidence contract v1
+
+[Taxonomy](../data/observatory/taxonomy.json) contains stable concept IDs, canonical labels, cross-domain assignments, aliases, and definitions. Alias collisions fail validation; a term with multiple domains stays one concept. Start with this small vocabulary and extend it when checked evidence requires a distinction.
+
+[Evidence sample](../data/observatory/evidence.json) is a separate versioned JSON object. Documents point to catalog IDs and existing local archive paths; a SHA-256 pins the exact bytes regardless of source URL redirects. `published_on` refers to the saved source edition and is nullable. `checked_on` records the check date; do not interpret it as the source's historical acquisition date or use it to backdate an experiment. PDF pages are one-based physical indexes, not printed page labels.
+
+Each fact adds an isolated subject scope (variant, stage, conditions), normalized concept, relation, disclosure status, review status, extraction method, claim, and short exact excerpt with PDF page and section. Measurements, if present, carry value, unit and metric. The executable schema is enforced by `report_observatory.py`: it checks field sets, cross-references, PDF SHA-256, and the literal quote on the pinned page. Wrong model archives, unmatched excerpts and unresolved facts are rejected. `source_checked` means verified against a source, not reviewed by a human or independently reproduced. Human review must be recorded separately.
+
+The six seed facts span three existing archives: Qwen2.5-1M, DeepSeek-R1, and gpt-oss. This is a small implementation sample, not representative coverage or a benchmark. Phase 2 should aggregate only qualified facts, report what remains unknown, and keep within-document method descriptions separate from independently validated results.
+
+## Optional model-assisted extraction (Phase 1)
+
+```sh
+uv run python scripts/report_observatory_llm.py prepare qwen2-5-1m --start-page 7 --end-page 7 > request.json
+# Run with a model of your choice, or paste the request into a chat you control.
+# Save only its JSON response as response.json; the repository does not send it.
+uv run python scripts/report_observatory_llm.py ingest qwen2-5-1m --start-page 7 --end-page 7 \
+  --model-label "your model and version" --response response.json
+```
+
+The optional adapter only prepares explicitly selected pages from pinned local archives. It does not make network requests or use credentials. Its packet digest ties the response to exact source bytes, extracted pages, instructions and taxonomy. Unknown concepts, new pages, fabricated quotes, duplicate rows and attempts to set review or publication status are rejected. Quoted strings are checked against the supplied page text; that does **not** establish that the passage supports the proposed relation. Only separately reviewed entries may enter `evidence.json`.
+
+The [checked pilot](../data/observatory/llm-pilot.json) contains four ChatGPT draft candidates from three selected pages, kept outside the six source-checked facts. It is a smoke test for model-assisted intake, not an extraction quality measurement.
+
+## Descriptive views (Phase 2)
+
+`make observatory-build` produces the public Pages view in `docs/observatory/` and a downloadable, versioned `matrix.json`. `make observatory-matrix-check` rejects stale output in PR CI; scheduled and publish runs rebuild the page alongside the release catalog. Production computes only from trusted, committed inputs and never calls a model.
+
+The disclosure table covers all catalog release rows by release year. The matrix shows the small sampled subset and keeps source-checked claims, reviewed mentions, draft candidates, unresolved claims, and unknown cells distinct. A model's proposed relation is deliberately not published in the matrix. Domain totals count each release once per state, but releases can have different states for different concepts. Report presence and sample coverage are not adoption rates. Expand a checked record to see its original source, page, conditions, and exact excerpt.
+
+## Archive pipeline and concept landscape (Phase 3)
+
+The existing refresh workflow now builds both Observatory views after the canonical catalog is written. It emits the catalog ref first, then the optional Observatory ref under `docs/observatory/`; Pages deploys the latest successfully published ref. No secondary push-triggered workflow, secret, paid model, or external service is required. Repository readers can open the generated JSON under `docs/observatory/`, and site readers can open the Observatory and its landscape page. Reviewed evidence remains in `data/observatory/evidence.json`. The optional model candidate intake remains separate.
+
+On PRs, the GitHub runner regenerates the Observatory from the checked-out archive and checks that the published outputs match the committed preview. The read-only run also uploads an `observatory-preview` artifact containing the HTML and JSON without committing or deploying anything.
+
+`make observatory-publish`—the same build used in PR CI—creates the disclosure and evidence matrix, a page-level co-occurrence graph, and its coverage ledger. The baseline processes up to 120 unique local archive paths and the first three pages of each PDF, with per-file and per-page size limits. The selection is deterministic, round-robin by archive year and organization. Matching aliases is a discovery aid only. The graph deduplicates identical PDF bytes, counts a pair once per page, and includes supporting PDF hashes and page locations without publishing extracted page strings. Explicit statuses account for oversized, encrypted, unreadable, duplicate or unsampled paths; missing text is not a negative finding. Neither edge support nor sample coverage is adoption, causation, or a prediction.
+
+### Publication isolation and freshness
+
+The refresh commits the canonical catalog **before** running the bounded Observatory stage. On success, the Observatory publishes a second commit with both of its views from one catalog hash. Pages prefers that ref and falls back to the catalog ref if the optional step itself cannot finish. Scans use a staging directory: both outputs must validate before any snapshot files are replaced. If a scan or evidence check fails, the last good views are retained and their status reads **stale** with separate current and published catalog hashes. With no good snapshot, the pages show **unavailable** and publish no matrix or graph data. A failure is still emitted as a warning; it is not counted as a successful update. Pages also compares its catalog-version marker with the snapshot digest so a failure that prevents the status commit is still visible to readers.
+
+The PDF parser is pinned to pypdf 7.3.0. This pins an extraction dependency, not the entire historical environment or first-observed source ledger. `make observatory-publish` and the **Observatory preview (read-only)** workflow run in strict mode and fail if the current inputs cannot produce a coherent snapshot; the manual workflow uploads HTML and JSON and never writes or deploys. GitHub exposes this manual workflow after its definition reaches the default branch.
+
+### Incremental archive scans
+
+The publishing workflow reuses page metadata keyed by the PDF's SHA-256.
+An entry is reusable only when the taxonomy, extractor and alias code, pypdf
+version, and extraction limits still match. Changed PDFs are parsed again;
+missing, encrypted, and failed PDFs are not cached. The cache contains only
+page flags and concept IDs, is bounded to the current sample, and does not
+contain PDF bytes or page text. It is not part of the catalog or Pages output.
+
+The default-branch publishing workflow restores and saves this disposable
+cache with GitHub Actions. Pull-request validation starts with an empty cache,
+builds a second time, and verifies byte-identical graph JSON and HTML. If the
+cache is missing or unreadable, the archive is rebuilt from source PDFs.
+
+## Core archive screening and first evidence review
+
+[The frozen core register](../data/observatory/corpus.json) is separate from
+automatic archive scanning. The unit is one unique archived PDF identified by
+its content hash, not a release event or an independent experimental result.
+Start with catalog-linked, publisher-origin archived material; group it by
+primary reading question (data, algorithm, infrastructure or evaluation); then
+check the archived title/model binding, remove wrong or ambiguous editions,
+and retain a short source locator and reason for each entry. Selection is
+purposive, balancing reading questions rather than sampling the model market.
+A publisher snapshot is not a formal report. Related releases and publishers
+are not statistically independent.
+
+This edition contains 48 documents (12 per stratum): 22 technical reports,
+9 model cards, 4 system cards and 13 publisher snapshots. A PDF saved from
+the Gemma 3 URL displayed Gemma 4; the Qwen-Image file was Qwen-Image-Layered;
+the original NVIDIA Nano 4B binding did not establish the exact variant; and
+another candidate captured an unrelated announcement. These were not treated
+as eligible originals. The Qwen3.5 catalog-month conflict is explicitly
+flagged and must not be used for chronology. Catalog dates are copied
+metadata, not a source-version or historical acquisition ledger.
+
+The evidence register has 18 scoped, publisher-disclosed records across 15
+screened documents (12 added in this wave across the four domains). The other
+33 documents are screened but await claim review. Checking a quote and its
+scope is not independent replication or human peer review. A corpus label
+alone never enters the evidence matrix or the concept graph as adoption.
+
+The strict Observatory pipeline validates the pinned PDF bytes and screening
+anchors, bundles the corpus page and JSON with the matrix and landscape, and
+checks all three use the same current catalog digest. The frozen corpus
+remains bound to its original archive commit, not to future report links.
+
+## Technical briefs: inference efficiency and Agent evaluation
+
+[Topic inputs](../data/observatory/topics.json) record seven cases anchored to
+core PDFs. The generator checks both PDF hashes and short page excerpts;
+the test conditions and comparisons are editorial judgments, not scores
+recomputed by CI. Inference separates first-token wait, inter-token latency,
+analytical bounds, and configured per-GPU throughput. Agent evaluation
+separates single-patch, scaffolded attempts, evaluation sources, harnesses,
+and pairwise preferences. The briefs intentionally have no cross-report
+leaderboard. Each topic ends with the variables to fix before a comparison
+and a concrete experiment to run next. No experiments are run in publishing.
+
+### Machine-readable experiment ledger
+
+[Experiment inputs](../data/observatory/experiments.json) extend the briefs
+with numerical source locators, explicit result types, source units, relevant
+test conditions, and explicit unknowns. The build checks that each numeric
+literal appears in its cited excerpt and anchors that excerpt to the pinned
+PDF. Canonical units are derived, not copied back into source values. A
+sample size is not a score; an analytical bound is not a measurement;
+a throughput ratio retains its reference model. CI does not rerun the
+experiments or automatically certify that all author-reported conditions
+were equivalent.
+
+The pilot comparison gate permits only the same-report TTFT stack contrast
+with matching known model, device, workload, batch, TP and protocol. It is
+not a single-factor ablation. Other requested pairs preserve reasons for
+blocking, including metric, source, harness, benchmark or retry-policy
+differences. The topic view shows a chart only for the permitted contrast;
+JSON contains every observation and comparison decision.
+
+### Historical archive coverage (not a trend or backtest)
+
+[Archive receipts](../data/observatory/archive-receipts.json) bind recorded
+GitHub schedule timestamps to the checked-out main commit, its Git tree and
+the blob IDs for the frozen corpus paths. The build takes the latest selected
+checkpoint at or before the UTC cutoff and compares exact bytes, not model
+release dates. Missing receipts produce unknown coverage; a missing path or
+different blob does not prove the source was unavailable elsewhere. Exact
+membership does not imply labels or fact reviews existed at that time.
+
+The four verified snapshots contain the same 48 pinned PDF versions, so this
+slice provides no growth signal. The 10 November cut has no retained receipt
+in this pilot. The set was screened retrospectively and is explicitly not
+eligible for historical prediction tests. A genuine backtest needs
+contemporaneously frozen inputs and a separately frozen future outcome set.
+
+To audit the receipt input independently, save each run's GitHub REST
+`actions/runs/RUN_ID` response as `run-RUN_ID.json`, its
+`git/commits/HEAD_SHA` response as `commit-HEAD_SHA.json`, and the complete
+`git/trees/TREE_SHA?recursive=1` response as `tree-TREE_SHA.json` in a
+temporary directory. Run `uv run python scripts/report_observatory_time.py DIR`.
+The normal GitHub pipeline validates the frozen manifest offline and embeds
+coverage plus membership in the corpus preview and JSON; it does not call
+those APIs on each build.
+
+### Research question register
+
+[The research register](../data/observatory/research-questions.json) contains ten
+untested proposals anchored in the topic evidence: five on inference
+efficiency and five on Agent evaluation. Each explains what selected primary
+research already did, what remains to test, and a paired design with a control,
+treatment, fixed factors, primary metric, guardrail and explicit criterion
+for not supporting the hypothesis. The thresholds are design targets, not
+reported results. This is a targeted related-work check, not a systematic
+assessment of novelty. The register is versioned and linked from the preview
+and topic JSON. It cannot write to the fact graph, experimental observations
+or historical corpus. A real run requires a separate pre-run freeze of inputs,
+sample sizes, thresholds and analysis rules, and a genuinely held-out outcome.

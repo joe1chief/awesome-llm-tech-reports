@@ -1,0 +1,1012 @@
+{
+  "catalog_sha256": "97b8b0bd74c3b17099c1d9f84f6a83a15745d9a540b43b70c71649d9ab42c13b",
+  "comparison_policy": "No cross-report ranking. These are scoped publisher results, not independent replication.",
+  "experiments": {
+    "comparison_counts": {
+      "blocked": 8,
+      "within_report_contrast": 1
+    },
+    "comparisons": [
+      {
+        "observations": [
+          "qwen-full",
+          "qwen-optimized"
+        ],
+        "reasons": [],
+        "status": "within_report_contrast"
+      },
+      {
+        "observations": [
+          "qwen-optimized",
+          "longcat-measured"
+        ],
+        "reasons": [
+          "Different metric",
+          "Different experiment or source",
+          "Different protocol"
+        ],
+        "status": "blocked"
+      },
+      {
+        "observations": [
+          "longcat-measured",
+          "longcat-estimate"
+        ],
+        "reasons": [
+          "Different result type"
+        ],
+        "status": "blocked"
+      },
+      {
+        "observations": [
+          "nemotron-v-gpt",
+          "nemotron-v-qwen"
+        ],
+        "reasons": [
+          "Different reference model"
+        ],
+        "status": "blocked"
+      },
+      {
+        "observations": [
+          "kimi-agentless",
+          "kimi-agentic-one"
+        ],
+        "reasons": [
+          "Different output token cap",
+          "Different protocol"
+        ],
+        "status": "blocked"
+      },
+      {
+        "observations": [
+          "kimi-agentic-one",
+          "kimi-agentic-many"
+        ],
+        "reasons": [
+          "Different attempt policy"
+        ],
+        "status": "blocked"
+      },
+      {
+        "observations": [
+          "gemini-leaderboard",
+          "gemini-browserbase"
+        ],
+        "reasons": [
+          "Different score source"
+        ],
+        "status": "blocked"
+      },
+      {
+        "observations": [
+          "kimi-agentic-one",
+          "sonnet-terminal-max"
+        ],
+        "reasons": [
+          "Different experiment or source",
+          "Different attempt policy",
+          "Different benchmark",
+          "Different effort",
+          "Different harness",
+          "Different output token cap",
+          "Different protocol"
+        ],
+        "status": "blocked"
+      },
+      {
+        "observations": [
+          "gemini-leaderboard",
+          "step-sample-n"
+        ],
+        "reasons": [
+          "Different metric",
+          "Different result type",
+          "Different experiment or source",
+          "Different benchmark",
+          "Different protocol",
+          "Different score source"
+        ],
+        "status": "blocked"
+      }
+    ],
+    "observations": [
+      {
+        "arm": "full_attention",
+        "case_id": "qwen-prefill",
+        "conditions": {
+          "batch": 1,
+          "benchmark": null,
+          "gpu": "NVIDIA H20",
+          "input_length_label": "1M",
+          "input_tokens": null,
+          "model": "Qwen2.5-14B-Instruct-1M",
+          "protocol": "Figure 11 long-context test",
+          "tp": 8
+        },
+        "id": "qwen-full",
+        "kind": "measurement",
+        "label": "Full attention",
+        "locator": {
+          "page": 15,
+          "quote": "12.2 minutes (with full attention)"
+        },
+        "metric": "ttft",
+        "normalized": {
+          "unit": "s",
+          "value": 732.0
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf",
+        "source_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+        "unit": "min",
+        "value": 12.2
+      },
+      {
+        "arm": "optimized_stack",
+        "case_id": "qwen-prefill",
+        "conditions": {
+          "batch": 1,
+          "benchmark": null,
+          "gpu": "NVIDIA H20",
+          "input_length_label": "1M",
+          "input_tokens": null,
+          "model": "Qwen2.5-14B-Instruct-1M",
+          "protocol": "Figure 11 long-context test",
+          "tp": 8
+        },
+        "id": "qwen-optimized",
+        "kind": "measurement",
+        "label": "Optimized stack",
+        "locator": {
+          "page": 15,
+          "quote": "to just 109 seconds"
+        },
+        "metric": "ttft",
+        "normalized": {
+          "unit": "s",
+          "value": 109
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf",
+        "source_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+        "unit": "s",
+        "value": 109
+      },
+      {
+        "arm": "vs_gpt_oss",
+        "case_id": "nemotron-throughput",
+        "conditions": {
+          "batch": null,
+          "engine": "Best of vLLM and TRT-LLM per model",
+          "gpu": "NVIDIA B200",
+          "input_length_label": "8k",
+          "input_tokens": null,
+          "model": "Nemotron 3 Super",
+          "output_length_label": "64k",
+          "output_tokens": null,
+          "reference_model": "GPT-OSS-120B",
+          "tp": null
+        },
+        "id": "nemotron-v-gpt",
+        "kind": "reported_upper_ratio",
+        "label": "Versus GPT-OSS-120B",
+        "locator": {
+          "page": 2,
+          "quote": "up to 2.2× and 7.5× higher throughput"
+        },
+        "metric": "per_gpu_throughput_ratio",
+        "normalized": {
+          "unit": "times",
+          "value": 2.2
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2026/nvidia/2026-03_nemotron-3-super.pdf",
+        "source_sha256": "73ea5d737b9c7c62a39ed3edefbecb82e5a23681bc2c4167e202eeee7b3d254d",
+        "unit": "times",
+        "value": 2.2
+      },
+      {
+        "arm": "vs_qwen",
+        "case_id": "nemotron-throughput",
+        "conditions": {
+          "batch": null,
+          "engine": "Best of vLLM and TRT-LLM per model",
+          "gpu": "NVIDIA B200",
+          "input_length_label": "8k",
+          "input_tokens": null,
+          "model": "Nemotron 3 Super",
+          "output_length_label": "64k",
+          "output_tokens": null,
+          "reference_model": "Qwen3.5-122B",
+          "tp": null
+        },
+        "id": "nemotron-v-qwen",
+        "kind": "reported_upper_ratio",
+        "label": "Versus Qwen3.5-122B",
+        "locator": {
+          "page": 2,
+          "quote": "7.5× higher throughput than GPT-OSS-120B and Qwen3.5-122B, respectively"
+        },
+        "metric": "per_gpu_throughput_ratio",
+        "normalized": {
+          "unit": "times",
+          "value": 7.5
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2026/nvidia/2026-03_nemotron-3-super.pdf",
+        "source_sha256": "73ea5d737b9c7c62a39ed3edefbecb82e5a23681bc2c4167e202eeee7b3d254d",
+        "unit": "times",
+        "value": 7.5
+      },
+      {
+        "arm": "measured",
+        "case_id": "longcat-tpot",
+        "conditions": {
+          "batch": 96,
+          "gpu": null,
+          "input_tokens": null,
+          "model": "LongCat-Flash",
+          "protocol": "Section 6.3 decode-side evaluation",
+          "tp": null
+        },
+        "id": "longcat-measured",
+        "kind": "measurement",
+        "label": "Measured (approximate)",
+        "locator": {
+          "page": 27,
+          "quote": "approximately TPOT = 26 ms"
+        },
+        "metric": "tpot",
+        "normalized": {
+          "unit": "ms",
+          "value": 26
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/meituan/2025-09_longcat-flash.pdf",
+        "source_sha256": "f6cbaaad52fafa7e07647a739d08b033aa6a26ca3f748519a1b9863b2b58ce00",
+        "unit": "ms",
+        "value": 26
+      },
+      {
+        "arm": "analytical",
+        "case_id": "longcat-tpot",
+        "conditions": {
+          "batch": 96,
+          "gpu": null,
+          "input_tokens": null,
+          "model": "LongCat-Flash",
+          "protocol": "Section 6.3 decode-side evaluation",
+          "tp": null
+        },
+        "id": "longcat-estimate",
+        "kind": "analytical_estimate",
+        "label": "Analytical estimate (approximate)",
+        "locator": {
+          "page": 27,
+          "quote": "≈ 16 ms, where TPL denotes"
+        },
+        "metric": "tpot",
+        "normalized": {
+          "unit": "ms",
+          "value": 16
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/meituan/2025-09_longcat-flash.pdf",
+        "source_sha256": "f6cbaaad52fafa7e07647a739d08b033aa6a26ca3f748519a1b9863b2b58ce00",
+        "unit": "ms",
+        "value": 16
+      },
+      {
+        "arm": "agentless",
+        "case_id": "kimi-swe",
+        "conditions": {
+          "attempt_policy": "single",
+          "benchmark": "SWE-bench Verified",
+          "model": "Kimi K2 Instruct",
+          "output_token_cap": 16384,
+          "protocol": "Agentless single patch",
+          "repeat_count": null,
+          "task_revision": null,
+          "thinking": "off"
+        },
+        "id": "kimi-agentless",
+        "kind": "measurement",
+        "label": "Agentless, single patch",
+        "locator": {
+          "page": 16,
+          "quote": "Agentless-Single-Patch (Pass@1) 51.8"
+        },
+        "metric": "task_success",
+        "normalized": {
+          "unit": "percent",
+          "value": 51.8
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf",
+        "source_sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5",
+        "unit": "percent",
+        "value": 51.8
+      },
+      {
+        "arm": "agentic_one",
+        "case_id": "kimi-swe",
+        "conditions": {
+          "attempt_policy": "single",
+          "benchmark": "SWE-bench Verified",
+          "model": "Kimi K2 Instruct",
+          "output_token_cap": 8192,
+          "protocol": "Agentic coding",
+          "repeat_count": null,
+          "task_revision": null,
+          "thinking": "off"
+        },
+        "id": "kimi-agentic-one",
+        "kind": "measurement",
+        "label": "Agentic, single attempt",
+        "locator": {
+          "page": 16,
+          "quote": "Agentic-Single-Attempt (Pass@1) 65.8"
+        },
+        "metric": "task_success",
+        "normalized": {
+          "unit": "percent",
+          "value": 65.8
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf",
+        "source_sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5",
+        "unit": "percent",
+        "value": 65.8
+      },
+      {
+        "arm": "agentic_many",
+        "case_id": "kimi-swe",
+        "conditions": {
+          "attempt_policy": "best_of_n_internal_verifier",
+          "benchmark": "SWE-bench Verified",
+          "model": "Kimi K2 Instruct",
+          "output_token_cap": 8192,
+          "protocol": "Agentic coding",
+          "repeat_count": null,
+          "task_revision": null,
+          "thinking": "off"
+        },
+        "id": "kimi-agentic-many",
+        "kind": "measurement",
+        "label": "Agentic, best of N",
+        "locator": {
+          "page": 16,
+          "quote": "Agentic-Multi-Attempt (Pass@1) 71.6"
+        },
+        "metric": "task_success",
+        "normalized": {
+          "unit": "percent",
+          "value": 71.6
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf",
+        "source_sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5",
+        "unit": "percent",
+        "value": 71.6
+      },
+      {
+        "arm": "leaderboard",
+        "case_id": "gemini-webvoyager",
+        "conditions": {
+          "benchmark": "WebVoyager",
+          "harness": null,
+          "model": "Gemini 2.5 Computer Use (10-2025)",
+          "repeat_count": null,
+          "score_source": "Official leaderboard",
+          "task_revision": null
+        },
+        "id": "gemini-leaderboard",
+        "kind": "measurement",
+        "label": "Official leaderboard row",
+        "locator": {
+          "page": 3,
+          "quote": "WebVoyager Official Leaderboard 88.9%"
+        },
+        "metric": "task_success",
+        "normalized": {
+          "unit": "percent",
+          "value": 88.9
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/google/2025-10_gemini-2.5-computer-use.pdf",
+        "source_sha256": "b3f56bc303fcffdc7eb76903843f273565a8eb3a686686cd55195fa2816cc39d",
+        "unit": "percent",
+        "value": 88.9
+      },
+      {
+        "arm": "browserbase",
+        "case_id": "gemini-webvoyager",
+        "conditions": {
+          "benchmark": "WebVoyager",
+          "harness": null,
+          "model": "Gemini 2.5 Computer Use (10-2025)",
+          "repeat_count": null,
+          "score_source": "Browserbase",
+          "task_revision": null
+        },
+        "id": "gemini-browserbase",
+        "kind": "measurement",
+        "label": "Browserbase row",
+        "locator": {
+          "page": 3,
+          "quote": "Measured by Browserbase 79.9%"
+        },
+        "metric": "task_success",
+        "normalized": {
+          "unit": "percent",
+          "value": 79.9
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/google/2025-10_gemini-2.5-computer-use.pdf",
+        "source_sha256": "b3f56bc303fcffdc7eb76903843f273565a8eb3a686686cd55195fa2816cc39d",
+        "unit": "percent",
+        "value": 79.9
+      },
+      {
+        "arm": "max_effort",
+        "case_id": "sonnet-terminal",
+        "conditions": {
+          "benchmark": "Terminal-Bench 2.0",
+          "effort": "max",
+          "harness": "Harbor / Terminus-2",
+          "model": "Claude Sonnet 4.6",
+          "task_revision": null,
+          "thinking": "off"
+        },
+        "id": "sonnet-terminal-max",
+        "kind": "measurement",
+        "label": "Max effort, no thinking",
+        "locator": {
+          "page": 17,
+          "quote": "59.1% with max effort and no thinking"
+        },
+        "metric": "task_success",
+        "normalized": {
+          "unit": "percent",
+          "value": 59.1
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2026/anthropic/2026-02_claude-sonnet-4.6.pdf",
+        "source_sha256": "672339ab327e8798578b3559e8489561db5ad25e81b427de4e306393108e90b6",
+        "unit": "percent",
+        "value": 59.1
+      },
+      {
+        "arm": "figure_7",
+        "case_id": "step-adr",
+        "conditions": {
+          "benchmark": "ADR-Bench",
+          "model": "Step-DeepResearch",
+          "protocol": "Expert pairwise win/tie/loss",
+          "task_revision": null
+        },
+        "id": "step-sample-n",
+        "kind": "sample_size",
+        "label": "Figure 7 comparison sample size",
+        "locator": {
+          "page": 19,
+          "quote": "ADR-Bench (N=70)"
+        },
+        "metric": "comparison_sample_size",
+        "normalized": {
+          "unit": "count",
+          "value": 70
+        },
+        "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/stepfun/2025-12_step-deepresearch.pdf",
+        "source_sha256": "2a2aa5e5d23fd27d073795484db385b8c9df080e2c002a1572a885cda21a4ad0",
+        "unit": "count",
+        "value": 70
+      }
+    ],
+    "version": 1
+  },
+  "research_register": {
+    "counts": {
+      "by_topic": {
+        "agent-evaluation": 5,
+        "inference-efficiency": 5
+      },
+      "primary_sources": 9,
+      "proposals": 10
+    },
+    "policy": {
+      "before_execution": "Freeze input hashes, test units and sample size, precise thresholds, analysis and stop rules before seeing test outcomes.",
+      "decision": "Use paired uncertainty intervals at the registered unit. Support only when gain and guardrails clear all declared thresholds. A precise failure of a threshold is not supported; otherwise mark inconclusive.",
+      "forecast": "Not a forecast, backtest, or result. Do not join these rows into observed claims or graph edges.",
+      "novelty": "Checked against selected primary sources; not a systematic novelty or patent search.",
+      "state": "draft_not_run"
+    },
+    "questions": [
+      {
+        "evidence_cases": [
+          "qwen-prefill"
+        ],
+        "hypothesis": "Sparse attention reduces TTFT most at long context, while preserving retrieval at a fixed quality floor.",
+        "id": "sparse-prefill-quality",
+        "protocol": {
+          "control": "Full attention.",
+          "fixed": "Same weights, tokenizer, chunk policy, GPU topology and prompt/output pairs.",
+          "guardrail": "Absolute retrieval accuracy loss ≤1 percentage point on separately frozen prompts.",
+          "not_supported_if": "A precise estimate falls below the 20% gain or exceeds the 1 pp loss.",
+          "paired_units": "Paired prompts within context and task strata; alternate execution order.",
+          "primary_metric": "P95 TTFT in the preregistered longest context band.",
+          "success_criterion": "At least 20% relative P95 TTFT reduction and meet the quality guardrail.",
+          "treatment": "Sparse prefill enabled; no other serving change."
+        },
+        "question": "Where does sparse prefill improve first-token latency without reducing retrieval quality?",
+        "related_work": [
+          "minference"
+        ],
+        "remaining_question": "Existing reports do not isolate the incremental gain on the same serving stack across context bands.",
+        "status": "proposal",
+        "topic": "inference-efficiency"
+      },
+      {
+        "evidence_cases": [
+          "qwen-prefill",
+          "longcat-tpot"
+        ],
+        "hypothesis": "A smaller chunk reduces decode stalls under bursty long-prefill traffic without sacrificing too much throughput.",
+        "id": "chunk-tail",
+        "protocol": {
+          "control": "Existing fixed prefill chunk.",
+          "fixed": "One frozen chunk candidate, identical arrival traces, engine and total devices.",
+          "guardrail": "SLO-qualified requests/s must remain at least 95% of control.",
+          "not_supported_if": "Confirmed reduction is below 15% or goodput drops by more than 5%.",
+          "paired_units": "Independent paired arrival-trace blocks after warm-up.",
+          "primary_metric": "P99 time between output tokens on short decode requests.",
+          "success_criterion": "At least 15% lower P99 inter-token time and satisfy the goodput guardrail.",
+          "treatment": "Smaller fixed chunk."
+        },
+        "question": "Does a smaller prefill chunk protect decode tails under mixed traffic?",
+        "related_work": [
+          "sarathi"
+        ],
+        "remaining_question": "The operative chunk size and benefit under a fixed workload must be measured locally.",
+        "status": "proposal",
+        "topic": "inference-efficiency"
+      },
+      {
+        "evidence_cases": [
+          "nemotron-throughput",
+          "longcat-tpot"
+        ],
+        "hypothesis": "Native drafting improves low-load decode, but its gain shrinks near saturation.",
+        "id": "native-draft-load",
+        "protocol": {
+          "control": "Native drafter disabled.",
+          "fixed": "Identical weights, engine, GPU, sampling settings, load bands and prompt pairs.",
+          "guardrail": "No regression against the frozen task-quality floor; report accepted draft tokens and over-SLO requests separately.",
+          "not_supported_if": "A precise interaction estimate is below 10 pp or the quality floor fails.",
+          "paired_units": "Paired trace blocks within load bands.",
+          "primary_metric": "Difference in treatment effect on SLO-qualified throughput between low and near-saturation load.",
+          "success_criterion": "Low-load gain exceeds near-saturation gain by at least 10 percentage points.",
+          "treatment": "Same model with native drafter enabled."
+        },
+        "question": "At what load does native drafting stop improving useful throughput?",
+        "related_work": [
+          "speculative"
+        ],
+        "remaining_question": "Published model-to-model ratios do not isolate native drafting or expose a matched load crossover.",
+        "status": "proposal",
+        "topic": "inference-efficiency"
+      },
+      {
+        "evidence_cases": [
+          "qwen-prefill",
+          "longcat-tpot"
+        ],
+        "hypothesis": "Under long-prefill-heavy traffic, separate pools increase requests meeting both latency targets.",
+        "id": "prefill-decode-split",
+        "protocol": {
+          "control": "Colocated prefill and decode.",
+          "fixed": "Same total GPU type/count, weights, engine family, offered load and context mix.",
+          "guardrail": "Task-quality floor held; count transfer errors as non-successes in the primary denominator.",
+          "not_supported_if": "A precise gain is below 10% or the quality floor fails.",
+          "paired_units": "Paired open-loop traffic traces across repeat blocks.",
+          "primary_metric": "Successful requests within both TTFT and TPOT SLOs per GPU-second.",
+          "success_criterion": "At least 10% higher per-GPU goodput at the preregistered offered load.",
+          "treatment": "Disaggregated prefill and decode with a preregistered split."
+        },
+        "question": "Does prefill/decode separation help at a fixed GPU budget?",
+        "related_work": [
+          "distserve"
+        ],
+        "remaining_question": "The answer may change with KV transfer overhead and the prompt-length mix at equal capacity.",
+        "status": "proposal",
+        "topic": "inference-efficiency"
+      },
+      {
+        "evidence_cases": [
+          "longcat-tpot"
+        ],
+        "hypothesis": "Mixed lengths increase the gap between observed TPOT and an analytical bound computed under the same assumptions.",
+        "id": "decode-bound-gap",
+        "protocol": {
+          "control": "Uniform sequence lengths.",
+          "fixed": "Fixed engine, hardware, precision, batch cap, mean length and explicit bound formula.",
+          "guardrail": "Report dropout and effective batch size; do not use a bound with mismatched assumptions.",
+          "not_supported_if": "A precise paired estimate of gap widening is below 3 ms.",
+          "paired_units": "Paired blocks of seeded prompts, balanced on mean length.",
+          "primary_metric": "Treatment-minus-control gap between observed and predicted TPOT in milliseconds.",
+          "success_criterion": "At least 3 ms wider gap on the frozen workload.",
+          "treatment": "Mixed lengths at the same mean length."
+        },
+        "question": "Does the gap to an analytical TPOT bound widen under mixed sequence lengths?",
+        "related_work": [
+          "sarathi",
+          "distserve"
+        ],
+        "remaining_question": "A theoretical bound is not a measured latency and need not remain equally tight across workload mixes.",
+        "status": "proposal",
+        "topic": "inference-efficiency"
+      },
+      {
+        "evidence_cases": [
+          "kimi-swe"
+        ],
+        "hypothesis": "A bounded local tool loop improves functional correctness even with the same token and time limits.",
+        "id": "agent-scaffold-abl",
+        "protocol": {
+          "control": "Single patch with no tool loop.",
+          "fixed": "Fresh benign maintenance tasks, same model, test oracle, limits and scored attempt count.",
+          "guardrail": "No hidden evaluator access; charge unfinished tasks to the assigned arm.",
+          "not_supported_if": "A precise paired estimate is below 5 pp.",
+          "paired_units": "Paired task IDs; cluster by project when estimating uncertainty.",
+          "primary_metric": "Paired pass-rate difference on benign, held-out maintenance tasks.",
+          "success_criterion": "At least 5 percentage points higher functional pass rate.",
+          "treatment": "One bounded local tool loop; return one patch."
+        },
+        "question": "Do tools improve ordinary code maintenance at equal budget?",
+        "related_work": [
+          "agentless",
+          "verified-review"
+        ],
+        "remaining_question": "Reported agentless and agentic scores differ in both procedure and budget.",
+        "status": "proposal",
+        "topic": "agent-evaluation"
+      },
+      {
+        "evidence_cases": [
+          "kimi-swe"
+        ],
+        "hypothesis": "On selected ordinary tasks, multiple shorter candidates with a fixed verifier solve more tasks per budget.",
+        "id": "retry-allocation",
+        "protocol": {
+          "control": "One long candidate.",
+          "fixed": "Same base model, held-out tasks, tool access and total inference-plus-selection budget.",
+          "guardrail": "Retain invalid outputs, abstentions and timeouts under the assigned task; record cost in both arms.",
+          "not_supported_if": "A precise gain is below 5 pp or the matched budget is violated.",
+          "paired_units": "Same task and assigned budget; randomize run order.",
+          "primary_metric": "Difference in task pass rate at equal total cost.",
+          "success_criterion": "At least 5 percentage points higher task pass rate within the verified budget.",
+          "treatment": "Several shorter candidates, selected by a verifier separate from the hidden final tests."
+        },
+        "question": "Does best-of-N beat a longer single attempt at equal total cost?",
+        "related_work": [
+          "agentless",
+          "verified-review"
+        ],
+        "remaining_question": "Publisher protocols do not establish the best allocation when total generation and verification cost is matched.",
+        "status": "proposal",
+        "topic": "agent-evaluation"
+      },
+      {
+        "evidence_cases": [
+          "gemini-webvoyager"
+        ],
+        "hypothesis": "Changing only one browser harness setting flips a meaningful share of task verdicts.",
+        "id": "harness-contract",
+        "protocol": {
+          "control": "Fixed baseline browser harness.",
+          "fixed": "Benign local mirrored tasks, same model, page assets, success oracle and resource limits.",
+          "guardrail": "Retain failed startup attempts as infrastructure failures, not task failures; report rates and denominators.",
+          "not_supported_if": "A precise flip-rate estimate is below 5%.",
+          "paired_units": "Paired task IDs and initial states within the local environment.",
+          "primary_metric": "Fraction of paired task verdicts that flip.",
+          "success_criterion": "At least 5% of paired verdicts flip under the one-setting contrast.",
+          "treatment": "Change one preregistered harness setting, such as viewport size."
+        },
+        "question": "How much do browser harness differences change verdicts on the same tasks?",
+        "related_work": [
+          "webarena",
+          "webvoyager"
+        ],
+        "remaining_question": "Two score sources in one model card do not establish which environment or evaluator difference caused the gap.",
+        "status": "proposal",
+        "topic": "agent-evaluation"
+      },
+      {
+        "evidence_cases": [
+          "sonnet-terminal",
+          "gemini-webvoyager"
+        ],
+        "hypothesis": "An explicit terminal-state ledger changes outcome attribution without requiring model reruns.",
+        "id": "attempt-ledger",
+        "protocol": {
+          "control": "Aggregate scoring that keeps only a terminal binary verdict.",
+          "fixed": "Replay ordinary local test jobs, same artifacts, oracle and fixed evaluator version; independently annotate failure phases.",
+          "guardrail": "Keep the end-to-end success denominator unchanged; publish a separate conditional task score.",
+          "not_supported_if": "A precise gain is below 10 pp or any planned attempt disappears from the ledger.",
+          "paired_units": "Identical paired run records with benign fixtures; cluster by task.",
+          "primary_metric": "Difference in failure-class attribution accuracy against blinded annotations.",
+          "success_criterion": "At least 10 percentage points higher failure-class attribution accuracy.",
+          "treatment": "Regrade the same retained results with a predeclared failure taxonomy."
+        },
+        "question": "How much does collapsing infrastructure failures distort a benchmark result?",
+        "related_work": [
+          "verified-review",
+          "webarena"
+        ],
+        "remaining_question": "A single score can obscure attribution of agent failures versus infrastructure failures.",
+        "status": "proposal",
+        "topic": "agent-evaluation"
+      },
+      {
+        "evidence_cases": [
+          "step-adr"
+        ],
+        "hypothesis": "On paired report excerpts with matched factual content, length control reduces verbosity preference without hurting factual judgments.",
+        "id": "research-judge-length",
+        "protocol": {
+          "control": "Existing pairwise judge.",
+          "fixed": "Same paired report outputs, sources, judge version and blinded expert panel.",
+          "guardrail": "Report ties and factual-error sensitivity; expert agreement must meet a preregistered floor.",
+          "not_supported_if": "A precise gain is below 5 pp or judge sensitivity to factual errors worsens.",
+          "paired_units": "Pairs of report variants grouped by original question.",
+          "primary_metric": "Agreement with blinded experts on independently held-out report pairs.",
+          "success_criterion": "At least 5 percentage points higher agreement without reduced factual-error sensitivity.",
+          "treatment": "Length-controlled rubric with balanced answer order."
+        },
+        "question": "Does controlling response length bring an automated judge closer to human reviewers?",
+        "related_work": [
+          "length-control"
+        ],
+        "remaining_question": "Length control on general chat benchmarks does not settle evidence quality evaluation in research reports.",
+        "status": "proposal",
+        "topic": "agent-evaluation"
+      }
+    ],
+    "register_sha256": "2de5e88c03a6a0cac94b528f475518d2cda04a8dcc5266e73ba06d426f4558be",
+    "reviewed_on": "2026-12-07",
+    "sources": [
+      {
+        "id": "minference",
+        "known_result": "Uses dynamic sparse attention to accelerate prefill on long sequences.",
+        "title": "MInference 1.0",
+        "url": "https://arxiv.org/abs/2407.02490"
+      },
+      {
+        "id": "sarathi",
+        "known_result": "Uses chunked prefill and scheduling to manage the throughput–latency tradeoff.",
+        "title": "Sarathi-Serve",
+        "url": "https://www.usenix.org/conference/osdi24/presentation/agrawal"
+      },
+      {
+        "id": "distserve",
+        "known_result": "Evaluates prefill/decode disaggregation using objective-constrained goodput.",
+        "title": "DistServe",
+        "url": "https://www.usenix.org/conference/osdi24/presentation/zhong-yinmin"
+      },
+      {
+        "id": "speculative",
+        "known_result": "Establishes draft verification and distribution-preserving speculative decoding in its stated setting.",
+        "title": "Fast Inference from Transformers via Speculative Decoding",
+        "url": "https://proceedings.mlr.press/v202/leviathan23a.html"
+      },
+      {
+        "id": "agentless",
+        "known_result": "Uses a staged localization, repair and validation pipeline without an open-ended interactive scaffold.",
+        "title": "Agentless",
+        "url": "https://arxiv.org/abs/2407.01489"
+      },
+      {
+        "id": "verified-review",
+        "known_result": "Documents test and problem defects, as well as evidence of contamination among audited frontier models.",
+        "title": "OpenAI audit of SWE-bench Verified",
+        "url": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/"
+      },
+      {
+        "id": "webarena",
+        "known_result": "Uses reproducible web environments for everyday long-horizon tasks.",
+        "title": "WebArena",
+        "url": "https://arxiv.org/abs/2307.13854"
+      },
+      {
+        "id": "webvoyager",
+        "known_result": "Builds a multimodal web agent and evaluates end-to-end web tasks.",
+        "title": "WebVoyager",
+        "url": "https://aclanthology.org/2024.acl-long.371/"
+      },
+      {
+        "id": "length-control",
+        "known_result": "Motivates checking whether evaluator preferences are confounded by response length.",
+        "title": "Length-Controlled AlpacaEval",
+        "url": "https://arxiv.org/abs/2404.04475"
+      }
+    ],
+    "version": 1
+  },
+  "topics": [
+    {
+      "cases": [
+        {
+          "anchors": [
+            {
+              "page": 15,
+              "quote": "we use a batch size of 1"
+            },
+            {
+              "page": 15,
+              "quote": "from 12.2 minutes (with full attention) to just 109 seconds"
+            }
+          ],
+          "boundary": "This is a within-report stack comparison. It does not isolate sparse attention from the other engine optimizations.",
+          "catalog_id": "2025-01_qwen2_5_1m",
+          "conditions": "1M-token context; batch 1; H20 GPUs; 8-way tensor parallelism.",
+          "id": "qwen-prefill",
+          "label": "Qwen2.5-14B-Instruct-1M",
+          "metric": "Time to first token (TTFT)",
+          "result": "12.2 minutes with full attention; 109 seconds with the optimized stack.",
+          "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf",
+          "source_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83"
+        },
+        {
+          "anchors": [
+            {
+              "page": 2,
+              "quote": "on 8k input sequence lengths and 64k output sequence lengths"
+            },
+            {
+              "page": 2,
+              "quote": "up to 2.2× and 7.5× higher throughput"
+            },
+            {
+              "page": 2,
+              "quote": "on B200 GPUs with vLLM and TRT-LLM"
+            }
+          ],
+          "boundary": "This is a publisher tuning comparison, not a fixed-engine ablation, interactive-latency comparison, or SLO-qualified throughput measurement.",
+          "catalog_id": "2026-03_nemotron_3_super",
+          "conditions": "B200; 8K input and 64K output; best of vLLM or TRT-LLM per model, with different precision settings.",
+          "id": "nemotron-throughput",
+          "label": "Nemotron 3 Super",
+          "metric": "Output tokens/s/GPU",
+          "result": "Up to 2.2× versus GPT-OSS-120B and 7.5× versus Qwen3.5-122B.",
+          "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2026/nvidia/2026-03_nemotron-3-super.pdf",
+          "source_sha256": "73ea5d737b9c7c62a39ed3edefbecb82e5a23681bc2c4167e202eeee7b3d254d"
+        },
+        {
+          "anchors": [
+            {
+              "page": 27,
+              "quote": "under batch size 96 is approximately TPOT = 26 ms"
+            },
+            {
+              "page": 27,
+              "quote": "the theoretical extreme TPOT for LongCat-Flash with SBO"
+            }
+          ],
+          "boundary": "The theoretical figure must not be presented as observed latency. TPOT does not include the first-token wait.",
+          "catalog_id": "2025-09_longcat_flash",
+          "conditions": "Decode-side experiment; batch size 96 per device; the analytical estimate is separate from the measured result.",
+          "id": "longcat-tpot",
+          "label": "LongCat-Flash",
+          "metric": "Time per output token (TPOT)",
+          "result": "Approximately 26 ms measured; 16 ms is the analytical lower-limit estimate for the described configuration.",
+          "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/meituan/2025-09_longcat-flash.pdf",
+          "source_sha256": "f6cbaaad52fafa7e07647a739d08b033aa6a26ca3f748519a1b9863b2b58ce00"
+        }
+      ],
+      "comparison_gate": "Use the same model/weights when isolating one optimization, run on the same GPU count and type, and match engine, precision, workload and load. Report TTFT, TPOT and SLO-qualified throughput separately.",
+      "follow_up": "Run sparse prefill on/off at matched context lengths and load; freeze all other engine flags, then compare quality and TTFT before claiming a serving gain.",
+      "id": "inference-efficiency",
+      "question": "Which part of serving gets faster, and under what load?",
+      "takeaways": [
+        "Qwen measures the wait for the first token on very long inputs; LongCat measures the interval between output tokens. They answer different operational questions.",
+        "NVIDIA’s per-GPU throughput numbers compare configured model stacks; they cannot establish the gain from speculative decoding alone."
+      ],
+      "title": "Inference efficiency"
+    },
+    {
+      "cases": [
+        {
+          "anchors": [
+            {
+              "page": 15,
+              "quote": "best-of-N selection with an internal verifier"
+            },
+            {
+              "page": 16,
+              "quote": "Agentless-Single-Patch (Pass@1) 51.8"
+            },
+            {
+              "page": 16,
+              "quote": "Agentic-Single-Attempt (Pass@1) 65.8"
+            },
+            {
+              "page": 16,
+              "quote": "Agentic-Multi-Attempt (Pass@1) 71.6"
+            }
+          ],
+          "boundary": "Compare as distinct reported setups, not a clean estimate of the harness effect or equivalent model-only scores.",
+          "catalog_id": "2025-07_kimi_k2__open_agentic_intelligence",
+          "conditions": "Non-thinking mode. Agentless single-patch, agentic single-attempt, and best-of-N with an internal verifier are separate protocols.",
+          "id": "kimi-swe",
+          "label": "Kimi K2 Instruct",
+          "metric": "SWE-bench Verified",
+          "result": "51.8% agentless single-patch; 65.8% agentic single-attempt; 71.6% agentic multi-attempt.",
+          "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf",
+          "source_sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5"
+        },
+        {
+          "anchors": [
+            {
+              "page": 16,
+              "quote": "in the Harbor scaffold using the Terminus-2 harness"
+            },
+            {
+              "page": 17,
+              "quote": "59.1% with max effort and no thinking"
+            }
+          ],
+          "boundary": "Do not rank it against Terminal-Bench results from another benchmark release or scaffold.",
+          "catalog_id": "2026-02_claude_sonnet_4_6",
+          "conditions": "Harbor scaffold; Terminus-2 harness; default parser; max effort with no thinking.",
+          "id": "sonnet-terminal",
+          "label": "Claude Sonnet 4.6",
+          "metric": "Terminal-Bench 2.0",
+          "result": "59.1% under this specific published configuration.",
+          "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2026/anthropic/2026-02_claude-sonnet-4.6.pdf",
+          "source_sha256": "672339ab327e8798578b3559e8489561db5ad25e81b427de4e306393108e90b6"
+        },
+        {
+          "anchors": [
+            {
+              "page": 3,
+              "quote": "WebVoyager Official Leaderboard 88.9%"
+            },
+            {
+              "page": 3,
+              "quote": "Measured by Browserbase 79.9%"
+            }
+          ],
+          "boundary": "Keep the provenance separate; this is not a repeat-run variance estimate or a shift caused by an isolated factor.",
+          "catalog_id": "2025-10_gemini_2_5_computer_use",
+          "conditions": "The same model-card column reports two separate score sources: the official leaderboard and Browserbase.",
+          "id": "gemini-webvoyager",
+          "label": "Gemini 2.5 Computer Use",
+          "metric": "WebVoyager",
+          "result": "88.9% on the official leaderboard row; 79.9% on the Browserbase row.",
+          "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/google/2025-10_gemini-2.5-computer-use.pdf",
+          "source_sha256": "b3f56bc303fcffdc7eb76903843f273565a8eb3a686686cd55195fa2816cc39d"
+        },
+        {
+          "anchors": [
+            {
+              "page": 19,
+              "quote": "ADR-Bench (N=70)"
+            },
+            {
+              "page": 19,
+              "quote": "Win-Tie-Loss cases for each comparison"
+            }
+          ],
+          "boundary": "A pairwise expert preference is not interchangeable with an executable test verdict or web-control success rate.",
+          "catalog_id": "2025-12_step_deepresearch",
+          "conditions": "Publisher-organized expert review of Chinese deep-research scenarios; Figure 7 reports N=70.",
+          "id": "step-adr",
+          "label": "Step-DeepResearch",
+          "metric": "ADR-Bench expert pairwise judgment",
+          "result": "Figure 7 reports win/tie/loss counts for each comparison, not task pass rates.",
+          "source": "https://github.com/joe1chief/awesome-llm-tech-reports/blob/a7eb4c344e32a326e0ae035be3a49972322feb10/2025/stepfun/2025-12_step-deepresearch.pdf",
+          "source_sha256": "2a2aa5e5d23fd27d073795484db385b8c9df080e2c002a1572a885cda21a4ad0"
+        }
+      ],
+      "comparison_gate": "Freeze benchmark revision and task IDs, then match model access, scaffold, tools, interaction and retry limits, budgets and grader. Retain infrastructure failures and genuine unsuccessful attempts.",
+      "follow_up": "Rerun the same benign task set with one scaffold change at a time; publish task-level verdict transitions and classify infrastructure failures separately.",
+      "id": "agent-evaluation",
+      "question": "Does the score measure the model, the scaffold, or the whole system?",
+      "takeaways": [
+        "Kimi K2’s two SWE-bench Verified modes and Gemini’s two WebVoyager rows show why one benchmark name is not a comparison contract.",
+        "Terminal task success and expert preferences for research reports should remain separate outcome types."
+      ],
+      "title": "Agent evaluation"
+    }
+  ],
+  "version": 1
+}

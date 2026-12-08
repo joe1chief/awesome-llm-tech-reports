@@ -1,4 +1,4 @@
-.PHONY: check header
+.PHONY: check header observatory-check observatory-audit observatory-build observatory-matrix-check observatory-publish
 check:
 	uv run ruff check
 	uv run pytest
@@ -9,3 +9,19 @@ check:
 
 header:
 	python3 scripts/generate_header_figs.py
+
+observatory-check:
+	uv run python scripts/report_observatory.py check
+	uv run python scripts/report_observatory_llm.py check-pilot
+
+observatory-audit:
+	uv run python scripts/report_observatory.py audit
+
+observatory-build:
+	uv run python scripts/report_observatory_matrix.py build
+
+observatory-matrix-check:
+	uv run python scripts/report_observatory_matrix.py check
+
+observatory-publish:
+	uv run python scripts/report_observatory_publish.py strict

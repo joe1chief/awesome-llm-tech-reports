@@ -1,0 +1,393 @@
+{
+  "version": 1,
+  "domains": [
+    "data",
+    "algorithm",
+    "infrastructure",
+    "evaluation"
+  ],
+  "concepts": [
+    {
+      "id": "synthetic-data",
+      "label": "Synthetic data",
+      "domains": [
+        "data"
+      ],
+      "aliases": [
+        "synthetic training data",
+        "合成数据"
+      ],
+      "definition": "Data generated rather than collected directly."
+    },
+    {
+      "id": "deduplication",
+      "label": "Deduplication",
+      "domains": [
+        "data"
+      ],
+      "aliases": [
+        "near-duplicate removal",
+        "去重"
+      ],
+      "definition": "Removal of duplicate or near-duplicate training material."
+    },
+    {
+      "id": "data-mixture",
+      "label": "Data mixture",
+      "domains": [
+        "data"
+      ],
+      "aliases": [
+        "data mixing",
+        "数据配比"
+      ],
+      "definition": "Sampling composition across training data sources."
+    },
+    {
+      "id": "data-contamination",
+      "label": "Data contamination",
+      "domains": [
+        "data",
+        "evaluation"
+      ],
+      "aliases": [
+        "benchmark contamination",
+        "数据污染"
+      ],
+      "definition": "Overlap capable of compromising evaluation."
+    },
+    {
+      "id": "data-curriculum",
+      "label": "Data curriculum",
+      "domains": [
+        "data",
+        "algorithm"
+      ],
+      "aliases": [
+        "curriculum learning",
+        "课程学习"
+      ],
+      "definition": "Training data ordered or weighted by training stage."
+    },
+    {
+      "id": "long-context-data",
+      "label": "Long-context data",
+      "domains": [
+        "data"
+      ],
+      "aliases": [
+        "long-context corpus",
+        "长上下文数据"
+      ],
+      "definition": "Training examples designed to expose distant dependencies."
+    },
+    {
+      "id": "multimodal-data",
+      "label": "Multimodal data",
+      "domains": [
+        "data"
+      ],
+      "aliases": [
+        "multimodal training data",
+        "多模态数据"
+      ],
+      "definition": "Training examples containing non-text or aligned modalities."
+    },
+    {
+      "id": "mixture-of-experts",
+      "label": "Mixture of Experts",
+      "domains": [
+        "algorithm",
+        "infrastructure"
+      ],
+      "aliases": [
+        "MoE",
+        "混合专家"
+      ],
+      "definition": "Expert routing with conditional parameter activation."
+    },
+    {
+      "id": "sparse-attention",
+      "label": "Sparse attention",
+      "domains": [
+        "algorithm",
+        "infrastructure"
+      ],
+      "aliases": [
+        "block-sparse attention",
+        "稀疏注意力"
+      ],
+      "definition": "Attention computed over a subset of token pairs."
+    },
+    {
+      "id": "dual-chunk-attention",
+      "label": "Dual Chunk Attention",
+      "domains": [
+        "algorithm",
+        "infrastructure"
+      ],
+      "aliases": [
+        "DCA"
+      ],
+      "definition": "Chunk-wise positional remapping for length extrapolation."
+    },
+    {
+      "id": "multi-head-latent-attention",
+      "label": "Multi-head latent attention",
+      "domains": [
+        "algorithm",
+        "infrastructure"
+      ],
+      "aliases": [
+        "MLA",
+        "多头潜在注意力"
+      ],
+      "definition": "Latent compression of key/value representations."
+    },
+    {
+      "id": "supervised-fine-tuning",
+      "label": "Supervised fine-tuning",
+      "domains": [
+        "algorithm"
+      ],
+      "aliases": [
+        "SFT",
+        "监督微调"
+      ],
+      "definition": "Fine-tuning on input–output supervision."
+    },
+    {
+      "id": "reinforcement-learning",
+      "label": "Reinforcement learning",
+      "domains": [
+        "algorithm"
+      ],
+      "aliases": [
+        "RL",
+        "强化学习"
+      ],
+      "definition": "Optimization from scalar reward or feedback."
+    },
+    {
+      "id": "rejection-sampling",
+      "label": "Rejection sampling",
+      "domains": [
+        "data",
+        "algorithm"
+      ],
+      "aliases": [
+        "拒绝采样"
+      ],
+      "definition": "Selection from generated trajectories under a quality criterion."
+    },
+    {
+      "id": "distillation",
+      "label": "Distillation",
+      "domains": [
+        "algorithm"
+      ],
+      "aliases": [
+        "knowledge distillation",
+        "知识蒸馏"
+      ],
+      "definition": "Transfer of teacher behavior or outputs."
+    },
+    {
+      "id": "speculative-decoding",
+      "label": "Speculative decoding",
+      "domains": [
+        "algorithm",
+        "infrastructure"
+      ],
+      "aliases": [
+        "投机解码"
+      ],
+      "definition": "Propose and validate multiple generated tokens per round."
+    },
+    {
+      "id": "test-time-compute",
+      "label": "Test-time compute",
+      "domains": [
+        "algorithm",
+        "evaluation"
+      ],
+      "aliases": [
+        "inference-time scaling",
+        "推理时计算"
+      ],
+      "definition": "Extra inference computation to improve answers."
+    },
+    {
+      "id": "kv-cache",
+      "label": "KV cache",
+      "domains": [
+        "infrastructure"
+      ],
+      "aliases": [
+        "key-value cache",
+        "键值缓存"
+      ],
+      "definition": "Cached attention key/value state."
+    },
+    {
+      "id": "chunked-prefill",
+      "label": "Chunked prefill",
+      "domains": [
+        "infrastructure"
+      ],
+      "aliases": [
+        "分块预填充"
+      ],
+      "definition": "Process prompt tokens in separate prefill chunks."
+    },
+    {
+      "id": "prefill-decode-disaggregation",
+      "label": "Prefill/decode disaggregation",
+      "domains": [
+        "infrastructure"
+      ],
+      "aliases": [
+        "disaggregated serving",
+        "PD 分离"
+      ],
+      "definition": "Serve prefill and decode on separate worker pools."
+    },
+    {
+      "id": "continuous-batching",
+      "label": "Continuous batching",
+      "domains": [
+        "infrastructure"
+      ],
+      "aliases": [
+        "持续批处理"
+      ],
+      "definition": "Admit and retire sequences between decode iterations."
+    },
+    {
+      "id": "mxfp4",
+      "label": "MXFP4",
+      "domains": [
+        "infrastructure",
+        "algorithm"
+      ],
+      "aliases": [
+        "Microscaling FP4"
+      ],
+      "definition": "Microscaling four-bit floating-point representation."
+    },
+    {
+      "id": "expert-parallelism",
+      "label": "Expert parallelism",
+      "domains": [
+        "infrastructure"
+      ],
+      "aliases": [
+        "专家并行"
+      ],
+      "definition": "Distribute experts over multiple devices."
+    },
+    {
+      "id": "model-routing",
+      "label": "Model routing",
+      "domains": [
+        "infrastructure",
+        "algorithm"
+      ],
+      "aliases": [
+        "模型路由"
+      ],
+      "definition": "Choose a model deployment or capability per request."
+    },
+    {
+      "id": "aime-2024",
+      "label": "AIME 2024",
+      "domains": [
+        "evaluation"
+      ],
+      "aliases": [
+        "American Invitational Mathematics Examination 2024"
+      ],
+      "definition": "Mathematics benchmark edition dated 2024."
+    },
+    {
+      "id": "codeforces",
+      "label": "Codeforces",
+      "domains": [
+        "evaluation"
+      ],
+      "aliases": [
+        "Codeforces Elo"
+      ],
+      "definition": "Competitive programming evaluation; protocol varies by paper."
+    },
+    {
+      "id": "agent-evaluation",
+      "label": "Agent evaluation",
+      "domains": [
+        "evaluation"
+      ],
+      "aliases": [
+        "Agent 评测"
+      ],
+      "definition": "Evaluate tool-using or multi-turn agents on tasks."
+    },
+    {
+      "id": "llm-as-judge",
+      "label": "LLM-as-a-Judge",
+      "domains": [
+        "evaluation"
+      ],
+      "aliases": [
+        "model-based judge",
+        "模型裁判"
+      ],
+      "definition": "A language model assigns evaluation judgments."
+    },
+    {
+      "id": "time-to-first-token",
+      "label": "Time to first token",
+      "domains": [
+        "infrastructure",
+        "evaluation"
+      ],
+      "aliases": [
+        "TTFT",
+        "首 token 延迟"
+      ],
+      "definition": "Elapsed time to emit the first token; define the measurement boundary."
+    },
+    {
+      "id": "pass-at-1",
+      "label": "Pass@1",
+      "domains": [
+        "evaluation"
+      ],
+      "aliases": [
+        "pass at 1"
+      ],
+      "definition": "Single-sample success estimate under the claimed protocol."
+    },
+    {
+      "id": "evaluation-reliability",
+      "label": "Evaluation reliability",
+      "domains": [
+        "evaluation"
+      ],
+      "aliases": [
+        "评测可靠性"
+      ],
+      "definition": "Stability and correctness of evaluation outcomes."
+    },
+    {
+      "id": "independent-reproduction",
+      "label": "Independent reproduction",
+      "domains": [
+        "evaluation"
+      ],
+      "aliases": [
+        "独立复现"
+      ],
+      "definition": "Verification by a party distinct from the original claim."
+    }
+  ]
+}

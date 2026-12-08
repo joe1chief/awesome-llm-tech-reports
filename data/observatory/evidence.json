@@ -1,0 +1,569 @@
+{
+  "version": 1,
+  "documents": [
+    {
+      "id": "qwen2-5-1m",
+      "catalog_id": "2025-01_qwen2_5_1m",
+      "title": "Qwen2.5-1M Technical Report",
+      "kind": "technical report",
+      "source_url": "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen2.5-1M/Qwen2_5_1M_Technical_Report.pdf",
+      "archive_path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf",
+      "sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+      "published_on": "2025-01-26",
+      "source_type": "publisher",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "id": "deepseek-r1",
+      "catalog_id": "2025-01_deepseek_r1",
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+      "kind": "technical report",
+      "source_url": "https://arxiv.org/abs/2501.12948",
+      "archive_path": "2025/deepseek/2025-01_deepseek-r1.pdf",
+      "sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+      "published_on": null,
+      "source_type": "publisher",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "id": "gpt-oss",
+      "catalog_id": "2025-08_gpt_oss_120b_20b",
+      "title": "gpt-oss-120b & gpt-oss-20b Model Card",
+      "kind": "model card",
+      "source_url": "https://deploymentsafety.openai.com/gpt-oss",
+      "archive_path": "2025/openai/2025-08_gpt-oss-120b-20b.pdf",
+      "sha256": "2ac01b3fc31dc9638169b3909ac1986e00853f226c63c365c215228a4f514f6a",
+      "published_on": "2025-08-05",
+      "source_type": "publisher",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "id": "olmo-3",
+      "catalog_id": "2025-12_olmo_3",
+      "title": "Olmo 3 pretraining corpus",
+      "kind": "technical report",
+      "source_url": "https://arxiv.org/pdf/2512.13961",
+      "archive_path": "2025/allenai/2025-12_olmo-3.pdf",
+      "sha256": "e1046c9114e17cfce6f9acc9c2fad2990a19dc06ae39e5f3e5b50fee6f541604",
+      "published_on": null,
+      "source_type": "publisher",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "id": "medxiaohe",
+      "catalog_id": "2026-02_medxiaohe__a_comprehensive_recipe_for_building_medical_mllms",
+      "title": "MedXIAOHE pretraining corpus",
+      "kind": "technical report",
+      "source_url": "https://arxiv.org/pdf/2602.12705",
+      "archive_path": "2026/bytedance/2026-02_medxiaohe-a-comprehensive-recipe-for-building-medical-mllms.pdf",
+      "sha256": "abfdecdfa35466992bde4e07470b3d4b13e840395733551b8f0717da6eb79506",
+      "published_on": null,
+      "source_type": "publisher",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "id": "phi-4-reasoning-vision-15b",
+      "catalog_id": "2026-03_phi_4_reasoning_vision_15b",
+      "title": "Phi-4-reasoning-vision-15B multimodal training",
+      "kind": "technical report",
+      "source_url": "https://arxiv.org/pdf/2603.03975",
+      "archive_path": "2026/microsoft/2026-03_phi-4-reasoning-vision-15b.pdf",
+      "sha256": "3acb035633a88c6fd8d0518f3ff1a2bee4a719030458aa6c7a6aab8226f67c29",
+      "published_on": null,
+      "source_type": "publisher",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "id": "qwen3",
+      "catalog_id": "2025-04_qwen3",
+      "title": "Smaller Qwen3 models",
+      "kind": "technical report",
+      "source_url": "https://raw.githubusercontent.com/QwenLM/Qwen3/main/Qwen3_Technical_Report.pdf",
+      "archive_path": "2025/alibaba_qwen/2025-04_qwen3.pdf",
+      "sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+      "published_on": null,
+      "source_type": "publisher",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "id": "hunyuan-turbos",
+      "catalog_id": "2025-05_hunyuan_turbos__advancing_large_language_models_through_mamba_transformer_synergy_and_adaptive_chain_of_thought",
+      "title": "Hunyuan-TurboS",
+      "kind": "technical report",
+      "source_url": "https://arxiv.org/pdf/2505.15431",
+      "archive_path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf",
+      "sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+      "published_on": null,
+      "source_type": "publisher",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "id": "longcat-flash-prover",
+      "catalog_id": "2026-03_longcat_flash_prover",
+      "title": "LongCat-Flash-Prover",
+      "kind": "technical report",
+      "source_url": "https://arxiv.org/pdf/2603.21065",
+      "archive_path": "2026/meituan/2026-03_longcat-flash-prover.pdf",
+      "sha256": "4de97fc29c57ede64fef7676db8283b46593224fb950773e9fb6c1b579307c2e",
+      "published_on": null,
+      "source_type": "publisher",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "id": "nemotron-3-super",
+      "catalog_id": "2026-03_nemotron_3_super",
+      "title": "Nemotron 3 Super",
+      "kind": "technical report",
+      "source_url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf",
+      "archive_path": "2026/nvidia/2026-03_nemotron-3-super.pdf",
+      "sha256": "73ea5d737b9c7c62a39ed3edefbecb82e5a23681bc2c4167e202eeee7b3d254d",
+      "published_on": null,
+      "source_type": "publisher",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "id": "longcat-flash",
+      "catalog_id": "2025-09_longcat_flash",
+      "title": "LongCat-Flash ScMoE",
+      "kind": "technical report",
+      "source_url": "https://arxiv.org/pdf/2509.01322",
+      "archive_path": "2025/meituan/2025-09_longcat-flash.pdf",
+      "sha256": "f6cbaaad52fafa7e07647a739d08b033aa6a26ca3f748519a1b9863b2b58ce00",
+      "published_on": null,
+      "source_type": "publisher",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "id": "qwen3-omni",
+      "catalog_id": "2025-09_qwen3_omni",
+      "title": "Qwen3-Omni-30B-A3B audio generation",
+      "kind": "technical report",
+      "source_url": "https://arxiv.org/pdf/2509.17765",
+      "archive_path": "2025/alibaba_qwen/2025-09_qwen3-omni.pdf",
+      "sha256": "4608d7f5d0694dd09a66144dac921797e161331d92b5eef133615bec392ec928",
+      "published_on": null,
+      "source_type": "publisher",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "id": "kimi-k2-open",
+      "catalog_id": "2025-07_kimi_k2__open_agentic_intelligence",
+      "title": "Kimi K2 non-thinking variant",
+      "kind": "technical report",
+      "source_url": "https://arxiv.org/pdf/2507.20534",
+      "archive_path": "2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf",
+      "sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5",
+      "published_on": null,
+      "source_type": "publisher",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "id": "step-deepresearch",
+      "catalog_id": "2025-12_step_deepresearch",
+      "title": "Step-DeepResearch",
+      "kind": "technical report",
+      "source_url": "https://arxiv.org/pdf/2512.20491",
+      "archive_path": "2025/stepfun/2025-12_step-deepresearch.pdf",
+      "sha256": "2a2aa5e5d23fd27d073795484db385b8c9df080e2c002a1572a885cda21a4ad0",
+      "published_on": null,
+      "source_type": "publisher",
+      "checked_on": "2026-12-07"
+    },
+    {
+      "id": "gemini-2-5-computer-use",
+      "catalog_id": "2025-10_gemini_2_5_computer_use",
+      "title": "Gemini 2.5 Computer Use (October 2025)",
+      "kind": "model card",
+      "source_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Computer-Use-Model-Card.pdf",
+      "archive_path": "2025/google/2025-10_gemini-2.5-computer-use.pdf",
+      "sha256": "b3f56bc303fcffdc7eb76903843f273565a8eb3a686686cd55195fa2816cc39d",
+      "published_on": null,
+      "source_type": "publisher",
+      "checked_on": "2026-12-07"
+    }
+  ],
+  "facts": [
+    {
+      "id": "qwen-synthetic-pretrain",
+      "document_id": "qwen2-5-1m",
+      "concept_id": "synthetic-data",
+      "relation": "adopts",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "Qwen2.5-1M series",
+        "stage": "pretraining",
+        "conditions": "Long-context pretraining only; this does not establish dataset proportions."
+      },
+      "claim": "The authors augmented natural long-text material with synthetic examples intended to teach long-range dependencies.",
+      "evidence": {
+        "page": 3,
+        "section": "3 Pre-training",
+        "quote": "augmented the natural corpus with synthetic data"
+      },
+      "measurement": null
+    },
+    {
+      "id": "qwen-sparse-prefill",
+      "document_id": "qwen2-5-1m",
+      "concept_id": "sparse-attention",
+      "relation": "implements",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "Qwen2.5-1M deployment stack",
+        "stage": "inference",
+        "conditions": "Applies to the documented serving implementation; not a model-wide speedup claim."
+      },
+      "claim": "The described deployment stack implements MInference-based sparse attention for prefill.",
+      "evidence": {
+        "page": 7,
+        "section": "5.2 Efficient Inference with Sparse Attention",
+        "quote": "sparse attention mechanism based on MInference"
+      },
+      "measurement": null
+    },
+    {
+      "id": "r1-rejection-sampling",
+      "document_id": "deepseek-r1",
+      "concept_id": "rejection-sampling",
+      "relation": "adopts",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "DeepSeek-R1",
+        "stage": "post-training",
+        "conditions": "DeepSeek-R1 pipeline only, not R1-Zero or distilled descendants."
+      },
+      "claim": "Reasoning trajectories for a subsequent supervised training round were generated via rejection sampling from the reasoning RL checkpoint.",
+      "evidence": {
+        "page": 10,
+        "section": "2.3.3 Rejection Sampling and Supervised Fine-Tuning",
+        "quote": "rejection sampling from the checkpoint"
+      },
+      "measurement": null
+    },
+    {
+      "id": "r1-aime-pass1",
+      "document_id": "deepseek-r1",
+      "concept_id": "aime-2024",
+      "relation": "evaluated_on",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "DeepSeek-R1",
+        "stage": "evaluation",
+        "conditions": "Author-reported AIME 2024 result; not independent reproduction, consensus@64, or a pass@64 value."
+      },
+      "claim": "The authors report 79.8% pass@1 on AIME 2024.",
+      "evidence": {
+        "page": 4,
+        "section": "1.2 Summary of Evaluation Results",
+        "quote": "79.8% Pass@1 on AIME 2024"
+      },
+      "measurement": {
+        "value": 79.8,
+        "unit": "percent",
+        "metric": "pass@1"
+      }
+    },
+    {
+      "id": "gpt-oss-mxfp4",
+      "document_id": "gpt-oss",
+      "concept_id": "mxfp4",
+      "relation": "adopts",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "gpt-oss-120b and gpt-oss-20b",
+        "stage": "post-training",
+        "conditions": "MoE weights only; do not infer the precision of all tensors or of inference activations."
+      },
+      "claim": "The model card describes quantization of the MoE weights to MXFP4 during post-training.",
+      "evidence": {
+        "page": 3,
+        "section": "2.1 Quantization",
+        "quote": "quantization of the MoE weights to MXFP4 format"
+      },
+      "measurement": null
+    },
+    {
+      "id": "gpt-oss-codeforces",
+      "document_id": "gpt-oss",
+      "concept_id": "codeforces",
+      "relation": "evaluated_on",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "gpt-oss-120b and gpt-oss-20b",
+        "stage": "evaluation",
+        "conditions": "No score, evaluator equivalence, or reproducibility claim."
+      },
+      "claim": "The authors include Codeforces Elo in their coding assessment.",
+      "evidence": {
+        "page": 9,
+        "section": "Capabilities evaluation: Coding",
+        "quote": "Coding: Codeforces Elo"
+      },
+      "measurement": null
+    },
+    {
+      "id": "olmo3-global-dedup",
+      "document_id": "olmo-3",
+      "concept_id": "deduplication",
+      "relation": "adopts",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "Olmo 3 pretraining corpus",
+        "stage": "pretraining",
+        "conditions": "The novelty statement describes the authors’ tooling, not an independently measured gain."
+      },
+      "claim": "The report describes new tooling for global deduplication in its pretraining data recipe.",
+      "evidence": {
+        "page": 5,
+        "section": "Dolma 3 overview",
+        "quote": "global deduplication at the trillion-token scale"
+      },
+      "measurement": null
+    },
+    {
+      "id": "medxiaohe-hash-dedup",
+      "document_id": "medxiaohe",
+      "concept_id": "deduplication",
+      "relation": "adopts",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "MedXIAOHE pretraining corpus",
+        "stage": "pretraining",
+        "conditions": "Applies to the reported pretraining corpus pipeline."
+      },
+      "claim": "MedXIAOHE’s team applied hash-based deduplication alongside rule-based filtering and model-based quality control.",
+      "evidence": {
+        "page": 6,
+        "section": "Pretraining data pipeline",
+        "quote": "hash-based deduplication, rule-based filtering, and model-based quality control"
+      },
+      "measurement": null
+    },
+    {
+      "id": "phi4vr-multimodal-corpus",
+      "document_id": "phi-4-reasoning-vision-15b",
+      "concept_id": "multimodal-data",
+      "relation": "adopts",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "Phi-4-reasoning-vision-15B multimodal training",
+        "stage": "pretraining",
+        "conditions": "The report distinguishes this multimodal budget from the underlying Phi-4 and Phi-4-Reasoning token counts."
+      },
+      "claim": "The authors describe training the vision model with a multimodal data corpus.",
+      "evidence": {
+        "page": 2,
+        "section": "Introduction",
+        "quote": "200 billion tokens of multimodal data"
+      },
+      "measurement": null
+    },
+    {
+      "id": "qwen3-smaller-model-distill",
+      "document_id": "qwen3",
+      "concept_id": "distillation",
+      "relation": "adopts",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "Smaller Qwen3 models",
+        "stage": "post-training",
+        "conditions": "This statement concerns the smaller models, not every Qwen3 variant."
+      },
+      "claim": "The Qwen3 team used strong-to-weak distillation for smaller models.",
+      "evidence": {
+        "page": 2,
+        "section": "Introduction",
+        "quote": "For smaller models, we use strong-to-weak distillation"
+      },
+      "measurement": null
+    },
+    {
+      "id": "hunyuan-turbos-moe",
+      "document_id": "hunyuan-turbos",
+      "concept_id": "mixture-of-experts",
+      "relation": "implements",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "Hunyuan-TurboS",
+        "stage": "pretraining",
+        "conditions": "Architectural disclosure, not a measured efficiency comparison."
+      },
+      "claim": "Hunyuan-TurboS is described as a MoE model combining Transformer and Mamba components.",
+      "evidence": {
+        "page": 1,
+        "section": "Abstract",
+        "quote": "hybrid Transformer-Mamba Mixture of Experts (MoE) model"
+      },
+      "measurement": null
+    },
+    {
+      "id": "longcat-prover-verified-rl",
+      "document_id": "longcat-flash-prover",
+      "concept_id": "reinforcement-learning",
+      "relation": "adopts",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "LongCat-Flash-Prover",
+        "stage": "post-training",
+        "conditions": "Applies to the reported formal reasoning workflow, not general-purpose agent success."
+      },
+      "claim": "The report describes using agentic reinforcement learning with verified rewards for formal reasoning tasks.",
+      "evidence": {
+        "page": 2,
+        "section": "Method overview",
+        "quote": "we perform agentic reinforcement learning with verified reward"
+      },
+      "measurement": null
+    },
+    {
+      "id": "nemotron-super-mtp-draft",
+      "document_id": "nemotron-3-super",
+      "concept_id": "speculative-decoding",
+      "relation": "implements",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "Nemotron 3 Super",
+        "stage": "inference",
+        "conditions": "The MTP heads act as an internal drafter; no transferable speedup is claimed here."
+      },
+      "claim": "Nemotron 3 Super uses its multi-token prediction heads for native speculative decoding.",
+      "evidence": {
+        "page": 6,
+        "section": "Multi-token prediction",
+        "quote": "MTP enables native speculative decoding"
+      },
+      "measurement": null
+    },
+    {
+      "id": "longcat-flash-overlapped-ep",
+      "document_id": "longcat-flash",
+      "concept_id": "expert-parallelism",
+      "relation": "implements",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "LongCat-Flash ScMoE",
+        "stage": "inference",
+        "conditions": "The report specifies intra-node tensor parallelism on dense FFNs and inter-node expert traffic over RDMA."
+      },
+      "claim": "ScMoE overlaps intra-node tensor-parallel communication with inter-node expert-parallel communication.",
+      "evidence": {
+        "page": 8,
+        "section": "ScMoE communication",
+        "quote": "fully overlapped with inter-node Expert Parallelism communication"
+      },
+      "measurement": null
+    },
+    {
+      "id": "qwen3-omni-fixed-cache",
+      "document_id": "qwen3-omni",
+      "concept_id": "kv-cache",
+      "relation": "implements",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "Qwen3-Omni-30B-A3B audio generation",
+        "stage": "inference",
+        "conditions": "Applies to the fixed-step audio inference mechanism, not all text or video requests."
+      },
+      "claim": "The fixed-step audio inference mechanism can use a fixed KV-cache memory space.",
+      "evidence": {
+        "page": 6,
+        "section": "Streaming audio generation",
+        "quote": "leverage a fixed KV cache memory space for acceleration"
+      },
+      "measurement": null
+    },
+    {
+      "id": "kimi-k2-agent-bench-suite",
+      "document_id": "kimi-k2-open",
+      "concept_id": "agent-evaluation",
+      "relation": "evaluated_on",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "Kimi K2 non-thinking variant",
+        "stage": "evaluation",
+        "conditions": "Publisher results only. The excerpt does not establish a matched external harness or comparable scores."
+      },
+      "claim": "The Kimi K2 report includes Tau2-Bench, ACEBench (English) and SWE-Bench Verified in its agent evaluation.",
+      "evidence": {
+        "page": 1,
+        "section": "Abstract",
+        "quote": "66.1 on Tau2-Bench, 76.5 on ACEBench (En), 65.8 on SWE-Bench Verified"
+      },
+      "measurement": null
+    },
+    {
+      "id": "step-deepresearch-adr-bench",
+      "document_id": "step-deepresearch",
+      "concept_id": "agent-evaluation",
+      "relation": "evaluated_on",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "Step-DeepResearch",
+        "stage": "evaluation",
+        "conditions": "Publisher-organized expert evaluation, not an independent replication or a matched comparison to another paper."
+      },
+      "claim": "The authors evaluate Step-DeepResearch on ADR-Bench using expert human judgments.",
+      "evidence": {
+        "page": 1,
+        "section": "Abstract",
+        "quote": "In expert human evaluations on ADR-Bench"
+      },
+      "measurement": null
+    },
+    {
+      "id": "gemini-computer-use-harness",
+      "document_id": "gemini-2-5-computer-use",
+      "concept_id": "agent-evaluation",
+      "relation": "evaluated_on",
+      "status": "publisher_disclosed",
+      "review_status": "source_checked",
+      "extraction": "manual_source_check",
+      "scope": {
+        "variant": "Gemini 2.5 Computer Use (October 2025)",
+        "stage": "evaluation",
+        "conditions": "The table mixes source and harness types. OSWorld is marked unsupported for this model."
+      },
+      "claim": "The model card reports web and mobile control results and identifies score sources and harnesses separately.",
+      "evidence": {
+        "page": 3,
+        "section": "Results",
+        "quote": "performance on multiple web and mobile control benchmarks"
+      },
+      "measurement": null
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 name = "awesome-llm-tech-reports"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["pypdf>=5,<8"]
+dependencies = ["pypdf==7.3.0"]
 
 [project.optional-dependencies]
 postgres = ["psycopg[binary]>=3.3,<4"]

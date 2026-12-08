@@ -1,0 +1,8 @@
+{
+  "catalog_sha256_current": "97b8b0bd74c3b17099c1d9f84f6a83a15745d9a540b43b70c71649d9ab42c13b",
+  "failure_stage": null,
+  "pdf_parser": "pypdf 7.3.0",
+  "published_catalog_sha256": "97b8b0bd74c3b17099c1d9f84f6a83a15745d9a540b43b70c71649d9ab42c13b",
+  "state": "current",
+  "version": 1
+}

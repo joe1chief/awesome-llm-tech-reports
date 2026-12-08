@@ -1,0 +1,29 @@
+name: Observatory preview (read-only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e
+      - name: Verify and generate preview
+        run: |
+          make observatory-check
+          uv run --no-sync python scripts/report_observatory_publish.py strict --output-dir "$RUNNER_TEMP/observatory-preview"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: observatory-preview
+          path: ${{ runner.temp }}/observatory-preview/
+          if-no-files-found: error

@@ -1,0 +1,1241 @@
+{
+  "archive_commit": "a7eb4c344e32a326e0ae035be3a49972322feb10",
+  "catalog_sha256": "97b8b0bd74c3b17099c1d9f84f6a83a15745d9a540b43b70c71649d9ab42c13b",
+  "counts": {
+    "by_stratum": {
+      "algorithm": 12,
+      "data": 12,
+      "evaluation": 12,
+      "infrastructure": 12
+    },
+    "by_type": {
+      "model card": 9,
+      "publisher snapshot": 13,
+      "system card": 4,
+      "technical report": 22
+    },
+    "claims": 18,
+    "documents_with_checked_claims": 15,
+    "publishers": 22,
+    "screened_documents": 48
+  },
+  "documents": [
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Qwen2.5-1M Technical Report"
+      },
+      "archive_path": "2025/alibaba_qwen/2025-01_qwen2.5-1m.pdf",
+      "catalog_id": "2025-01_qwen2_5_1m",
+      "catalog_release_date": "2025-01",
+      "kind": "technical report",
+      "model": "Qwen2.5-1M",
+      "publisher": "Alibaba",
+      "rationale": "Long-context corpus construction and context-length progression",
+      "sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+      "source_checked_fact_ids": [
+        "qwen-sparse-prefill",
+        "qwen-synthetic-pretrain"
+      ],
+      "source_url": "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen2.5-1M/Qwen2_5_1M_Technical_Report.pdf",
+      "stratum": "data"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Olmo 3 Olmo Team"
+      },
+      "archive_path": "2025/allenai/2025-12_olmo-3.pdf",
+      "catalog_id": "2025-12_olmo_3",
+      "catalog_release_date": "2025-12",
+      "kind": "technical report",
+      "model": "OLMo 3",
+      "publisher": "Allen AI",
+      "rationale": "Open corpus recipes and large-scale deduplication",
+      "sha256": "e1046c9114e17cfce6f9acc9c2fad2990a19dc06ae39e5f3e5b50fee6f541604",
+      "source_checked_fact_ids": [
+        "olmo3-global-dedup"
+      ],
+      "source_url": "https://arxiv.org/pdf/2512.13961",
+      "stratum": "data"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "HuggingFaceTB/SmolLM3-3B"
+      },
+      "archive_path": "2025/huggingface/2025-10_smollm3.pdf",
+      "catalog_id": "2025-10_smollm3",
+      "catalog_release_date": "2025-10",
+      "kind": "model card",
+      "model": "SmolLM3",
+      "publisher": "Hugging Face",
+      "rationale": "Small-model training data and compute efficiency",
+      "sha256": "0cac910268b12f014cd22aa809d938dfeb947aa214426b6c2aac89ed33e9cee3",
+      "source_checked_fact_ids": [],
+      "source_url": "https://huggingface.co/HuggingFaceTB/SmolLM3-3B",
+      "stratum": "data"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Qwen2.5 VL!"
+      },
+      "archive_path": "2025/alibaba_qwen/2025-01_qwen2.5-vl.pdf",
+      "catalog_id": "2025-01_qwen2_5_vl",
+      "catalog_release_date": "2025-01",
+      "kind": "publisher snapshot",
+      "model": "Qwen2.5-VL",
+      "publisher": "Alibaba",
+      "rationale": "Multimodal training data for vision-language modeling",
+      "sha256": "f00dfcec38c2b6a0bfe7c528d8809122f02cec333ea4ab3b8e50c0b13986e73c",
+      "source_checked_fact_ids": [],
+      "source_url": "https://qwen.ai/blog?id=qwen2.5-vl",
+      "stratum": "data"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "HunyuanVideo 1.5 Technical Report"
+      },
+      "archive_path": "2025/tencent/2025-11_hunyuanvideo-1.5.pdf",
+      "catalog_id": "2025-11_hunyuanvideo_1_5",
+      "catalog_release_date": "2025-11",
+      "kind": "technical report",
+      "model": "HunyuanVideo 1.5",
+      "publisher": "Tencent",
+      "rationale": "Video corpus curation and captioning",
+      "sha256": "d730db8544e641f9ec14e9905110dad7ae393a8c8ffa8383c2a64b395e656ff2",
+      "source_checked_fact_ids": [],
+      "source_url": "https://arxiv.org/pdf/2511.18870",
+      "stratum": "data"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "MedXIAOHE:AComprehensiveRecipeforBuilding"
+      },
+      "archive_path": "2026/bytedance/2026-02_medxiaohe-a-comprehensive-recipe-for-building-medical-mllms.pdf",
+      "catalog_id": "2026-02_medxiaohe__a_comprehensive_recipe_for_building_medical_mllms",
+      "catalog_release_date": "2026-02",
+      "kind": "technical report",
+      "model": "MedXIAOHE: A Comprehensive Recipe for Building Medical MLLMs",
+      "publisher": "ByteDance",
+      "rationale": "Specialized medical data curation and multimodal preprocessing",
+      "sha256": "abfdecdfa35466992bde4e07470b3d4b13e840395733551b8f0717da6eb79506",
+      "source_checked_fact_ids": [
+        "medxiaohe-hash-dedup"
+      ],
+      "source_url": "https://arxiv.org/pdf/2602.12705",
+      "stratum": "data"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Seed1.5-VL Technical Report"
+      },
+      "archive_path": "2025/bytedance/2025-05_seed1.5-vl.pdf",
+      "catalog_id": "2025-05_seed1_5_vl",
+      "catalog_release_date": "2025-05",
+      "kind": "technical report",
+      "model": "Seed1.5-VL",
+      "publisher": "ByteDance",
+      "rationale": "Large-scale vision-language pretraining recipe",
+      "sha256": "31f4a473f3653102aa2db5c13c9cfad6e667fe0a5440d2916a02e086b9f1d5e4",
+      "source_checked_fact_ids": [],
+      "source_url": "https://arxiv.org/pdf/2505.07062",
+      "stratum": "data"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "MiniCPM-o 4.5: Towards Real-Time"
+      },
+      "archive_path": "2026/openbmb/2026-04_minicpm-o-4.5.pdf",
+      "catalog_id": "2026-04_minicpm_o_4_5",
+      "catalog_release_date": "2026-04",
+      "kind": "technical report",
+      "model": "MiniCPM-o 4.5",
+      "publisher": "OpenBMB",
+      "rationale": "Data for real-time omni-modal interaction",
+      "sha256": "29e0be3ce6b6181bd385c1de56c7f7f7b106a8a98ec250a64625a9ab281f5029",
+      "source_checked_fact_ids": [],
+      "source_url": "https://arxiv.org/pdf/2604.27393",
+      "stratum": "data"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "internlm/Intern-S1-mini"
+      },
+      "archive_path": "2025/internlm/2025-08_intern-s1-mini.pdf",
+      "catalog_id": "2025-08_intern_s1_mini",
+      "catalog_release_date": "2025-08",
+      "kind": "model card",
+      "model": "Intern-S1-mini",
+      "publisher": "InternLM",
+      "rationale": "Small specialized model as a data-recipe comparison",
+      "sha256": "ec75c6a22fc3bd3b7083426079892105511d335f7500319aba55c2bcd8e5a18e",
+      "source_checked_fact_ids": [],
+      "source_url": "https://huggingface.co/internlm/Intern-S1-mini",
+      "stratum": "data"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "QuarkMed Medical Foundation Model Technical Report"
+      },
+      "archive_path": "2025/quark/2025-08_quarkmed-medical-foundation-model.pdf",
+      "catalog_id": "2025-08_quarkmed_medical_foundation_model",
+      "catalog_release_date": "2025-08",
+      "kind": "technical report",
+      "model": "QuarkMed Medical Foundation Model",
+      "publisher": "Quark (Alibaba)",
+      "rationale": "Clinical text data curation and specialized corpus construction",
+      "sha256": "1941a90330f7354d3f2441a9cd1679d545d1b662bf5e556e845e17ccc70ecf72",
+      "source_checked_fact_ids": [],
+      "source_url": "https://arxiv.org/pdf/2508.11894",
+      "stratum": "data"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "LongCat-Image Technical Report"
+      },
+      "archive_path": "2025/meituan/2025-12_longcat-image.pdf",
+      "catalog_id": "2025-12_longcat_image",
+      "catalog_release_date": "2025-12",
+      "kind": "technical report",
+      "model": "LongCat-Image",
+      "publisher": "Meituan",
+      "rationale": "Image training corpus, captions and filtering",
+      "sha256": "45f84128497b9256873137be8c654d59efb166e2ac6c90ee7e5ecd39937f62ef",
+      "source_checked_fact_ids": [],
+      "source_url": "https://arxiv.org/pdf/2512.07584",
+      "stratum": "data"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Phi-4-reasoning-vision-15B Technical Report"
+      },
+      "archive_path": "2026/microsoft/2026-03_phi-4-reasoning-vision-15b.pdf",
+      "catalog_id": "2026-03_phi_4_reasoning_vision_15b",
+      "catalog_release_date": "2026-03",
+      "kind": "technical report",
+      "model": "Phi-4-reasoning-vision-15B",
+      "publisher": "Microsoft",
+      "rationale": "Multimodal training under a reduced token budget",
+      "sha256": "3acb035633a88c6fd8d0518f3ff1a2bee4a719030458aa6c7a6aab8226f67c29",
+      "source_checked_fact_ids": [
+        "phi4vr-multimodal-corpus"
+      ],
+      "source_url": "https://arxiv.org/pdf/2603.03975",
+      "stratum": "data"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "DeepSeek-R1: Incentivizing Reasoning Capability"
+      },
+      "archive_path": "2025/deepseek/2025-01_deepseek-r1.pdf",
+      "catalog_id": "2025-01_deepseek_r1",
+      "catalog_release_date": "2025-01",
+      "kind": "technical report",
+      "model": "DeepSeek-R1",
+      "publisher": "DeepSeek",
+      "rationale": "Reasoning reinforcement learning and rejection sampling",
+      "sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+      "source_checked_fact_ids": [
+        "r1-aime-pass1",
+        "r1-rejection-sampling"
+      ],
+      "source_url": "https://github.com/deepseek-ai/DeepSeek-R1/raw/main/DeepSeek_R1.pdf",
+      "stratum": "algorithm"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Qwen3 Technical Report"
+      },
+      "archive_path": "2025/alibaba_qwen/2025-04_qwen3.pdf",
+      "catalog_id": "2025-04_qwen3",
+      "catalog_release_date": "2025-04",
+      "kind": "technical report",
+      "model": "Qwen3",
+      "publisher": "Alibaba",
+      "rationale": "Post-training differences across model sizes",
+      "sha256": "5c54b9fa76b5be63678c325c65f2c13dbdaff3f4a4a1cf1a26a2352a7afa91eb",
+      "source_checked_fact_ids": [
+        "qwen3-smaller-model-distill"
+      ],
+      "source_url": "https://raw.githubusercontent.com/QwenLM/Qwen3/main/Qwen3_Technical_Report.pdf",
+      "stratum": "algorithm"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Qwen3.5: Towards Native Multimodal Agents 2026/02/16"
+      },
+      "archive_path": "2025/alibaba_qwen/2025-09_qwen3.5.pdf",
+      "catalog_id": "2025-09_qwen3_5",
+      "catalog_release_date": "2025-09",
+      "kind": "publisher snapshot",
+      "model": "Qwen3.5",
+      "publisher": "Alibaba",
+      "rationale": "Hybrid architecture comparison only; the saved page is dated 2026-02-16 and conflicts with the catalog month. Do not use this entry for chronology.",
+      "sha256": "7564a3021bb7f35fff90e10dc0d2a22c257c8002dbfced2f8a5076437f2da1c0",
+      "source_checked_fact_ids": [],
+      "source_url": "https://qwen.ai/blog?id=qwen3.5",
+      "stratum": "algorithm"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Hunyuan-TurboS: Advancing Large Language Models"
+      },
+      "archive_path": "2025/tencent/2025-05_hunyuan-turbos-advancing-large-language-models-through-mamba-transformer-synergy-and-adaptive-chain-of-thought.pdf",
+      "catalog_id": "2025-05_hunyuan_turbos__advancing_large_language_models_through_mamba_transformer_synergy_and_adaptive_chain_of_thought",
+      "catalog_release_date": "2025-05",
+      "kind": "technical report",
+      "model": "Hunyuan-TurboS: Advancing Large Language Models through Mamba-Transformer Synergy and Adaptive Chain-of-Thought",
+      "publisher": "Tencent",
+      "rationale": "Transformer and Mamba hybrid design",
+      "sha256": "87ed9edf571f0e98844595140e32de3d83dc064097fc3522eaa2534c67d46488",
+      "source_checked_fact_ids": [
+        "hunyuan-turbos-moe"
+      ],
+      "source_url": "https://arxiv.org/pdf/2505.15431",
+      "stratum": "algorithm"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "INTERN-S1: A SCIENTIFIC MULTIMODAL FOUNDATION MODEL"
+      },
+      "archive_path": "2025/internlm/2025-10_intern-s1.pdf",
+      "catalog_id": "2025-10_intern_s1",
+      "catalog_release_date": "2025-10",
+      "kind": "technical report",
+      "model": "Intern-S1",
+      "publisher": "InternLM",
+      "rationale": "Scientific multimodal modeling and training recipe",
+      "sha256": "08b812d19d83c83dc351078c346828ab7ebb812208fa54db990eaed954195fd0",
+      "source_checked_fact_ids": [],
+      "source_url": "https://arxiv.org/pdf/2508.15763",
+      "stratum": "algorithm"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Gemma 4 model overview"
+      },
+      "archive_path": "2026/google/2026-04_gemma-4.pdf",
+      "catalog_id": "2026-04_gemma_4",
+      "catalog_release_date": "2026-04",
+      "kind": "model card",
+      "model": "Gemma 4",
+      "publisher": "Google",
+      "rationale": "Open model variants and architectural comparisons",
+      "sha256": "a80ed05cbe237054010568444cb07b849e2eb5b17cae9f08768e999adce639b7",
+      "source_checked_fact_ids": [],
+      "source_url": "https://ai.google.dev/gemma/docs/core/model_card_4?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content",
+      "stratum": "algorithm"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "GLM-5 - Overview"
+      },
+      "archive_path": "2026/zhipu/2026-02_glm-5.pdf",
+      "catalog_id": "2026-02_glm_5",
+      "catalog_release_date": "2026-02",
+      "kind": "publisher snapshot",
+      "model": "GLM-5",
+      "publisher": "Zhipu AI",
+      "rationale": "Publisher description of an agentic model architecture",
+      "sha256": "c39a19bc69946d8177da4699a0126e85b35c3bfe1406a24d2b3aaac58e0799d0",
+      "source_checked_fact_ids": [],
+      "source_url": "https://docs.z.ai/guides/llm/glm-5",
+      "stratum": "algorithm"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "inclusionAI / Ling-V2.5"
+      },
+      "archive_path": "2026/inclusionai/2026-02_ling-2.5.pdf",
+      "catalog_id": "2026-02_ling_2_5",
+      "catalog_release_date": "2026-02",
+      "kind": "publisher snapshot",
+      "model": "Ling 2.5",
+      "publisher": "InclusionAI (Ant Group)",
+      "rationale": "Sparse reasoning-model architecture comparison",
+      "sha256": "4e51395d3feb359e44c54d0dfd6948345bed71ac4263968f6079dfa8793186f9",
+      "source_checked_fact_ids": [],
+      "source_url": "https://github.com/inclusionAI/Ling-V2.5",
+      "stratum": "algorithm"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "LongCat-Flash-Prover: Advancing Native Formal Reasoning"
+      },
+      "archive_path": "2026/meituan/2026-03_longcat-flash-prover.pdf",
+      "catalog_id": "2026-03_longcat_flash_prover",
+      "catalog_release_date": "2026-03",
+      "kind": "technical report",
+      "model": "LongCat-Flash-Prover",
+      "publisher": "Meituan",
+      "rationale": "Tool-integrated training for formal reasoning",
+      "sha256": "4de97fc29c57ede64fef7676db8283b46593224fb950773e9fb6c1b579307c2e",
+      "source_checked_fact_ids": [
+        "longcat-prover-verified-rl"
+      ],
+      "source_url": "https://arxiv.org/pdf/2603.21065",
+      "stratum": "algorithm"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Agent World Model: Infinity Synthetic Environments"
+      },
+      "archive_path": "2026/snowflake/2026-02_arctic-awm.pdf",
+      "catalog_id": "2026-02_arctic_awm",
+      "catalog_release_date": "2026-02",
+      "kind": "technical report",
+      "model": "Arctic-AWM",
+      "publisher": "Snowflake",
+      "rationale": "Agent reinforcement learning with synthetic environments",
+      "sha256": "d419444310b6f00e20f9d44ddf1776dab8114c5476b5499486b374e3e17926ed",
+      "source_checked_fact_ids": [],
+      "source_url": "https://arxiv.org/pdf/2602.10090",
+      "stratum": "algorithm"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "InternLM3-8B-Instruct Introduction"
+      },
+      "archive_path": "2025/internlm/2025-01_internlm3.pdf",
+      "catalog_id": "2025-01_internlm3",
+      "catalog_release_date": "2025-01",
+      "kind": "publisher snapshot",
+      "model": "InternLM3",
+      "publisher": "InternLM",
+      "rationale": "Small instruction-model training design",
+      "sha256": "09dd6599d09863c8f7517ea8e5c0da633d487704a55991f7c3c13590586df81a",
+      "source_checked_fact_ids": [],
+      "source_url": "https://internlm.readthedocs.io/en/latest/model_card/InternLM3.html",
+      "stratum": "algorithm"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Qwen2.5-Max: Exploring"
+      },
+      "archive_path": "2025/alibaba_qwen/2025-01_qwen2.5-max.pdf",
+      "catalog_id": "2025-01_qwen2_5_max",
+      "catalog_release_date": "2025-01",
+      "kind": "publisher snapshot",
+      "model": "Qwen2.5-Max",
+      "publisher": "Alibaba",
+      "rationale": "Sparse scaling snapshot as an earlier comparator",
+      "sha256": "4eed77de65e9ad5dc7f5a12662c533ec5384bbfa705ce0c242a09929213d9acf",
+      "source_checked_fact_ids": [],
+      "source_url": "https://qwen.ai/blog?id=qwen2.5-max",
+      "stratum": "algorithm"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "gpt-oss-120b & gpt-oss-20b Model Card"
+      },
+      "archive_path": "2025/openai/2025-08_gpt-oss-120b-20b.pdf",
+      "catalog_id": "2025-08_gpt_oss_120b_20b",
+      "catalog_release_date": "2025-08",
+      "kind": "model card",
+      "model": "gpt-oss-120b/20b",
+      "publisher": "OpenAI",
+      "rationale": "Weight-precision choices for deployment",
+      "sha256": "2ac01b3fc31dc9638169b3909ac1986e00853f226c63c365c215228a4f514f6a",
+      "source_checked_fact_ids": [
+        "gpt-oss-codeforces",
+        "gpt-oss-mxfp4"
+      ],
+      "source_url": "https://deploymentsafety.openai.com/gpt-oss",
+      "stratum": "infrastructure"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Qwen3-Next: Towards"
+      },
+      "archive_path": "2025/alibaba_qwen/2025-09_qwen3-next.pdf",
+      "catalog_id": "2025-09_qwen3_next",
+      "catalog_release_date": "2025-09",
+      "kind": "publisher snapshot",
+      "model": "Qwen3-Next",
+      "publisher": "Alibaba",
+      "rationale": "Hybrid architecture for long-context inference",
+      "sha256": "79bccac4edd7924d41c6616a2682e6f7995086b8a4e8e9d61a52dacd5febedfb",
+      "source_checked_fact_ids": [],
+      "source_url": "https://qwen.ai/blog?id=qwen3-next",
+      "stratum": "infrastructure"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Nemotron 3 Super: Open, Efficient"
+      },
+      "archive_path": "2026/nvidia/2026-03_nemotron-3-super.pdf",
+      "catalog_id": "2026-03_nemotron_3_super",
+      "catalog_release_date": "2026-03",
+      "kind": "technical report",
+      "model": "Nemotron 3 Super",
+      "publisher": "NVIDIA",
+      "rationale": "Native speculative decoding and draft heads",
+      "sha256": "73ea5d737b9c7c62a39ed3edefbecb82e5a23681bc2c4167e202eeee7b3d254d",
+      "source_checked_fact_ids": [
+        "nemotron-super-mtp-draft"
+      ],
+      "source_url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3-Super-Technical-Report.pdf",
+      "stratum": "infrastructure"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Scaling Embeddings Outperforms Scaling Experts in Language Models"
+      },
+      "archive_path": "2026/meituan/2026-01_longcat-flash-lite.pdf",
+      "catalog_id": "2026-01_longcat_flash_lite",
+      "catalog_release_date": "2026-01",
+      "kind": "technical report",
+      "model": "LongCat-Flash-Lite",
+      "publisher": "Meituan",
+      "rationale": "Embedding scaling as an inference-efficiency comparison",
+      "sha256": "a1a33afc04ebc8e6cb625838469c4f4e177937cd0f965fde28917cac1edf2f8e",
+      "source_checked_fact_ids": [],
+      "source_url": "https://arxiv.org/pdf/2601.21204",
+      "stratum": "infrastructure"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "The Llama 4 herd: The beginning"
+      },
+      "archive_path": "2025/meta/2025-04_llama-4-scout-maverick.pdf",
+      "catalog_id": "2025-04_llama_4_scout_maverick",
+      "catalog_release_date": "2025-04",
+      "kind": "publisher snapshot",
+      "model": "Llama 4 Scout/Maverick",
+      "publisher": "Meta",
+      "rationale": "Publisher deployment claims for a multimodal MoE family",
+      "sha256": "0c70f6417e2c728ba10c1542a3c72f741d25f410b7fba7c8a91d7a4d4a8b4abb",
+      "source_checked_fact_ids": [],
+      "source_url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/",
+      "stratum": "infrastructure"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "LongCat-Flash Technical Report"
+      },
+      "archive_path": "2025/meituan/2025-09_longcat-flash.pdf",
+      "catalog_id": "2025-09_longcat_flash",
+      "catalog_release_date": "2025-09",
+      "kind": "technical report",
+      "model": "LongCat-Flash",
+      "publisher": "Meituan",
+      "rationale": "Expert communication overlap in large-scale inference",
+      "sha256": "f6cbaaad52fafa7e07647a739d08b033aa6a26ca3f748519a1b9863b2b58ce00",
+      "source_checked_fact_ids": [
+        "longcat-flash-overlapped-ep"
+      ],
+      "source_url": "https://arxiv.org/pdf/2509.01322",
+      "stratum": "infrastructure"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Qwen3-Omni Technical Report"
+      },
+      "archive_path": "2025/alibaba_qwen/2025-09_qwen3-omni.pdf",
+      "catalog_id": "2025-09_qwen3_omni",
+      "catalog_release_date": "2025-09",
+      "kind": "technical report",
+      "model": "Qwen3-Omni",
+      "publisher": "Alibaba",
+      "rationale": "Streaming audio latency and bounded KV-cache design",
+      "sha256": "4608d7f5d0694dd09a66144dac921797e161331d92b5eef133615bec392ec928",
+      "source_checked_fact_ids": [
+        "qwen3-omni-fixed-cache"
+      ],
+      "source_url": "https://arxiv.org/pdf/2509.17765",
+      "stratum": "infrastructure"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "meituan-longcat/LongCat-2.0"
+      },
+      "archive_path": "2026/meituan/2026-07_longcat-2.0.pdf",
+      "catalog_id": "2026-07_longcat_2_0",
+      "catalog_release_date": "2026-07",
+      "kind": "model card",
+      "model": "LongCat-2.0",
+      "publisher": "Meituan",
+      "rationale": "Recent large-model serving comparison",
+      "sha256": "84d4661747531ac8be8abcd2d3f07c1c0f20eb2ed8b9886b9ee727167789da59",
+      "source_checked_fact_ids": [],
+      "source_url": "https://huggingface.co/meituan-longcat/LongCat-2.0",
+      "stratum": "infrastructure"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "MiniMax M2.7: Early Echoes of Self-Evolution"
+      },
+      "archive_path": "2026/minimax/2026-03_minimax-m2.7.pdf",
+      "catalog_id": "2026-03_minimax_m2_7",
+      "catalog_release_date": "2026-03-18",
+      "kind": "publisher snapshot",
+      "model": "MiniMax M2.7",
+      "publisher": "MiniMax",
+      "rationale": "Production-oriented release comparison; not a serving benchmark",
+      "sha256": "7ee3d16b83dde37fd344c4d6ccdbeef3908635f92e23e5af169c18c424115215",
+      "source_checked_fact_ids": [],
+      "source_url": "https://www.minimax.io/news/minimax-m27-en",
+      "stratum": "infrastructure"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Gemini 2.0 Flash-Lite Model Card"
+      },
+      "archive_path": "2025/google/2025-04_gemini-2.0-flash-lite.pdf",
+      "catalog_id": "2025-04_gemini_2_0_flash_lite",
+      "catalog_release_date": "2025-04",
+      "kind": "model card",
+      "model": "Gemini 2.0 Flash-Lite",
+      "publisher": "Google",
+      "rationale": "Earlier low-latency model-card baseline",
+      "sha256": "fafcad388912b4108943b9332399c34e55001e102cb67432a78e32d05db62757",
+      "source_checked_fact_ids": [],
+      "source_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-0-Flash-Lite-Model-Card.pdf",
+      "stratum": "infrastructure"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Gemini 3 Flash Model Card"
+      },
+      "archive_path": "2025/google/2025-12_gemini-3-flash.pdf",
+      "catalog_id": "2025-12_gemini_3_flash",
+      "catalog_release_date": "2025-12",
+      "kind": "model card",
+      "model": "Gemini 3 Flash",
+      "publisher": "Google",
+      "rationale": "Later Flash-family efficiency comparator",
+      "sha256": "b2800104a47322d76d80a72bfb128ba7f0bacffc419ae9bb630eae289c761ba0",
+      "source_checked_fact_ids": [],
+      "source_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Flash-Model-Card.pdf",
+      "stratum": "infrastructure"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "LongCat-Next: Lexicalizing Modalities as Discrete Tokens"
+      },
+      "archive_path": "2026/meituan/2026-03_longcat-next.pdf",
+      "catalog_id": "2026-03_longcat_next",
+      "catalog_release_date": "2026-03",
+      "kind": "technical report",
+      "model": "LongCat-Next",
+      "publisher": "Meituan",
+      "rationale": "Discrete modality representation and streaming deployment",
+      "sha256": "bc2be31d87e7574cf136aa0f98cc489e7b0032063e12aeef7a9134dd9cd09335",
+      "source_checked_fact_ids": [],
+      "source_url": "https://arxiv.org/pdf/2603.27538",
+      "stratum": "infrastructure"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "MoonshotAI /Kimi-K2.5"
+      },
+      "archive_path": "2026/moonshot/2026-01_kimi-k2.5.pdf",
+      "catalog_id": "2026-01_kimi_k2_5",
+      "catalog_release_date": "2026-01",
+      "kind": "publisher snapshot",
+      "model": "Kimi K2.5",
+      "publisher": "Moonshot AI",
+      "rationale": "Multimodal agent evaluation and harness disclosure",
+      "sha256": "833c1abb86cf32a62e1037e7d91a8c9735ee18546ed760eb58ba312aeb152e3f",
+      "source_checked_fact_ids": [],
+      "source_url": "https://github.com/MoonshotAI/Kimi-K2.5",
+      "stratum": "evaluation"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "KIMI K2: OPEN AGENTIC INTELLIGENCE"
+      },
+      "archive_path": "2025/moonshot/2025-07_kimi-k2-open-agentic-intelligence.pdf",
+      "catalog_id": "2025-07_kimi_k2__open_agentic_intelligence",
+      "catalog_release_date": "2025-07",
+      "kind": "technical report",
+      "model": "Kimi K2: Open Agentic Intelligence",
+      "publisher": "Moonshot AI",
+      "rationale": "Software, tool and agent benchmark protocols",
+      "sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5",
+      "source_checked_fact_ids": [
+        "kimi-k2-agent-bench-suite"
+      ],
+      "source_url": "https://arxiv.org/pdf/2507.20534",
+      "stratum": "evaluation"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "QwenLM /Qwen3-Coder"
+      },
+      "archive_path": "2025/alibaba_qwen/2025-07_qwen3-coder.pdf",
+      "catalog_id": "2025-07_qwen3_coder",
+      "catalog_release_date": "2025-07",
+      "kind": "publisher snapshot",
+      "model": "Qwen3-Coder",
+      "publisher": "Alibaba",
+      "rationale": "Coding-agent evaluation and tool interface comparator",
+      "sha256": "acd7b587195e42a98987ec2f0214856c76eb994ba5cec2a85a4ea8098fcd0463",
+      "source_checked_fact_ids": [],
+      "source_url": "https://github.com/QwenLM/Qwen3-Coder",
+      "stratum": "evaluation"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Step-DeepResearch Technical Report"
+      },
+      "archive_path": "2025/stepfun/2025-12_step-deepresearch.pdf",
+      "catalog_id": "2025-12_step_deepresearch",
+      "catalog_release_date": "2025-12",
+      "kind": "technical report",
+      "model": "Step-DeepResearch",
+      "publisher": "StepFun",
+      "rationale": "Deep research evaluation beyond exact short answers",
+      "sha256": "2a2aa5e5d23fd27d073795484db385b8c9df080e2c002a1572a885cda21a4ad0",
+      "source_checked_fact_ids": [
+        "step-deepresearch-adr-bench"
+      ],
+      "source_url": "https://arxiv.org/pdf/2512.20491",
+      "stratum": "evaluation"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Gemini 2.5 Computer Use Model Card"
+      },
+      "archive_path": "2025/google/2025-10_gemini-2.5-computer-use.pdf",
+      "catalog_id": "2025-10_gemini_2_5_computer_use",
+      "catalog_release_date": "2025-10",
+      "kind": "model card",
+      "model": "Gemini 2.5 Computer Use",
+      "publisher": "Google",
+      "rationale": "Web and mobile control benchmarks and harness provenance",
+      "sha256": "b3f56bc303fcffdc7eb76903843f273565a8eb3a686686cd55195fa2816cc39d",
+      "source_checked_fact_ids": [
+        "gemini-computer-use-harness"
+      ],
+      "source_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-2-5-Computer-Use-Model-Card.pdf",
+      "stratum": "evaluation"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "Gemini Robotics ER 1.6 Model Card"
+      },
+      "archive_path": "2026/google/2026-04_gemini-robotics-er-1.6.pdf",
+      "catalog_id": "2026-04_gemini_robotics_er_1_6",
+      "catalog_release_date": "2026-04",
+      "kind": "model card",
+      "model": "Gemini Robotics-ER 1.6",
+      "publisher": "Google",
+      "rationale": "Embodied reasoning as a contrasting evaluation setting",
+      "sha256": "a8e5bd114c0fee3cd25d518a3168579c9e649a39b4f8fe348fb01e82abc29b43",
+      "source_checked_fact_ids": [],
+      "source_url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Robotics-ER-1-6-Model-Card.pdf",
+      "stratum": "evaluation"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "GPT-5.1-Codex-Max System Card"
+      },
+      "archive_path": "2025/openai/2025-11_gpt-5.1-codex-max.pdf",
+      "catalog_id": "2025-11_gpt_5_1_codex_max",
+      "catalog_release_date": "2025-11",
+      "kind": "system card",
+      "model": "GPT-5.1-Codex-Max",
+      "publisher": "OpenAI",
+      "rationale": "Long-running coding-agent disclosure",
+      "sha256": "43c3faa179f6b5877363dd9d0630cb8c185e825c5c17628a331127ab3a162c23",
+      "source_checked_fact_ids": [],
+      "source_url": "https://cdn.openai.com/pdf/2a7d98b1-57e5-4147-8d0e-683894d782ae/5p1_codex_max_card_03.pdf",
+      "stratum": "evaluation"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "System Card: Claude Opus 4.8"
+      },
+      "archive_path": "2026/anthropic/2026-05_claude-opus-4.8.pdf",
+      "catalog_id": "2026-05_claude_opus_4_8",
+      "catalog_release_date": "2026-05-28",
+      "kind": "system card",
+      "model": "Claude Opus 4.8",
+      "publisher": "Anthropic",
+      "rationale": "Later coding-agent evaluation and harness comparison",
+      "sha256": "0df5d061b6688c2d5839476620d66960011cb69043185dbed87ed1f68ab76d8f",
+      "source_checked_fact_ids": [],
+      "source_url": "https://www-cdn.anthropic.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61/Claude%20Opus%204.8%20System%20Card.pdf",
+      "stratum": "evaluation"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "System Card: Claude Sonnet 4.6"
+      },
+      "archive_path": "2026/anthropic/2026-02_claude-sonnet-4.6.pdf",
+      "catalog_id": "2026-02_claude_sonnet_4_6",
+      "catalog_release_date": "2026-02-17",
+      "kind": "system card",
+      "model": "Claude Sonnet 4.6",
+      "publisher": "Anthropic",
+      "rationale": "Terminal and computer-use evaluation protocols",
+      "sha256": "672339ab327e8798578b3559e8489561db5ad25e81b427de4e306393108e90b6",
+      "source_checked_fact_ids": [],
+      "source_url": "https://www-cdn.anthropic.com/bbd8ef16d70b7a1665f14f306ee88b53f686aa75/Claude%20Sonnet%204.6%20System%20Card.pdf",
+      "stratum": "evaluation"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "MiniMax M2.5: Built for Real- World Productivity"
+      },
+      "archive_path": "2026/minimax/2026-02_minimax-m2.5.pdf",
+      "catalog_id": "2026-02_minimax_m2_5",
+      "catalog_release_date": "2026-02-12",
+      "kind": "publisher snapshot",
+      "model": "MiniMax M2.5",
+      "publisher": "MiniMax",
+      "rationale": "Publisher-reported coding and office-agent evaluation",
+      "sha256": "09e941f7d8e7a3acc153eb102522f7ce3d11b9b011f5290592c50c2ea1a1c8b7",
+      "source_checked_fact_ids": [],
+      "source_url": "https://www.minimax.io/news/minimax-m25",
+      "stratum": "evaluation"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "GLM-5.1 - Overview"
+      },
+      "archive_path": "2026/zhipu/2026-04_glm-5.1.pdf",
+      "catalog_id": "2026-04_glm_5_1",
+      "catalog_release_date": "2026-04-07",
+      "kind": "publisher snapshot",
+      "model": "GLM-5.1",
+      "publisher": "Zhipu AI",
+      "rationale": "Long-horizon task evaluation comparison",
+      "sha256": "5a80da5ca94fe40dd95cca26542e6a9179f8d18aa6a9fd577a701b821e00a7cd",
+      "source_checked_fact_ids": [],
+      "source_url": "https://docs.z.ai/guides/llm/glm-5.1",
+      "stratum": "evaluation"
+    },
+    {
+      "anchor": {
+        "page": 1,
+        "quote": "GPT-5.3-Codex System Card"
+      },
+      "archive_path": "2026/openai/2026-02_gpt-5.3-codex.pdf",
+      "catalog_id": "2026-02_gpt_5_3_codex",
+      "catalog_release_date": "2026-02-05",
+      "kind": "system card",
+      "model": "GPT-5.3-Codex",
+      "publisher": "OpenAI",
+      "rationale": "Coding-agent evaluation and system-card scope",
+      "sha256": "320635949a1e8b127af026167c4e991bb73a7e1f2ab824ee07fd764a92708107",
+      "source_checked_fact_ids": [],
+      "source_url": "https://deploymentsafety.openai.com/gpt-5-3-codex/gpt-5-3-codex.pdf",
+      "stratum": "evaluation"
+    }
+  ],
+  "historical_coverage": {
+    "corpus_size": 48,
+    "coverage_scope": "Exact local PDF bytes in sampled public main trees; not first publication or contemporary review.",
+    "cutoff_semantics": "Latest selected catalog schedule head at or before end of UTC day.",
+    "first_verified_checkpoint_by_document": {
+      "2025-01_deepseek_r1": "2026-11-12T22:16:34Z",
+      "2025-01_internlm3": "2026-11-12T22:16:34Z",
+      "2025-01_qwen2_5_1m": "2026-11-12T22:16:34Z",
+      "2025-01_qwen2_5_max": "2026-11-12T22:16:34Z",
+      "2025-01_qwen2_5_vl": "2026-11-12T22:16:34Z",
+      "2025-04_gemini_2_0_flash_lite": "2026-11-12T22:16:34Z",
+      "2025-04_llama_4_scout_maverick": "2026-11-12T22:16:34Z",
+      "2025-04_qwen3": "2026-11-12T22:16:34Z",
+      "2025-05_hunyuan_turbos__advancing_large_language_models_through_mamba_transformer_synergy_and_adaptive_chain_of_thought": "2026-11-12T22:16:34Z",
+      "2025-05_seed1_5_vl": "2026-11-12T22:16:34Z",
+      "2025-07_kimi_k2__open_agentic_intelligence": "2026-11-12T22:16:34Z",
+      "2025-07_qwen3_coder": "2026-11-12T22:16:34Z",
+      "2025-08_gpt_oss_120b_20b": "2026-11-12T22:16:34Z",
+      "2025-08_intern_s1_mini": "2026-11-12T22:16:34Z",
+      "2025-08_quarkmed_medical_foundation_model": "2026-11-12T22:16:34Z",
+      "2025-09_longcat_flash": "2026-11-12T22:16:34Z",
+      "2025-09_qwen3_5": "2026-11-12T22:16:34Z",
+      "2025-09_qwen3_next": "2026-11-12T22:16:34Z",
+      "2025-09_qwen3_omni": "2026-11-12T22:16:34Z",
+      "2025-10_gemini_2_5_computer_use": "2026-11-12T22:16:34Z",
+      "2025-10_intern_s1": "2026-11-12T22:16:34Z",
+      "2025-10_smollm3": "2026-11-12T22:16:34Z",
+      "2025-11_gpt_5_1_codex_max": "2026-11-12T22:16:34Z",
+      "2025-11_hunyuanvideo_1_5": "2026-11-12T22:16:34Z",
+      "2025-12_gemini_3_flash": "2026-11-12T22:16:34Z",
+      "2025-12_longcat_image": "2026-11-12T22:16:34Z",
+      "2025-12_olmo_3": "2026-11-12T22:16:34Z",
+      "2025-12_step_deepresearch": "2026-11-12T22:16:34Z",
+      "2026-01_kimi_k2_5": "2026-11-12T22:16:34Z",
+      "2026-01_longcat_flash_lite": "2026-11-12T22:16:34Z",
+      "2026-02_arctic_awm": "2026-11-12T22:16:34Z",
+      "2026-02_claude_sonnet_4_6": "2026-11-12T22:16:34Z",
+      "2026-02_glm_5": "2026-11-12T22:16:34Z",
+      "2026-02_gpt_5_3_codex": "2026-11-12T22:16:34Z",
+      "2026-02_ling_2_5": "2026-11-12T22:16:34Z",
+      "2026-02_medxiaohe__a_comprehensive_recipe_for_building_medical_mllms": "2026-11-12T22:16:34Z",
+      "2026-02_minimax_m2_5": "2026-11-12T22:16:34Z",
+      "2026-03_longcat_flash_prover": "2026-11-12T22:16:34Z",
+      "2026-03_longcat_next": "2026-11-12T22:16:34Z",
+      "2026-03_minimax_m2_7": "2026-11-12T22:16:34Z",
+      "2026-03_nemotron_3_super": "2026-11-12T22:16:34Z",
+      "2026-03_phi_4_reasoning_vision_15b": "2026-11-12T22:16:34Z",
+      "2026-04_gemini_robotics_er_1_6": "2026-11-12T22:16:34Z",
+      "2026-04_gemma_4": "2026-11-12T22:16:34Z",
+      "2026-04_glm_5_1": "2026-11-12T22:16:34Z",
+      "2026-04_minicpm_o_4_5": "2026-11-12T22:16:34Z",
+      "2026-05_claude_opus_4_8": "2026-11-12T22:16:34Z",
+      "2026-07_longcat_2_0": "2026-11-12T22:16:34Z"
+    },
+    "historical_prediction_ready": false,
+    "prediction_limit": "The core sample was selected later and there is no prospective frozen candidate universe.",
+    "slices": [
+      {
+        "by_stratum": null,
+        "checkpoint": null,
+        "counts": null,
+        "cutoff_utc": "2026-11-10",
+        "membership": null,
+        "status": "no_eligible_checkpoint"
+      },
+      {
+        "by_stratum": {
+          "algorithm": 12,
+          "data": 12,
+          "evaluation": 12,
+          "infrastructure": 12
+        },
+        "checkpoint": {
+          "branch": "main",
+          "event": "schedule",
+          "head_sha": "8e28cd6fde7176e67130b812a2ea500e53384524",
+          "run_created_at": "2026-11-12T22:16:34Z",
+          "run_id": 43318395334,
+          "tree_sha": "e548fd221b02f3dc103df5d09201bddace83d9a7",
+          "workflow_id": 415840469
+        },
+        "counts": {
+          "different_blob": 0,
+          "exact_archive": 48,
+          "path_not_in_tree": 0
+        },
+        "cutoff_utc": "2026-11-12",
+        "membership": {
+          "2025-01_deepseek_r1": "exact_archive",
+          "2025-01_internlm3": "exact_archive",
+          "2025-01_qwen2_5_1m": "exact_archive",
+          "2025-01_qwen2_5_max": "exact_archive",
+          "2025-01_qwen2_5_vl": "exact_archive",
+          "2025-04_gemini_2_0_flash_lite": "exact_archive",
+          "2025-04_llama_4_scout_maverick": "exact_archive",
+          "2025-04_qwen3": "exact_archive",
+          "2025-05_hunyuan_turbos__advancing_large_language_models_through_mamba_transformer_synergy_and_adaptive_chain_of_thought": "exact_archive",
+          "2025-05_seed1_5_vl": "exact_archive",
+          "2025-07_kimi_k2__open_agentic_intelligence": "exact_archive",
+          "2025-07_qwen3_coder": "exact_archive",
+          "2025-08_gpt_oss_120b_20b": "exact_archive",
+          "2025-08_intern_s1_mini": "exact_archive",
+          "2025-08_quarkmed_medical_foundation_model": "exact_archive",
+          "2025-09_longcat_flash": "exact_archive",
+          "2025-09_qwen3_5": "exact_archive",
+          "2025-09_qwen3_next": "exact_archive",
+          "2025-09_qwen3_omni": "exact_archive",
+          "2025-10_gemini_2_5_computer_use": "exact_archive",
+          "2025-10_intern_s1": "exact_archive",
+          "2025-10_smollm3": "exact_archive",
+          "2025-11_gpt_5_1_codex_max": "exact_archive",
+          "2025-11_hunyuanvideo_1_5": "exact_archive",
+          "2025-12_gemini_3_flash": "exact_archive",
+          "2025-12_longcat_image": "exact_archive",
+          "2025-12_olmo_3": "exact_archive",
+          "2025-12_step_deepresearch": "exact_archive",
+          "2026-01_kimi_k2_5": "exact_archive",
+          "2026-01_longcat_flash_lite": "exact_archive",
+          "2026-02_arctic_awm": "exact_archive",
+          "2026-02_claude_sonnet_4_6": "exact_archive",
+          "2026-02_glm_5": "exact_archive",
+          "2026-02_gpt_5_3_codex": "exact_archive",
+          "2026-02_ling_2_5": "exact_archive",
+          "2026-02_medxiaohe__a_comprehensive_recipe_for_building_medical_mllms": "exact_archive",
+          "2026-02_minimax_m2_5": "exact_archive",
+          "2026-03_longcat_flash_prover": "exact_archive",
+          "2026-03_longcat_next": "exact_archive",
+          "2026-03_minimax_m2_7": "exact_archive",
+          "2026-03_nemotron_3_super": "exact_archive",
+          "2026-03_phi_4_reasoning_vision_15b": "exact_archive",
+          "2026-04_gemini_robotics_er_1_6": "exact_archive",
+          "2026-04_gemma_4": "exact_archive",
+          "2026-04_glm_5_1": "exact_archive",
+          "2026-04_minicpm_o_4_5": "exact_archive",
+          "2026-05_claude_opus_4_8": "exact_archive",
+          "2026-07_longcat_2_0": "exact_archive"
+        },
+        "status": "verified_checkpoint"
+      },
+      {
+        "by_stratum": {
+          "algorithm": 12,
+          "data": 12,
+          "evaluation": 12,
+          "infrastructure": 12
+        },
+        "checkpoint": {
+          "branch": "main",
+          "event": "schedule",
+          "head_sha": "b95c81e32d2cf459fb00cba40488a48a90f0f2b4",
+          "run_created_at": "2026-11-20T16:59:46Z",
+          "run_id": 44778886103,
+          "tree_sha": "14c6fb59a43b7a79c30e9c1cc966ae0919e04d4f",
+          "workflow_id": 415840469
+        },
+        "counts": {
+          "different_blob": 0,
+          "exact_archive": 48,
+          "path_not_in_tree": 0
+        },
+        "cutoff_utc": "2026-11-20",
+        "membership": {
+          "2025-01_deepseek_r1": "exact_archive",
+          "2025-01_internlm3": "exact_archive",
+          "2025-01_qwen2_5_1m": "exact_archive",
+          "2025-01_qwen2_5_max": "exact_archive",
+          "2025-01_qwen2_5_vl": "exact_archive",
+          "2025-04_gemini_2_0_flash_lite": "exact_archive",
+          "2025-04_llama_4_scout_maverick": "exact_archive",
+          "2025-04_qwen3": "exact_archive",
+          "2025-05_hunyuan_turbos__advancing_large_language_models_through_mamba_transformer_synergy_and_adaptive_chain_of_thought": "exact_archive",
+          "2025-05_seed1_5_vl": "exact_archive",
+          "2025-07_kimi_k2__open_agentic_intelligence": "exact_archive",
+          "2025-07_qwen3_coder": "exact_archive",
+          "2025-08_gpt_oss_120b_20b": "exact_archive",
+          "2025-08_intern_s1_mini": "exact_archive",
+          "2025-08_quarkmed_medical_foundation_model": "exact_archive",
+          "2025-09_longcat_flash": "exact_archive",
+          "2025-09_qwen3_5": "exact_archive",
+          "2025-09_qwen3_next": "exact_archive",
+          "2025-09_qwen3_omni": "exact_archive",
+          "2025-10_gemini_2_5_computer_use": "exact_archive",
+          "2025-10_intern_s1": "exact_archive",
+          "2025-10_smollm3": "exact_archive",
+          "2025-11_gpt_5_1_codex_max": "exact_archive",
+          "2025-11_hunyuanvideo_1_5": "exact_archive",
+          "2025-12_gemini_3_flash": "exact_archive",
+          "2025-12_longcat_image": "exact_archive",
+          "2025-12_olmo_3": "exact_archive",
+          "2025-12_step_deepresearch": "exact_archive",
+          "2026-01_kimi_k2_5": "exact_archive",
+          "2026-01_longcat_flash_lite": "exact_archive",
+          "2026-02_arctic_awm": "exact_archive",
+          "2026-02_claude_sonnet_4_6": "exact_archive",
+          "2026-02_glm_5": "exact_archive",
+          "2026-02_gpt_5_3_codex": "exact_archive",
+          "2026-02_ling_2_5": "exact_archive",
+          "2026-02_medxiaohe__a_comprehensive_recipe_for_building_medical_mllms": "exact_archive",
+          "2026-02_minimax_m2_5": "exact_archive",
+          "2026-03_longcat_flash_prover": "exact_archive",
+          "2026-03_longcat_next": "exact_archive",
+          "2026-03_minimax_m2_7": "exact_archive",
+          "2026-03_nemotron_3_super": "exact_archive",
+          "2026-03_phi_4_reasoning_vision_15b": "exact_archive",
+          "2026-04_gemini_robotics_er_1_6": "exact_archive",
+          "2026-04_gemma_4": "exact_archive",
+          "2026-04_glm_5_1": "exact_archive",
+          "2026-04_minicpm_o_4_5": "exact_archive",
+          "2026-05_claude_opus_4_8": "exact_archive",
+          "2026-07_longcat_2_0": "exact_archive"
+        },
+        "status": "verified_checkpoint"
+      },
+      {
+        "by_stratum": {
+          "algorithm": 12,
+          "data": 12,
+          "evaluation": 12,
+          "infrastructure": 12
+        },
+        "checkpoint": {
+          "branch": "main",
+          "event": "schedule",
+          "head_sha": "5c53c501106c39e8831934b650b2ef3256e3af57",
+          "run_created_at": "2026-11-30T08:36:11Z",
+          "run_id": 46383113364,
+          "tree_sha": "f71d375e701ee1eda765a0ab54cfb29119e02f5d",
+          "workflow_id": 415840469
+        },
+        "counts": {
+          "different_blob": 0,
+          "exact_archive": 48,
+          "path_not_in_tree": 0
+        },
+        "cutoff_utc": "2026-11-30",
+        "membership": {
+          "2025-01_deepseek_r1": "exact_archive",
+          "2025-01_internlm3": "exact_archive",
+          "2025-01_qwen2_5_1m": "exact_archive",
+          "2025-01_qwen2_5_max": "exact_archive",
+          "2025-01_qwen2_5_vl": "exact_archive",
+          "2025-04_gemini_2_0_flash_lite": "exact_archive",
+          "2025-04_llama_4_scout_maverick": "exact_archive",
+          "2025-04_qwen3": "exact_archive",
+          "2025-05_hunyuan_turbos__advancing_large_language_models_through_mamba_transformer_synergy_and_adaptive_chain_of_thought": "exact_archive",
+          "2025-05_seed1_5_vl": "exact_archive",
+          "2025-07_kimi_k2__open_agentic_intelligence": "exact_archive",
+          "2025-07_qwen3_coder": "exact_archive",
+          "2025-08_gpt_oss_120b_20b": "exact_archive",
+          "2025-08_intern_s1_mini": "exact_archive",
+          "2025-08_quarkmed_medical_foundation_model": "exact_archive",
+          "2025-09_longcat_flash": "exact_archive",
+          "2025-09_qwen3_5": "exact_archive",
+          "2025-09_qwen3_next": "exact_archive",
+          "2025-09_qwen3_omni": "exact_archive",
+          "2025-10_gemini_2_5_computer_use": "exact_archive",
+          "2025-10_intern_s1": "exact_archive",
+          "2025-10_smollm3": "exact_archive",
+          "2025-11_gpt_5_1_codex_max": "exact_archive",
+          "2025-11_hunyuanvideo_1_5": "exact_archive",
+          "2025-12_gemini_3_flash": "exact_archive",
+          "2025-12_longcat_image": "exact_archive",
+          "2025-12_olmo_3": "exact_archive",
+          "2025-12_step_deepresearch": "exact_archive",
+          "2026-01_kimi_k2_5": "exact_archive",
+          "2026-01_longcat_flash_lite": "exact_archive",
+          "2026-02_arctic_awm": "exact_archive",
+          "2026-02_claude_sonnet_4_6": "exact_archive",
+          "2026-02_glm_5": "exact_archive",
+          "2026-02_gpt_5_3_codex": "exact_archive",
+          "2026-02_ling_2_5": "exact_archive",
+          "2026-02_medxiaohe__a_comprehensive_recipe_for_building_medical_mllms": "exact_archive",
+          "2026-02_minimax_m2_5": "exact_archive",
+          "2026-03_longcat_flash_prover": "exact_archive",
+          "2026-03_longcat_next": "exact_archive",
+          "2026-03_minimax_m2_7": "exact_archive",
+          "2026-03_nemotron_3_super": "exact_archive",
+          "2026-03_phi_4_reasoning_vision_15b": "exact_archive",
+          "2026-04_gemini_robotics_er_1_6": "exact_archive",
+          "2026-04_gemma_4": "exact_archive",
+          "2026-04_glm_5_1": "exact_archive",
+          "2026-04_minicpm_o_4_5": "exact_archive",
+          "2026-05_claude_opus_4_8": "exact_archive",
+          "2026-07_longcat_2_0": "exact_archive"
+        },
+        "status": "verified_checkpoint"
+      },
+      {
+        "by_stratum": {
+          "algorithm": 12,
+          "data": 12,
+          "evaluation": 12,
+          "infrastructure": 12
+        },
+        "checkpoint": {
+          "branch": "main",
+          "event": "schedule",
+          "head_sha": "319d88dfa2e338be7c7fa476d5a8c2b84b5ed139",
+          "run_created_at": "2026-12-07T08:26:28Z",
+          "run_id": 47780364278,
+          "tree_sha": "31c29fc0e9fdca899e47c5d4e7a1d736ad03d57b",
+          "workflow_id": 415840469
+        },
+        "counts": {
+          "different_blob": 0,
+          "exact_archive": 48,
+          "path_not_in_tree": 0
+        },
+        "cutoff_utc": "2026-12-07",
+        "membership": {
+          "2025-01_deepseek_r1": "exact_archive",
+          "2025-01_internlm3": "exact_archive",
+          "2025-01_qwen2_5_1m": "exact_archive",
+          "2025-01_qwen2_5_max": "exact_archive",
+          "2025-01_qwen2_5_vl": "exact_archive",
+          "2025-04_gemini_2_0_flash_lite": "exact_archive",
+          "2025-04_llama_4_scout_maverick": "exact_archive",
+          "2025-04_qwen3": "exact_archive",
+          "2025-05_hunyuan_turbos__advancing_large_language_models_through_mamba_transformer_synergy_and_adaptive_chain_of_thought": "exact_archive",
+          "2025-05_seed1_5_vl": "exact_archive",
+          "2025-07_kimi_k2__open_agentic_intelligence": "exact_archive",
+          "2025-07_qwen3_coder": "exact_archive",
+          "2025-08_gpt_oss_120b_20b": "exact_archive",
+          "2025-08_intern_s1_mini": "exact_archive",
+          "2025-08_quarkmed_medical_foundation_model": "exact_archive",
+          "2025-09_longcat_flash": "exact_archive",
+          "2025-09_qwen3_5": "exact_archive",
+          "2025-09_qwen3_next": "exact_archive",
+          "2025-09_qwen3_omni": "exact_archive",
+          "2025-10_gemini_2_5_computer_use": "exact_archive",
+          "2025-10_intern_s1": "exact_archive",
+          "2025-10_smollm3": "exact_archive",
+          "2025-11_gpt_5_1_codex_max": "exact_archive",
+          "2025-11_hunyuanvideo_1_5": "exact_archive",
+          "2025-12_gemini_3_flash": "exact_archive",
+          "2025-12_longcat_image": "exact_archive",
+          "2025-12_olmo_3": "exact_archive",
+          "2025-12_step_deepresearch": "exact_archive",
+          "2026-01_kimi_k2_5": "exact_archive",
+          "2026-01_longcat_flash_lite": "exact_archive",
+          "2026-02_arctic_awm": "exact_archive",
+          "2026-02_claude_sonnet_4_6": "exact_archive",
+          "2026-02_glm_5": "exact_archive",
+          "2026-02_gpt_5_3_codex": "exact_archive",
+          "2026-02_ling_2_5": "exact_archive",
+          "2026-02_medxiaohe__a_comprehensive_recipe_for_building_medical_mllms": "exact_archive",
+          "2026-02_minimax_m2_5": "exact_archive",
+          "2026-03_longcat_flash_prover": "exact_archive",
+          "2026-03_longcat_next": "exact_archive",
+          "2026-03_minimax_m2_7": "exact_archive",
+          "2026-03_nemotron_3_super": "exact_archive",
+          "2026-03_phi_4_reasoning_vision_15b": "exact_archive",
+          "2026-04_gemini_robotics_er_1_6": "exact_archive",
+          "2026-04_gemma_4": "exact_archive",
+          "2026-04_glm_5_1": "exact_archive",
+          "2026-04_minicpm_o_4_5": "exact_archive",
+          "2026-05_claude_opus_4_8": "exact_archive",
+          "2026-07_longcat_2_0": "exact_archive"
+        },
+        "status": "verified_checkpoint"
+      }
+    ],
+    "version": 1
+  },
+  "method": "Purposive screening by primary reading stratum; not a probability sample or dated acquisition ledger.",
+  "sample_id": "core-2026-12-07-v1",
+  "screened_on": "2026-12-07",
+  "version": 1
+}
