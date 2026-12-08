@@ -496,6 +496,4 @@ If you use this catalog in your work, please cite the repository. To reference a
 
 ---
 
-<img src="docs/assets/ex-libris.svg" width="24" height="24" alt="Archival seal">
-
 `ARCHIVAL EDITION · REV 2026.12 · SET IN NEWSREADER, NOTO SERIF SC & IBM PLEX MONO`
