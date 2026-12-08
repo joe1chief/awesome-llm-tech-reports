@@ -13,3 +13,14 @@ def test_observatory_has_a_homepage_section_and_local_destinations():
         assert f'href="{link}"' in section
         target = DOCS / (link + "index.html" if link.endswith("/") else link)
         assert target.is_file()
+
+
+def test_pages_share_the_almanac_tokens():
+    assert (DOCS / "css/almanac.css").is_file()
+    for path in ("index.html", "timeline.html"):
+        assert 'href="css/almanac.css"' in (DOCS / path).read_text(encoding="utf-8")
+    for path in ("index.html", "landscape.html", "corpus.html", "topics.html", "status.html"):
+        assert 'href="../css/almanac.css"' in (DOCS / "observatory" / path).read_text(encoding="utf-8")
+    asset = "assets/diagrams/durer-northern-sky-ink.png"
+    assert f'src="{asset}"' in (DOCS / "index.html").read_text(encoding="utf-8")
+    assert (DOCS / asset).read_bytes() == (DOCS.parent / "assets/source/durer-northern-sky-ink.png").read_bytes()

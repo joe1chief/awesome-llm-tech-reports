@@ -267,8 +267,9 @@ def render(data):
                     f'<td>{edge["supporting_pages"]}</td><td><a href="{archive}">Archive, p. {hit["page"]}</a></td></tr>')
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Archive Landscape · Technical Observatory</title>
+<title>Archive Landscape · Technical Observatory</title><link rel="stylesheet" href="../css/almanac.css">
 <style>{STYLES} svg {{ width:100%; height:auto; background:white; border:1px solid var(--line); }}</style>
+<body class="almanac-reading">
 <nav><a href="./">← Evidence matrix</a><a href="archive-cooccurrence.json">Download graph data (JSON)</a></nav>
 <header><div class="kicker">Technical Observatory / sampled archive</div><h1>Concept landscape</h1>
 <p class="lead">Two concepts are connected if their vocabulary appears on the same sampled PDF page.
@@ -291,7 +292,7 @@ edge width shows shared document count. Only the first {data["limits"]["pages_pe
 Missing or unsampled files are not negative observations. Local PDF paths only; this is not the full report catalog.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Status</th><th scope="col">Paths</th></tr></thead>
 <tbody>{state_rows}</tbody></table></div></section>
-</main><footer>Catalog snapshot SHA-256: <code>{data["catalog_sha256"]}</code></footer></html>
+</main><footer>Catalog snapshot SHA-256: <code>{data["catalog_sha256"]}</code></footer></body></html>
 """
 
 

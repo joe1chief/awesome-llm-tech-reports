@@ -116,8 +116,9 @@ def render(bundle):
     jumps = "".join(f'<a href="#{d}">{d.title()}</a>' for d in DOMAINS)
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Core reading corpus · Technical Observatory</title>
-<style>{STYLES}</style><nav aria-label="Primary"><a href="index.html">← Evidence matrix</a>
+<title>Core reading corpus · Technical Observatory</title><link rel="stylesheet" href="../css/almanac.css">
+<style>{STYLES}</style>
+<body class="almanac-reading"><nav aria-label="Primary"><a href="index.html">← Evidence matrix</a>
 <a href="landscape.html">Concept landscape</a><a href="topics.html">Technical briefs</a><a href="corpus.json">Download corpus (JSON)</a></nav>
 <header><div class="kicker">Technical Observatory / {escape(bundle["sample_id"])}</div><h1>Core reading corpus</h1>
 <p class="lead">A frozen, purposive sample of technical reports, cards and captured publisher documentation.
@@ -128,7 +129,7 @@ Screening verifies the archived document’s identity and reading fit; it does n
 independent replications nor representative of all models. Dates are catalog metadata, not archive public availability.
 Use the pinned PDF to inspect the screening anchor and follow evidence records for individually checked claims.</p>
 <nav aria-label="Corpus strata">{jumps}{"<a href='#historical-coverage'>Historical coverage</a>" if timeline else ""}</nav>
-</section>{timeline}{"".join(sections)}</main></html>
+</section>{timeline}{"".join(sections)}</main></body></html>
 """
 
 

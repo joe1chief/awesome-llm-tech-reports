@@ -11,29 +11,29 @@ window.App = (function() {
   };
 
   const LAB_ICONS = {
-    "DeepSeek": { bg: "#0284c7", text: "DS" },
-    "OpenAI": { bg: "#10b981", text: "OA" },
-    "Anthropic": { bg: "#ea580c", text: "AN" },
-    "Google": { bg: "#2563eb", text: "GO" },
-    "Alibaba": { bg: "#ea580c", text: "QW" },
-    "Zhipu AI": { bg: "#9333ea", text: "GLM" },
-    "Meituan": { bg: "#ca8a04", text: "LC" },
-    "Tencent": { bg: "#1d4ed8", text: "HY" },
-    "ByteDance": { bg: "#dc2626", text: "BD" },
-    "MiniMax": { bg: "#db2777", text: "MM" },
-    "Moonshot AI": { bg: "#4f46e5", text: "KM" },
-    "Meta": { bg: "#2563eb", text: "LL" },
-    "NVIDIA": { bg: "#65a30d", text: "NV" },
-    "Microsoft": { bg: "#0284c7", text: "MS" },
-    "StepFun": { bg: "#d97706", text: "ST" },
-    "InternLM": { bg: "#0d9488", text: "IN" },
-    "OpenBMB": { bg: "#f59e0b", text: "BMB" },
-    "InclusionAI (Ant Group)": { bg: "#0284c7", text: "ANT" },
-    "Allen AI": { bg: "#475569", text: "AI2" },
-    "Hugging Face": { bg: "#d97706", text: "HF" },
-    "Snowflake": { bg: "#0284c7", text: "SF" },
-    "xAI": { bg: "#0f172a", text: "xAI" },
-    "Quark (Alibaba)": { bg: "#ea580c", text: "QK" }
+    "DeepSeek": "DS",
+    "OpenAI": "OA",
+    "Anthropic": "AN",
+    "Google": "GO",
+    "Alibaba": "QW",
+    "Zhipu AI": "GLM",
+    "Meituan": "LC",
+    "Tencent": "HY",
+    "ByteDance": "BD",
+    "MiniMax": "MM",
+    "Moonshot AI": "KM",
+    "Meta": "LL",
+    "NVIDIA": "NV",
+    "Microsoft": "MS",
+    "StepFun": "ST",
+    "InternLM": "IN",
+    "OpenBMB": "BMB",
+    "InclusionAI (Ant Group)": "ANT",
+    "Allen AI": "AI2",
+    "Hugging Face": "HF",
+    "Snowflake": "SF",
+    "xAI": "xAI",
+    "Quark (Alibaba)": "QK"
   };
 
   async function init() {
@@ -208,10 +208,10 @@ window.App = (function() {
   }
 
   function getLabIcon(org) {
-    const info = LAB_ICONS[org] || { bg: "#475569", text: org.slice(0, 2).toUpperCase() };
+    const code = LAB_ICONS[org] || org.slice(0, 2).toUpperCase();
     return `
-      <div style="width:100%;height:100%;background:${info.bg};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;letter-spacing:-0.02em;font-family:var(--font-inter),sans-serif;">
-        ${escapeHtml(info.text)}
+      <div class="org-stamp">
+        ${escapeHtml(code)}
       </div>
     `;
   }
@@ -332,7 +332,7 @@ window.App = (function() {
     ];
 
     container.innerHTML = tabs.map(t => `
-      <button onclick="window.App.setArchiveCategory('${t.id}')" class="blog-tab ${state.archiveCategory === t.id ? 'active' : ''}">
+      <button onclick="window.App.setArchiveCategory('${t.id}')" aria-pressed="${state.archiveCategory === t.id}" class="blog-tab ${state.archiveCategory === t.id ? 'active' : ''}">
         ${t.label}
       </button>
     `).join('');
@@ -422,7 +422,7 @@ window.App = (function() {
         </td>
         <td style="max-width:200px;">
           <div style="display:flex;flex-wrap:wrap;gap:4px;">
-            ${m.tags.slice(0, 2).map(t => `<span style="font-size:11px;padding:2px 6px;border-radius:4px;background:rgba(8,12,38,0.05);color:var(--ink-dim);border:1px solid var(--border);">${escapeHtml(t)}</span>`).join('')}
+            ${m.tags.slice(0, 2).map(t => `<span style="font-size:11px;padding:2px 6px;border-radius:2px;background:var(--bg-subtle);color:var(--ink-dim);border:1px solid var(--border);">${escapeHtml(t)}</span>`).join('')}
           </div>
         </td>
         <td style="text-align:right;white-space:nowrap;" onclick="event.stopPropagation()">
