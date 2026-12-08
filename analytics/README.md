@@ -192,3 +192,36 @@ assessment of novelty. The register is versioned and linked from the preview
 and topic JSON. It cannot write to the fact graph, experimental observations
 or historical corpus. A real run requires a separate pre-run freeze of inputs,
 sample sizes, thresholds and analysis rules, and a genuinely held-out outcome.
+
+## V2.0 Phase 1: release normalization (offline)
+
+The V2.0 data foundation is separate from the live Observatory views above.
+Build and check it from the repository root:
+
+```sh
+uv run python -m analytics.normalization.build_release_units
+uv run python -m analytics.normalization.build_release_units --check
+```
+
+- [Pydantic v2 contracts](schemas/) and [JSON Schema](../data/normalized/schema.json) define
+  the typed entities. For interchange, load each corresponding JSONL file as the array
+  of the same name, then validate with `Phase1Snapshot`. Missing URLs use distinct
+  placeholders, never artificial sources.
+- [Audit](../reports/phase1_audit.md) reports the snapshot's exact input hash, grouping
+  and tier counts, candidate clusters and unresolved disclosure rows. The manifest
+  ties the outputs to the catalog and override hashes. Compare with the live catalog
+  digest; when it changes, rebuild explicitly before downstream use. The existing
+  eight-hour workflow does not write or require this offline snapshot.
+- [Overrides](../data/overrides/release_unit_overrides.yaml) use immutable catalog row
+  IDs and reasons. A self-anchor isolates that row; an override may point at an
+  existing anchor (chained anchors are rejected). Optional document tier overrides
+  are guarded by the exact source URL. Same-paper references alone do not link
+  release events. Date-scoped family rules and release metadata are conservative
+  and can be refined without discarding the original 379 catalog identities.
+- LiteRT is represented as packaging, not evidence of a particular quantization
+  format. In the six-role schema it shares the packaging class with quantized
+  artifacts; read the separate `packaging` field. Source dates that are unavailable
+  remain null. Tier 4 can mean missing catalog metadata, not a verified empty source.
+- No PDFs, OCR text, vectors or database artifacts are created. This phase does not
+  seed evidence, adoption or predictions. The existing checked Observatory evidence
+  and published site stay exactly where they are.

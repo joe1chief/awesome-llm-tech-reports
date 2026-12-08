@@ -1,0 +1,16 @@
+version: 1
+# Use exact catalog IDs. Self-anchor to isolate a row; reject chained anchors.
+variants:
+  tencent--hy4-base:
+    anchor_catalog_id: tencent--hunyuan-hy4
+    variant_role: intermediate_stage
+    reason: Tencent Hy4 base checkpoint; leave Hy4-flash and the preview as separate events.
+  tencent--hy4-fp8:
+    anchor_catalog_id: tencent--hunyuan-hy4
+    variant_role: quantized
+    reason: Official Tencent Hy4 card describes the same flagship under an FP8 packaging name.
+  google--medgemma-2-e4b-it:
+    anchor_catalog_id: google--medgemma-2-a4b-it
+    variant_role: size_variant
+    reason: Same Google MedGemma 2 dated catalog cohort; no evidence of a separately timed release.
+documents: {}
