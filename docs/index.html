@@ -20,7 +20,7 @@
 <body id="top">
 
   <!-- Navigation Bar (LMSYS exact) -->
-  <nav>
+  <nav class="site-header" aria-label="Site navigation">
     <div class="nav-inner">
       <a class="nav-logo" href="./">
         <span class="nav-logo-text">LLM<span>REPORTS</span></span>
@@ -30,6 +30,7 @@
         <li><a href="#featured">Recent</a></li>
         <li><a href="#timeline">Timeline</a></li>
         <li><a href="#word-cloud">Word cloud</a></li>
+        <li><a href="#technical-observatory">Observatory</a></li>
         <li><a href="#catalog">Topics</a></li>
         <li><a href="#archive">Search</a></li>
         <li><a href="#leaderboard">Index</a></li>
@@ -53,8 +54,21 @@
         <span class="hero-lmsys">LLM</span><span class="hero-org">REPORTS</span>
       </h1>
       <p class="hero-desc">
-        Track large language and multimodal model releases and find their technical reports, system cards, and model cards. The catalog checks for updates every eight hours. <a class="pg-link" href="observatory/">Explore evidence and disclosure →</a>
+        Track large language and multimodal model releases and find their technical reports, system cards, and model cards. The catalog checks for updates every eight hours.
       </p>
+
+      <section class="observatory-home" id="technical-observatory" aria-labelledby="technical-observatory-title">
+        <div>
+          <h2 class="hero-section-title" id="technical-observatory-title">Technical Observatory</h2>
+          <p>Explore what model reports disclose about data, algorithms, infrastructure, and evaluation.</p>
+        </div>
+        <ul class="observatory-home-links">
+          <li><a class="observatory-home-primary" href="observatory/">Evidence matrix</a></li>
+          <li><a href="observatory/landscape.html">Concept landscape</a></li>
+          <li><a href="observatory/corpus.html">Source corpus</a></li>
+          <li><a href="observatory/topics.html">Technical briefs</a></li>
+        </ul>
+      </section>
 
       <!-- LMSYS Exact Stats Row -->
       <div class="hero-stats">
