@@ -121,3 +121,30 @@ def test_pilot_has_40_distinct_qualified_public_sources():
     assert len(pilot) == len({d["url"] for d, _ in pilot}) == 40
     assert all(len({r["release_unit_id"] for r in variants}) == 1 for _, variants in pilot)
     assert {d["disclosure_tier"] for d, _ in pilot} <= {"tier_1_full_report", "tier_2_system_card_or_blog"}
+
+
+def test_envelope_alias_only_when_unambiguous():
+    v = proposal(QUOTE)
+    v["short_verbatim_quote"] = v.pop("verbatim_quote")
+    result = pipeline.verify(REPORT, {"facts": [v], "experiments": []}, pipeline.CLOSED, ONTOLOGY["concepts"], SCOPE)
+    assert len(result["facts"]) == 1
+    v["verbatim_quote"] = "different"
+    result = pipeline.verify(REPORT, {"facts": [v], "experiments": []}, pipeline.CLOSED, ONTOLOGY["concepts"], SCOPE)
+    assert not result["facts"] and result["rejected"]
+
+
+def test_billing_receipt_survives_process_restart(tmp_path):
+    from analytics.extraction.llm_extractor import ProviderError
+
+    def interrupted(config, body):
+        raise ProviderError("provider_transport")
+    with pytest.raises(ProviderError, match="provider_transport"):
+        Extractor(tmp_path, CONFIG, Budget("1"), interrupted).call(
+            REPORT, "taxonomy", "system", {}, stage="closed", attempt=0
+        )
+    receipts = list((tmp_path / ".cache/extractions/accounting").glob("*.json"))
+    assert len(receipts) == 1 and json.loads(receipts[0].read_text())["state"] == "reserved_before_dispatch"
+    with pytest.raises(ProviderError, match="prior_incomplete_request"):
+        Extractor(tmp_path, CONFIG, Budget("1"), Mock()).call(
+            REPORT, "taxonomy", "system", {}, stage="closed", attempt=0
+        )

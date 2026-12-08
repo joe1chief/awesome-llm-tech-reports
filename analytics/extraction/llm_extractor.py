@@ -200,6 +200,7 @@ class Extractor:
             taxonomy_hash, self.config.model, self.config.base_url, stage, attempt, digest(body),
         ])
         file = self.cache / f"{key}.json"
+        journal = self.cache / "accounting" / f"{key}.json"
         file.parent.mkdir(parents=True, exist_ok=True)
         with file.with_suffix(".lock").open("a", encoding="utf-8") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
@@ -209,11 +210,15 @@ class Extractor:
                     raise ValueError("Extraction cache key mismatch")
                 self.budget.hit()
                 return receipt["payload"], receipt["error"]
+            if journal.is_file():
+                raise ProviderError("prior_incomplete_request_requires_manual_review")
             if self.stopped.is_set():
                 raise ProviderError("provider_already_stopped", stop=True)
             reservation = self.config.estimate(body)
             self.budget.reserve(reservation)
             usage = None
+            # Persist before dispatch so a killed process does not lose its billing audit.
+            atomic_json(journal, {"key": key, "state": "reserved_before_dispatch", "reserved_usd": str(reservation)})
             try:
                 payload, usage, error = self.transport(self.config, body)
             except ProviderError as exc:
@@ -222,5 +227,12 @@ class Extractor:
                 raise
             finally:
                 self.budget.finish(reservation, self.config, usage)
-            atomic_json(file, {"key": key, "payload": payload, "error": error})
+            tokens = {}
+            for field in ("prompt_tokens", "completion_tokens"):
+                count = usage.get(field) if isinstance(usage, dict) else None
+                if type(count) is int and count >= 0:
+                    tokens[field] = count
+            atomic_json(file, {"key": key, "payload": payload, "error": error, "usage": tokens or None})
+            atomic_json(journal, {"key": key, "state": "response_received", "reserved_usd": str(reservation),
+                                  "usage": tokens or None})
             return payload, error

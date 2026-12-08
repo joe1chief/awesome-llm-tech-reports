@@ -143,7 +143,7 @@ def empty_result():
     return {key: [] for key in BUCKETS}
 
 
-def verify(document, payload, keys, concepts, scope):
+def verify(document, payload, keys, concepts, scope, *, normalize_aliases=True):
     out = empty_result()
     if not isinstance(payload, dict) or set(payload) != set(keys):
         out["rejected"].append({"doc_id": document["doc_id"], "collection": "response", "index": 0,
@@ -163,6 +163,30 @@ def verify(document, payload, keys, concepts, scope):
                 out["rejected"].append({"doc_id": document["doc_id"], "collection": key, "index": index,
                                         "code": "variant_release_scope_mismatch"})
             else:
+                if normalize_aliases and isinstance(row, dict):
+                    row = dict(row)
+                    aliases = [("short_verbatim_quote", "verbatim_quote"), ("quote", "verbatim_quote")]
+                    if key == "experiments":
+                        aliases.append(("numeric_value", "value"))
+                    for src, dst in aliases:
+                        if src in row and (dst not in row or row[dst] == row[src]):
+                            row[dst] = row.pop(src)
+                    if key == "experiments" and isinstance(row.get("unit"), str):
+                        unit = row["unit"].strip().casefold()
+                        metric = str(row.get("metric", "")).casefold()
+                        dimension = ("parameters" if metric in {"total_params", "active_params",
+                                     "total_parameters", "active_parameters"} else "tokens"
+                                     if metric in {"context_length", "training_tokens", "train_tokens"} else None)
+                        scale = {"k": "thousand", "m": "million", "b": "billion", "t": "trillion"}
+                        parts = unit.split()
+                        if dimension and parts and parts[0] in scale and (
+                            len(parts) == 1 or len(parts) == 2 and parts[1] in
+                            ({"param", "params", "parameter", "parameters"} if dimension == "parameters"
+                             else {"token", "tokens"})
+                        ):
+                            row["unit"] = f"{scale[parts[0]]} {dimension}"
+                        elif unit == "score points":
+                            row["unit"] = "points"
                 valid[key].append(row)
     checked = validate_response(
         document, {key: valid.get(key, []) for key in (*CLOSED, *OPEN)}, concepts,
@@ -180,7 +204,7 @@ def merge(target, source, *, include_rejected=True):
             target[key].extend(source[key])
 
 
-def extract_document(extractor, document, scope, taxonomy):
+def extract_document(extractor, document, scope, taxonomy, *, replay_legacy=False):
     totals, metrics = empty_result(), Counter()
     binding = {"subjects": scope, "taxonomy_by_problem": grouped_taxonomy(taxonomy["concepts"])}
     signature = digest(taxonomy)
@@ -198,21 +222,28 @@ def extract_document(extractor, document, scope, taxonomy):
             checked = verify(subset, payload, keys, taxonomy["concepts"], scope)
             if error:
                 checked["rejected"] = [{"doc_id": document["doc_id"], "collection": "response", "index": 0, "code": error}]
+            legacy = verify(subset, payload, keys, taxonomy["concepts"], scope, normalize_aliases=False) if replay_legacy else checked
+            if error:
+                legacy["rejected"] = [dict(row) for row in checked["rejected"]]
             for row in checked["rejected"]:
                 row.update(stage=stage_key, chunk=chunk_index, attempt=0)
+            if replay_legacy:
+                for row in legacy["rejected"]:
+                    row.update(stage=stage_key, chunk=chunk_index, attempt=0)
+            correction_receipts = legacy["rejected"]
             metrics["initial_rows"] += sum(len(checked[k]) for k in ("facts", "experiments", "candidates", "rejected"))
             metrics["initial_quote_checked"] += checked.get("quote_checked", 0)
             metrics["initial_quote_pass"] += checked.get("quote_pass", 0)
             metrics["initial_valid"] += sum(len(checked[k]) for k in ("facts", "experiments", "candidates"))
             metrics["initial_rejected"] += len(checked["rejected"])
             metrics["initial_quote_rejected"] += sum("quote" in str(r.get("code", "")) for r in checked["rejected"])
-            if not checked["rejected"]:
+            if not correction_receipts:
                 merge(totals, checked)
                 continue
             # Repeat only the failed subset as a corrected response. Never use rejected rows as evidence.
-            correction = {**prompt, "gate_failures": checked["rejected"], "rejected_items": [
+            correction = {**prompt, "gate_failures": correction_receipts, "rejected_items": [
                 {"collection": r["collection"], "index": r["index"], "proposal": payload[r["collection"]][r["index"]]}
-                for r in checked["rejected"] if isinstance(payload, dict) and isinstance(payload.get(r["collection"]), list)
+                for r in correction_receipts if isinstance(payload, dict) and isinstance(payload.get(r["collection"]), list)
                 and type(r["index"]) is int and 0 <= r["index"] < len(payload[r["collection"]])
             ], "correction": "Return only corrected rejected proposals; drop any without exact source support."}
             try:
@@ -266,9 +297,10 @@ def report(result, outcomes, budget, counters, *, mode, selected):
         "This is not an invoice; no cache discount is assumed.",
         f"- Quote pass rate of locateable attempts: first pass {quote_rate('initial')}, correction {quote_rate('retry')}.",
         f"- First pass: {counters['initial_valid']} passed all gates, {counters['initial_rejected']} rejected "
-        f"({counters['initial_quote_rejected']} quote errors).",
+        f"({counters['initial_quote_checked'] - counters['initial_quote_pass']} exact-quote misses).",
         f"- Correction: {counters['retry_batches_clear']}/{counters['retry_batches']} batches clear; "
-        f"{counters['retry_valid']} rows passed all gates, {counters['retry_quote_rejected']} quote errors remained.",
+        f"{counters['retry_valid']} rows passed all gates, "
+        f"{counters['retry_quote_checked'] - counters['retry_quote_pass']} exact-quote misses remained.",
         "- Quote matches verify source text, not scientific correctness or independent replication. "
         "No item is marked human-reviewed.", "",
         "## Accepted records", "",
@@ -309,7 +341,8 @@ def write_text(path, content):
 
 
 def run(root, args, *, extractor_factory=Extractor):
-    cache_only = getattr(args, "cache_only", False)
+    recover = getattr(args, "recover_pilot", False)
+    cache_only = getattr(args, "cache_only", False) or recover
     config = Config.from_env(require_key=not (args.dry_run or cache_only))
     budget = Budget(0 if cache_only else args.max_cost_usd)
     taxonomy = load_taxonomy(root / "data/taxonomy/seed_taxonomy.yaml")
@@ -327,8 +360,9 @@ def run(root, args, *, extractor_factory=Extractor):
         ledger.update(parser="parsed", source_kind=parsed.get("source_kind"), sections=len(parsed["sections"]))
         if args.dry_run:
             return ledger, empty_result(), Counter()
-        items, metrics, error = extract_document(extractor, parsed, scope, taxonomy)
-        ledger["extraction"] = error or "complete"
+        items, metrics, error = extract_document(extractor, parsed, scope, taxonomy, replay_legacy=recover)
+        ledger["extraction"] = ("incomplete_cached_responses" if cache_only and error and error.startswith("budget")
+                                else error or "complete")
         return ledger, items, metrics
 
     combined, outcomes, counters = empty_result(), [], Counter()
@@ -349,14 +383,30 @@ def run(root, args, *, extractor_factory=Extractor):
     summary = budget.receipt()
     mode = ("offline/dry run, no model requests" if args.dry_run else
             "cache-only replay, no new model requests" if cache_only else "live OpenAI-compatible API")
+    if recover:
+        mode = "interrupted live pilot recovered by replaying authentic cached responses; no new requests"
     text = report(combined, outcomes, summary, counters, mode=mode, selected=len(selected))
+    if recover:
+        receipts = len(list(extractor.cache.glob("*.json")))
+        text = text.replace(
+            "- API calls:", f"- Historical live run: {receipts} completed response receipts. The runner network "
+            "policy interrupted the run before its billing summary. Per-request token counts and estimated "
+            "historical charge are unavailable for these legacy cache entries. The live dispatch cap was "
+            "USD 5. The token and cost figures below apply **only to zero-cost recovery**, not the live run.\n- API calls:",
+            1,
+        )
+        text += ("\nRecovery normalizes only unambiguous field aliases from the model envelope "
+                 "(`short_verbatim_quote` or `quote` → `verbatim_quote`; `numeric_value` → `value`) "
+                 "and exact dimension-compatible unit abbreviations. "
+                 "Quote, stance, numeric and conflict gates are unchanged. Incomplete documents were not "
+                 "materialized as if they completed.\n")
     destinations = {
         "facts": "data/extracted/facts.jsonl", "evidence": "data/extracted/evidence.jsonl",
         "experiments": "data/extracted/experiments.jsonl",
         "candidates": "data/staging/candidate_concepts.jsonl", "rejected": "data/quarantine/rejected.jsonl",
     }
     serialized = {key: "".join(canonical(row) + "\n" for row in combined[key]) for key in destinations}
-    if cache_only:
+    if cache_only and not recover:
         equal = [key for key, dest in destinations.items()
                  if (root / dest).is_file() and (root / dest).read_text() == serialized[key]]
         text += f"\nCache replay byte-match: {len(equal)}/{len(destinations)} materialized JSONL files.\n"
@@ -369,6 +419,11 @@ def run(root, args, *, extractor_factory=Extractor):
         write_text(root / "reports/phase2_extraction_report.md", text)
         atomic_json(root / "data/extracted/manifest.json", {
             **summary, "model": config.model, "documents": outcomes, "taxonomy_sha256": digest(taxonomy),
+            "historical_live": ({
+                "completed_response_receipts": receipts, "dispatch_budget_cap_usd": "5",
+                "input_tokens": None, "output_tokens": None, "estimated_billed_usd": None,
+                "status": "runner_egress_interrupted_before_usage_summary",
+            } if recover else None),
             "counts": {key: len(value) for key, value in combined.items()}, "quality": dict(counters),
             "output_sha256": {destinations[key]: sha256(content.encode()).hexdigest()
                               for key, content in serialized.items()},
@@ -384,6 +439,8 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true")
     mode.add_argument("--cache-only", action="store_true", help="revalidate cached responses with a zero-cost cap")
+    mode.add_argument("--recover-pilot", action="store_true",
+                      help="materialize the interrupted initial pilot from same-source cache only; no API traffic")
     parser.add_argument("--offline", action="store_true", help="use only cached and archived sources")
     args = parser.parse_args()
     try:
