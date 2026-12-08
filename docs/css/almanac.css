@@ -4,19 +4,23 @@
 :root {
   --bg-page: #faf9f5;
   --bg-surface: #fff;
-  --bg-subtle: #f3f1ea;
-  --bg-plate: #eef2f8;
-  --ink-primary: #14171f;
-  --ink-secondary: #4b5563;
-  --ink-muted: #717886;
-  --border-hairline: #dddad0;
-  --border-strong: #141b34;
-  --accent-navy: #141b34;
-  --accent-slate: #4f6b9b;
-  --accent-slate-soft: #e8edf5;
-  --border-grid: #eceae2;
-  --status-muted-ink: #525866;
-  --ink-caption: #646c7a;
+  --bg-subtle: #f2f1ee;
+  --bg-plate: #eaf1f8;
+  --ink-primary: #181619;
+  --ink-secondary: #4a4e54;
+  --ink-muted: #626971;
+  --border-hairline: #ddd9d0;
+  --border-strong: #1b4d89;
+  --accent-cobalt: #1b4d89;
+  --accent-steel: #3e6c84;
+  --accent-terracotta: #b54b3c;
+  --bg-plate-terra: #faf0ed;
+  --accent-navy: var(--accent-cobalt);
+  --accent-slate: var(--accent-steel);
+  --accent-slate-soft: var(--bg-plate);
+  --border-grid: #ece9e2;
+  --status-muted-ink: #4a4e54;
+  --ink-caption: #626971;
   --measure-prose: 66ch;
   --measure-plate: 816px;
   --measure-grid: 1152px;
@@ -261,7 +265,7 @@
   color: var(--accent-navy);
   font: 500 .7rem/1.4 var(--font-mono);
 }
-.almanac-home .blog-item-tag--news { background: var(--bg-subtle); }
+.almanac-home :is(.blog-item-tag--news,.project-card-badge) { color: var(--accent-terracotta); background: var(--bg-plate-terra); }
 .almanac-home .blog-item-meta :is(a,button), .almanac-home td :is(a,button) { font-family: var(--font-mono); }
 
 
