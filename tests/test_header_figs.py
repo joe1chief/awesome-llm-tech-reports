@@ -1,3 +1,4 @@
+import base64
 from xml.etree import ElementTree as ET
 
 from generate_header_figs import ROOT, build_header_figs, metrics, overview_stats
@@ -25,12 +26,20 @@ def test_header_figures_are_deterministic_self_contained_and_linked():
     for path, contents in figures.items():
         assert str(path) in readme
         svg = ET.fromstring(contents)
+        if path.name == "ex-libris.svg":
+            assert contents == (ROOT / "assets/source/ex-libris.svg").read_text(encoding="utf-8")
+            continue
         assert svg.get("role") == "img"
         ids = {element.get("id") for element in svg.iter() if element.get("id")}
         for element in svg.iter():
             assert not element.tag.endswith("}text")
             if href := element.get("href"):
-                assert href.startswith("data:image/png;base64,") or href.removeprefix("#") in ids
+                if href.startswith("data:image/svg+xml;base64,"):
+                    embedded = base64.b64decode(href.split(",", 1)[1], validate=True)
+                    assert embedded == (ROOT / "docs/assets/ex-libris.svg").read_bytes()
+                    ET.fromstring(embedded)
+                else:
+                    assert href.startswith("data:image/png;base64,") or href.removeprefix("#") in ids
     banner_path = next(path for path in figures if path.name == "banner.svg")
     assert "Living technical almanac." in figures[banner_path]
     assert all(f"{label}: {value}" in figures[banner_path] for label, value in metrics(rows))

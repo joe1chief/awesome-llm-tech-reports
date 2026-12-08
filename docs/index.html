@@ -13,6 +13,7 @@
   <!-- Extension Stylesheet -->
   <link rel="stylesheet" href="css/style.css"/>
   <link rel="stylesheet" href="css/almanac.css"/>
+  <link rel="icon" href="assets/ex-libris.svg" type="image/svg+xml">
 
 </head>
 <body class="almanac-home" id="top">
@@ -45,6 +46,12 @@
     </div>
   </nav>
 
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <filter id="engraving-ink" color-interpolation-filters="sRGB">
+      <feFlood flood-color="var(--accent-navy)" result="ink"/>
+      <feComposite in="ink" in2="SourceAlpha" operator="in"/>
+    </filter>
+  </svg>
   <main>
     <!-- Hero Section (LMSYS exact wordmark & typography) -->
     <div class="hero">
@@ -56,7 +63,8 @@
         </div>
         <figure class="almanac-sky">
           <img src="assets/diagrams/durer-northern-sky-ink.png" width="699" height="745" alt="Engraved constellation chart of the northern sky"/>
-          <figcaption>PLATE I · <a href="https://www.nga.gov/artworks/43181-northern-celestial-hemisphere">Albrecht Dürer, Northern Celestial Hemisphere, 1515</a></figcaption>
+          <figcaption>PLATE 01 · <a href="https://www.nga.gov/artworks/43181-northern-celestial-hemisphere">Albrecht Dürer, Northern Celestial Hemisphere, 1515</a></figcaption>
+          <img class="plate-seal" src="assets/ex-libris.svg" width="24" height="24" alt="">
         </figure>
       </header>
 
@@ -128,6 +136,10 @@
         <img src="assets/diagrams/technical-word-cloud.svg" alt="Technical terms sized by the number of distinct model documents mentioning them" width="1120" height="600" loading="lazy"/>
         <figcaption>PLATE II · Technical terms by distinct source document frequency.</figcaption>
       </figure>
+      <details class="plot-note"><summary>MORE INFO ⓘ</summary>
+        <p>The SVG footer gives the number of distinct documents and how many contributed source text. If source text is unavailable, the catalog excerpt is used. This is not a measure of industry adoption.</p>
+        <p><a class="source-chip" href="data/word-cloud.json">Counts (JSON)</a> <a class="source-chip" href="data/catalog-version.json">Catalog version</a></p>
+      </details>
     </section>
 
     <!-- Projects Page Section: Categorized Catalog (LMSYS /projects exact layout) -->
@@ -226,7 +238,7 @@
         <button onclick="window.ArenaCompare.closeCompareModal()" aria-label="Close comparison" style="background: none; border: none; font-size: 22px; color: var(--ink-lighter); cursor: pointer; padding: 4px 8px;">✕</button>
       </div>
 
-      <div style="padding: 12px 28px; border-bottom: 1px solid var(--border); background: rgba(8, 12, 38, 0.02); display: flex; align-items: center; gap: 8px; overflow-x: auto;">
+      <div style="padding: 12px 28px; border-bottom: 1px solid var(--border); background: var(--bg-subtle); display: flex; align-items: center; gap: 8px; overflow-x: auto;">
         <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--ink-lighter); letter-spacing: 0.05em; flex-shrink: 0;">Presets:</span>
         <div id="compare-presets" style="display: flex; align-items: center; gap: 8px;"></div>
       </div>
@@ -270,14 +282,14 @@
 
         <div>
           <h4 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-lighter); margin-bottom: 8px;">Document Highlights</h4>
-          <p id="drawer-highlights" style="font-size: 14.5px; color: var(--ink-dim); line-height: 1.65; background: rgba(8, 12, 38, 0.02); padding: 18px; border-radius: 2px; border: 1px solid var(--border); margin: 0;"></p>
+          <p id="drawer-highlights" style="font-size: 14.5px; color: var(--ink-dim); line-height: 1.65; background: var(--bg-subtle); padding: 18px; border-radius: 2px; border: 1px solid var(--border); margin: 0;"></p>
         </div>
 
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
           <a id="drawer-official-link" href="#" target="_blank" rel="noopener noreferrer" style="flex: 1; padding: 12px 18px; border-radius: 2px; background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 600; text-align: center; text-decoration: none;">
             Official document &rarr;
           </a>
-          <a id="drawer-pdf-link" href="#" target="_blank" rel="noopener noreferrer" style="flex: 1; padding: 12px 18px; border-radius: 2px; background: #fff; border: 1px solid var(--border); color: var(--ink); font-size: 13.5px; font-weight: 600; text-align: center; text-decoration: none;">
+          <a id="drawer-pdf-link" href="#" target="_blank" rel="noopener noreferrer" style="flex: 1; padding: 12px 18px; border-radius: 2px; background: var(--bg-surface); border: 1px solid var(--border); color: var(--ink); font-size: 13.5px; font-weight: 600; text-align: center; text-decoration: none;">
             Archived PDF
           </a>
         </div>
@@ -287,7 +299,7 @@
             <h4 style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-lighter); margin: 0;">BibTeX</h4>
             <button onclick="window.App.copyCitation()" style="background: none; border: none; color: var(--orange); font-size: 12px; font-weight: 600; cursor: pointer;">Copy BibTeX</button>
           </div>
-          <pre id="drawer-bibtex" style="padding: 14px; border-radius: 2px; background: rgba(8, 12, 38, 0.02); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--ink); overflow-x: auto; line-height: 1.5; margin: 0;"></pre>
+          <pre id="drawer-bibtex" style="padding: 14px; border-radius: 2px; background: var(--bg-subtle); border: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--ink); overflow-x: auto; line-height: 1.5; margin: 0;"></pre>
         </div>
       </div>
     </div>
@@ -307,6 +319,7 @@
       <li><a href="https://www.lmsys.org" target="_blank" rel="noopener noreferrer">Design inspiration</a></li>
       <li><a href="#top">Back to top ↑</a></li>
     </ul>
+    <p class="almanac-colophon"><img src="assets/ex-libris.svg" width="24" height="24" alt=""><span>ARCHIVAL EDITION · REV 2026.12 · SET IN NEWSREADER, NOTO SERIF SC &amp; IBM PLEX MONO</span></p>
   </footer>
 
   <!-- Scripts -->

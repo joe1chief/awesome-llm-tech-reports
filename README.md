@@ -17,7 +17,7 @@
   <img src="assets/diagrams/fig1_overview.svg" alt="Fig. 1. Release sources and current counts for configured sources, documented releases, pending releases and archived PDFs" width="100%">
 </p>
 
-> **A living catalog, not a static bookmark list.** Frontier releases scatter across model cards, blogs, arXiv preprints, and ephemeral PDFs. This repository watches, resolves, and archives them into a reproducible index.
+The catalog follows model cards, vendor blogs, arXiv papers, and standalone PDFs. Fig. 1 shows how the pipeline matches them to releases and which documents it archives.
 
 [Model index](#model-index-folded-by-year) · [Technical word cloud](#technical-word-cloud) · [Project scope](#project-scope) · [Citation](#citation) · [Technical Observatory](https://joe1chief.github.io/awesome-llm-tech-reports/observatory/) · [Observatory data](docs/observatory/)
 
@@ -496,3 +496,9 @@ If you use this catalog in your work, please cite the repository. To reference a
 ---
 
 *Colophon.* The cover adapts Albrecht Dürer’s *The Northern Celestial Hemisphere* (1515), National Gallery of Art, NGA 43181. Scan via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_The_Northern_Celestial_Hemisphere,_1515,_NGA_43181.jpg), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The original woodcut maps the night sky; this almanac maps the technical record of model releases.
+
+---
+
+<img src="docs/assets/ex-libris.svg" width="24" height="24" alt="Archival seal">
+
+`ARCHIVAL EDITION · REV 2026.12 · SET IN NEWSREADER, NOTO SERIF SC & IBM PLEX MONO`

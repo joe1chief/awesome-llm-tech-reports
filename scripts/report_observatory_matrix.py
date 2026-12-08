@@ -7,6 +7,7 @@ from html import escape
 import json
 from pathlib import Path
 
+from report_design import colophon, favicon
 from report_catalog import CATALOG, ROOT, https_url, put
 from report_observatory import DATA, DOMAINS, build_audit, check_evidence, load, read_catalog
 from report_observatory_llm import data_context, load_responses
@@ -85,30 +86,31 @@ STYLES = """
 :root { color-scheme:light; --paper:var(--bg-page); --ink:var(--ink-primary); --navy:var(--accent-navy); --line:var(--border-hairline);
         --muted:var(--ink-secondary); --tint:var(--bg-plate); color:var(--ink); background:var(--paper); }
 * { box-sizing:border-box; }
-body { margin:auto; max-width:1120px; padding:30px clamp(14px,4vw,44px) 60px; font:16px/1.55 var(--font-sans); }
+body { margin:auto; max-width:var(--measure-grid); padding:30px clamp(14px,4vw,44px) 60px; font:16px/1.55 var(--font-sans); }
 nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem; }
 a { color:var(--navy); text-underline-offset:3px; }
 header { border-block:1px solid var(--line); margin:25px 0 18px; padding:26px 0; }
 h1,h2 { font-family:var(--font-serif); font-weight:normal; line-height:1.12; }
 h1 { font-size:clamp(2.4rem,7vw,5rem); margin:.14em 0; }
 h2 { font-size:clamp(1.7rem,4vw,2.4rem); margin-bottom:.4em; }
-.kicker { text-transform:uppercase; font: .78rem var(--font-mono); color:var(--navy); letter-spacing:.1em; }
-.lead { max-width:63ch; color:var(--muted); }
-.summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:1px;
+.kicker { text-transform:uppercase; font: .78rem var(--font-mono); color:var(--navy); letter-spacing:.06em; }
+.lead { max-width:var(--measure-prose); color:var(--muted); }
+.summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px;
            background:var(--line); border:1px solid var(--line); }
 .snapshot-notice { display:block; width:100%; height:92px; border:0; margin:0 0 16px; }
 .summary div { background:white; padding:12px 16px; }
 .summary b { display:block; font:2rem var(--font-serif); color:var(--navy); }
-section { margin-top:38px; }
+section { margin-top:32px; }
+@media (max-width:550px) { .summary { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 .scroll { overflow-x:auto; border:1px solid var(--line); }
 table { border-collapse:collapse; background:white; width:100%; font-size:.88rem; }
 th,td { padding:.65rem .75rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
 th { background:var(--bg-subtle); }
 tbody th { min-width:145px; background:transparent; }
 caption { text-align:left; padding:.6rem .75rem; font-weight:600; }
-.checked { color:#183e24; background:#e7f3e9; }
+.checked { color:var(--accent-navy); background:var(--accent-slate-soft); }
 .candidate { color:var(--ink-secondary); background:var(--bg-subtle); }
-.mentioned,.uncertain { background:#ececf7; color:#2f285c; }
+.mentioned,.uncertain { background:var(--bg-subtle); color:var(--status-muted-ink); }
 .unknown { color:var(--muted); }
 small,.muted { color:var(--muted); }
 details { border-bottom:1px solid var(--line); padding:.6em .05em; }
@@ -170,7 +172,7 @@ def render(snapshot):
                         f'Archived PDF p. {ev["page"]} · {escape(ev["section"])}. {escape(scope["conditions"])}</p></details>')
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Technical Observatory · Evidence and Disclosure</title><link rel="stylesheet" href="../css/almanac.css"><style>{STYLES}</style>
+<title>Technical Observatory · Evidence and Disclosure</title><link rel="stylesheet" href="../css/almanac.css">{favicon("../")}<style>{STYLES}</style>
 <body class="almanac-reading">
 <nav aria-label="Primary"><a class="almanac-mastlink" href="../">← Technical reports catalog</a><a href="landscape.html">Concept landscape</a><a href="corpus.html">Core reading corpus</a><a href="topics.html">Technical briefs</a><a href="matrix.json">Download data (JSON)</a></nav>
 <header><div class="kicker">Field notes / evidence pilot</div><h1>Technical Observatory</h1>
@@ -196,7 +198,7 @@ An LLM draft is a page-checked candidate awaiting semantic review. Unknown does 
 <section><h2>04 / Source-checked records</h2><p class="muted">{counts["source_checked_facts"]} source-checked facts;
 {counts["unreviewed_llm_candidates"]} model drafts are excluded from this section. Publisher statements are not independent replications.</p>
 {"".join(evidence)}</section>
-</main><footer>Catalog snapshot SHA-256: <code>{audit["catalog_sha256"]}</code></footer>
+</main><footer>Catalog snapshot SHA-256: <code>{audit["catalog_sha256"]}</code>{colophon("../")}</footer>
 </body></html>
 """
 

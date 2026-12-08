@@ -17,6 +17,7 @@ from urllib.parse import quote
 from pypdf import PdfReader, __version__ as parser_version
 from pypdf.errors import PyPdfError
 
+from report_design import colophon, favicon
 from report_catalog import CATALOG, PDF_PATH, ROOT, put, read_catalog
 from report_observatory import DATA, mention_candidates, validate_taxonomy
 from report_observatory_matrix import STYLES
@@ -242,14 +243,14 @@ def graph_svg(topology, labels, limit=8):
         x2, y2 = pos[e["target"]]
         width = min(6, 1 + e["supporting_documents"])
         elements.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" '
-                        f'stroke="#8d9cc6" stroke-opacity=".55" stroke-width="{width}"/>')
+                        f'stroke="var(--accent-slate)" stroke-opacity=".55" stroke-width="{width}"/>')
     for node in nodes:
         key = node["id"]
         x, y = pos[key]
         n = node["supporting_documents"]
-        elements.append(f'<circle cx="{x}" cy="{y}" r="{min(28, 9+n)}" fill="#0b1973"/>')
+        elements.append(f'<circle cx="{x}" cy="{y}" r="{min(28, 9+n)}" fill="var(--accent-navy)"/>')
         elements.append(f'<text x="{x}" y="{y+43}" text-anchor="middle" '
-                        f'font-size="14" fill="#141413">{escape(labels[key])}</text>')
+                        f'font-size="13" font-family="var(--font-mono)" fill="var(--ink-primary)">{escape(labels[key])}</text>')
     elements.append("</svg>")
     return "\n".join(elements)
 
@@ -267,8 +268,8 @@ def render(data):
                     f'<td>{edge["supporting_pages"]}</td><td><a href="{archive}">Archive, p. {hit["page"]}</a></td></tr>')
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Archive Landscape · Technical Observatory</title><link rel="stylesheet" href="../css/almanac.css">
-<style>{STYLES} svg {{ width:100%; height:auto; background:white; border:1px solid var(--line); }}</style>
+<title>Archive Landscape · Technical Observatory</title><link rel="stylesheet" href="../css/almanac.css">{favicon("../")}
+<style>{STYLES}</style>
 <body class="almanac-reading">
 <nav><a href="./">← Evidence matrix</a><a href="archive-cooccurrence.json">Download graph data (JSON)</a></nav>
 <header><div class="kicker">Technical Observatory / sampled archive</div><h1>Concept landscape</h1>
@@ -281,9 +282,12 @@ These are navigation signals, not claims of adoption, causality, or research nov
 <div><b>{graph_data["unique_documents_with_text"]}</b>Distinct PDFs with text</div>
 <div><b>{counts["pages_with_text"]}</b>Pages with text</div></div>
 <section><h2>01 / Co-occurrence preview</h2>
-<p class="muted">Up to eight concepts ranked by distinct PDF support. Circle size shows document count;
-edge width shows shared document count. Only the first {data["limits"]["pages_per_archive"]} pages per sampled archive are eligible.</p>
-{graph_svg(graph_data, labels)}</section>
+<figure class="almanac-plot">{graph_svg(graph_data, labels)}</figure>
+<p class="plot-note">● DISTINCT PDFs · — SAME-PAGE CONNECTIONS</p>
+<details class="plot-note"><summary>MORE INFO ⓘ</summary><p>Up to eight concepts ranked by distinct PDF support. Circle size shows document count;
+edge width shows shared document count. Only the first {data["limits"]["pages_per_archive"]} pages per sampled archive are eligible.
+{graph_data["unique_documents_with_text"]} distinct PDFs yielded text in this snapshot.</p>
+<p><a class="source-chip" href="archive-cooccurrence.json">Graph data (JSON)</a><a class="source-chip" href="status.html">Snapshot status</a></p></details></section>
 <section><h2>02 / Inspect a connection</h2><div class="scroll" tabindex="0"><table>
 <caption>Top same-page concept pairs</caption><thead><tr><th scope="col">Pair</th><th scope="col">Distinct PDFs</th>
 <th scope="col">Pages</th><th scope="col">Sample evidence location</th></tr></thead>
@@ -292,7 +296,7 @@ edge width shows shared document count. Only the first {data["limits"]["pages_pe
 Missing or unsampled files are not negative observations. Local PDF paths only; this is not the full report catalog.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Status</th><th scope="col">Paths</th></tr></thead>
 <tbody>{state_rows}</tbody></table></div></section>
-</main><footer>Catalog snapshot SHA-256: <code>{data["catalog_sha256"]}</code></footer></body></html>
+</main><footer>Catalog snapshot SHA-256: <code>{data["catalog_sha256"]}</code>{colophon("../")}</footer></body></html>
 """
 
 

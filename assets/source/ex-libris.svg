@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-labelledby="title">
+  <title id="title">Chengfeng Zhou archival seal</title>
+  <rect x=".5" y=".5" width="31" height="31" fill="#faf9f5" stroke="#141b34"/>
+  <rect x="2.5" y="2.5" width="27" height="27" fill="none" stroke="#141b34"/>
+  <path d="M5 16h22M16 5v22" fill="none" stroke="#4f6b9b" stroke-width=".65"/>
+  <circle cx="16" cy="16" r="8.5" fill="none" stroke="#141b34"/>
+  <path d="m16 8 1.8 6.2L24 16l-6.2 1.8L16 24l-1.8-6.2L8 16l6.2-1.8Z" fill="#141b34" stroke="#faf9f5" stroke-width=".55"/>
+  <circle cx="16" cy="16" r="1" fill="#faf9f5"/>
+</svg>

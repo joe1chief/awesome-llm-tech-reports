@@ -13,6 +13,7 @@ from tempfile import TemporaryDirectory
 
 from pypdf import __version__ as parser_version
 
+from report_design import colophon, favicon
 from report_catalog import CATALOG, ROOT, put
 
 VIEW = ROOT / "docs/observatory"
@@ -22,13 +23,13 @@ STAGES = (("matrix", "report_observatory_matrix.py"), ("archive", "report_observ
           ("corpus", "report_observatory_corpus.py"), ("topics", "report_observatory_topics.py"))
 TIMEOUT_SECONDS = 120
 COPY_FILES = HTML_FILES + DATA_FILES
-MISSING = """<!doctype html><html lang="en"><meta charset="utf-8">
+MISSING = f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Observatory snapshot unavailable</title>
-<link rel="stylesheet" href="../css/almanac.css">
+<link rel="stylesheet" href="../css/almanac.css">{favicon("../")}
 <body class="almanac-reading"><h1>No verified Observatory snapshot available</h1>
 <p>The report catalog can still be updated independently.</p>
-<p><a href="status.html">Details and snapshot status</a> · <a href="../">Technical reports catalog</a></p></body></html>
+<p><a href="status.html">Details and snapshot status</a> · <a href="../">Technical reports catalog</a></p><footer>{colophon("../")}</footer></body></html>
 """
 
 
@@ -72,9 +73,9 @@ def status_page(status):
     current = status["catalog_sha256_current"][:12]
     shown = (status["published_catalog_sha256"] or "none")[:12]
     return f"""<!doctype html><html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Observatory snapshot status</title><link rel="stylesheet" href="../css/almanac.css">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Observatory snapshot status</title><link rel="stylesheet" href="../css/almanac.css">{favicon("../")}
 <style>body{{margin:0;background:{labels[state]};color:var(--ink-primary);font:14px/1.25 var(--font-sans);padding:9px 12px;}}
-p{{margin:.22em 0 0;}} a{{color:#0b1973}}</style>
+p{{margin:.22em 0 0;}} a{{color:var(--accent-navy)}}</style>
 <strong id="state">{title}</strong><p id="note">{note}</p>
 <p>Catalog: <code id="catalog">{current}</code> · Shown: <code>{shown}</code>{escape(details)}
  · <a href="status.json" target="_top">JSON</a></p>
