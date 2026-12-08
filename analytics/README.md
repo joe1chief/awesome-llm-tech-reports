@@ -225,3 +225,93 @@ uv run python -m analytics.normalization.build_release_units --check
 - No PDFs, OCR text, vectors or database artifacts are created. This phase does not
   seed evidence, adoption or predictions. The existing checked Observatory evidence
   and published site stay exactly where they are.
+
+## V2.0 Phase 2: bounded document extraction pilot
+
+The new [seed taxonomy](../data/taxonomy/seed_taxonomy.yaml) is independent of
+the live Observatory taxonomy. It contains 164 concepts across four domains,
+with cross-tags and problem groups. Candidate terms are deliberately kept
+outside either taxonomy.
+
+Run from a checkout with a current Phase 1 snapshot:
+
+```sh
+# No inference requests and no writes to data/extracted.
+uv run --group phase2-pdf python -m analytics.extraction.pipeline \
+  --max-docs 40 --max-cost-usd 0 --concurrency 4 --dry-run --offline
+
+# Inject LLM_API_KEY into the process with the local secret manager.
+# Do not add it to shell history, tracked files, or GitHub logs.
+uv run --group phase2-pdf python -m analytics.extraction.pipeline \
+  --max-docs 40 --no-cost-cap --concurrency 4
+
+# Recheck cached evidence and compare the five output files without spending.
+uv run --group phase2-pdf python -m analytics.extraction.pipeline --cache-only --max-docs 40
+```
+
+- `LLM_API_KEY` is required only for model requests. `LLM_BASE_URL` defaults
+  to the official OpenAI HTTPS API. `LLM_MODEL` defaults to `gpt-6-luna`.
+  An alternative provider or model requires explicit
+  `LLM_INPUT_USD_PER_MTOK` and `LLM_OUTPUT_USD_PER_MTOK` values. The default
+  assumes [OpenAI Standard pricing](https://developers.openai.com/api/docs/models/gpt-6-luna)
+  for short requests. The client reserves a conservative maximum before each
+  dispatch, including concurrent and uncertain billed attempts; observed
+  charges are estimates from returned token counts, not invoices.
+- The parser tries pinned arXiv HTML, then a hash-verified local PDF or a safe
+  public source fallback. It preserves section locators and physical PDF
+  pages. The optional PyMuPDF group adds table extraction where detectable;
+  the pypdf fallback does not promise to reconstruct tables or OCR scans.
+- Ignored `.cache/parsed_docs/` and `.cache/extractions/` hold parsed source
+  and response receipts. The extraction cache binds source text, parser,
+  taxonomy, model, endpoint, the actual prompt and attempt. Cache hits still
+  pass deterministic validation and incur no extra model calls. Changes in
+  any component invalidate the corresponding receipts.
+- The first pass checks the closed taxonomy and numeric observations; the
+  second proposes new terms separately. An exact match after whitespace and
+  Unicode normalization is required, in the named section. Unknown, mixed,
+  contradictory or ungrounded records are withheld; each failed chunk/stage
+  can use one correction. Unresolved issues go into redacted quarantine
+  receipts, not the facts file. Some scientifically valid claims will be
+  omitted by this conservative policy; this pilot is not a recall estimate.
+- The generated facts, metric observations and evidence are extraction records
+  with source receipts, not human-reviewed findings or inputs to the live
+  Observatory. The presence of a quotation does not establish its scope or
+  correctness beyond the checked rules. No work here changes Pages, the
+  canonical catalog, or the eight-hour scheduler.
+
+### Secret injection and manual workflow
+
+`.env.example` contains only non-secret defaults. The CLI reads the process
+environment: inject `LLM_API_KEY` with your local secret manager. If you use a
+local dotenv file, `.env.local` is ignored and is not loaded automatically.
+Never copy a credential into the template, workflow file, or PR.
+
+On GitHub, configure a **secret**, not a plain variable: in Settings →
+Environments → `phase2-extraction`, add `LLM_API_KEY`. Restrict deployment
+branches to the protected default branch and use environment approval where
+available. The Phase 2 workflow is manual, starts in offline mode by default,
+and only passes the key to the explicitly selected live step. It neither runs
+on the catalog schedule nor commits or deploys its outputs.
+
+There is no default dollar cap. For a live run, choose `--no-cost-cap`
+explicitly, or supply `--max-cost-usd` if you want a cap for that run. A blank
+manual live workflow input means uncapped, still bounded by the document count
+and job timeout. Usage accounting stays on either way. The archived pilot
+report still records the limits used for that historical trial.
+
+### Resume only incomplete documents
+
+`--resume-incomplete` starts from the checked-in pilot manifest and validates its
+output digests and pins the Phase 1 catalog used by that pilot, even if the
+public catalog has since refreshed. A changed parsed source fingerprint is
+reported and not submitted. It selects only incomplete document IDs;
+it never replaces missing IDs with new papers. The earlier completed cohort
+is not submitted again or overwritten. Use `--dry-run --resume-incomplete
+--offline` for a zero-API preflight. An explicit live resume still requires
+`--no-cost-cap` or `--max-cost-usd`.
+
+The manual Actions entry also supports `resume`. It holds the additional,
+gate-checked output under `.cache/phase2_resume/` and uploads only that output
+as an artifact. This is deliberately not a raw cache upload or an automatic
+merge into the checked-in pilot or live site. A new runner will start the
+selected incomplete documents from their beginnings if it has no cache.
