@@ -935,3 +935,53 @@ def test_official_html_uses_real_links_and_keeps_link_errors_actionable(monkeypa
         ArxivFixture([]), official_body=html,
     )
     assert errors == ["Linked document blog.cloudflare.com/reports/clairic.pdf: HTTP 404"]
+
+
+def test_readme_snapshot_rebuilds_counts_archives_dates_and_plain_excerpts():
+    from report_catalog import update_readme
+
+    text = "# Intro\n\n## Release Timeline\n\nOld preview.\n\n## Star History\n\nKeep this.\n"
+    row = {
+        **release("Documented model"),
+        "report": {
+            "highlights": "**A documented model** with [public weights](https://example.com/weights).",
+            "url": "https://example.com/report",
+            "kind": "archive",
+            "file": "2026/example/example.pdf",
+        },
+    }
+    pending = {**release("Pending model"), "released_on": "2027-01", "report": None}
+    first = update_readme(text, "## Release Timeline\n\nNew preview.", [row])
+    assert "**1 model release**" in first
+    refreshed = update_readme(first, "## Release Timeline\n\nNew preview.", [row, pending])
+    assert refreshed.count("## Catalog at a Glance") == 1
+    assert "**2 model releases** · **1 with a source document** · **1 awaiting documentation**" in refreshed
+    assert "**1 archived PDF**" in refreshed
+    assert "Latest recorded release event: `2027-01`." in refreshed
+    assert "A documented model with public weights." in refreshed
+    assert "https://example.com/weights" not in refreshed
+    assert "Pending model" not in refreshed
+    assert "[2026](2026/example/)" in refreshed
+    assert "<summary><b>2026 (1 model)</b></summary>" in refreshed
+    assert refreshed.startswith("# Intro\n") and refreshed.endswith("Keep this.\n")
+    assert update_readme(refreshed, "## Release Timeline\n\nNew preview.", [row, pending]) == refreshed
+
+
+def test_pending_new_year_moves_timeline_but_not_the_word_cloud():
+    old = {
+        **release("Documented model"),
+        "report": {
+            "url": "https://example.com/report",
+            "highlights": "Sparse attention is used.",
+        },
+    }
+    pending = {**release("Pending model"), "released_on": "2027-01", "report": None}
+    outputs, section = build_visuals([old, pending], {"Sparse attention": ["sparse attention"]}, "https://example.com")
+    assert Path("assets/diagrams/release-timeline-2027.svg") in outputs
+    assert Path("assets/diagrams/technical-word-cloud-2026.svg") in outputs
+    assert "The 2027 preview" in section
+    assert "models first released in 2026" in section
+    assert "**1 distinct document:** 0 with source text, 1 using a catalog excerpt" in section
+    manifest = json.loads(outputs[Path("docs/data/word-cloud.json")])
+    assert manifest["year"] == 2026
+    assert manifest["coverage"] == {"catalog excerpt": 1}

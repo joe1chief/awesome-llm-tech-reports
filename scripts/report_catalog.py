@@ -207,23 +207,38 @@ def update_readme(text, visual_sections, rows):
         if len(path.parts) == 2:
             _, years = archives.setdefault(path.name, (model["org"], set()))
             years.add(path.parent.name)
-    start, stop = text.index("## Release Timeline\n"), text.index("## Star History\n")
+    start = text.find("## Catalog at a Glance\n")
+    if start < 0:
+        start = text.index("## Release Timeline\n")
+    stop = text.index("## Star History\n", start)
+    latest_event = max(event["released_on"] for row in rows for event in [row, *row.get("release_events", [])])
+    archived = len({row["report"]["file"] for row in models if row["report"].get("file")})
     sections = [
+        "## Catalog at a Glance", "",
+        f"**{len(rows):,} model {'release' if len(rows) == 1 else 'releases'}** · "
+        f"**{len(models):,} with a source document** · **{len(rows) - len(models):,} awaiting documentation** · "
+        f"**{archived:,} archived {'PDF' if archived == 1 else 'PDFs'}**", "",
+        f"Latest recorded release event: `{latest_event}`. This date describes catalog coverage, not the last refresh.", "",
         visual_sections, "",
         "## Company Quick Links", "",
-        "Archived PDFs by organization and year. The [flat PDF archive](pdf/) contains the same files.", "",
+        "Browse archived PDFs by organization and year, or open the [flat PDF directory](pdf/). "
+        "Publisher-hosted documents are linked in the model index below.", "",
     ]
     for vendor, (org, archive_years) in sorted(archives.items(), key=lambda item: item[1][0].casefold()):
         links = " · ".join(f"[{year}]({year}/{vendor}/)" for year in sorted(archive_years, reverse=True))
         sections.append(f'- <a id="company-{vendor}"></a> **{md_cell(org)}** · {links}')
-    sections.extend(["", "## Model Index (Folded by Year)", ""])
+    sections.extend([
+        "", "## Model Index (Folded by Year)", "",
+        "Models with a source document, grouped by first release year. Month-only dates reflect the available "
+        "date precision. Highlights are excerpts, not benchmark comparisons.", "",
+    ])
     years = sorted({m["released_on"][:4] for m in models}, reverse=True)
     for index, year in enumerate(years):
         year_models = [m for m in models if m["released_on"].startswith(year)]
         sections.extend(
             [
                 "<details open>" if index == 0 else "<details>",
-                f"<summary><b>{year} ({len(year_models)} models)</b></summary>",
+                f"<summary><b>{year} ({len(year_models):,} {'model' if len(year_models) == 1 else 'models'})</b></summary>",
                 "",
                 README_TABLE_HEADER,
                 "| --- | --- | --- | --- | --- | --- |",
@@ -236,13 +251,14 @@ def update_readme(text, visual_sections, rows):
                 model["released_on"],
                 model["org"],
                 model["model"],
-                report.get("highlights", ""),
+                editorial_excerpt(report.get("highlights", "")) or "See source document.",
                 source.replace("|", "%7C"),
                 report.get("file") or report["kind"].capitalize(),
             )
             safe = [cell if i == 4 else md_cell(cell) for i, cell in enumerate(cells)]
             sections.append("| " + " | ".join(safe) + " |")
-        sections.extend(["", "</details>", "", "---", ""])
+        sections.extend(["", "</details>", ""])
+    sections.extend(["---", ""])
     return text[:start] + "\n".join(sections) + "\n" + text[stop:]
 
 
@@ -265,9 +281,10 @@ def build(root=ROOT, check=False, pdf_manifest=None, *, rows=None):
         }
     visuals, readme_sections = build_visuals(rows, terms, PORTAL, featured=featured, text_index=term_index(root, terms))
     outputs = {MODELS: json.dumps(dataset, ensure_ascii=False, indent=2) + "\n", **visuals, **build_header_figs(rows, root)}
-    outputs[README] = update_readme(
-        (root / README).read_text(encoding="utf-8"), readme_sections, rows
-    )
+    readme = update_readme((root / README).read_text(encoding="utf-8"), readme_sections, rows)
+    cover = "assets/diagrams/banner.svg"
+    fingerprint = hashlib.sha256(outputs[Path(cover)].encode("utf-8")).hexdigest()[:16]
+    outputs[README] = re.sub(rf'src="{re.escape(cover)}(?:\?v=[0-9a-f]+)?"', f'src="{cover}?v={fingerprint}"', readme, count=1)
     if publishing:
         outputs[CATALOG] = json_text({"version": 1, "releases": rows})
     catalog_bytes = outputs[CATALOG].encode("utf-8") if publishing else (root / CATALOG).read_bytes()
