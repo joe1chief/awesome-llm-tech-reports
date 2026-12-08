@@ -8,3 +8,6 @@ docs/plans/
 .report-state/
 
 .github/actions/wait-pages-artifact/node_modules/
+
+# Local report analysis intermediates
+/.cache/

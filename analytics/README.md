@@ -225,3 +225,56 @@ uv run python -m analytics.normalization.build_release_units --check
 - No PDFs, OCR text, vectors or database artifacts are created. This phase does not
   seed evidence, adoption or predictions. The existing checked Observatory evidence
   and published site stay exactly where they are.
+
+## V2.0 Phase 2: bounded document extraction pilot
+
+The new [seed taxonomy](../data/taxonomy/seed_taxonomy.yaml) is independent of
+the live Observatory taxonomy. It contains 164 concepts across four domains,
+with cross-tags and problem groups. Candidate terms are deliberately kept
+outside either taxonomy.
+
+Run from a checkout with a current Phase 1 snapshot:
+
+```sh
+# No inference requests and no writes to data/extracted.
+uv run --group phase2-pdf python -m analytics.extraction.pipeline \
+  --max-docs 40 --max-cost-usd 0 --concurrency 4 --dry-run --offline
+
+# Inject LLM_API_KEY into the process with the local secret manager.
+# Do not add it to shell history, tracked files, or GitHub logs.
+uv run --group phase2-pdf python -m analytics.extraction.pipeline \
+  --max-docs 40 --max-cost-usd 5 --concurrency 4
+
+# Recheck cached evidence and compare the five output files without spending.
+uv run --group phase2-pdf python -m analytics.extraction.pipeline --cache-only --max-docs 40
+```
+
+- `LLM_API_KEY` is required only for model requests. `LLM_BASE_URL` defaults
+  to the official OpenAI HTTPS API. `LLM_MODEL` defaults to `gpt-6-luna`.
+  An alternative provider or model requires explicit
+  `LLM_INPUT_USD_PER_MTOK` and `LLM_OUTPUT_USD_PER_MTOK` values. The default
+  assumes [OpenAI Standard pricing](https://developers.openai.com/api/docs/models/gpt-6-luna)
+  for short requests. The client reserves a conservative maximum before each
+  dispatch, including concurrent and uncertain billed attempts; observed
+  charges are estimates from returned token counts, not invoices.
+- The parser tries pinned arXiv HTML, then a hash-verified local PDF or a safe
+  public source fallback. It preserves section locators and physical PDF
+  pages. The optional PyMuPDF group adds table extraction where detectable;
+  the pypdf fallback does not promise to reconstruct tables or OCR scans.
+- Ignored `.cache/parsed_docs/` and `.cache/extractions/` hold parsed source
+  and response receipts. The extraction cache binds source text, parser,
+  taxonomy, model, endpoint, the actual prompt and attempt. Cache hits still
+  pass deterministic validation and incur no extra model calls. Changes in
+  any component invalidate the corresponding receipts.
+- The first pass checks the closed taxonomy and numeric observations; the
+  second proposes new terms separately. An exact match after whitespace and
+  Unicode normalization is required, in the named section. Unknown, mixed,
+  contradictory or ungrounded records are withheld; each failed chunk/stage
+  can use one correction. Unresolved issues go into redacted quarantine
+  receipts, not the facts file. Some scientifically valid claims will be
+  omitted by this conservative policy; this pilot is not a recall estimate.
+- The generated facts, metric observations and evidence are extraction records
+  with source receipts, not human-reviewed findings or inputs to the live
+  Observatory. The presence of a quotation does not establish its scope or
+  correctness beyond the checked rules. No work here changes Pages, the
+  canonical catalog, or the eight-hour scheduler.

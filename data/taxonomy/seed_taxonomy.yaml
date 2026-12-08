@@ -1,0 +1,996 @@
+# Curated technical concepts. Versions plus file hashes identify prompt input.
+# Method names below are aliases; canonical labels describe the mechanism.
+# MSA2 author reference: https://arxiv.org/abs/2612.07395
+version: 1
+concepts:
+  - concept_id: exact_deduplication
+    canonical_name: "Exact document deduplication"
+    aliases: ["exact deduplication"]
+    domains: ["data"]
+    node_type: "mechanism"
+    problem_group: "corpus_quality"
+  - concept_id: near_duplicate_detection
+    canonical_name: "Near-duplicate detection"
+    aliases: ["near deduplication"]
+    domains: ["data"]
+    node_type: "mechanism"
+    problem_group: "corpus_quality"
+  - concept_id: minhash_candidate_detection
+    canonical_name: "MinHash candidate detection"
+    aliases: ["MinHash deduplication", "MinHash LSH"]
+    domains: ["data", "infrastructure"]
+    node_type: "mechanism"
+    problem_group: "corpus_quality"
+    definition: "Approximate shingle-set similarity for finding near-duplicates, not exact or semantic deduplication."
+  - concept_id: semantic_deduplication
+    canonical_name: "Semantic deduplication"
+    aliases: ["embedding deduplication"]
+    domains: ["data"]
+    node_type: "mechanism"
+    problem_group: "corpus_quality"
+  - concept_id: quality_classifier_filtering
+    canonical_name: "Quality-classifier filtering"
+    aliases: ["quality classifier"]
+    domains: ["data"]
+    node_type: "mechanism"
+    problem_group: "corpus_quality"
+  - concept_id: language_identification
+    canonical_name: "Language identification"
+    aliases: ["LangID", "language ID"]
+    domains: ["data"]
+    node_type: "mechanism"
+    problem_group: "corpus_quality"
+  - concept_id: boilerplate_removal
+    canonical_name: "Boilerplate removal"
+    aliases: ["boilerplate stripping"]
+    domains: ["data"]
+    node_type: "mechanism"
+    problem_group: "corpus_quality"
+  - concept_id: toxicity_filtering
+    canonical_name: "Toxicity filtering"
+    aliases: ["toxic content filtering"]
+    domains: ["data"]
+    node_type: "mechanism"
+    problem_group: "corpus_quality"
+  - concept_id: pii_redaction
+    canonical_name: "Personal information redaction"
+    aliases: ["PII redaction", "PII scrubbing"]
+    domains: ["data"]
+    node_type: "mechanism"
+    problem_group: "corpus_quality"
+  - concept_id: provenance_tracking
+    canonical_name: "Training data provenance tracking"
+    aliases: ["dataset lineage", "data provenance"]
+    domains: ["data"]
+    node_type: "mechanism"
+    problem_group: "corpus_quality"
+  - concept_id: benchmark_decontamination
+    canonical_name: "Benchmark decontamination"
+    aliases: ["benchmark leakage filtering"]
+    domains: ["data"]
+    node_type: "mechanism"
+    problem_group: "corpus_quality"
+  - concept_id: training_test_overlap
+    canonical_name: "Training–test overlap"
+    aliases: ["training-test contamination", "benchmark contamination"]
+    domains: ["data"]
+    node_type: "problem"
+    problem_group: "corpus_quality"
+  - concept_id: domain_reweighting
+    canonical_name: "Domain mixture reweighting"
+    aliases: ["domain sampling weights"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "training_data_mix"
+  - concept_id: multilingual_mixture_balancing
+    canonical_name: "Multilingual mixture balancing"
+    aliases: ["language sampling balance"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "training_data_mix"
+  - concept_id: code_corpus_curation
+    canonical_name: "Code corpus curation"
+    aliases: ["source code data curation"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "training_data_mix"
+  - concept_id: math_corpus_curation
+    canonical_name: "Mathematics corpus curation"
+    aliases: ["mathematical data curation"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "training_data_mix"
+  - concept_id: data_mixture_optimization
+    canonical_name: "Data mixture optimization"
+    aliases: ["mixture optimization"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "training_data_mix"
+  - concept_id: curriculum_sampling
+    canonical_name: "Curriculum sampling"
+    aliases: ["training data curriculum"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "training_data_mix"
+  - concept_id: long_document_sampling
+    canonical_name: "Long-document sampling"
+    aliases: ["long sequence sampling"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "training_data_mix"
+  - concept_id: continued_pretraining
+    canonical_name: "Continued pretraining"
+    aliases: ["continued pre-training"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "training_data_mix"
+  - concept_id: synthetic_instruction_data
+    canonical_name: "Synthetic instruction generation"
+    aliases: ["synthetic instruction data"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "synthetic_supervision"
+  - concept_id: rejection_sampling
+    canonical_name: "Rejection sampling"
+    aliases: ["rejection-sampled data"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "synthetic_supervision"
+  - concept_id: reasoning_trace_synthesis
+    canonical_name: "Reasoning trace synthesis"
+    aliases: ["synthetic reasoning traces"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "synthetic_supervision"
+  - concept_id: execution_filtered_data
+    canonical_name: "Execution-filtered training data"
+    aliases: ["execution-based filtering"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "synthetic_supervision"
+  - concept_id: preference_pair_construction
+    canonical_name: "Preference pair construction"
+    aliases: ["preference pair generation"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "synthetic_supervision"
+  - concept_id: teacher_logit_distillation
+    canonical_name: "Teacher-logit distillation"
+    aliases: ["logit distillation"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "synthetic_supervision"
+  - concept_id: trajectory_distillation
+    canonical_name: "Trajectory distillation"
+    aliases: ["reasoning trajectory distillation"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "synthetic_supervision"
+  - concept_id: backtranslation
+    canonical_name: "Backtranslation"
+    aliases: ["back-translation"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "synthetic_supervision"
+  - concept_id: image_text_alignment
+    canonical_name: "Image–text pair alignment"
+    aliases: ["image-caption alignment"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "multimodal_alignment_data"
+  - concept_id: video_temporal_grounding_data
+    canonical_name: "Video temporal grounding supervision"
+    aliases: ["temporal grounding data"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "multimodal_alignment_data"
+  - concept_id: audio_transcription_alignment
+    canonical_name: "Audio–transcription alignment"
+    aliases: ["speech-text alignment"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "multimodal_alignment_data"
+  - concept_id: document_layout_supervision
+    canonical_name: "Document layout supervision"
+    aliases: ["layout annotation"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "multimodal_alignment_data"
+  - concept_id: interleaved_multimodal_corpus
+    canonical_name: "Interleaved multimodal corpus"
+    aliases: ["interleaved image-text data"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "multimodal_alignment_data"
+  - concept_id: dataset_sharding
+    canonical_name: "Dataset sharding"
+    aliases: ["data shards"]
+    domains: ["data", "infrastructure"]
+    node_type: "infra_component"
+    problem_group: "input_pipeline"
+  - concept_id: streaming_data_loading
+    canonical_name: "Streaming data loading"
+    aliases: ["streaming dataloader"]
+    domains: ["data", "infrastructure"]
+    node_type: "infra_component"
+    problem_group: "input_pipeline"
+  - concept_id: sequence_packing
+    canonical_name: "Sequence packing"
+    aliases: ["sample packing"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "input_pipeline"
+  - concept_id: length_bucket_sampling
+    canonical_name: "Length-bucket sampling"
+    aliases: ["length bucketing"]
+    domains: ["data", "algorithm"]
+    node_type: "mechanism"
+    problem_group: "input_pipeline"
+  - concept_id: grouped_query_attention
+    canonical_name: "Grouped-query attention"
+    aliases: ["GQA"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "long_context_attention"
+  - concept_id: multi_query_attention
+    canonical_name: "Multi-query attention"
+    aliases: ["MQA"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "long_context_attention"
+  - concept_id: multi_head_latent_attention
+    canonical_name: "Multi-head latent attention"
+    aliases: ["MLA"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "long_context_attention"
+  - concept_id: sliding_window_attention
+    canonical_name: "Sliding-window attention"
+    aliases: ["SWA"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "long_context_attention"
+  - concept_id: block_sparse_attention
+    canonical_name: "Block-sparse attention"
+    aliases: ["block sparsity attention"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "long_context_attention"
+  - concept_id: learned_top_k_token_attention
+    canonical_name: "Learned top-k token indexing with sparse attention"
+    aliases: ["DSA", "DeepSeek Sparse Attention"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "long_context_attention"
+    definition: "Specific learned indexer followed by exact sparse attention, not arbitrary top-k attention."
+  - concept_id: lookahead_block_sparse_attention
+    canonical_name: "Lookahead-indexed shared-KV block-sparse attention"
+    aliases: ["MSA2", "MiniMax Sparse Attention 2"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "long_context_attention"
+    definition: "Specific two-branch design with lookahead index scoring and shared-KV block selection; not every block-sparse method."
+  - concept_id: dual_chunk_attention
+    canonical_name: "Dual chunk attention"
+    aliases: ["DCA"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "long_context_attention"
+    definition: "Chunk-aware positional computation for long-sequence extrapolation, not an arbitrary sparse attention mask."
+  - concept_id: local_global_attention
+    canonical_name: "Local–global attention"
+    aliases: ["local attention with global tokens"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "long_context_attention"
+  - concept_id: linear_attention
+    canonical_name: "Linear attention"
+    aliases: ["kernelized linear attention"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "long_context_attention"
+  - concept_id: ring_attention
+    canonical_name: "Ring attention"
+    aliases: ["ring-based attention"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "long_context_attention"
+  - concept_id: rotary_position_embedding
+    canonical_name: "Rotary position embedding"
+    aliases: ["RoPE"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "long_context_attention"
+  - concept_id: position_interpolation
+    canonical_name: "Position interpolation"
+    aliases: ["positional interpolation"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "long_context_attention"
+  - concept_id: rope_frequency_scaling
+    canonical_name: "Rotary frequency scaling"
+    aliases: ["RoPE scaling"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "long_context_attention"
+  - concept_id: attention_sink
+    canonical_name: "Attention sink retention"
+    aliases: ["attention sinks"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "long_context_attention"
+  - concept_id: long_context_quadratic_cost
+    canonical_name: "Quadratic long-context attention cost"
+    aliases: ["quadratic attention overhead"]
+    domains: ["algorithm", "infrastructure"]
+    node_type: "problem"
+    problem_group: "long_context_attention"
+  - concept_id: selective_state_space
+    canonical_name: "Selective state-space sequence modeling"
+    aliases: ["selective state-space model", "selective SSM"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "hybrid_architecture"
+  - concept_id: ssd_duality
+    canonical_name: "State-space duality"
+    aliases: ["structured state-space duality", "SSD duality"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "hybrid_architecture"
+  - concept_id: attention_recurrence_hybrid
+    canonical_name: "Attention–recurrence hybrid architecture"
+    aliases: ["recurrent attention hybrid"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "hybrid_architecture"
+  - concept_id: gated_delta_rule
+    canonical_name: "Gated delta-rule recurrence"
+    aliases: ["gated delta network"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "hybrid_architecture"
+  - concept_id: depthwise_convolution_mixer
+    canonical_name: "Depthwise convolution token mixing"
+    aliases: ["depthwise token convolution"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "hybrid_architecture"
+  - concept_id: parallel_residual_block
+    canonical_name: "Parallel residual block"
+    aliases: ["parallel residual layers"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "hybrid_architecture"
+  - concept_id: sparse_mixture_of_experts
+    canonical_name: "Sparse mixture of experts"
+    aliases: ["sparse MoE", "mixture of experts", "MoE"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "expert_routing"
+  - concept_id: top_k_expert_routing
+    canonical_name: "Top-k expert routing"
+    aliases: ["top-k routing"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "expert_routing"
+  - concept_id: shared_experts
+    canonical_name: "Shared experts"
+    aliases: ["shared expert branch"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "expert_routing"
+  - concept_id: aux_loss_free_balance
+    canonical_name: "Auxiliary-loss-free expert balancing"
+    aliases: ["auxiliary-loss-free load balancing"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "expert_routing"
+  - concept_id: expert_capacity
+    canonical_name: "Expert capacity factors"
+    aliases: ["expert capacity factor"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "expert_routing"
+  - concept_id: router_z_loss
+    canonical_name: "Router z-loss"
+    aliases: ["routing z-loss"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "expert_routing"
+  - concept_id: expert_choice_routing
+    canonical_name: "Expert-choice routing"
+    aliases: ["expert choice routing"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "expert_routing"
+  - concept_id: expert_load_imbalance
+    canonical_name: "Expert load imbalance"
+    aliases: ["router load skew"]
+    domains: ["algorithm", "infrastructure"]
+    node_type: "problem"
+    problem_group: "expert_routing"
+  - concept_id: group_relative_policy_optimization
+    canonical_name: "Group relative policy optimization"
+    aliases: ["GRPO"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "agent_rl"
+  - concept_id: proximal_policy_optimization
+    canonical_name: "Proximal policy optimization"
+    aliases: ["PPO"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "agent_rl"
+  - concept_id: direct_preference_optimization
+    canonical_name: "Direct preference optimization"
+    aliases: ["DPO"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "agent_rl"
+  - concept_id: supervised_fine_tuning
+    canonical_name: "Supervised fine-tuning"
+    aliases: ["SFT"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "agent_rl"
+  - concept_id: outcome_reward_model
+    canonical_name: "Outcome reward modeling"
+    aliases: ["ORM"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "agent_rl"
+  - concept_id: process_reward_model
+    canonical_name: "Process reward modeling"
+    aliases: ["PRM"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "agent_rl"
+  - concept_id: verifiable_reward_rl
+    canonical_name: "Reinforcement learning with verifiable rewards"
+    aliases: ["RLVR", "verifiable rewards"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "agent_rl"
+  - concept_id: environment_interaction_rollout
+    canonical_name: "Environment-interaction rollout"
+    aliases: ["tool-use rollout", "agent rollout"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "agent_rl"
+  - concept_id: multi_turn_credit_assignment
+    canonical_name: "Multi-turn credit assignment"
+    aliases: ["trajectory credit assignment"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "agent_rl"
+  - concept_id: on_policy_distillation
+    canonical_name: "On-policy distillation"
+    aliases: ["OPD"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "agent_rl"
+  - concept_id: reward_ensemble
+    canonical_name: "Reward model ensembling"
+    aliases: ["reward ensemble"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "agent_rl"
+  - concept_id: reward_hacking
+    canonical_name: "Reward hacking"
+    aliases: ["reward gaming"]
+    domains: ["algorithm", "evaluation"]
+    node_type: "problem"
+    problem_group: "agent_rl"
+  - concept_id: inference_time_compute_scaling
+    canonical_name: "Inference-time compute scaling"
+    aliases: ["test-time compute scaling", "test-time scaling"]
+    domains: ["algorithm", "evaluation"]
+    node_type: "mechanism"
+    problem_group: "reasoning_budget"
+  - concept_id: adaptive_reasoning_budget
+    canonical_name: "Adaptive reasoning budget"
+    aliases: ["dynamic reasoning budget", "adaptive compute budget"]
+    domains: ["algorithm", "infrastructure"]
+    node_type: "mechanism"
+    problem_group: "reasoning_budget"
+  - concept_id: draft_verify_decoding
+    canonical_name: "Draft-and-verify speculative decoding"
+    aliases: ["speculative decoding", "speculative sampling"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "speculative_decoding"
+  - concept_id: multi_token_prediction
+    canonical_name: "Multi-token prediction"
+    aliases: ["MTP"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "speculative_decoding"
+  - concept_id: tree_speculative_verification
+    canonical_name: "Tree-based speculative verification"
+    aliases: ["speculative tree verification"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "speculative_decoding"
+  - concept_id: self_speculative_decoding
+    canonical_name: "Self-speculative decoding"
+    aliases: ["early-exit speculative decoding"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "speculative_decoding"
+  - concept_id: ngram_speculative_decoding
+    canonical_name: "N-gram speculative decoding"
+    aliases: ["n-gram drafting"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "speculative_decoding"
+  - concept_id: visual_token_resampling
+    canonical_name: "Visual-token resampling"
+    aliases: ["visual resampler"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "multimodal_architecture"
+  - concept_id: dynamic_image_tiling
+    canonical_name: "Dynamic image tiling"
+    aliases: ["dynamic high-resolution tiling"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "multimodal_architecture"
+  - concept_id: cross_modal_projection
+    canonical_name: "Cross-modal projection"
+    aliases: ["modality projector"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "multimodal_architecture"
+  - concept_id: audio_codec_tokenization
+    canonical_name: "Audio codec tokenization"
+    aliases: ["neural audio codec tokens"]
+    domains: ["algorithm"]
+    node_type: "mechanism"
+    problem_group: "multimodal_architecture"
+  - concept_id: post_training_quantization
+    canonical_name: "Post-training quantization"
+    aliases: ["PTQ"]
+    domains: ["algorithm", "infrastructure"]
+    node_type: "mechanism"
+    problem_group: "low_precision_compute"
+  - concept_id: quantization_aware_training
+    canonical_name: "Quantization-aware training"
+    aliases: ["QAT"]
+    domains: ["algorithm", "infrastructure"]
+    node_type: "mechanism"
+    problem_group: "low_precision_compute"
+  - concept_id: fp8_quantization
+    canonical_name: "Eight-bit floating-point quantization"
+    aliases: ["FP8", "FP8 quantization"]
+    domains: ["algorithm", "infrastructure"]
+    node_type: "mechanism"
+    problem_group: "low_precision_compute"
+  - concept_id: scaled_e2m1_fp4
+    canonical_name: "Two-level scaled E2M1 floating point"
+    aliases: ["NVFP4"]
+    domains: ["algorithm", "infrastructure"]
+    node_type: "mechanism"
+    problem_group: "low_precision_compute"
+    definition: "Named format alias identifies E2M1 elements with local and global scaling; not every 4-bit float."
+  - concept_id: microscaled_floating_point
+    canonical_name: "Microscaled floating point"
+    aliases: ["MX floating point", "MXFP"]
+    domains: ["algorithm", "infrastructure"]
+    node_type: "mechanism"
+    problem_group: "low_precision_compute"
+  - concept_id: microscaled_fp4
+    canonical_name: "Microscaled four-bit floating point"
+    aliases: ["MXFP4"]
+    domains: ["algorithm", "infrastructure"]
+    node_type: "mechanism"
+    problem_group: "low_precision_compute"
+    definition: "Four-bit floating-point elements with microscaling; do not equate it with every FP4 format or with NVFP4."
+  - concept_id: activation_aware_weight_quantization
+    canonical_name: "Activation-aware weight quantization"
+    aliases: ["AWQ"]
+    domains: ["algorithm", "infrastructure"]
+    node_type: "mechanism"
+    problem_group: "low_precision_compute"
+  - concept_id: mixed_precision_training
+    canonical_name: "Mixed-precision training"
+    aliases: ["mixed precision"]
+    domains: ["algorithm", "infrastructure"]
+    node_type: "mechanism"
+    problem_group: "low_precision_compute"
+  - concept_id: kv_cache_quantization
+    canonical_name: "Key–value cache quantization"
+    aliases: ["KV cache quantization", "quantized KV cache"]
+    domains: ["algorithm", "infrastructure"]
+    node_type: "mechanism"
+    problem_group: "low_precision_compute"
+  - concept_id: prefill_decode_disaggregation
+    canonical_name: "Prefill–decode disaggregation"
+    aliases: ["PD Disaggregation", "P/D disaggregation"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "serving_scheduler"
+  - concept_id: continuous_batching
+    canonical_name: "Continuous batching"
+    aliases: ["iteration-level batching"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "serving_scheduler"
+  - concept_id: chunked_prefill
+    canonical_name: "Chunked prefill"
+    aliases: ["prefill chunking"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "serving_scheduler"
+  - concept_id: priority_admission_control
+    canonical_name: "Priority-aware admission control"
+    aliases: ["priority admission control"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "serving_scheduler"
+  - concept_id: request_preemption
+    canonical_name: "Inference request preemption"
+    aliases: ["serving preemption"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "serving_scheduler"
+  - concept_id: paged_kv_cache
+    canonical_name: "Paged key–value cache"
+    aliases: ["paged KV cache"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "kv_cache_management"
+  - concept_id: kv_prefix_caching
+    canonical_name: "Prefix cache reuse"
+    aliases: ["prefix caching", "prompt prefix caching"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "kv_cache_management"
+  - concept_id: kv_cache_offload
+    canonical_name: "Key–value cache offloading"
+    aliases: ["KV cache offload"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "kv_cache_management"
+  - concept_id: kv_cache_compression
+    canonical_name: "Structural key–value cache compression"
+    aliases: ["structural KV compression", "KV representation compression"]
+    domains: ["algorithm", "infrastructure"]
+    node_type: "mechanism"
+    problem_group: "kv_cache_management"
+    definition: "Reduces the cache representation or removes entries; do not assume a reduced numerical precision."
+  - concept_id: remote_kv_transfer
+    canonical_name: "Remote key–value cache transfer"
+    aliases: ["KV transfer", "remote KV cache transfer"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "kv_cache_management"
+  - concept_id: kv_cache_eviction
+    canonical_name: "Key–value cache eviction"
+    aliases: ["KV cache eviction"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "kv_cache_management"
+  - concept_id: kv_cache_memory_pressure
+    canonical_name: "Key–value cache memory pressure"
+    aliases: ["KV cache memory pressure"]
+    domains: ["infrastructure"]
+    node_type: "problem"
+    problem_group: "kv_cache_management"
+  - concept_id: tensor_parallelism
+    canonical_name: "Tensor parallelism"
+    aliases: ["tensor model parallelism"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "parallel_training"
+  - concept_id: pipeline_parallelism
+    canonical_name: "Pipeline parallelism"
+    aliases: ["pipeline model parallelism"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "parallel_training"
+  - concept_id: data_parallelism
+    canonical_name: "Data parallelism"
+    aliases: ["replicated data parallelism"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "parallel_training"
+  - concept_id: sequence_parallelism
+    canonical_name: "Sequence parallelism"
+    aliases: ["sequence sharding"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "parallel_training"
+  - concept_id: context_parallelism
+    canonical_name: "Context parallelism"
+    aliases: ["context sharding"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "parallel_training"
+  - concept_id: expert_parallelism
+    canonical_name: "Expert parallelism"
+    aliases: ["expert model parallelism"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "parallel_training"
+  - concept_id: fully_sharded_data_parallelism
+    canonical_name: "Fully sharded data parallelism"
+    aliases: ["FSDP", "fully sharded data parallel"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "parallel_training"
+  - concept_id: optimizer_state_sharding
+    canonical_name: "Optimizer state sharding"
+    aliases: ["sharded optimizer states"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "parallel_training"
+  - concept_id: activation_checkpointing
+    canonical_name: "Activation checkpointing"
+    aliases: ["activation recomputation", "gradient checkpointing"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "parallel_training"
+  - concept_id: gradient_accumulation
+    canonical_name: "Gradient accumulation"
+    aliases: ["microbatch accumulation"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "parallel_training"
+  - concept_id: all_to_all_dispatch
+    canonical_name: "All-to-all expert dispatch"
+    aliases: ["all-to-all token dispatch"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "collective_communication"
+  - concept_id: collective_overlap
+    canonical_name: "Collective communication overlap"
+    aliases: ["communication–computation overlap"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "collective_communication"
+  - concept_id: rdma_transport
+    canonical_name: "Remote direct memory access transport"
+    aliases: ["RDMA", "RDMA transport"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "collective_communication"
+  - concept_id: hierarchical_collectives
+    canonical_name: "Hierarchical collectives"
+    aliases: ["hierarchical collective communication"]
+    domains: ["infrastructure"]
+    node_type: "infra_component"
+    problem_group: "collective_communication"
+  - concept_id: fused_attention_kernel
+    canonical_name: "Fused attention kernel"
+    aliases: ["attention fusion"]
+    domains: ["infrastructure"]
+    node_type: "mechanism"
+    problem_group: "kernel_efficiency"
+  - concept_id: grouped_expert_gemm
+    canonical_name: "Grouped expert matrix multiplication"
+    aliases: ["grouped GEMM"]
+    domains: ["infrastructure"]
+    node_type: "mechanism"
+    problem_group: "kernel_efficiency"
+  - concept_id: kernel_autotuning
+    canonical_name: "Kernel autotuning"
+    aliases: ["kernel auto-tuning"]
+    domains: ["infrastructure"]
+    node_type: "mechanism"
+    problem_group: "kernel_efficiency"
+  - concept_id: graph_capture
+    canonical_name: "Device graph capture"
+    aliases: ["GPU graph capture"]
+    domains: ["infrastructure"]
+    node_type: "mechanism"
+    problem_group: "kernel_efficiency"
+  - concept_id: memory_layout_tiling
+    canonical_name: "Memory-layout tiling"
+    aliases: ["memory tiling"]
+    domains: ["infrastructure"]
+    node_type: "mechanism"
+    problem_group: "kernel_efficiency"
+  - concept_id: serving_tail_latency
+    canonical_name: "Serving tail latency"
+    aliases: ["inference tail latency"]
+    domains: ["infrastructure", "evaluation"]
+    node_type: "problem"
+    problem_group: "serving_scheduler"
+  - concept_id: exact_match_scoring
+    canonical_name: "Exact-match scoring"
+    aliases: ["exact match accuracy"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "reasoning_evaluation"
+  - concept_id: self_consistency_voting
+    canonical_name: "Self-consistency voting"
+    aliases: ["majority-vote self-consistency"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "reasoning_evaluation"
+  - concept_id: pass_at_k
+    canonical_name: "Pass at k"
+    aliases: ["pass@k"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "reasoning_evaluation"
+  - concept_id: verifier_best_of_n
+    canonical_name: "Verifier-ranked best of N"
+    aliases: ["verifier best-of-N"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "reasoning_evaluation"
+  - concept_id: symbolic_answer_check
+    canonical_name: "Symbolic answer checking"
+    aliases: ["symbolic equivalence grading"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "reasoning_evaluation"
+  - concept_id: model_judge
+    canonical_name: "Model-based judging"
+    aliases: ["LLM-as-a-judge", "model-as-judge"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "reasoning_evaluation"
+  - concept_id: paired_preference_eval
+    canonical_name: "Paired preference assessment"
+    aliases: ["pairwise preference evaluation"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "reasoning_evaluation"
+  - concept_id: reference_patch_control
+    canonical_name: "Reference-patch control"
+    aliases: ["golden patch control"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "agent_evaluation"
+  - concept_id: no_patch_control
+    canonical_name: "Unmodified-task control"
+    aliases: ["no-patch control", "empty patch control"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "agent_evaluation"
+  - concept_id: repository_repair_evaluation
+    canonical_name: "Repository repair evaluation"
+    aliases: ["repository-level repair evaluation"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "agent_evaluation"
+  - concept_id: tool_call_correctness
+    canonical_name: "Tool-call correctness evaluation"
+    aliases: ["function-call accuracy"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "agent_evaluation"
+  - concept_id: environment_terminal_success
+    canonical_name: "Environment-state task success"
+    aliases: ["terminal state evaluation"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "agent_evaluation"
+  - concept_id: trajectory_audit
+    canonical_name: "Trajectory audit"
+    aliases: ["execution trace audit"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "agent_evaluation"
+  - concept_id: long_horizon_agent_eval
+    canonical_name: "Long-horizon agent evaluation"
+    aliases: ["long-horizon task evaluation"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "agent_evaluation"
+  - concept_id: needle_retrieval_eval
+    canonical_name: "Needle retrieval evaluation"
+    aliases: ["needle in a haystack"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "context_evaluation"
+  - concept_id: multihop_context_eval
+    canonical_name: "Multi-hop long-context evaluation"
+    aliases: ["multi-hop context evaluation"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "context_evaluation"
+  - concept_id: context_position_sensitivity
+    canonical_name: "Context-position sensitivity evaluation"
+    aliases: ["lost in the middle"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "context_evaluation"
+  - concept_id: time_to_first_token
+    canonical_name: "Time to first token"
+    aliases: ["TTFT"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "systems_evaluation"
+  - concept_id: time_per_output_token
+    canonical_name: "Time per output token"
+    aliases: ["TPOT"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "systems_evaluation"
+  - concept_id: inter_token_latency
+    canonical_name: "Inter-token latency"
+    aliases: ["intertoken latency"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "systems_evaluation"
+  - concept_id: slo_goodput
+    canonical_name: "Service-level-objective goodput"
+    aliases: ["SLO goodput"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "systems_evaluation"
+  - concept_id: saturation_load_sweep
+    canonical_name: "Saturation load sweep"
+    aliases: ["throughput versus load"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "systems_evaluation"
+  - concept_id: within_run_repeated_trials
+    canonical_name: "Within-condition repeated trials"
+    aliases: ["evaluation repetitions", "repeated-run evaluation"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "evidence_quality"
+  - concept_id: independent_replication
+    canonical_name: "Independent experimental replication"
+    aliases: ["independent reproduction", "independent replication"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "evidence_quality"
+  - concept_id: fixed_budget_comparison
+    canonical_name: "Fixed-budget comparison"
+    aliases: ["matched-budget evaluation"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "systems_evaluation"
+  - concept_id: controlled_ablation
+    canonical_name: "Controlled ablation"
+    aliases: ["ablation study"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "evidence_quality"
+  - concept_id: out_of_distribution_eval
+    canonical_name: "Out-of-distribution evaluation"
+    aliases: ["OOD evaluation"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "evidence_quality"
+  - concept_id: stratified_sampling_eval
+    canonical_name: "Stratified evaluation sampling"
+    aliases: ["stratified evaluation cohort"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "evidence_quality"
+  - concept_id: blind_human_review
+    canonical_name: "Blinded human review"
+    aliases: ["blind human assessment"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "evidence_quality"
+  - concept_id: confidence_calibration_eval
+    canonical_name: "Confidence calibration evaluation"
+    aliases: ["calibration assessment"]
+    domains: ["evaluation"]
+    node_type: "eval_paradigm"
+    problem_group: "evidence_quality"
+  - concept_id: benchmark_contamination_risk
+    canonical_name: "Unresolved benchmark contamination risk"
+    aliases: ["evaluation leakage risk"]
+    domains: ["evaluation"]
+    node_type: "problem"
+    problem_group: "evidence_quality"
+  - concept_id: judge_position_bias
+    canonical_name: "Judge position bias"
+    aliases: ["response position bias"]
+    domains: ["evaluation"]
+    node_type: "problem"
+    problem_group: "evidence_quality"
+  - concept_id: infrastructure_evaluation_failure
+    canonical_name: "Infrastructure-induced evaluation failure"
+    aliases: ["evaluation infrastructure failure"]
+    domains: ["evaluation"]
+    node_type: "problem"
+    problem_group: "evidence_quality"
