@@ -19,6 +19,8 @@ An index of language and generative multimodal model releases and their public t
 
 The collector checks configured publisher sources and Hugging Face organizations when scheduled refresh is enabled. See the [scope and source policy](REPORT_AUTOMATION.md) and [workflow history](https://github.com/joe1chief/awesome-llm-tech-reports/actions/workflows/refresh-reports.yml) for actual runs and source coverage.
 
+<!-- REPORT-CATALOG:START -->
+
 ## Catalog at a Glance
 
 **379 model releases** · **375 with a source document** · **4 awaiting documentation** · **111 archived PDFs**
@@ -465,6 +467,8 @@ Models with a source document, grouped by first release year. Month-only dates r
 </details>
 
 ---
+
+<!-- REPORT-CATALOG:END -->
 
 ## Star History
 

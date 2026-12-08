@@ -18,6 +18,8 @@ from report_visuals import build_visuals
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = Path("data/catalog.json")
 README = Path("README.md")
+README_DATA_START = "<!-- REPORT-CATALOG:START -->"
+README_DATA_END = "<!-- REPORT-CATALOG:END -->"
 MODELS = Path("docs/data/models.json")
 PORTAL = "https://joe1chief.github.io/awesome-llm-tech-reports"
 MONTH = re.compile(r"\d{4}-\d{2}")
@@ -207,10 +209,18 @@ def update_readme(text, visual_sections, rows):
         if len(path.parts) == 2:
             _, years = archives.setdefault(path.name, (model["org"], set()))
             years.add(path.parent.name)
-    start = text.find("## Catalog at a Glance\n")
-    if start < 0:
-        start = text.index("## Release Timeline\n")
-    stop = text.index("## Star History\n", start)
+    markers = (text.count(README_DATA_START), text.count(README_DATA_END))
+    if markers == (1, 1):
+        start = text.index(README_DATA_START)
+        stop = text.index(README_DATA_END, start) + len(README_DATA_END)
+    elif markers == (0, 0):
+        # Migrate older README layouts on the first generated build.
+        start = text.find("## Catalog at a Glance\n")
+        if start < 0:
+            start = text.index("## Release Timeline\n")
+        stop = text.index("## Star History\n", start)
+    else:
+        raise ValueError("README must contain exactly one report catalog marker pair")
     latest_event = max(event["released_on"] for row in rows for event in [row, *row.get("release_events", [])])
     archived = len({row["report"]["file"] for row in models if row["report"].get("file")})
     sections = [
@@ -259,7 +269,8 @@ def update_readme(text, visual_sections, rows):
             sections.append("| " + " | ".join(safe) + " |")
         sections.extend(["", "</details>", ""])
     sections.extend(["---", ""])
-    return text[:start] + "\n".join(sections) + "\n" + text[stop:]
+    generated = "\n".join(sections).rstrip()
+    return f"{text[:start]}{README_DATA_START}\n\n{generated}\n\n{README_DATA_END}\n\n" + text[stop:].lstrip("\n")
 
 
 def build(root=ROOT, check=False, pdf_manifest=None, *, rows=None):

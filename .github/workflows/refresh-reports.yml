@@ -9,6 +9,8 @@ on:
       - configs/**
       - scripts/report_*.py
       - scripts/parse_readme.py
+      - scripts/stage-report-snapshot.sh
+      - README.md
       - docs/index.html
       - docs/js/**
       - docs/css/**
@@ -80,7 +82,7 @@ jobs:
         with:
           python-version: "3.12"
       - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e
-      - if: github.event_name == 'push'
+      - if: github.event_name == 'push' || github.event_name == 'schedule'
         run: uv run python scripts/report_catalog.py build
       - run: make check
       - name: Verify Observatory cold and warm builds
@@ -177,9 +179,7 @@ jobs:
         if: github.event_name != 'workflow_dispatch' || inputs.mode == 'publish'
         id: publish
         run: |
-          uv run --no-sync python scripts/report_catalog.py build
-          uv run --no-sync python scripts/report_catalog.py check
-          git add -- README.md data assets/diagrams assets/badges docs/data/models.json docs/data/catalog-version.json docs/data/word-cloud.json docs/timeline.html docs/assets/diagrams/technical-word-cloud.svg ':(glob)20*/**/*.pdf' ':(glob)pdf/*.pdf'
+          uv run --no-sync bash scripts/stage-report-snapshot.sh
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' \
                 -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
