@@ -87,7 +87,9 @@ def glossary_revision(glossary):
 
 
 def latest_year(rows):
-    return max(event["released_on"][:4] for row in rows for event in [row, *row.get("release_events", [])])
+    """Latest year with indexed documents, not merely a dated release event."""
+    newest_release = max(row["released_on"][:4] for row in rows)
+    return max((row["released_on"][:4] for row in rows if row.get("report")), default=newest_release)
 
 
 def yearly_documents(rows, year):

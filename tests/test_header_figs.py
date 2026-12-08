@@ -78,3 +78,19 @@ def test_revision_22_plate_colors_and_badge_meanings():
     assert readme.index("banner.svg") < readme.index("assets/badges/") < readme.index("fig1_overview.svg")
     assert readme.count("assets/badges/") == 4
     assert "Catalog coverage" not in readme
+
+
+def test_cover_reference_tracks_generated_bytes_and_footer_stays_clean():
+    from hashlib import sha256
+    from pathlib import Path
+
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    cover = Path("assets/diagrams/banner.svg")
+    svg = build_header_figs(read_catalog())[cover]
+    assert f'src="{cover}?v={sha256(svg.encode()).hexdigest()[:16]}"' in readme
+    assert "ARCHIVAL EDITION" not in readme
+    assert "Colophon" not in readme
+    assert readme.endswith("\n\x60\x60\x60\n")
+    parsed = ET.fromstring(svg)
+    labels = [str(element.get("id", "")) + str(element.get("aria-label", "")) for element in parsed.iter()]
+    assert all(token not in label.casefold() for label in labels for token in ("ex-libris", "reticle", "seal"))

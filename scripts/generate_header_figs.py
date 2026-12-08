@@ -117,7 +117,7 @@ def cover(fonts, image, rows):
           f'<image width="699" height="745" filter="url(#engraving-ink)" '
           f'href="data:image/png;base64,{image}"/></svg>')
     p.text(40, 293, "PLATE 01 · DÜRER, 1515", 13, fill=MUTED)
-    p.text(344, 52, "LIVING TECHNICAL ALMANAC · SCHEDULED EVERY 8H", 15, fill=MUTED, tracking=.55)
+    p.text(344, 52, "LIVING TECHNICAL ALMANAC · RELEASE & DOCUMENT INDEX", 15, fill=MUTED, tracking=.55)
     p.text(342, 110, "Awesome LLM", 57, role="serif", max_width=820, tracking=-1.14)
     p.text(342, 169, "Technical Reports", 57, role="serif", max_width=820, tracking=-1.14)
     p.text(344, 202, "Model releases, system cards, and technical reports in one index.",

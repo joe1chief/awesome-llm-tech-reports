@@ -11,7 +11,7 @@ from report_design import (
     BORDER, COBALT_VIVID, GRID, INK, MUTED, NAVY, PLUM, SECONDARY, SLATE, TERRACOTTA, WHITE, colophon,
 )
 from generate_header_figs import Plate, load_fonts
-from report_terms import BODY_SOURCES, word_cloud_data
+from report_terms import BODY_SOURCES, latest_year, word_cloud_data
 
 PREVIEW_LIMIT = 10
 CLOUD_LIMIT = 64
@@ -308,15 +308,26 @@ def build_visuals(rows, glossary, portal, *, featured=(), text_index=None):
     counts, coverage = word_cloud_data(rows, glossary, text_index or {})
     diagrams = Path("assets/diagrams")
     overview = diagrams / f"release-timeline-{year}.svg"
-    cloud = diagrams / f"technical-word-cloud-{year}.svg"
+    cloud_year = latest_year(rows)
+    cloud = diagrams / f"technical-word-cloud-{cloud_year}.svg"
     terms = Path("docs/data/word-cloud.json")
-    cloud_svg, displayed = wordcloud_svg(year, counts, coverage)
+    cloud_svg, displayed = wordcloud_svg(cloud_year, counts, coverage)
+    documents = sum(coverage.values())
+    source_texts = sum(coverage.get(source, 0) for source in BODY_SOURCES)
+    fallback = coverage.get("catalog excerpt", 0)
+    no_text = coverage.get("no text", 0)
+    coverage_note = (
+        f"**{documents:,} distinct {'document' if documents == 1 else 'documents'}:** "
+        f"{source_texts:,} with source text, "
+        f"{fallback:,} using a catalog excerpt, and {no_text:,} without usable text."
+        if documents else "No source documents are indexed yet."
+    )
     outputs = {
         overview: timeline_svg(year, latest),
         cloud: cloud_svg,
         Path("docs/assets/diagrams/technical-word-cloud.svg"): cloud_svg,
         terms: json.dumps({
-            "year": int(year), "coverage": coverage, "displayed_terms": displayed, "terms": dict(counts),
+            "year": int(cloud_year), "coverage": coverage, "displayed_terms": displayed, "terms": dict(counts),
         }, indent=2) + "\n",
         Path("docs/timeline.html"): timeline_html(by_year),
     }
@@ -324,17 +335,20 @@ def build_visuals(rows, glossary, portal, *, featured=(), text_index=None):
         [
             "## Release Timeline",
             "",
-            f"The preview shows up to {PREVIEW_LIMIT} events per month for {year}. The full timeline lists every cataloged release event and links to its source.",
-            "",
-            f"[Browse the full timeline and release sources]({portal}/timeline.html)",
+            f"The {year} preview shows up to {PREVIEW_LIMIT} events per month. "
+            f"[Open the full timeline]({portal}/timeline.html) for all {len(events):,} events, "
+            "including follow-up release stages and releases awaiting documentation.",
             "",
             f"![{year} model release overview]({overview})",
             "",
             "## Technical Word Cloud",
             "",
-            f"Terms from {year} report PDFs, model cards, and official technical pages. The catalog excerpt is used when source text is unavailable. Each term counts once per distinct document.",
+            f"Terms from documents for models first released in {cloud_year}. "
+            "Each term counts once per distinct document. Frequency of mention does not measure adoption.",
             "",
-            f"![{year} technical terms sized by document frequency]({cloud})",
+            coverage_note,
+            "",
+            f"![{cloud_year} technical terms sized by document frequency]({cloud})",
             "",
             f"[Term counts and source coverage]({terms})",
         ]
