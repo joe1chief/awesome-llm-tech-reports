@@ -59,10 +59,10 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Vision & Multimodal": 159,
+      "Vision & Multimodal": 160,
       "Video": 39,
       "Medical & Science": 60,
-      "MoE": 79,
+      "MoE": 81,
       "Agent & Coding": 135,
       "Reasoning / CoT": 142,
       "Audio & Speech": 45,
@@ -906,19 +906,20 @@
       "month": 11,
       "org": "Thinking Machines Lab",
       "model": "Inkling 2 Mini",
-      "highlights": "Model card for Inkling 2 Mini, covering intended uses, model properties, distribution, training, evaluations, and safety.",
+      "highlights": "A 26.4B-total looped mixture-of-experts model accepting image and text input. It uses low-precision weights and repeats middle layers during inference.",
       "link": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
         "Reasoning / CoT",
+        "Vision & Multimodal",
+        "MoE",
         "Open Weights"
       ],
       "released_on": "2026-11-20",
       "report_kind": "model card",
-      "total_parameters": 26400000000,
-      "document_published_on": "2026-11-20"
+      "total_parameters": 26400000000
     },
     {
       "id": "inclusionai--lingsante-3-1-flash",
@@ -1707,8 +1708,7 @@
         "Vision & Multimodal"
       ],
       "released_on": "2026-11-09",
-      "report_kind": "official technical page",
-      "document_published_on": "2026-11-09"
+      "report_kind": "official technical page"
     },
     {
       "id": "nvidia--nemotron-labs-sigma-distill-spec-8b",
@@ -2008,7 +2008,7 @@
       "month": 11,
       "org": "Thinking Machines Lab",
       "model": "Inkling 2 Small",
-      "highlights": "Model card for Inkling 2 Small, a 594B-parameter (17B active) multimodal model: intended uses, model properties, training, evaluations and safety.",
+      "highlights": "A 594B-total multimodal mixture-of-experts model. The card documents native image input, hybrid attention, and two released numerical formats.",
       "link": "https://thinkingmachines.ai/model-card/inkling-2-small/",
       "file": "",
       "camp": "Other Global",
@@ -2016,12 +2016,12 @@
       "tags": [
         "Reasoning / CoT",
         "Vision & Multimodal",
+        "MoE",
         "Open Weights"
       ],
       "released_on": "2026-11-05",
       "report_kind": "model card",
-      "total_parameters": 594000000000,
-      "document_published_on": "2026-11-05"
+      "total_parameters": 594000000000
     },
     {
       "id": "openai--gpt-6-cyber",

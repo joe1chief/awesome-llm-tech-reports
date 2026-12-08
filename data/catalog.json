@@ -2705,7 +2705,6 @@
         "highlights": "To address this, Seedream 5.5 uses targeted training to preserve unedited regions at the pixel level, enabling creative teams to keep refining an image through successive edits.",
         "id": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5/",
         "kind": "official technical page",
-        "published_on": "2026-11-09",
         "revision": "5cde8ac482a3457798f3b3080830b64720b2af06b7910766811db72f6a76ef37",
         "url": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5/"
       }
@@ -5241,10 +5240,9 @@
       "release_url": "https://thinkingmachines.ai/news/inkling-2-small/",
       "released_on": "2026-11-05",
       "report": {
-        "highlights": "Model card for Inkling 2 Small, a 594B-parameter (17B active) multimodal model: intended uses, model properties, training, evaluations and safety.",
+        "highlights": "A 594B-total multimodal mixture-of-experts model. The card documents native image input, hybrid attention, and two released numerical formats.",
         "id": "https://thinkingmachines.ai/model-card/inkling-2-small/",
         "kind": "model card",
-        "published_on": "2026-11-05",
         "revision": "5b8454c556750b3405e9fe238f09c91ee3f272d3dac747ea7e1fde1c18de44bd",
         "url": "https://thinkingmachines.ai/model-card/inkling-2-small/"
       },
@@ -5262,10 +5260,9 @@
       "release_url": "https://thinkingmachines.ai/news/inkling-2-mini/",
       "released_on": "2026-11-20",
       "report": {
-        "highlights": "Model card for Inkling 2 Mini, covering intended uses, model properties, distribution, training, evaluations, and safety.",
+        "highlights": "A 26.4B-total looped mixture-of-experts model accepting image and text input. It uses low-precision weights and repeats middle layers during inference.",
         "id": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
         "kind": "model card",
-        "published_on": "2026-11-20",
         "revision": "a4360fad5ba3ce3be673e845d84019c9c44272080b180500b514e267635e3f55",
         "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/"
       },
