@@ -2365,7 +2365,8 @@
         "kind": "technical report",
         "revision": "d8f554d76b37d8c2ba504c628d7814176d7b0383c6c3bfa9f8389decda228d6e",
         "url": "https://research.nvidia.com/labs/cosmos-lab/cosmos3/technical-report.pdf"
-      }
+      },
+      "total_parameters": 63997928640
     },
     {
       "hub_task": "text-to-image",
@@ -2381,7 +2382,8 @@
         "kind": "technical report",
         "revision": "d8f554d76b37d8c2ba504c628d7814176d7b0383c6c3bfa9f8389decda228d6e",
         "url": "https://research.nvidia.com/labs/cosmos-lab/cosmos3/technical-report.pdf"
-      }
+      },
+      "total_parameters": 63998594304
     },
     {
       "hub_task": "image-text-to-text",
@@ -2703,6 +2705,8 @@
         "highlights": "To address this, Seedream 5.5 uses targeted training to preserve unedited regions at the pixel level, enabling creative teams to keep refining an image through successive edits.",
         "id": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5/",
         "kind": "official technical page",
+        "published_on": "2026-11-09",
+        "revision": "5cde8ac482a3457798f3b3080830b64720b2af06b7910766811db72f6a76ef37",
         "url": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5/"
       }
     },
@@ -3133,8 +3137,8 @@
         "highlights": "We are introducing Ling-3.0-flash-VL, our next-generation native multimodal model. Built upon Ling-3.0-flash, it brings visual information into the complete process of understanding, reasoning, acting, and verification—advancing beyond image and video perception to solving real-world tasks through vision. With 124B total parameters, only 5.5B activated parameters per token, support for image and video inputs, and a context window of up to 256K tokens, Ling-3.0-flash-VL delivers powerful multimodal reasoning and agentic capabilities with exceptional effic",
         "id": "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL/README.md",
         "kind": "model card",
-        "revision": "c22bf252f15b66d18ca00a15989ac7ed46b7f09e",
-        "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL/blob/c22bf252f15b66d18ca00a15989ac7ed46b7f09e/README.md"
+        "revision": "a360ff90144a86ba1843bc1661a38a87cc4ef226",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL/blob/a360ff90144a86ba1843bc1661a38a87cc4ef226/README.md"
       },
       "total_parameters": 124848460496
     },
@@ -4470,11 +4474,11 @@
       "release_url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6",
       "released_on": "2026-11-13",
       "report": {
-        "highlights": "We are excited to announce the release of LongCat-Video-Avatar 1.6, the latest upgrade to our open-source framework for audio-driven human video generation. Building upon LongCat-Video-Avatar 1.5, 1.6 improves expressive naturalness, lip–audio synchronization, coordinated facial and body motion, and visual consistency during long-form generation. It also introduces comprehensive inference optimizations for faster and more efficient deployment.",
-        "id": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6/README.md",
-        "kind": "model card",
-        "revision": "acfc628244201fc53fb6fe8a8903c5bac9bdf68f",
-        "url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6/blob/acfc628244201fc53fb6fe8a8903c5bac9bdf68f/README.md"
+        "highlights": "LongCat-Video-Avatar 1.6 Technical Report Contents 1 Introduction 3 2 Method 4 2.1 Post-training Pipeline . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 2.2 Reinforcement Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 2.3 Distillation Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6 2.3.1 Few-step Distillation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6 2.3.2 Rollout for Long Video Gene",
+        "id": "https://github.com/meituan-longcat/LongCat-Video/document/assets/LongCat-Video-Avatar-1.6-Tech-Report.pdf",
+        "kind": "technical report",
+        "revision": "3eb115c18f1147683977d2a0664442794e4137ac1ea2810b57f8f68bfd061c44",
+        "url": "https://raw.githubusercontent.com/meituan-longcat/LongCat-Video/58eb336edc5c8c63389838727e40b8c18434e54e/assets/LongCat-Video-Avatar-1.6-Tech-Report.pdf"
       }
     },
     {
@@ -4541,8 +4545,8 @@
         "highlights": "Developers and researchers building and studying instruction-following assistants based on diffusion parallel decoding: chat, question answering, reasoning, and code generation workloads, and research on efficient few-step text generation. The model runs offline on the user's own hardware; NVIDIA hosts no service.",
         "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B-instruct/README.md",
         "kind": "model card",
-        "revision": "057a0843f4979c1f8ef0182b194dd1133e85b764",
-        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B-instruct/blob/057a0843f4979c1f8ef0182b194dd1133e85b764/README.md"
+        "revision": "82ec3a7ae90ae4b9d50311ae9cc055202b7d0f30",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B-instruct/blob/82ec3a7ae90ae4b9d50311ae9cc055202b7d0f30/README.md"
       },
       "total_parameters": 3834051618
     },
@@ -4558,8 +4562,8 @@
         "highlights": "Our AI models are designed and/or optimized to run on NVIDIA GPU-accelerated systems. By leveraging NVIDIA's hardware (e.g. GPU cores) and software frameworks (e.g., CUDA libraries), the model achieves faster training and inference times compared to CPU-only solutions.",
         "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B/README.md",
         "kind": "model card",
-        "revision": "7eff02e0b72dace46d9084430330c192bf5a4386",
-        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B/blob/7eff02e0b72dace46d9084430330c192bf5a4386/README.md"
+        "revision": "a1ce62ecb9fcc25e5cfba7eff81e3e6ee5173ebd",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B/blob/a1ce62ecb9fcc25e5cfba7eff81e3e6ee5173ebd/README.md"
       },
       "total_parameters": 3834051618
     },
@@ -4842,8 +4846,8 @@
         "highlights": "We introduce **Ling-3.2-air**, an open-weight model that shares the same native multimodal architecture as [**Ling-3.0-flash-VL**](https://huggingface.co/inclusionAI/Ling-3.0-flash-VL). Compared with its predecessor, Ling-3.2-air shows stronger performance in workflow automation and reasoning over professional documents. Its **AutomationBench-AA** score rises from 15.7% to **61%**, while its **GDP.pdf** all-pass rate increases from 8.4% to **16%**. On **AA-Briefcase v1.1**, its Elo rating rises from 987 to **1340**, a gain of **353 points**. On **Termina",
         "id": "https://huggingface.co/inclusionAI/Ling-3.2-air/README.md",
         "kind": "model card",
-        "revision": "ff099487f6f57165e6fa9386ad61fddfafc78b76",
-        "url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/ff099487f6f57165e6fa9386ad61fddfafc78b76/README.md"
+        "revision": "d2c0f18ceafe47b3f7e5a894cc26ddc975f6668b",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/d2c0f18ceafe47b3f7e5a894cc26ddc975f6668b/README.md"
       },
       "total_parameters": 127920654544
     },
@@ -5220,6 +5224,7 @@
       "forms": [
         "Announced"
       ],
+      "hub_task": "image-text-to-text",
       "id": "thinking_machines--inkling-2-small",
       "key": "thinking_machines/inkling-2-small",
       "model": "Inkling 2 Small",
@@ -5236,9 +5241,11 @@
       "release_url": "https://thinkingmachines.ai/news/inkling-2-small/",
       "released_on": "2026-11-05",
       "report": {
-        "highlights": "A 594B-total multimodal mixture-of-experts model. The card documents native image input, hybrid attention, and two released numerical formats.",
+        "highlights": "Model card for Inkling 2 Small, a 594B-parameter (17B active) multimodal model: intended uses, model properties, training, evaluations and safety.",
         "id": "https://thinkingmachines.ai/model-card/inkling-2-small/",
         "kind": "model card",
+        "published_on": "2026-11-05",
+        "revision": "5b8454c556750b3405e9fe238f09c91ee3f272d3dac747ea7e1fde1c18de44bd",
         "url": "https://thinkingmachines.ai/model-card/inkling-2-small/"
       },
       "total_parameters": 594000000000
@@ -5247,6 +5254,7 @@
       "forms": [
         "Open weights"
       ],
+      "hub_task": "image-text-to-text",
       "id": "thinking_machines--inkling-2-mini",
       "key": "thinking_machines/inkling-2-mini",
       "model": "Inkling 2 Mini",
@@ -5254,9 +5262,10 @@
       "release_url": "https://thinkingmachines.ai/news/inkling-2-mini/",
       "released_on": "2026-11-20",
       "report": {
-        "highlights": "A 26.4B-total looped mixture-of-experts model accepting image and text input. It uses low-precision weights and repeats middle layers during inference.",
+        "highlights": "Model card for Inkling 2 Mini, covering intended uses, model properties, distribution, training, evaluations, and safety.",
         "id": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
         "kind": "model card",
+        "published_on": "2026-11-20",
         "revision": "a4360fad5ba3ce3be673e845d84019c9c44272080b180500b514e267635e3f55",
         "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/"
       },
@@ -5442,8 +5451,8 @@
         "highlights": "**ZwZ2-27B-Qwen3.8** is the **Qwen3.8-27B**-based model in **Zooming-without-Zooming-v2 (ZwZ2)**. It learns to connect visual evidence across regions through comparison, aggregation, matching, and multi-step reasoning. Training uses full images; inference requires no zooming tools.",
         "id": "https://huggingface.co/inclusionAI/ZwZ2-27B-Qwen3.8/README.md",
         "kind": "model card",
-        "revision": "9bc0f2dd8b14ed19f3192dd841b5e4306db8d8c0",
-        "url": "https://huggingface.co/inclusionAI/ZwZ2-27B-Qwen3.8/blob/9bc0f2dd8b14ed19f3192dd841b5e4306db8d8c0/README.md"
+        "revision": "7165ab61a4da23569eaa8510657e5e5e846ea387",
+        "url": "https://huggingface.co/inclusionAI/ZwZ2-27B-Qwen3.8/blob/7165ab61a4da23569eaa8510657e5e5e846ea387/README.md"
       },
       "total_parameters": 27356728560
     },
@@ -5660,8 +5669,8 @@
         "highlights": "> [!Tip] > For users seeking managed, scalable inference without infrastructure maintenance, the official Qwen API service is provided by [Qwen Cloud](https://www.qwencloud.com). > > In particular, **Qwen4-35B-A3B** is served under the model name `qwen4-35b-a3b`, with more production features, e.g., official built-in tools. For more information, please refer to the [Qwen4-35B-A3B Overview](https://www.qwencloud.com/models/qwen4-35b-a3b).",
         "id": "https://huggingface.co/Qwen/Qwen4-35B-A3B/README.md",
         "kind": "model card",
-        "revision": "849378c8db0d4537b7c6731738147378729d8920",
-        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/849378c8db0d4537b7c6731738147378729d8920/README.md"
+        "revision": "e45bb9529f2e6c3f4c2c91984926a3e1619f296d",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/e45bb9529f2e6c3f4c2c91984926a3e1619f296d/README.md"
       },
       "total_parameters": 35000000000
     },
@@ -5674,11 +5683,12 @@
       "release_url": "https://huggingface.co/allenai/Molmo3-8B",
       "released_on": "2026-12-02",
       "report": {
-        "highlights": "Molmo3 is a family of fully open vision-language models from the Allen Institute for AI (Ai2), focused on spatial and 3D understanding and grounding. It brings geometric perception, 2D and 3D grounding, spatial reasoning, and embodied reasoning into one model, while keeping the general image, video, and multi-image abilities of [Molmo2](https://huggingface.co/collections/allenai/molmo2). Molmo3 is trained on publicly available third-party datasets and a set of new datasets we will release. Molmo3 also has a [4B variant](https://huggingface.co/allenai/Mol",
-        "id": "https://huggingface.co/allenai/Molmo3-8B/README.md",
-        "kind": "model card",
-        "revision": "c142d44cd6a01715a847701b4e6c6c40a5476590",
-        "url": "https://huggingface.co/allenai/Molmo3-8B/blob/c142d44cd6a01715a847701b4e6c6c40a5476590/README.md"
+        "highlights": "Molmo3-ER Molmo3-SR Spatial QAs Balance + subsample Original Condensed Data volume Performance Diverse scenes Unified scene parsing Entities Fact Value O1→ O2 Dir. C1 right O1 – O2 Distance 1.70 m O1 Length 2.81 m O2 – C1 Visibility 75% Spatial fact curation LLM Q A QA synthesis Synthesis & Condensation Perspective From the man’s perspective, where is the woman? On his left. State reasoning Did the robot place the plate in the rack? No, it is on the table. Planning Which actions are needed to cook the meat? 3, 6, 7. Affordance Find free space inside the ",
+        "id": "https://allenai.org/papers/molmo3",
+        "kind": "technical report",
+        "pdf": "https://allenai.org/papers/molmo3",
+        "revision": "6c88a0d7350a24ca966eb04a7e58c001a479e271c1be06ea3f3faac293c63db4",
+        "url": "https://allenai.org/papers/molmo3"
       },
       "total_parameters": 8695178240
     },
@@ -5691,11 +5701,12 @@
       "release_url": "https://huggingface.co/allenai/Molmo3-4B",
       "released_on": "2026-11-24",
       "report": {
-        "highlights": "Molmo3 is a family of fully open vision-language models from the Allen Institute for AI (Ai2), focused on spatial and 3D understanding and grounding. It brings geometric perception, 2D and 3D grounding, spatial reasoning, and embodied reasoning into one model, while keeping the general image, video, and multi-image abilities of [Molmo2](https://huggingface.co/collections/allenai/molmo2). Molmo3 is trained on publicly available third-party datasets and a set of new datasets we will release. Molmo3 also has an [8B variant](https://huggingface.co/allenai/Mo",
-        "id": "https://huggingface.co/allenai/Molmo3-4B/README.md",
-        "kind": "model card",
-        "revision": "59552be9728184f8ed4a852100119619032ee864",
-        "url": "https://huggingface.co/allenai/Molmo3-4B/blob/59552be9728184f8ed4a852100119619032ee864/README.md"
+        "highlights": "Molmo3-ER Molmo3-SR Spatial QAs Balance + subsample Original Condensed Data volume Performance Diverse scenes Unified scene parsing Entities Fact Value O1→ O2 Dir. C1 right O1 – O2 Distance 1.70 m O1 Length 2.81 m O2 – C1 Visibility 75% Spatial fact curation LLM Q A QA synthesis Synthesis & Condensation Perspective From the man’s perspective, where is the woman? On his left. State reasoning Did the robot place the plate in the rack? No, it is on the table. Planning Which actions are needed to cook the meat? 3, 6, 7. Affordance Find free space inside the ",
+        "id": "https://allenai.org/papers/molmo3",
+        "kind": "technical report",
+        "pdf": "https://allenai.org/papers/molmo3",
+        "revision": "6c88a0d7350a24ca966eb04a7e58c001a479e271c1be06ea3f3faac293c63db4",
+        "url": "https://allenai.org/papers/molmo3"
       },
       "total_parameters": 4876182016
     },
@@ -6160,6 +6171,7 @@
       "forms": [
         "Open weights"
       ],
+      "hub_task": "image-text-to-text",
       "id": "thinking_machines--tml-d24-varloop-research",
       "key": "thinking_machines/tml-d24-varloop-research",
       "model": "TML-d24-varloop-research",
@@ -6173,6 +6185,74 @@
         "url": "https://thinkingmachines.ai/model-card/tml-d24-varloop-research/"
       },
       "total_parameters": 26400000000
+    },
+    {
+      "id": "inclusionai--ling-3-2-flash",
+      "key": "inclusionai/ling-3-2-flash",
+      "model": "Ling-3.2-flash",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+      "released_on": "2026-12-07",
+      "report": {
+        "highlights": "We introduce **Ling-3.2-flash**, a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token. It supports text, image, and video inputs in a 1M-token context window. On **DeepSWE**, Ling-3.2-flash solves **72.1%** of multi-step engineering tasks in existing codebases, up from 59.7% for [**Ling-3.1-flash-1019**](https://huggingface.co/inclusionAI/Ling-3.1-flash-1019). It also completes **19.1%** of the terminal-based scientific workflows on **Terminal-Bench-Science 0.1**, more than four times the earlier model’s 4.3% p",
+        "id": "https://huggingface.co/inclusionAI/Ling-3.2-flash/README.md",
+        "kind": "model card",
+        "revision": "e3042e5f03c61d012b1574a0956bb03b16f464fc",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/blob/e3042e5f03c61d012b1574a0956bb03b16f464fc/README.md"
+      },
+      "total_parameters": 572572234288
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "nvidia--halos-safety-reasoner",
+      "key": "nvidia/halos-safety-reasoner",
+      "model": "Halos-Safety-Reasoner",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner",
+      "released_on": "2026-11-23",
+      "report": {
+        "highlights": "**Network Architecture:** Qwen3.5-9B (`Qwen3_5ForConditionalGeneration`). A 27-layer vision encoder processes the images, and a 32-layer language decoder uses linear and full attention to generate the report. [Model configuration](config.json)",
+        "id": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/README.md",
+        "kind": "model card",
+        "revision": "5f2669f10539f2b15cf39f10f3ce8d37b59db2ce",
+        "url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/5f2669f10539f2b15cf39f10f3ce8d37b59db2ce/README.md"
+      },
+      "total_parameters": 9409813744
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "thinking_machines--inkling-small",
+      "key": "thinking_machines/inkling-small",
+      "model": "Inkling-Small",
+      "org": "Thinking Machines Lab",
+      "release_url": "https://thinkingmachines.ai/news/inkling-small/",
+      "released_on": "2026-07-30",
+      "report": {
+        "highlights": "Model card for Inkling-Small, a 276B-parameter (12B active) open-weights multimodal model: intended uses, model properties, training, evaluations and safety.",
+        "id": "https://thinkingmachines.ai/model-card/inkling-small/",
+        "kind": "model card",
+        "published_on": "2026-07-30",
+        "revision": "0c2c914df21283973419ad9af8fe85492cdd806cb070d19593e430f5452701ad",
+        "url": "https://thinkingmachines.ai/model-card/inkling-small/"
+      },
+      "total_parameters": 265956439090
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "thinking_machines--inkling",
+      "key": "thinking_machines/inkling",
+      "model": "Inkling",
+      "org": "Thinking Machines Lab",
+      "release_url": "https://huggingface.co/thinkingmachines/Inkling",
+      "released_on": "2026-07-14",
+      "report": {
+        "highlights": "Training data includes a broad variety of content types, including text, images, audio, video. Training data for the model was drawn from publicly available sources, acquired from third-parties, or synthetically generated or augmented. Publicly available data includes content from the public internet and publicly accessible repositories.",
+        "id": "https://huggingface.co/thinkingmachines/Inkling/README.md",
+        "kind": "model card",
+        "revision": "828496eeae4c243ff1a22f7f28ff83694f2f7bc9",
+        "url": "https://huggingface.co/thinkingmachines/Inkling/blob/828496eeae4c243ff1a22f7f28ff83694f2f7bc9/README.md"
+      },
+      "total_parameters": 952377623626
     }
   ],
   "version": 1
