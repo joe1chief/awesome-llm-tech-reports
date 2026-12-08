@@ -28,6 +28,16 @@ def prepare_engraving():
                      optimize=True, bits=4)
 
 
+def prepare_web_engraving():
+    # The home plate is displayed at up to 228 CSS px high. Keep the embedded
+    # README artwork unchanged; the browser only needs a 2x, 16-tone alpha mask.
+    with Image.open(SOURCE / "durer-northern-sky-ink.png") as indexed:
+        alpha = indexed.convert("RGBA").getchannel("A").resize((440, 469), Image.Resampling.LANCZOS)
+    plate = Image.new("RGBA", alpha.size, (11, 25, 115, 255))
+    plate.putalpha(alpha.point(lambda px: min(255, round(px / 16) * 16)))
+    plate.save(ROOT / "docs/assets/diagrams/durer-northern-sky-web.webp", "WEBP", lossless=True, method=6)
+
+
 def prepare_glyphs(fonts_dir):
     result = {}
     characters = "".join(chr(i) for i in range(32, 127)) + "–·"
@@ -51,4 +61,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.prepare_engraving:
         prepare_engraving()
+        prepare_web_engraving()
     prepare_glyphs(args.font_sources)

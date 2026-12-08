@@ -172,7 +172,7 @@ def render(snapshot):
                         f'Archived PDF p. {ev["page"]} · {escape(ev["section"])}. {escape(scope["conditions"])}</p></details>')
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Technical Observatory · Evidence and Disclosure</title><link rel="stylesheet" href="../css/almanac.css"><style>{STYLES}</style>
+<title>Technical Observatory · Evidence and Disclosure</title><link rel="stylesheet" href="../css/almanac-fonts.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="../css/almanac.css"><style>{STYLES}</style>
 <body class="almanac-reading">
 <nav aria-label="Primary"><a class="almanac-mastlink" href="../">← Technical reports catalog</a><a href="landscape.html">Concept landscape</a><a href="corpus.html">Core reading corpus</a><a href="topics.html">Technical briefs</a><a href="matrix.json">Download data (JSON)</a></nav>
 <header><div class="kicker">Field notes / evidence pilot</div><h1>Technical Observatory</h1>

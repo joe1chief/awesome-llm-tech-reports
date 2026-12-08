@@ -26,7 +26,7 @@ COPY_FILES = HTML_FILES + DATA_FILES
 MISSING = f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Observatory snapshot unavailable</title>
-<link rel="stylesheet" href="../css/almanac.css">
+<link rel="stylesheet" href="../css/almanac-fonts.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="../css/almanac.css">
 <body class="almanac-reading"><h1>No verified Observatory snapshot available</h1>
 <p>The report catalog can still be updated independently.</p>
 <p><a href="status.html">Details and snapshot status</a> · <a href="../">Technical reports catalog</a></p><footer>{colophon()}</footer></body></html>
@@ -73,7 +73,7 @@ def status_page(status):
     current = status["catalog_sha256_current"][:12]
     shown = (status["published_catalog_sha256"] or "none")[:12]
     return f"""<!doctype html><html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Observatory snapshot status</title><link rel="stylesheet" href="../css/almanac.css">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Observatory snapshot status</title><link rel="stylesheet" href="../css/almanac-fonts.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="../css/almanac.css">
 <style>body{{margin:0;background:{labels[state]};color:var(--ink-primary);font:14px/1.25 var(--font-sans);padding:9px 12px;}}
 p{{margin:.22em 0 0;}} a{{color:var(--accent-cobalt)}}</style>
 <strong id="state">{title}</strong><p id="note">{note}</p>

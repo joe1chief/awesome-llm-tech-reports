@@ -24,7 +24,15 @@ def test_pages_share_the_almanac_tokens():
     for path in ("index.html", "landscape.html", "corpus.html", "topics.html", "status.html"):
         assert 'href="../css/almanac.css"' in (DOCS / "observatory" / path).read_text(encoding="utf-8")
     asset = "assets/diagrams/durer-northern-sky-ink.png"
-    assert f'href="{asset}"' in (DOCS / "index.html").read_text(encoding="utf-8")
+    home = (DOCS / "index.html").read_text(encoding="utf-8")
+    web_asset = "assets/diagrams/durer-northern-sky-web.webp"
+    assert f'href="{web_asset}"' in home
+    plate = (DOCS / web_asset).read_bytes()
+    assert plate[:4] == b"RIFF" and plate[8:12] == b"WEBP"
+    assert len(plate) < len((DOCS / asset).read_bytes()) / 2
+    assert 'rel="preload" href="data/models.json" as="fetch" crossorigin' in home
+    assert 'href="css/almanac-fonts.css" media="print"' in home
+    assert "fonts.googleapis.com" not in (DOCS / "css/almanac.css").read_text(encoding="utf-8")
     assert (DOCS / asset).read_bytes() == (DOCS.parent / "assets/source/durer-northern-sky-ink.png").read_bytes()
 
 

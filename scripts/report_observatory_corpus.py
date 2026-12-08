@@ -117,7 +117,7 @@ def render(bundle):
     jumps = "".join(f'<a href="#{d}">{d.title()}</a>' for d in DOMAINS)
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Core reading corpus · Technical Observatory</title><link rel="stylesheet" href="../css/almanac.css">
+<title>Core reading corpus · Technical Observatory</title><link rel="stylesheet" href="../css/almanac-fonts.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="../css/almanac.css">
 <style>{STYLES}</style>
 <body class="almanac-reading"><nav aria-label="Primary"><a href="index.html">← Evidence matrix</a>
 <a href="landscape.html">Concept landscape</a><a href="topics.html">Technical briefs</a><a href="corpus.json">Download corpus (JSON)</a></nav>
