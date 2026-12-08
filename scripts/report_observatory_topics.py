@@ -10,6 +10,7 @@ from urllib.parse import quote
 
 from pypdf import PdfReader
 
+from report_design import colophon, favicon
 from report_catalog import CATALOG, ROOT, put
 from report_observatory import DATA, load, need, nonempty, normalized, shape, unique
 from report_observatory_archive import REPO
@@ -105,7 +106,7 @@ def render(data):
         nav += ' · <a href="#research-register">Research questions</a>'
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Technical briefs · Technical Observatory</title><link rel="stylesheet" href="../css/almanac.css">
+<title>Technical briefs · Technical Observatory</title><link rel="stylesheet" href="../css/almanac.css">{favicon("../")}
 <style>{STYLES} article {{border-top:1px solid var(--line); padding:.75rem 0;}} summary {{cursor:pointer;}}</style>
 <body class="almanac-reading">
 <nav><a href="index.html">← Evidence matrix</a><a href="corpus.html">Core reading corpus</a>
@@ -113,7 +114,7 @@ def render(data):
 <header><div class="kicker">Technical Observatory / topic briefs</div><h1>Technical briefs</h1>
 <p class="lead">Read the metric with its test conditions, not as a standalone number.</p></header>
 <iframe class="snapshot-notice" title="Snapshot freshness" src="status.html"></iframe>
-<main><p>{escape(data["comparison_policy"])}</p><p>{nav}</p>{"".join(sections)}{ledger_html}{research_html}</main></body></html>
+<main><p>{escape(data["comparison_policy"])}</p><p>{nav}</p>{"".join(sections)}{ledger_html}{research_html}</main><footer>{colophon("../")}</footer></body></html>
 """
 
 

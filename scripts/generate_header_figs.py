@@ -6,13 +6,13 @@ import base64
 import json
 from functools import lru_cache
 from pathlib import Path
+
+from report_design import BORDER, INK, MUTED, NAVY, PAPER, PLATE, SLATE, TINT, WHITE
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 DIAGRAMS = Path("assets/diagrams")
 BADGES = Path("assets/badges")
-PAPER, WHITE, INK, NAVY, RED = "#FAF9F5", "#FFFFFF", "#141413", "#0B1973", "#C84B31"
-TINT, BORDER, MUTED = "#E6ECF7", "#D8D5CE", "#6B6963"
 BADGE_LABELS = {
     "catalog": "LIVE CATALOG",
     "timeline": "RELEASE TIMELINE",
@@ -89,12 +89,16 @@ class Plate:
                 "\n".join(self.elements) + "\n</svg>\n")
 
 
-def cover(fonts, image, rows):
+def cover(fonts, image, rows, seal):
     p = Plate(fonts)
     p.rect(.5, .5, 1199, 319, PAPER, BORDER)
-    p.rect(27.5, 23.5, 371, 273, TINT, BORDER)
+    p.rect(27.5, 23.5, 371, 273, PLATE, BORDER)
+    p.add(f'<image x="366" y="32" width="24" height="24" href="data:image/svg+xml;base64,{seal}"/>')
     p.rule(286.5, 24, 286.5, 296)
-    p.add(f'<image x="39" y="32" width="235" height="254" href="data:image/png;base64,{image}"/>')
+    p.add(f'<defs><filter id="engraving-ink" color-interpolation-filters="sRGB"><feFlood flood-color="{NAVY}" '
+          'result="ink"/><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter></defs>')
+    p.add(f'<image x="39" y="32" width="235" height="254" filter="url(#engraving-ink)" '
+          f'href="data:image/png;base64,{image}"/>')
     p.text(300, 53, "PLATE 01", 12, fill=NAVY, tracking=.4)
     p.rule(300, 65, 384, 65)
     p.text(300, 91, "NORTHERN", 11, fill=MUTED)
@@ -105,8 +109,8 @@ def cover(fonts, image, rows):
     p.text(300, 285, "1515", 11, fill=MUTED)
     p.rule(421.5, 24, 421.5, 296)
     p.text(447, 49, "LIVING TECHNICAL ALMANAC  /  SCHEDULED EVERY 8H", 13, fill=MUTED, tracking=.4)
-    p.text(445, 106, "Awesome LLM", 51, role="serif", max_width=720)
-    p.text(445, 163, "Technical Reports", 51, role="serif", max_width=720)
+    p.text(445, 106, "Awesome LLM", 51, role="serif", max_width=720, tracking=-1.02)
+    p.text(445, 163, "Technical Reports", 51, role="serif", max_width=720, tracking=-1.02)
     p.text(448, 198, "Model releases, system cards, and technical reports in one index.",
            17, role="sans", fill=MUTED, max_width=710)
     p.rule(446, 218.5, 1171, 218.5)
@@ -152,7 +156,7 @@ def overview(fonts, stats):
         p.rect(x + .5, y + .5, 146, 42, PAPER, BORDER)
         p.text(x + 10, y + 26, name, 14, role="sans")
         p.rule(x + 73, y + 42, x + 73, y + 54, dash=True)
-    p.text(47, 264, "Scattered URLs and document formats", 13, fill=RED, role="sans")
+    p.text(47, 264, "Scattered URLs and document formats", 13, fill=SLATE, role="sans")
     p.text(418, 106, "COLLECTION, VERIFICATION, PUBLICATION", 13, fill=MUTED)
     stages = (
         ("01", "WATCH", ("Hugging Face orgs", "Official vendor feeds", "arXiv sources")),
@@ -192,15 +196,16 @@ def overview(fonts, stats):
                  f"Configured sources and current catalog holdings. {summary}.")
 
 
-def badge(fonts, label, count, color):
+def badge(fonts, label, count):
     p = Plate(fonts)
     label_width = 22 + len(label) * 8
     count_width = 18 + len(str(count)) * 8
     w = label_width + count_width
-    p.rect(0, 0, label_width, 28, color)
+    p.rect(0, 0, label_width, 28, NAVY)
     p.rect(label_width, 0, count_width, 28, TINT)
-    p.text(11, 18.5, label, 12, fill=WHITE, tracking=.65, max_width=label_width - 22)
-    p.text(label_width + 9, 18.5, str(count), 12, fill=NAVY)
+    p.rect(.5, .5, w - 1, 27, "none", BORDER)
+    p.text(11, 18.5, label, 12, fill=PAPER, tracking=.65, max_width=label_width - 22)
+    p.text(label_width + 9, 18.5, str(count), 12, fill=INK)
     return p.svg(w, 28, label, f"{label}: {count}")
 
 
@@ -213,11 +218,13 @@ def build_header_figs(rows, root=ROOT):
         "method": stats["hub_orgs"] + stats["official_feeds"],
     }
     image = base64.b64encode((root / "assets/source/durer-northern-sky-ink.png").read_bytes()).decode("ascii")
+    seal = (root / "assets/source/ex-libris.svg").read_text(encoding="utf-8")
     return {
-        DIAGRAMS / "banner.svg": cover(fonts, image, rows),
+        DIAGRAMS / "banner.svg": cover(fonts, image, rows, base64.b64encode(seal.encode()).decode()),
+        Path("docs/assets/ex-libris.svg"): seal,
         DIAGRAMS / "fig1_overview.svg": overview(fonts, stats),
-        **{BADGES / f"{key}.svg": badge(fonts, label, counts[key], NAVY if i % 2 == 0 else INK)
-           for i, (key, label) in enumerate(BADGE_LABELS.items())},
+        **{BADGES / f"{key}.svg": badge(fonts, label, counts[key])
+           for key, label in BADGE_LABELS.items()},
     }
 
 

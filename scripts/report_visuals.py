@@ -1,38 +1,20 @@
 from __future__ import annotations
 
-import hashlib
 import html
 import json
 import math
 import textwrap
-from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 
-from generate_header_figs import BORDER as RULE, INK, MUTED, PAPER, Plate, load_fonts
+from report_design import GRID, INK, MUTED, NAVY, PAPER, SECONDARY, SLATE, WHITE, colophon, favicon
+from generate_header_figs import Plate, load_fonts
 from report_terms import BODY_SOURCES, word_cloud_data
 
 PREVIEW_LIMIT = 10
 CLOUD_LIMIT = 64
 CLOUD_WIDTH, CLOUD_HEIGHT = 1120, 600
-PALETTE = ["#b6472f", "#137f72", "#7545b7", "#2555bd", "#946410", "#c23966", "#086f96", "#3f7550"]
-BRANDS = {
-    "Anthropic": "#b6472f",
-    "OpenAI": "#137f72",
-    "Google": "#2555bd",
-    "Meta": "#7545b7",
-    "DeepSeek": "#086f96",
-    "Zhipu AI": "#893fbd",
-    "MiniMax": "#c23966",
-    "Alibaba": "#c35216",
-    "Meituan": "#946410",
-    "Moonshot AI": "#a130a1",
-    "xAI": "#20212b",
-    "Tencent": "#247553",
-    "ByteDance": "#1984bf",
-    "StepFun": "#a8720a",
-    "Baidu": "#453eb4",
-}
+PALETTE = [NAVY, INK, SLATE, SECONDARY]
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
@@ -40,16 +22,11 @@ def escape(value):
     return html.escape(str(value), quote=True)
 
 
-def brand_color(org):
-    digest = hashlib.sha256(org.encode()).digest()
-    return BRANDS.get(org, PALETTE[digest[0] % len(PALETTE)])
-
-
 def svg_start(width, height, title, description):
     return [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
         f"<title>{escape(title)}</title><desc>{escape(description)}</desc>",
-        f'<rect width="{width}" height="{height}" fill="{PAPER}"/>',
+        f'<rect width="{width}" height="{height}" fill="{WHITE}"/>',
     ]
 
 
@@ -62,7 +39,7 @@ def chart_label(plate):
 
 
 def svg_line(x1, y1, x2, y2):
-    return f'<path d="M{x1} {y1}H{x2}V{y2}" stroke="{RULE}" fill="none"/>'
+    return f'<path d="M{x1} {y1}H{x2}V{y2}" stroke="{GRID}" fill="none"/>'
 
 
 def year_stats(rows):
@@ -113,42 +90,29 @@ def timeline_svg(year, rows):
     width, left, right = 2000, 50, 1950
     columns = (right - left) / 12
     groups = [month_rows(rows, month) for month in range(1, 13)]
-    vendors = Counter(row["org"] for row in rows)
-    legend = sorted(vendors, key=lambda org: (-vendors[org], org))
-    legend_y = 176
-    legend_x = left
-    legend_items = []
-    for org in legend:
-        span = max(60, len(org) * 7 + len(str(vendors[org])) * 7 + 31)
-        if legend_x + span > right:
-            legend_x, legend_y = left, legend_y + 20
-        legend_items.append(f'<circle cx="{legend_x + 3}" cy="{legend_y - 4}" r="3.5" fill="{brand_color(org)}"/>')
-        legend_items.append(svg_text(legend_x + 14, legend_y, f"{org}  {vendors[org]}", 11, max_width=span - 19))
-        legend_x += span
-
-    month_y = legend_y + 43
+    month_y = 117
     content_top = month_y + 29
     max_bottom = content_top
     body = []
     for index, group in enumerate(groups):
         x = round(left + index * columns)
         shown = sorted(preview_events(group), key=lambda row: (row["released_on"], row["model"]))
-        body.append(svg_text(x, month_y, f"{index + 1:02d}", 23, serif=True))
-        body.append(svg_text(x + 35, month_y - 1, f"{len(group)} releases", 10, MUTED))
+        body.append(svg_text(x, month_y, MONTHS[index].upper(), 15, mono=True))
+        body.append(svg_line(x - 8, month_y - 21, x - 8, month_y + 12))
+        body.append(svg_text(x + 44, month_y, f"{len(group)} releases", 10, MUTED))
         y = content_top
         if not group:
             body.append(svg_text(x, y + 5, "No releases", 10, MUTED))
             continue
         for row in shown:
-            color = brand_color(row["org"])
+            color = NAVY if row.get("report") else SLATE
             published = row["released_on"]
-            day = published[5:].replace("-", ".") if len(published) == 10 else published[5:7]
             name_lines = textwrap.wrap(row["model"], width=21)
             body.append(svg_line(x + 3, y, x + 3, y + 26 + 13 * (len(name_lines) - 1)))
             body.append(f'<circle cx="{x + 3}" cy="{y}" r="3.5" fill="{color}" stroke="{PAPER}" stroke-width="1"/>')
             org = textwrap.shorten(row["org"], width=19, placeholder="...")
             badge = next((item for item in row.get("forms", []) if item), "")
-            body.append(svg_text(x + 13, y + 3, f"{day}  {org}", 9, color))
+            body.append(svg_text(x + 13, y + 3, f"{published}  {org}", 9, color, mono=True, max_width=columns - 21))
             for line_index, line in enumerate(name_lines):
                 body.append(svg_text(x + 13, y + 17 + line_index * 13, line, 13, max_width=columns - 21))
             y += 29 + (len(name_lines) - 1) * 13
@@ -165,10 +129,7 @@ def timeline_svg(year, rows):
     parts = svg_start(width, height, f"{year} model releases", f"Up to {PREVIEW_LIMIT} releases per month.")
     parts.extend([
         svg_text(left, 42, f"AI MODEL RELEASE TIMELINE  /  {year}", 12, MUTED, mono=True),
-        svg_text(left, 99, f"{year}  Model releases", 53, serif=True),
-        svg_text(left, 130, "January–December  ·  One dot per release event  ·  Color by organization", 13, MUTED),
-        svg_line(left, 153, right, 153),
-        *legend_items,
+        svg_text(left, 78, "January–December · One dot per release event", 16, SECONDARY),
         svg_line(left, month_y + 12, right, month_y + 12),
         *body,
     ])
@@ -179,12 +140,15 @@ def timeline_svg(year, rows):
     pending = sum(not row.get("report") for row in rows)
     parts.extend([
         svg_line(left, notes_y, right, notes_y),
-        svg_text(left, notes_y + 21, f"{year} RELEASE NOTES", 10, MUTED),
+        f'<circle cx="{left+3}" cy="{notes_y+19}" r="3" fill="{NAVY}"/>',
+        svg_text(left + 14, notes_y + 23, "DOCUMENT AVAILABLE", 12, mono=True),
+        f'<circle cx="{left+210}" cy="{notes_y+19}" r="3" fill="{SLATE}"/>',
+        svg_text(left + 221, notes_y + 23, "DOCUMENT PENDING", 12, mono=True),
         svg_text(left, notes_y + 42, f"Busiest month: {MONTHS[busiest]} ({len(groups[busiest])} releases)", 13),
         svg_text(570, notes_y + 42, f"{pending} releases awaiting documentation", 13),
         svg_text(1060, notes_y + 42, "Preview · Open weights · General availability", 12, MUTED),
         svg_text(left, notes_y + 67,
-                 f"Up to {PREVIEW_LIMIT} events shown per month. Counts include all events for {year}. Month-only dates appear as MM.",
+                 f"Up to {PREVIEW_LIMIT} events shown per month. Counts include all events for {year}. Month-only dates appear as YYYY-MM.",
                  11, MUTED),
     ])
     parts.insert(2, plate.defs())
@@ -243,7 +207,7 @@ def wordcloud_svg(year, counts, coverage):
         "Word size reflects the number of distinct documents mentioning a technical term.",
     )
     parts.append(svg_text(30, 42, f"TECHNICAL WORD CLOUD  /  {year}", 12, MUTED, mono=True))
-    parts.append(svg_text(29, 79, "Terms across model reports", 32, serif=True))
+    parts.append(svg_text(29, 79, "Document frequency · One count per distinct document", 16, mono=True))
     parts.append(svg_line(29, 94, 1091, 94))
     layout = []
     for scale in (1, 0.85, 0.7, 0.55, 0.45):
@@ -278,9 +242,10 @@ def timeline_html(by_year):
 <title>Model Release Timeline | Awesome LLM Technical Reports</title>
 <meta name="description" content="Browse cataloged model releases by month with links to official announcements and technical documentation.">
 <link rel="stylesheet" href="css/almanac.css">
+FAVICON
 <style>
 :root{color:var(--ink-primary);background:var(--bg-page);font:15px/1.5 var(--font-sans)}
-body{max-width:1680px;margin:0 auto;padding:clamp(18px,4vw,52px)}
+body{max-width:var(--measure-grid);margin:0 auto;padding:clamp(16px,4vw,48px)}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 header a{color:var(--ink-muted)} h1,h2,h3{font-family:var(--font-serif);font-weight:400}
 h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1;margin:.45em 0 .2em}
@@ -289,7 +254,7 @@ h2{font-size:2rem;margin:.3em 0} h3{margin:0 0 14px}
 .year{margin:42px 0;border-top:1px solid var(--border-hairline);padding-top:16px}
 .stats{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 16px;color:var(--ink-muted)}
 .stats strong{font:1.5rem var(--font-serif);color:var(--ink-primary)}
-.months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:auto;padding-bottom:14px}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:auto;padding-bottom:14px}
 .month{min-width:0;padding:10px 12px;border-left:1px solid var(--border-hairline)}
 article{border-left:2px solid var(--accent-slate);padding:0 0 0 8px;margin:0 0 15px}
 article a{font-weight:650;overflow-wrap:anywhere}
@@ -302,7 +267,7 @@ article a{font-weight:650;overflow-wrap:anywhere}
 <header><a class="almanac-mastlink" href="./">← Living Technical Almanac</a> · <a class="almanac-mastlink" href="observatory/">Technical Observatory</a><h1>Model release timeline</h1>
 <p class="note">Browse releases by month. The timeline includes distinct release stages and releases awaiting documentation.</p>
 <p class="note">The 72-day count uses day-level dates and appears when the latest release in the year has a known day.</p></header>
-<main>"""
+<main>""".replace("FAVICON", favicon())
     ]
     for year, rows in by_year.items():
         parts.append(f'<section class="year"><h2>{year}</h2><div class="stats">')
@@ -315,9 +280,8 @@ article a{font-weight:650;overflow-wrap:anywhere}
             for row in group:
                 report = row.get("report")
                 url = report["url"] if report and not row.get("follow_up") else row["release_url"]
-                color = brand_color(row["org"])
                 parts.append(
-                    f'<article style="--brand:{color}"><span class="kicker">'
+                    '<article class="timeline-event"><span class="kicker">'
                     f"{escape(row['released_on'])} · {escape(row['org'])}</span>"
                     f'<a href="{escape(url)}">{escape(row["model"])}</a>'
                 )
@@ -326,7 +290,7 @@ article a{font-weight:650;overflow-wrap:anywhere}
                 parts.append("</article>")
             parts.append("</section>")
         parts.append("</div></section>")
-    return "\n".join([*parts, "</main>", "</body></html>", ""])
+    return "\n".join([*parts, "</main>", f"<footer>{colophon()}</footer>", "</body></html>", ""])
 
 
 def build_visuals(rows, glossary, portal, *, featured=(), text_index=None):

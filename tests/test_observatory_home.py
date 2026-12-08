@@ -24,3 +24,16 @@ def test_pages_share_the_almanac_tokens():
     asset = "assets/diagrams/durer-northern-sky-ink.png"
     assert f'src="{asset}"' in (DOCS / "index.html").read_text(encoding="utf-8")
     assert (DOCS / asset).read_bytes() == (DOCS.parent / "assets/source/durer-northern-sky-ink.png").read_bytes()
+
+
+def test_archival_imprint_and_provenance_are_generated_in_the_published_views():
+    for path in ("index.html", "timeline.html", "observatory/index.html", "observatory/landscape.html",
+                 "observatory/corpus.html", "observatory/topics.html"):
+        contents = (DOCS / path).read_text(encoding="utf-8")
+        prefix = "../" if "/" in path else ""
+        assert f'<link rel="icon" href="{prefix}assets/ex-libris.svg"' in contents
+        assert 'class="almanac-colophon"' in contents
+        assert "ARCHIVAL EDITION · REV 2026.12" in contents
+    landscape = (DOCS / "observatory/landscape.html").read_text(encoding="utf-8")
+    assert landscape.index('class="almanac-plot"') < landscape.index('MORE INFO')
+    assert 'class="source-chip" href="archive-cooccurrence.json"' in landscape
