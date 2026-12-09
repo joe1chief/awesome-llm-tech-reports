@@ -12,6 +12,11 @@ SECTION = re.compile(r"^\s*(?:#{1,6}\s*)?(?:\d+(?:\.\d+)*\.?\s+)?(?:introduction
 ABSTRACT = re.compile(r"^\s*(?:#{1,6}\s*)?abstract\b[:.\s]*", re.I | re.M)
 AUTHOR = re.compile(r"equal contribution|corresponding authors?|\b[\w.+-]+@[\w.-]+\.[a-z]{2,}", re.I)
 FLAT_ABSTRACT = re.compile(r"\bAbstract\s*[:.—–-]?\s+(?=[A-Z])")
+RELEASE_PROMO = re.compile(
+    r"^Since the release of [\w.-]+, the community has embraced .+ with remarkable creativity\. "
+    r"Built for efficient inference, .+ has already found its way into a wide range of new use cases ",
+    re.I,
+)
 STRUCTURE = re.compile(r"^(?:---|\||!\[|\d+[.)]\s|[+-]\s)")
 
 
@@ -83,6 +88,8 @@ def editorial_excerpt(value, *, qualifies=None):
             continue
         if AUTHOR.search(block) and not re.search(r"[.!?]\s+(?:This|The model|We)\b", block):
             continue
-        if (prose := plain_prose(block)) and (qualifies is None or qualifies(prose)):
+        if (prose := plain_prose(block)) and not RELEASE_PROMO.match(prose) and (
+            qualifies is None or qualifies(prose)
+        ):
             return prose
     return ""

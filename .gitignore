@@ -14,3 +14,18 @@ docs/plans/
 
 # Local LLM credentials are never tracked
 /.env.local
+
+# Cold research artifacts: keep existing tracked archival PDF links intact,
+# but never add new raw PDFs, parsed payloads, or local database/export files.
+*.[pP][dD][fF]
+.cache/
+parsed_docs/
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+.env.*
+*.env

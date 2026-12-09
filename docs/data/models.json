@@ -317,7 +317,7 @@
       "month": 12,
       "org": "Alibaba",
       "model": "Qwen4-A3B",
-      "highlights": "Since the release of Qwen3.8-Flash-Next, the community has embraced the Qwen4 architecture with remarkable creativity. Built for efficient inference, the Qwen4 architecture has already found its way into a wide range of new use cases through community-driven work, especially in local, self-hosted deployment.",
+      "highlights": "",
       "link": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md",
       "file": "",
       "camp": "China-based Labs",

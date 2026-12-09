@@ -17,6 +17,10 @@ on:
       - docs/assets/**
       - docs/data/**
       - docs/observatory/**
+      - analytics/**
+      - data/graph/**
+      - data/hypotheses/**
+      - data/snapshots/**
       - data/observatory/**
       - data/catalog.json
       - data/report-text-terms.json
@@ -25,6 +29,7 @@ on:
       - scripts/generate_header_figs.py
       - .github/workflows/refresh-reports.yml
       - .github/workflows/deploy.yml
+      - .github/workflows/deep-track.yml
       - .github/actions/wait-pages-artifact/**
   workflow_dispatch:
     inputs:
@@ -49,6 +54,7 @@ on:
       - scripts/generate_header_figs.py
       - .github/workflows/refresh-reports.yml
       - .github/workflows/deploy.yml
+      - .github/workflows/deep-track.yml
       - .github/actions/wait-pages-artifact/**
       - scripts/**
       - configs/**
@@ -56,6 +62,9 @@ on:
       - data/catalog.json
       - data/observatory/**
       - analytics/**
+      - data/graph/**
+      - data/hypotheses/**
+      - data/snapshots/**
       - data/report-text-terms.json
       - docs/**
       - assets/diagrams/**
@@ -85,6 +94,8 @@ jobs:
       - if: github.event_name == 'push' || github.event_name == 'schedule'
         run: uv run python scripts/report_catalog.py build
       - run: make check
+      - if: github.event_name == 'pull_request'
+        run: make atlas-check
       - name: Verify Observatory cold and warm builds
         if: github.event_name == 'pull_request'
         shell: bash
@@ -104,6 +115,13 @@ jobs:
         with:
           name: observatory-preview
           path: docs/observatory/
+          if-no-files-found: error
+      - name: Package complete static preview
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: observatory-atlas-site-preview
+          path: docs/
           if-no-files-found: error
 
   pages-artifact-check:
@@ -159,7 +177,7 @@ jobs:
           VENDOR: ${{ inputs.vendor }}
           REPORTS_DATABASE_URL: ${{ (github.event_name != 'workflow_dispatch' || inputs.mode == 'publish') && secrets.REPORTS_DATABASE_URL || '' }}
         run: |
-          args=()
+          args=(--no-mirror)
           if [ -n "$SINCE" ]; then args+=(--since "$SINCE"); fi
           if [ -n "$VENDOR" ]; then args+=(--vendor "$VENDOR"); fi
           if [ "$MODE" = publish ]; then args+=(--publish); fi
@@ -179,7 +197,9 @@ jobs:
         if: github.event_name != 'workflow_dispatch' || inputs.mode == 'publish'
         id: publish
         run: |
+          uv run --no-sync python -m analytics.operations.fast_track
           uv run --no-sync bash scripts/stage-report-snapshot.sh
+          uv run --no-sync python -m analytics.storage.sync_artifacts audit --staged
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' \
                 -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
@@ -207,6 +227,9 @@ jobs:
           OBSERVATORY_ARCHIVE_CACHE: ${{ runner.temp }}/observatory-archive-cache.json
         run: |
           uv run --no-sync python scripts/report_observatory_publish.py isolate
+          if ! uv run --no-sync python -m analytics.publish_atlas --check; then
+            echo "::warning::Evidence Atlas verification failed; retaining the existing bundle."
+          fi
           git add -A -- docs/observatory
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' \

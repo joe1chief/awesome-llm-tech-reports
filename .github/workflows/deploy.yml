@@ -7,6 +7,9 @@ on:
       ref:
         type: string
         required: true
+      require_current:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -64,6 +67,19 @@ jobs:
         with:
           artifact-name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           artifact-id: ${{ steps.upload.outputs.artifact_id }}
+
+      - name: Confirm the Deep Track revision remains current
+        if: inputs.require_current
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+          EXPECTED: ${{ inputs.ref }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$BASE" --jq .object.sha)
+          if [ "$head" != "$EXPECTED" ]; then
+            echo "::error::The default branch advanced. Do not deploy an older Deep snapshot."
+            exit 1
+          fi
 
       - name: Deploy to GitHub Pages
         id: deployment

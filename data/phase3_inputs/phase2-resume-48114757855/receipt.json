@@ -1,0 +1,17 @@
+{
+  "artifact_id": 16193095878,
+  "artifact_sha256": "21b800da2cec5c5bc3760d9eb01053498db92b815031882efa22c10a40eb679a",
+  "files": {
+    "data/extracted/evidence.jsonl": "36787df0e1b7e3b7627d70152d85a9b879f9f69ef131cb2c59189068f75e4da7",
+    "data/extracted/experiments.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/extracted/facts.jsonl": "35a302d863ae7b5b30f5cc7e1ce8c8a8b495795803dbc5eae51c9a8592a63f95",
+    "data/extracted/manifest.json": "f317364452384883d6d97f5c197873da544c57c1085b57d065b1dbb805d7e74f",
+    "data/quarantine/rejected.jsonl": "758d0f582952f4b847cb266771c1eac7311a914991b5017b08c9a8fece8ec3ba",
+    "data/staging/candidate_concepts.jsonl": "9df8dad319fe04433f215f7afec4583fc492bf08d9364ac55f5d7896ace28557",
+    "reports/phase2_extraction_report.md": "f9e147f79cd164fe808ca61a496c040e1efc628c34f56a3ec07ddd908a3b7bb6"
+  },
+  "head_sha": "437c0c0e880f238165eda27d8a2bc8f1fd163951",
+  "observed_at": "2026-12-08T17:12:42Z",
+  "run_url": "https://github.com/joe1chief/awesome-llm-tech-reports/actions/runs/48114757855",
+  "schema_version": 1
+}

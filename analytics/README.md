@@ -315,3 +315,38 @@ gate-checked output under `.cache/phase2_resume/` and uploads only that output
 as an artifact. This is deliberately not a raw cache upload or an automatic
 merge into the checked-in pilot or live site. A new runner will start the
 selected incomplete documents from their beginnings if it has no cache.
+
+## V2.0 Phase 3: separated evidence graphs
+
+```sh
+uv run python -m analytics.prediction.build_phase3 --as-of 2026-12-08 --check
+```
+
+The build reads the Phase 1 normalization and Phase 2 pilot plus the five
+completed resume documents from the independently verified Actions artifact.
+The checked-in resume receipt pins the original ZIP digest, output digests,
+source hashes and frozen cohort. Canonical Phase 1/2 products are unchanged.
+
+- `data/graph/cooccurrence.json`: verified-quote co-occurrence, formed
+  within document/section before ReleaseUnit deduplication; independent
+  catalog organizations, six-month descriptive slope, and deterministic
+  four-domain coordinates. It is not exhaustive full-text frequency.
+- `data/graph/technical_kg.json`: closed relation set and valid evidence
+  IDs. Missing type-specific evidence produces missing edges, not negative
+  adoption. Variant-specific claims are not generalized across checkpoints.
+- `data/graph/statistics.json` and `gap_diagnostics.json`: explicit
+  denominator, scope and missingness. Framework/evaluation inventories
+  are incomplete; cross-stage claims and missing edges are not proof of lag.
+- `data/hypotheses/latest.json` and the immutable
+  `data/snapshots/2026-12-08/` bundle: unreviewed research questions only.
+  The bundle remains outside the live site. Publication/release period
+  proxies are not the first historical availability of the evidence.
+
+Use `--literature` for a bounded public arXiv/OpenAlex metadata screen.
+Zero results do not certify novelty. The compact included search receipt
+makes the checked-in edition reproducible without network access. Paid
+generation is opt-in via `--model`, `LLM_STRONG_MODEL`, `LLM_API_KEY`,
+and an explicit cost choice. For a different strong model, set
+`LLM_STRONG_INPUT_USD_PER_MTOK` and `LLM_STRONG_OUTPUT_USD_PER_MTOK`.
+The committed edition distinguishes deterministic templates from actual
+LLM-generated candidates and does not pad a thin evidence pool to 10.
