@@ -7,6 +7,8 @@ from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
 
+from analytics.extraction.taxonomy import SEED_PATH, sealed_taxonomy
+
 
 BASE_PATH = Path("data/extracted/manifest.json")
 SUPPLEMENT = Path("data/phase3_inputs/phase2-resume-48114757855")
@@ -62,6 +64,7 @@ def prepared_inputs(root: Path, *, as_of: str, include_resume=True):
     if not include_resume:
         yield root, receipts
         return
+    taxonomy, _ = sealed_taxonomy(root, prior)
     extra = root / SUPPLEMENT
     note = json.loads((extra / "receipt.json").read_bytes())
     if as_of < note["observed_at"][:10]:
@@ -91,6 +94,7 @@ def prepared_inputs(root: Path, *, as_of: str, include_resume=True):
         staged = Path(target)
         for name in ("data/normalized","data/taxonomy"):
             shutil.copytree(root / name, staged / name)
+        shutil.copyfile(taxonomy, staged / SEED_PATH)
         digests = {}
         for label,name in DATASETS.items():
             path = staged / name

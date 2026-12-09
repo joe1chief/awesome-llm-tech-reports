@@ -11,7 +11,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from analytics.evaluation.backtest_prediction import capture, load_snapshot
-from analytics.extraction.taxonomy import load_taxonomy
+from analytics.extraction.taxonomy import load_taxonomy, taxonomy_digest
 from analytics.graph.build_graph import build_graph
 from analytics.normalization.build_release_units import CATALOG, OUT, ROOT, outputs
 from analytics.operations.incremental import run_incremental
@@ -135,6 +135,11 @@ def run(root, *, as_of, dry_run, max_docs, max_cost_usd, output):
         else:
             # Phase 2–3 baseline is admitted unchanged; it is not a Phase 5 historical replay.
             previous, _ = stack.enter_context(prepared_inputs(root, as_of=as_of))
+        old_extraction = read(previous / "data/extracted/manifest.json")
+        active_seed = load_taxonomy(root / "data/taxonomy/seed_taxonomy.yaml")
+        if (not dry_run and any(row.get("extraction") == "complete" for row in old_extraction["documents"])
+                and old_extraction["taxonomy_sha256"] != taxonomy_digest(active_seed)):
+            raise ValueError("Seed taxonomy changed; stage an explicit cohort migration before live Deep Track")
         fresh, _ = outputs(root)
         for name in NORMALIZED:
             install(work, OUT / name, fresh[OUT / name].encode())

@@ -10,6 +10,8 @@ from pathlib import Path
 import polars as pl
 import yaml
 
+from analytics.extraction.taxonomy import sealed_taxonomy
+
 DOMAINS = ("data", "algorithm", "infrastructure", "evaluation")
 TIERS = (
     "tier_1_full_report", "tier_2_system_card_or_blog", "tier_3_model_card",
@@ -79,7 +81,11 @@ def build_stats(root: Path, *, layer2: dict, as_of: str) -> dict:
         variants[row["variant_id"]] = row
         unit_docs[uid].add(did)
 
-    taxonomy = yaml.safe_load((root / "data/taxonomy/seed_taxonomy.yaml").read_text())
+    manifest = root / "data/extracted/manifest.json"
+    if manifest.is_file():
+        _, taxonomy = sealed_taxonomy(root, json.loads(manifest.read_bytes()))
+    else:
+        taxonomy = yaml.safe_load((root / "data/taxonomy/seed_taxonomy.yaml").read_text())
     domains = {r["concept_id"]: r["domains"] for r in taxonomy["concepts"]}
     good_evidence = {
         r["evidence_id"]: r for r in _rows(root, "data/extracted/evidence.jsonl")

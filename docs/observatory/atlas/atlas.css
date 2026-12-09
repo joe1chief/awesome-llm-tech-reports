@@ -81,3 +81,20 @@
 .atlas-brief-slot { margin:1.2rem 0; }
 .atlas-brief :is(figure,.atlas-chart) { margin:1rem 0; max-width:100%; }
 .atlas-brief meter { width:min(100%,15rem); max-width:100%; }
+
+/* Phase 6. Quiet ruled sheets and the existing archival accents. */
+.p6-watch,.p6-trajectory { min-width:0; overflow-wrap:anywhere; }
+.p6-ranking { list-style:none; margin:0; padding:0; display:grid; gap:.75rem;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); }
+.p6-candidate,.p6-trajectory { background:var(--bg-surface); border:1px solid var(--border-hairline); padding:clamp(.7rem,3vw,1.25rem); }
+.p6-candidate .atlas-kicker { margin:.15rem 0 .4rem; }
+.p6-candidate ul,.p6-milestones { padding-left:1.25rem; }
+.p6-candidate p,.p6-milestones p { margin:.3rem 0; }
+.p6-trajectory { margin:1rem 0; }
+.p6-trajectory-plot { display:block; width:100%; margin:.65rem 0; }
+.p6-trajectory-axis { fill:var(--ink-secondary); font:14px var(--font-mono); }
+.p6-trajectory-rule { stroke:var(--border-hairline); }
+.p6-trajectory-line { fill:none; stroke:var(--accent-cobalt); stroke-width:2; }
+.p6-trajectory-dot { fill:var(--accent-cobalt); }
+.p6-trajectory-event { fill:var(--accent-terracotta); stroke:var(--bg-surface); }
+.p6-milestones > li { border-top:1px solid var(--border-grid); padding:.45rem 0; }

@@ -10,6 +10,7 @@ import yaml
 
 from analytics.normalization.documents import build_documents
 from analytics.normalization.grouping import Overrides, classify_groups, packaging
+from analytics.normalization.institutions import PATH as INSTITUTION_PATH, indexes, load_institutions, resolve_publisher
 from analytics.schemas import DisclosureTier, ModelVariant, Phase1Snapshot, ReleaseUnit
 
 
@@ -200,10 +201,25 @@ def build(root=ROOT, *, check=False):
     return snapshot
 
 
+def institution_bindings(snapshot, index):
+    """A join keyed by release unit; keep unknown publishers and sealed inputs intact."""
+    return [
+        {"release_unit_id": unit.release_unit_id,
+         "institution_id": org.institution_id if org else None,
+         "publisher": org.label if org else unit.publisher}
+        for unit in snapshot.release_units
+        for org in [resolve_publisher(unit.publisher, "", index)]
+    ]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="verify checked-in snapshot without writing")
+    parser.add_argument("--institution-map", action="store_true", help="print organization join without rewriting the snapshot")
     args = parser.parse_args()
+    if args.institution_map:
+        print(json_text(institution_bindings(make_snapshot(ROOT)[0], indexes(load_institutions(ROOT / INSTITUTION_PATH)))), end="")
+        return
     snapshot = build(check=args.check)
     print(f"Phase 1: {len(snapshot.model_variants)} variants, {len(snapshot.release_units)} release units, "
           f"{len(snapshot.documents)} document records; zero orphans.")

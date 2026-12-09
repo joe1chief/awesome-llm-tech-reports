@@ -12,7 +12,7 @@ import re
 import networkx as nx
 import polars as pl
 
-from analytics.extraction.taxonomy import load_taxonomy, normalize_label
+from analytics.extraction.taxonomy import normalize_label, sealed_taxonomy
 
 SCOPES = ("document", "section")
 RELATIONS = (
@@ -246,13 +246,8 @@ def build_graph(root: Path, as_of: str) -> dict:
     variants = _index(phase1("model_variants.jsonl"), "variant_id")
     documents = _index(phase1("documents.jsonl"), "doc_id")
     taxonomy_file = "data/taxonomy/seed_taxonomy.yaml"
-    data(taxonomy_file)
-    vocabulary = load_taxonomy(root / taxonomy_file)
-    taxonomy_hash = sha256(
-        json.dumps(vocabulary, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
-    ).hexdigest()
-    if taxonomy_hash != p2.get("taxonomy_sha256"):
-        raise ValueError("sealed Phase 2 taxonomy hash mismatch")
+    source, vocabulary = sealed_taxonomy(root, p2)
+    input_sha256[taxonomy_file] = sha256(source.read_bytes()).hexdigest()
     taxonomy = _index(vocabulary["concepts"], "concept_id")
     facts = _index(phase2("facts.jsonl"), "fact_id")
     experiments = _index(phase2("experiments.jsonl"), "experiment_id")

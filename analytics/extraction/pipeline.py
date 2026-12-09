@@ -15,7 +15,7 @@ from analytics.extraction.llm_extractor import (
 )
 from analytics.extraction.parser import ParserError, parse_document
 from analytics.extraction.semantics import reconcile_document_facts
-from analytics.extraction.taxonomy import load_taxonomy
+from analytics.extraction.taxonomy import load_taxonomy, sealed_taxonomy
 from analytics.extraction.validators import reconcile_conflicts, validate_response
 from analytics.schemas import DisclosureTier
 
@@ -165,10 +165,16 @@ def chunks(sections):
     return parts
 
 
-def grouped_taxonomy(concepts):
+def grouped_taxonomy(concepts, *, extended=False):
     out = defaultdict(list)
     for row in concepts:
-        out[row["problem_group"]].append([row["concept_id"], row["canonical_name"], *row["aliases"]])
+        # Preserve the archived prompt shape when replaying the sealed pilot.
+        fields = {key: row[key] for key in ("concept_id", "canonical_name", "aliases", "node_type", "definition")
+                  if key in row}
+        if extended:
+            out[row["problem_group"]].append(fields)
+        else:
+            out[row["problem_group"]].append([row["concept_id"], row["canonical_name"], *row["aliases"]])
     return dict(out)
 
 
@@ -239,7 +245,7 @@ def merge(target, source, *, include_rejected=True):
 
 def extract_document(extractor, document, scope, taxonomy, *, replay_legacy=False):
     totals, metrics = empty_result(), Counter()
-    binding = {"subjects": scope, "taxonomy_by_problem": grouped_taxonomy(taxonomy["concepts"])}
+    binding = {"subjects": scope, "taxonomy_by_problem": grouped_taxonomy(taxonomy["concepts"], extended=taxonomy.get("schema_version") == "2.0")}
     signature = digest(taxonomy)
     for chunk_index, sections in enumerate(chunks(document["sections"])):
         # Validate only text actually sent, even if a claimed quote occurs elsewhere.
@@ -385,7 +391,11 @@ def run(root, args, *, extractor_factory=Extractor):
     resume = getattr(args, "resume_incomplete", False)
     config = Config.from_env(require_key=not (args.dry_run or cache_only))
     budget = Budget(0 if cache_only or args.dry_run else args.max_cost_usd)
-    taxonomy = load_taxonomy(root / "data/taxonomy/seed_taxonomy.yaml")
+    if recover or resume:
+        manifest = json.loads((root / "data/extracted/manifest.json").read_bytes())
+        _, taxonomy = sealed_taxonomy(root, manifest)
+    else:
+        taxonomy = load_taxonomy(root / "data/taxonomy/seed_taxonomy.yaml")
     if resume:
         selected, resumed_from, catalog_hash = incomplete_documents(root, args.max_docs)
     else:
