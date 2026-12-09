@@ -25,3 +25,10 @@ observatory-matrix-check:
 
 observatory-publish:
 	uv run python scripts/report_observatory_publish.py strict
+
+.PHONY: atlas-build atlas-check
+atlas-build:
+	uv run python -m analytics.publish_atlas
+
+atlas-check:
+	uv run python -m analytics.publish_atlas --check

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "topics": [
+    {
+      "id": "inference-efficiency-long-context",
+      "title": "Inference Efficiency & Long-Context Sparse Attention",
+      "question": "Which optimization helps which part of serving, and under what load?",
+      "reading": "Keep first-token latency, per-output-token latency, and throughput separate. Hardware, input length, batch, engine, and precision all affect the answer. A stack-level speedup does not isolate an attention mechanism.",
+      "legacy_topic": "inference-efficiency",
+      "slots": [
+        {
+          "id": "sparse-attention",
+          "title": "Sparse attention routes",
+          "reading": "Separate the pattern of attended tokens from how the serving stack implements it. Use a published prefill comparison only at its reported stack and workload scope.",
+          "problem_groups": ["long_context_attention"],
+          "case_ids": ["qwen-prefill", "longcat-tpot"]
+        },
+        {
+          "id": "kv-offload",
+          "title": "KV cache offloading",
+          "reading": "Do not substitute KV cache compression, context parallelism, or disk-backed retrieval for evidence that an inference engine moves KV state across memory tiers.",
+          "concept_ids": ["kv_cache_offload"],
+          "case_ids": []
+        },
+        {
+          "id": "speculative-decoding",
+          "title": "Speculative decoding and multi-token prediction",
+          "reading": "A multi-token objective is not itself evidence of draft-and-verify deployment. Where a quote supports multi-token prediction but gives no serving stage, leave the deployment question unresolved.",
+          "problem_groups": ["speculative_decoding"],
+          "case_ids": []
+        },
+        {
+          "id": "precision",
+          "title": "Low-precision deployment",
+          "reading": "A tuning comparison at different precisions does not isolate quantization. Keep weight, activation and KV precision separate, and distinguish measured latency from an upper-bound claim.",
+          "problem_groups": ["low_precision_compute"],
+          "case_ids": ["nemotron-throughput"]
+        }
+      ]
+    },
+    {
+      "id": "agentic-post-training-evaluation",
+      "title": "Agentic Post-Training & Evaluation",
+      "question": "Does the result describe the model, its training environment, the harness, or the whole system?",
+      "reading": "Track adoption evidence separately from task scores. A tool-use or browser score is not evidence of a particular training recipe. Attempt count, execution environment, verifier, and aggregation are part of the measurement.",
+      "legacy_topic": "agent-evaluation",
+      "slots": [
+        {
+          "id": "tool-use",
+          "title": "Long-horizon tool use",
+          "reading": "Separate correctness of the call from success at the final task. Treat retries, selection and verification as protocol differences, not as interchangeable model-only results.",
+          "concept_ids": ["tool_call_correctness"],
+          "case_ids": ["kimi-swe"]
+        },
+        {
+          "id": "gui",
+          "title": "GUI agents and training disclosure",
+          "reading": "Browser task outcomes can describe a deployed protocol without disclosing GUI training, trajectories or a reward function. Keep the score source visible.",
+          "case_ids": ["gemini-webvoyager"]
+        },
+        {
+          "id": "rl-environments",
+          "title": "RL and rollout environments",
+          "reading": "Identify the learning objective, then independently look for environment construction, feedback and rollout conditions. SFT, preference optimization and RL can be stages of the same pipeline.",
+          "problem_groups": ["agent_rl"],
+          "case_ids": []
+        },
+        {
+          "id": "protocols",
+          "title": "Evaluation protocols and comparability",
+          "reading": "Executable tests, reference comparisons and expert pairwise judgment answer different questions. Do not pool them into a model ranking or infer that one protocol superseded another.",
+          "problem_groups": ["agent_evaluation"],
+          "case_ids": ["kimi-swe", "sonnet-terminal", "gemini-webvoyager", "step-adr"]
+        }
+      ]
+    }
+  ]
+}
