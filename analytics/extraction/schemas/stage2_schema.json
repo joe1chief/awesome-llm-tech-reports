@@ -1,0 +1,266 @@
+{
+  "name": "stage2_open_and_experiments",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "doc_id",
+      "release_unit_id",
+      "candidate_concepts",
+      "experiments",
+      "framework_implementations"
+    ],
+    "properties": {
+      "doc_id": {
+        "type": "string"
+      },
+      "release_unit_id": {
+        "type": "string"
+      },
+      "candidate_concepts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "proposed_canonical_name",
+            "observed_aliases",
+            "domains",
+            "node_type",
+            "nearest_problem_group",
+            "stance",
+            "short_definition",
+            "why_not_in_seed",
+            "evidence"
+          ],
+          "properties": {
+            "proposed_canonical_name": {
+              "type": "string"
+            },
+            "observed_aliases": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "domains": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "data",
+                  "algorithm",
+                  "infrastructure",
+                  "evaluation"
+                ]
+              }
+            },
+            "node_type": {
+              "type": "string",
+              "enum": [
+                "problem",
+                "mechanism",
+                "infra_component",
+                "eval_paradigm"
+              ]
+            },
+            "nearest_problem_group": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "stance": {
+              "type": "string",
+              "enum": [
+                "adopted_production",
+                "ablated_rejected",
+                "baseline_compared",
+                "cited_only"
+              ]
+            },
+            "short_definition": {
+              "type": "string"
+            },
+            "why_not_in_seed": {
+              "type": "string"
+            },
+            "evidence": {
+              "$ref": "#/$defs/evidence_item"
+            }
+          }
+        }
+      },
+      "experiments": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "experiment_type",
+            "subject_variant",
+            "benchmark_or_task",
+            "related_concept_ids",
+            "metric_name",
+            "metric_value",
+            "metric_unit",
+            "eval_protocol",
+            "baseline_name",
+            "baseline_value",
+            "limitations_or_conditions",
+            "source_type",
+            "evidence"
+          ],
+          "properties": {
+            "experiment_type": {
+              "type": "string",
+              "enum": [
+                "benchmark_score",
+                "ablation_study",
+                "efficiency_profile",
+                "scaling_law"
+              ]
+            },
+            "subject_variant": {
+              "type": "string",
+              "description": "Specific model variant or config tested (e.g., 'Model-A3B-Thinking')."
+            },
+            "benchmark_or_task": {
+              "type": "string"
+            },
+            "related_concept_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Optional seed concept_ids evaluated or ablated in this experiment."
+            },
+            "metric_name": {
+              "type": "string"
+            },
+            "metric_value": {
+              "type": "number"
+            },
+            "metric_unit": {
+              "type": "string",
+              "enum": [
+                "percent",
+                "score",
+                "tokens_per_sec",
+                "ms",
+                "seconds",
+                "speedup_x",
+                "ratio",
+                "gb",
+                "usd",
+                "other"
+              ]
+            },
+            "eval_protocol": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "baseline_name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "baseline_value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "limitations_or_conditions": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "source_type": {
+              "type": "string",
+              "enum": [
+                "explicit_disclosure",
+                "independent_eval",
+                "external_estimate",
+                "conflict"
+              ]
+            },
+            "evidence": {
+              "$ref": "#/$defs/evidence_item"
+            }
+          }
+        }
+      },
+      "framework_implementations": {
+        "type": "array",
+        "description": "Explicit statements that an inference/training framework supports this model or mechanism.",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "framework_name",
+            "relation",
+            "target_concept_id",
+            "evidence"
+          ],
+          "properties": {
+            "framework_name": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string",
+              "enum": [
+                "supports_model",
+                "implements_mechanism",
+                "used_for_training"
+              ]
+            },
+            "target_concept_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "evidence": {
+              "$ref": "#/$defs/evidence_item"
+            }
+          }
+        }
+      }
+    },
+    "$defs": {
+      "evidence_item": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "section_id",
+          "section_path",
+          "page",
+          "verbatim_quote"
+        ],
+        "properties": {
+          "section_id": {
+            "type": "string"
+          },
+          "section_path": {
+            "type": "string"
+          },
+          "page": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "verbatim_quote": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

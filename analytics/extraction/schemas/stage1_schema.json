@@ -1,0 +1,348 @@
+{
+  "name": "stage1_closed_set_extraction",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "doc_id",
+      "release_unit_id",
+      "disclosure_tier_assessment",
+      "organizations",
+      "unmapped_organizations",
+      "model_specs",
+      "concept_adoptions"
+    ],
+    "properties": {
+      "doc_id": {
+        "type": "string"
+      },
+      "release_unit_id": {
+        "type": "string"
+      },
+      "disclosure_tier_assessment": {
+        "type": "string",
+        "enum": [
+          "tier_1_full_report",
+          "tier_2_system_card_or_blog",
+          "tier_3_model_card",
+          "tier_4_stub_or_empty"
+        ]
+      },
+      "organizations": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "institution_id values matched from FRONTIER_INSTITUTIONS."
+      },
+      "unmapped_organizations": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Organization names not found in FRONTIER_INSTITUTIONS."
+      },
+      "model_specs": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "architecture_family",
+          "modalities_in",
+          "modalities_out",
+          "total_params_b",
+          "active_params_b",
+          "context_window_tokens",
+          "pretraining_tokens_t",
+          "training_precision",
+          "open_weights"
+        ],
+        "properties": {
+          "architecture_family": {
+            "$ref": "#/$defs/string_spec"
+          },
+          "modalities_in": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "text",
+                "image",
+                "video",
+                "audio",
+                "code",
+                "other"
+              ]
+            }
+          },
+          "modalities_out": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "text",
+                "image",
+                "video",
+                "audio",
+                "other"
+              ]
+            }
+          },
+          "total_params_b": {
+            "$ref": "#/$defs/numeric_spec"
+          },
+          "active_params_b": {
+            "$ref": "#/$defs/numeric_spec"
+          },
+          "context_window_tokens": {
+            "$ref": "#/$defs/integer_spec"
+          },
+          "pretraining_tokens_t": {
+            "$ref": "#/$defs/numeric_spec"
+          },
+          "training_precision": {
+            "$ref": "#/$defs/string_spec"
+          },
+          "open_weights": {
+            "$ref": "#/$defs/boolean_spec"
+          }
+        }
+      },
+      "concept_adoptions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "concept_id",
+            "stance",
+            "source_type",
+            "training_stage",
+            "scope_or_condition",
+            "evidence"
+          ],
+          "properties": {
+            "concept_id": {
+              "type": "string",
+              "description": "Must match an exact concept_id from SEED_TAXONOMY."
+            },
+            "stance": {
+              "type": "string",
+              "enum": [
+                "adopted_production",
+                "ablated_rejected",
+                "baseline_compared",
+                "cited_only",
+                "not_disclosed"
+              ]
+            },
+            "source_type": {
+              "type": "string",
+              "enum": [
+                "explicit_disclosure",
+                "external_estimate",
+                "independent_eval",
+                "conflict"
+              ]
+            },
+            "training_stage": {
+              "type": "string",
+              "enum": [
+                "pretraining",
+                "mid_training",
+                "sft",
+                "rl_post_training",
+                "inference_serving",
+                "evaluation",
+                "unspecified"
+              ]
+            },
+            "scope_or_condition": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Qualifier such as 'only in 671B variant' or 'applied after 128K context extension'."
+            },
+            "evidence": {
+              "$ref": "#/$defs/evidence_item"
+            }
+          }
+        }
+      }
+    },
+    "$defs": {
+      "evidence_item": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "section_id",
+          "section_path",
+          "page",
+          "verbatim_quote"
+        ],
+        "properties": {
+          "section_id": {
+            "type": "string"
+          },
+          "section_path": {
+            "type": "string"
+          },
+          "page": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "verbatim_quote": {
+            "type": "string"
+          }
+        }
+      },
+      "nullable_evidence": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/evidence_item"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "numeric_spec": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "raw_value",
+          "source_type",
+          "evidence"
+        ],
+        "properties": {
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "raw_value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "explicit_disclosure",
+              "external_estimate",
+              "independent_eval",
+              "unknown",
+              "conflict"
+            ]
+          },
+          "evidence": {
+            "$ref": "#/$defs/nullable_evidence"
+          }
+        }
+      },
+      "integer_spec": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "raw_value",
+          "source_type",
+          "evidence"
+        ],
+        "properties": {
+          "value": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "raw_value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "explicit_disclosure",
+              "external_estimate",
+              "independent_eval",
+              "unknown",
+              "conflict"
+            ]
+          },
+          "evidence": {
+            "$ref": "#/$defs/nullable_evidence"
+          }
+        }
+      },
+      "string_spec": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "source_type",
+          "evidence"
+        ],
+        "properties": {
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "explicit_disclosure",
+              "external_estimate",
+              "independent_eval",
+              "unknown",
+              "conflict"
+            ]
+          },
+          "evidence": {
+            "$ref": "#/$defs/nullable_evidence"
+          }
+        }
+      },
+      "boolean_spec": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "source_type",
+          "evidence"
+        ],
+        "properties": {
+          "value": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "explicit_disclosure",
+              "external_estimate",
+              "independent_eval",
+              "unknown",
+              "conflict"
+            ]
+          },
+          "evidence": {
+            "$ref": "#/$defs/nullable_evidence"
+          }
+        }
+      }
+    }
+  }
+}

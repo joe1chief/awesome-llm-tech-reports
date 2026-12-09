@@ -70,12 +70,19 @@ def _text(value, max_length=300):
     return value.strip()
 
 
-def _quote_index(raw):
+PDF_WRAP = re.compile(r"(?<=[^\W\d_])-[ \t]*\r?\n[ \t]*(?=[^\W\d_])")
+
+
+def _quote_index(raw, *, pdf_layout=False):
     """Offsets survive whitespace collapsing and compatibility normalization."""
     chars = []
     offsets = []
+    layout_skips = {m.start(): m.end() for m in PDF_WRAP.finditer(raw)} if pdf_layout else {}
     i = 0
     while i < len(raw):
+        if i in layout_skips:
+            i = layout_skips[i]
+            continue
         start = i
         i += 1
         while i < len(raw) and unicodedata.combining(raw[i]):
@@ -95,10 +102,10 @@ def _quote_index(raw):
     return "".join(chars), offsets
 
 
-def _find_quote(proposed, raw, quote_index):
+def _find_quote(proposed, raw, quote_index, *, pdf_layout=False):
     if not isinstance(proposed, str) or not 8 <= len(proposed) <= 2000:
         raise Reject("invalid_quote")
-    target = _norm(proposed)
+    target = _norm(PDF_WRAP.sub("", proposed) if pdf_layout else proposed)
     if len(target) < 8:
         raise Reject("invalid_quote")
     normalized, offsets = quote_index
@@ -440,7 +447,7 @@ def _reject(doc_id, collection, index, code, item_id=None):
 
 
 def validate_response(document, payload, concepts, allowed_release_units, *, allowed_variant_ids=None,
-                      variant_to_unit=None, numeric_anchors=False):
+                      variant_to_unit=None, numeric_anchors=False, normalize_pdf_layout=False):
     """Return admissible rows and redacted reject receipts. Call on cached data too."""
     result = {key: [] for key in (*FIELDS, "evidence", "rejected")}
     doc_id = document["doc_id"]
@@ -486,16 +493,20 @@ def validate_response(document, payload, concepts, allowed_release_units, *, all
                 section = sections[sid]
                 if "section_path" in item and item["section_path"] != section["section_path"]:
                     raise Reject("incorrect_section_path")
+                pdf_layout = normalize_pdf_layout and section.get("page") is not None
                 if sid not in quote_indices:
-                    quote_indices[sid] = _quote_index(section["text"])
+                    quote_indices[sid] = _quote_index(section["text"], pdf_layout=pdf_layout)
                 result["quote_checked"] += 1
-                quote, context = _find_quote(item.get("verbatim_quote"), section["text"], quote_indices[sid])
+                raw_quote, context = _find_quote(item.get("verbatim_quote"), section["text"], quote_indices[sid],
+                                                  pdf_layout=pdf_layout)
+                quote = PDF_WRAP.sub("", raw_quote) if pdf_layout else raw_quote
+                context = PDF_WRAP.sub("", context) if pdf_layout else context
                 result["quote_pass"] += 1
-                ev_id = _id("ev", doc_id, document["source_sha256"], sid, quote)
+                ev_id = _id("ev", doc_id, document["source_sha256"], sid, raw_quote)
                 ev = {
                     "evidence_id": ev_id, "doc_id": doc_id, "section_path": section["section_path"],
                     "page_or_anchor": section.get("page") or section.get("anchor") or sid,
-                    "verbatim_quote": quote, "extraction_method": "llm_then_exact_quote",
+                    "verbatim_quote": raw_quote, "extraction_method": "llm_then_exact_quote",
                     "source_type": "explicit_disclosure", "verified_in_source": True, "human_reviewed": False,
                     "source_url": document.get("source_url"), "source_sha256": document["source_sha256"],
                     "doc_text_hash": document["doc_text_hash"], "parser_version": document["parser_version"],
