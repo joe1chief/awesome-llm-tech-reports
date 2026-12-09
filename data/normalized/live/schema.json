@@ -1,0 +1,718 @@
+{
+  "$defs": {
+    "AdoptionFact": {
+      "additionalProperties": false,
+      "properties": {
+        "concept_id": {
+          "minLength": 1,
+          "title": "Concept Id",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "fact_id": {
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "record_type": {
+          "const": "adoption_fact",
+          "default": "adoption_fact",
+          "title": "Record Type",
+          "type": "string"
+        },
+        "release_unit_id": {
+          "minLength": 1,
+          "title": "Release Unit Id",
+          "type": "string"
+        },
+        "stance": {
+          "$ref": "#/$defs/Stance",
+          "description": "Only finalized use is production adoption. Ablations, baselines and citations are not adoption. Non-disclosure is an explicit source statement, not absence of a match."
+        }
+      },
+      "required": [
+        "fact_id",
+        "release_unit_id",
+        "concept_id",
+        "evidence_ids",
+        "stance"
+      ],
+      "title": "AdoptionFact",
+      "type": "object"
+    },
+    "Concept": {
+      "additionalProperties": false,
+      "properties": {
+        "aliases": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Aliases",
+          "type": "array"
+        },
+        "canonical_name": {
+          "minLength": 1,
+          "title": "Canonical Name",
+          "type": "string"
+        },
+        "concept_id": {
+          "minLength": 1,
+          "title": "Concept Id",
+          "type": "string"
+        },
+        "domains": {
+          "items": {
+            "$ref": "#/$defs/Domain"
+          },
+          "minItems": 1,
+          "title": "Domains",
+          "type": "array"
+        },
+        "node_type": {
+          "$ref": "#/$defs/NodeType"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        }
+      },
+      "required": [
+        "concept_id",
+        "canonical_name",
+        "domains",
+        "node_type"
+      ],
+      "title": "Concept",
+      "type": "object"
+    },
+    "DisclosureTier": {
+      "enum": [
+        "tier_1_full_report",
+        "tier_2_system_card_or_blog",
+        "tier_3_model_card",
+        "tier_4_stub_or_empty"
+      ],
+      "title": "DisclosureTier",
+      "type": "string"
+    },
+    "Document": {
+      "additionalProperties": false,
+      "properties": {
+        "archive_path": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Archive Path"
+        },
+        "arxiv_id": {
+          "anyOf": [
+            {
+              "pattern": "^\\d{4}\\.\\d{4,5}(v[1-9]\\d*)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Arxiv Id"
+        },
+        "content_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Content Sha256"
+        },
+        "disclosure_tier": {
+          "$ref": "#/$defs/DisclosureTier"
+        },
+        "doc_id": {
+          "minLength": 1,
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "fetched_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fetched Date"
+        },
+        "published_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published Date"
+        },
+        "source_document_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Document Id"
+        },
+        "source_kind": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Kind"
+        },
+        "source_revision": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Revision"
+        },
+        "tier_basis": {
+          "minLength": 1,
+          "title": "Tier Basis",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "doc_id",
+        "disclosure_tier",
+        "tier_basis"
+      ],
+      "title": "Document",
+      "type": "object"
+    },
+    "Domain": {
+      "enum": [
+        "data",
+        "algorithm",
+        "infrastructure",
+        "evaluation"
+      ],
+      "title": "Domain",
+      "type": "string"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "doc_id": {
+          "minLength": 1,
+          "title": "Doc Id",
+          "type": "string"
+        },
+        "evidence_id": {
+          "minLength": 1,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "extraction_method": {
+          "minLength": 1,
+          "title": "Extraction Method",
+          "type": "string"
+        },
+        "human_reviewed": {
+          "title": "Human Reviewed",
+          "type": "boolean"
+        },
+        "page_or_anchor": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "title": "Page Or Anchor"
+        },
+        "section_path": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Section Path",
+          "type": "array"
+        },
+        "source_type": {
+          "$ref": "#/$defs/SourceType"
+        },
+        "verbatim_quote": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Verbatim Quote",
+          "type": "string"
+        },
+        "verified_in_source": {
+          "title": "Verified In Source",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "doc_id",
+        "section_path",
+        "page_or_anchor",
+        "verbatim_quote",
+        "extraction_method",
+        "source_type",
+        "verified_in_source",
+        "human_reviewed"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Experiment": {
+      "additionalProperties": false,
+      "properties": {
+        "conditions": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Conditions",
+          "type": "object"
+        },
+        "evidence_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "experiment_id": {
+          "minLength": 1,
+          "title": "Experiment Id",
+          "type": "string"
+        },
+        "metric": {
+          "minLength": 1,
+          "title": "Metric",
+          "type": "string"
+        },
+        "record_type": {
+          "const": "experiment",
+          "default": "experiment",
+          "title": "Record Type",
+          "type": "string"
+        },
+        "release_unit_id": {
+          "minLength": 1,
+          "title": "Release Unit Id",
+          "type": "string"
+        },
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "experiment_id",
+        "release_unit_id",
+        "evidence_ids",
+        "metric",
+        "value",
+        "unit",
+        "conditions"
+      ],
+      "title": "Experiment",
+      "type": "object"
+    },
+    "Hypothesis": {
+      "additionalProperties": false,
+      "properties": {
+        "falsification_criterion": {
+          "minLength": 1,
+          "title": "Falsification Criterion",
+          "type": "string"
+        },
+        "hypothesis_id": {
+          "minLength": 1,
+          "title": "Hypothesis Id",
+          "type": "string"
+        },
+        "proposed_on": {
+          "format": "date",
+          "title": "Proposed On",
+          "type": "string"
+        },
+        "record_type": {
+          "const": "hypothesis",
+          "default": "hypothesis",
+          "title": "Record Type",
+          "type": "string"
+        },
+        "statement": {
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "status": {
+          "default": "untested",
+          "enum": [
+            "untested",
+            "supported",
+            "not_supported",
+            "inconclusive"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hypothesis_id",
+        "statement",
+        "proposed_on",
+        "falsification_criterion"
+      ],
+      "title": "Hypothesis",
+      "type": "object"
+    },
+    "ModelVariant": {
+      "additionalProperties": false,
+      "properties": {
+        "assignment_rule": {
+          "minLength": 1,
+          "title": "Assignment Rule",
+          "type": "string"
+        },
+        "base_model": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Base Model"
+        },
+        "catalog_key": {
+          "minLength": 1,
+          "title": "Catalog Key",
+          "type": "string"
+        },
+        "document_id": {
+          "minLength": 1,
+          "title": "Document Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "packaging": {
+          "anyOf": [
+            {
+              "enum": [
+                "litert",
+                "gguf"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Packaging"
+        },
+        "publisher": {
+          "minLength": 1,
+          "title": "Publisher",
+          "type": "string"
+        },
+        "release_unit_id": {
+          "minLength": 1,
+          "title": "Release Unit Id",
+          "type": "string"
+        },
+        "release_url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Release Url",
+          "type": "string"
+        },
+        "released_on": {
+          "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$",
+          "title": "Released On",
+          "type": "string"
+        },
+        "variant_id": {
+          "minLength": 1,
+          "title": "Variant Id",
+          "type": "string"
+        },
+        "variant_role": {
+          "$ref": "#/$defs/VariantRole"
+        }
+      },
+      "required": [
+        "variant_id",
+        "catalog_key",
+        "name",
+        "publisher",
+        "released_on",
+        "release_url",
+        "release_unit_id",
+        "variant_role",
+        "assignment_rule",
+        "document_id"
+      ],
+      "title": "ModelVariant",
+      "type": "object"
+    },
+    "NodeType": {
+      "enum": [
+        "problem",
+        "mechanism",
+        "infra_component",
+        "eval_paradigm"
+      ],
+      "title": "NodeType",
+      "type": "string"
+    },
+    "ReleaseUnit": {
+      "additionalProperties": false,
+      "properties": {
+        "first_catalog_date": {
+          "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$",
+          "title": "First Catalog Date",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "publisher": {
+          "minLength": 1,
+          "title": "Publisher",
+          "type": "string"
+        },
+        "release_unit_id": {
+          "minLength": 1,
+          "title": "Release Unit Id",
+          "type": "string"
+        },
+        "variant_ids": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Variant Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "release_unit_id",
+        "name",
+        "publisher",
+        "first_catalog_date",
+        "variant_ids"
+      ],
+      "title": "ReleaseUnit",
+      "type": "object"
+    },
+    "SourceType": {
+      "enum": [
+        "explicit_disclosure",
+        "external_estimate",
+        "independent_eval",
+        "unknown",
+        "conflict"
+      ],
+      "title": "SourceType",
+      "type": "string"
+    },
+    "Stance": {
+      "enum": [
+        "adopted_production",
+        "ablated_rejected",
+        "baseline_compared",
+        "cited_only",
+        "not_disclosed"
+      ],
+      "title": "Stance",
+      "type": "string"
+    },
+    "VariantRole": {
+      "enum": [
+        "flagship",
+        "size_variant",
+        "quantized",
+        "intermediate_stage",
+        "distilled",
+        "domain_finetune"
+      ],
+      "title": "VariantRole",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "adoption_facts": {
+      "items": {
+        "$ref": "#/$defs/AdoptionFact"
+      },
+      "title": "Adoption Facts",
+      "type": "array"
+    },
+    "concepts": {
+      "items": {
+        "$ref": "#/$defs/Concept"
+      },
+      "title": "Concepts",
+      "type": "array"
+    },
+    "documents": {
+      "items": {
+        "$ref": "#/$defs/Document"
+      },
+      "title": "Documents",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/Evidence"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "experiments": {
+      "items": {
+        "$ref": "#/$defs/Experiment"
+      },
+      "title": "Experiments",
+      "type": "array"
+    },
+    "hypotheses": {
+      "items": {
+        "$ref": "#/$defs/Hypothesis"
+      },
+      "title": "Hypotheses",
+      "type": "array"
+    },
+    "model_variants": {
+      "items": {
+        "$ref": "#/$defs/ModelVariant"
+      },
+      "title": "Model Variants",
+      "type": "array"
+    },
+    "release_units": {
+      "items": {
+        "$ref": "#/$defs/ReleaseUnit"
+      },
+      "title": "Release Units",
+      "type": "array"
+    }
+  },
+  "required": [
+    "release_units",
+    "model_variants",
+    "documents"
+  ],
+  "title": "Phase1Snapshot",
+  "type": "object"
+}

@@ -1,0 +1,21 @@
+{
+  "catalog_sha256": "9f18b8c5999e3d91e93255c66e906fab210c025451e2d193a64eaea1447ee715",
+  "counts": {
+    "adoption_facts": 0,
+    "concepts": 0,
+    "documents": 356,
+    "evidence": 0,
+    "experiments": 0,
+    "hypotheses": 0,
+    "model_variants": 381,
+    "release_units": 327
+  },
+  "output_sha256": {
+    "documents.jsonl": "10a593ce34ba0e9dfa09f190707b211d6606b062226a387d574929aa5c1c72fd",
+    "model_variants.jsonl": "ab2fd326f49fb9e48d1accae4968ec27159fe2062117b5a9d913a6c59be6f111",
+    "release_units.jsonl": "896a904ee7a022b5385bad50d409da919e5d78eb848d715d5357ed197cddcf9c",
+    "schema.json": "c3841346908e96dd0a712653ef331772a99a95034b021859f4b0c0026215a3ab"
+  },
+  "overrides_sha256": "a1bc146dbc5d591618a74cd48000b5ee2eeb7fea38d197d2e0922761d9464597",
+  "schema_version": 1
+}
