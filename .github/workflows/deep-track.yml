@@ -48,6 +48,8 @@ jobs:
         with:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e
+      - name: Validate taxonomy and institution registry
+        run: uv run python analytics/taxonomy/validate_taxonomy.py
       - name: Validate requested operating mode
         id: plan
         env:

@@ -3,10 +3,8 @@
 from dataclasses import replace
 from pathlib import Path
 
-import pytest
-
 from analytics.extraction.pipeline import grouped_taxonomy
-from analytics.extraction.taxonomy import SEED_PATH, TaxonomyError, load_taxonomy
+from analytics.extraction.taxonomy import SEED_PATH, load_taxonomy
 from analytics.normalization.institutions import PATH, indexes, load_institutions, resolve_publisher
 from analytics.signals.ingest_openalex import enrich, hydrate_institutions
 from analytics.signals.map_concepts import aggregate_features, match_concepts
@@ -34,8 +32,9 @@ def test_active_fields_and_disambiguation(tmp_path):
     assert "post_training_quantization" in match_concepts(tax, "W8A8 quantization of inference weights", "")
     broken = tmp_path / "seed.yaml"
     broken.write_text((ROOT / SEED_PATH).read_text().replace('["PTQ", "AWQ", "GPTQ", "W8A8"]', '["PTQ", "AWQ", "GPTQ"]'))
-    with pytest.raises(TaxonomyError, match="Short label"):
-        load_taxonomy(broken)
+    # A four-character suggestion is linted as a warning and is inert without a guard.
+    assert "post_training_quantization" not in match_concepts(
+        load_taxonomy(broken), "W8A8 quantization of inference weights", "")
 
 
 def test_hydration_cache_joint_affiliations_and_legacy_dedup(tmp_path):

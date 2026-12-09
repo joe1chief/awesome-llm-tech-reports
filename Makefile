@@ -1,5 +1,5 @@
 .PHONY: check header observatory-check observatory-audit observatory-build observatory-matrix-check observatory-publish
-check:
+check: taxonomy-check
 	uv run ruff check
 	uv run pytest
 	node --test .github/actions/wait-pages-artifact/test.cjs tests/test_pdf_links.cjs tests/test_institution_matrix.cjs
@@ -39,3 +39,7 @@ atlas-check:
 phase5-preview:
 	uv run python -m analytics.operations.deep_track --dry-run --max-docs 5
 	$(MAKE) atlas-check observatory-check observatory-publish
+
+.PHONY: taxonomy-check
+taxonomy-check:
+	uv run python analytics/taxonomy/validate_taxonomy.py

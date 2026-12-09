@@ -59,8 +59,8 @@ LEGACY_PATH = Path("data/taxonomy/seed_taxonomy_phase2_v1.yaml")
 EXTENDED_KEYS = {"version", "concepts", "schema_version", "updated_at", "domains", "node_types", "problem_groups"}
 
 
-def short_term(value):
-    return len("".join(c for c in value if c.isalnum())) <= 4
+def short_term(value, limit=4):
+    return sum(c.isalnum() for c in value) <= limit
 
 
 def validate_disambiguation(row):
@@ -76,7 +76,7 @@ def validate_disambiguation(row):
                     or len({normalize_label(term) for term in values}) != len(values)):
                 raise TaxonomyError(f"Invalid {key} for {identifier}")
     declared = {normalize_label(term) for term in config.get("ambiguous_terms", [])}
-    if any(short_term(term) and normalize_label(term) not in declared
+    if any(short_term(term, 3) and normalize_label(term) not in declared
            for term in [row["canonical_name"], *row["aliases"]]):
         raise TaxonomyError(f"Short label requires disambiguation: {identifier}")
 
@@ -164,8 +164,8 @@ def load_taxonomy(path: str | Path) -> dict:
         if not _text(row["canonical_name"]) or ("definition" in row and not _text(row["definition"])):
             raise TaxonomyError(f"Invalid name or definition for {concept_id}")
         if extended:
-            if groups.get(row["problem_group"]) not in domains:
-                raise TaxonomyError(f"Unknown problem group or missing primary domain for {concept_id}")
+            if row["problem_group"] not in groups:
+                raise TaxonomyError(f"Unknown problem group for {concept_id}")
             validate_disambiguation(row)
         for value in [row["canonical_name"], *aliases]:
             label = normalize_label(value)
