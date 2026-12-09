@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 from collections import defaultdict
 from html import escape
+
+from observatory_views import CATALOG_LINK, assets, navigation
 import json
 from pathlib import Path
 
@@ -123,10 +125,6 @@ footer { border-top:1px solid var(--line); margin-top:30px; padding-top:12px; }
 
 def render(snapshot):
     audit, counts = snapshot["audit"], snapshot["counts"]
-    totals = audit["all"]
-    metrics = [("Catalog releases", totals["releases"]), ("With document", totals["with_document"]),
-               ("With parameter count", totals["with_total_parameters"]), ("Sampled releases", counts["sampled_releases"])]
-    summary = "".join(f"<div><b>{count}</b>{label}</div>" for label, count in metrics)
     status_order = ("checked", "mentioned", "candidate", "uncertain", UNKNOWN)
     domain_header = "".join(f"<th scope='col'>{LABELS[key]}</th>" for key in status_order)
     domain_rows = []
@@ -173,14 +171,16 @@ def render(snapshot):
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Technical Observatory · Evidence and Disclosure</title><link rel="stylesheet" href="../css/almanac-fonts.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="../css/almanac.css"><style>{STYLES}</style>
-<body class="almanac-reading">
-<nav aria-label="Primary"><a class="almanac-mastlink" href="../">← Technical reports catalog</a><a href="landscape.html">Concept landscape</a><a href="corpus.html">Core reading corpus</a><a href="topics.html">Technical briefs</a><a href="matrix.json">Download data (JSON)</a></nav>
-<header><div class="kicker">Field notes / evidence pilot</div><h1>Technical Observatory</h1>
+{assets('overview.js', charts=True)}
+<body class="almanac-reading v22-reading">
+{CATALOG_LINK}{navigation('index.html')}
+<header><div class="kicker">Living Technical Almanac / Overview &amp; Matrix</div><h1>Technical Observatory</h1>
 <p class="lead">What is documented, what is only mentioned, and what is still unknown across data, algorithms,
 infrastructure, and evaluation.</p></header>
 <iframe class="snapshot-notice" title="Snapshot freshness" src="status.html"></iframe>
-<div class="summary">{summary}</div>
 <main>
+<section id="v22-overview" aria-label="Overview and disclosure matrix"></section>
+<details class="v22-reference"><summary>Historical evidence index and catalog metadata</summary>
 <section><h2>01 / Catalog disclosure</h2><p class="muted">Release rows, not unique model families.
 A missing field is not evidence that a publisher never disclosed it.</p>
 <div class="scroll" tabindex="0"><table><caption>Catalog metadata by release year</caption><thead><tr>
@@ -191,14 +191,14 @@ A missing field is not evidence that a publisher never disclosed it.</p>
 than one column when different concepts have different evidence. The sample is not representative and these are not adoption rates.</p>
 <div class="scroll" tabindex="0"><table><caption>Distinct releases per domain and evidence state</caption>
 <thead><tr><th scope="col">Domain</th>{domain_header}</tr></thead><tbody>{"".join(domain_rows)}</tbody></table></div></section>
-<section><h2>03 / Pilot concept matrix</h2><p class="muted">Cells refer to at least one scoped record, not all variants.
+<section><h2>03 / Historical concept matrix</h2><p class="muted">Cells refer to at least one scoped record, not all variants.
 An LLM draft is a page-checked candidate awaiting semantic review. Unknown does not mean not used.</p>
-<div class="scroll" tabindex="0"><table><caption>Concept evidence in {counts["sampled_releases"]} sampled releases</caption>
+<div class="scroll" tabindex="0"><table><caption>Concept evidence in {counts["sampled_releases"]} historical release entries</caption>
 <thead><tr><th scope="col">Concept</th>{table_header}</tr></thead><tbody>{"".join(table_rows)}</tbody></table></div></section>
 <section><h2>04 / Source-checked records</h2><p class="muted">{counts["source_checked_facts"]} source-checked facts;
 {counts["unreviewed_llm_candidates"]} model drafts are excluded from this section. Publisher statements are not independent replications.</p>
 {"".join(evidence)}</section>
-</main><footer>Catalog snapshot SHA-256: <code>{audit["catalog_sha256"]}</code>{colophon()}</footer>
+<p><a href="matrix.json">Download historical matrix (JSON)</a></p></details></main><footer>Catalog snapshot SHA-256: <code>{audit["catalog_sha256"]}</code>{colophon()}</footer>
 </body></html>
 """
 

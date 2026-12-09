@@ -7,6 +7,8 @@ window.App = (function() {
   let state = {
     archiveCategory: "all",
     archiveQuery: "",
+    releaseGroups: null,
+    groupingStatus: null,
     currentModel: null
   };
 
@@ -43,6 +45,13 @@ window.App = (function() {
     renderTimeline();
     renderCatalog();
     renderArchiveFilterTabs();
+    if (window.ReleaseGrouping) {
+      state.groupingStatus = window.ReleaseGrouping.mount(document.getElementById("catalog-release-grouping"), (ids, status) => {
+        state.releaseGroups = ids;
+        state.groupingStatus = status;
+        renderArchiveList();
+      });
+    }
     renderArchiveList();
     renderLeaderboard();
     renderOrganizations();
@@ -417,15 +426,24 @@ window.App = (function() {
       );
     }
 
+    const entries = state.releaseGroups
+      ? window.ReleaseGrouping.select(list, state.releaseGroups, m => m.id)
+      : list.map(row => ({ row, count: 1 }));
+    if (state.groupingStatus) {
+      state.groupingStatus.textContent = state.releaseGroups
+        ? `Showing ${entries.length} grouped entries from ${list.length} matching documents.`
+        : "";
+    }
     if (list.length === 0) {
       container.innerHTML = `<p class="empty-state">No model documents matched your query.</p>`;
       return;
     }
 
-    container.innerHTML = list.map(m => `
+    container.innerHTML = entries.map(({row: m, count}) => `
       <article class="blog-item-full">
         ${documentTags(m)}
         <h3 class="blog-item-title"><button type="button" class="catalog-model-button" onclick="window.App.openDrawer('${m.id}', this)">${escapeHtml(m.model)}</button></h3>
+        ${count > 1 ? `<p class="release-grouping-count">${count} matching release variants</p>` : ""}
         <p class="blog-item-excerpt clamp-excerpt">${escapeHtml(excerpt(m))}</p>
         <div class="blog-item-meta">
           <span>${escapeHtml(m.org)} · ${escapeHtml(m.date)}</span>

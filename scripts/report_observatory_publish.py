@@ -61,7 +61,7 @@ def status_page(status):
     state = status["state"]
     if state == "current":
         title = "Verified Observatory snapshot"
-        note = "The evidence matrix and landscape were built against this catalog version."
+        note = "Archive outputs match this catalog version. Evidence Atlas and research signals show their own snapshot dates."
     elif state == "stale":
         title = "Showing the last verified snapshot"
         note = "The Observatory refresh failed. The report catalog can continue to update separately."
@@ -89,7 +89,7 @@ if (/^https?:$/.test(location.protocol)) {{
     if (shown && hash !== shown) {{
       document.body.style.background = "var(--bg-subtle)";
       document.getElementById("state").textContent = "Showing a previous verified snapshot";
-      document.getElementById("note").textContent = "The catalog is newer than these Observatory views.";
+      document.getElementById("note").textContent = "The catalog is newer than the archived Observatory outputs. Evidence Atlas dates are shown separately.";
     }}
   }}).catch(() => {{}});
 }}

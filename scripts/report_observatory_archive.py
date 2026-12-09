@@ -5,6 +5,8 @@ import argparse
 from collections import Counter, defaultdict, deque
 from hashlib import sha256
 from html import escape
+
+from observatory_views import CATALOG_LINK, assets, navigation
 from io import BytesIO
 from itertools import combinations
 import json
@@ -268,15 +270,18 @@ def render(data):
                     f'<td>{edge["supporting_pages"]}</td><td><a href="{archive}">Archive, p. {hit["page"]}</a></td></tr>')
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Archive Landscape · Technical Observatory</title><link rel="stylesheet" href="../css/almanac-fonts.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="../css/almanac.css">
+<title>Concept Star-Map · Technical Observatory</title><link rel="stylesheet" href="../css/almanac-fonts.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="../css/almanac.css">
 <style>{STYLES}</style>
-<body class="almanac-reading">
-<nav><a href="./">← Evidence matrix</a><a href="archive-cooccurrence.json">Download graph data (JSON)</a></nav>
-<header><div class="kicker">Technical Observatory / sampled archive</div><h1>Concept landscape</h1>
-<p class="lead">Two concepts are connected if their vocabulary appears on the same sampled PDF page.
-These are navigation signals, not claims of adoption, causality, or research novelty.</p></header>
+{assets('star.js', charts=True)}
+<body class="almanac-reading v22-reading">
+{CATALOG_LINK}{navigation('landscape.html')}
+<header><div class="kicker">Living Technical Almanac / Concept Star-Map</div><h1>Concept Star-Map</h1>
+<p class="lead">Explore verified adoption and scoped concept co-occurrence on the Evidence Atlas star chart.</p></header>
 <iframe class="snapshot-notice" title="Snapshot freshness" src="status.html"></iframe>
 <main>
+<section id="v22-star" aria-label="Concept Star-Map"></section>
+<details class="v22-reference"><summary>Historical same-page archive analysis</summary>
+<p>These are navigation signals, not claims of adoption, causality, or research novelty.</p>
 <div class="summary"><div><b>{counts["eligible_paths"]}</b>Catalog PDF paths</div>
 <div><b>{counts["attempted_paths"]}</b>Attempted paths</div>
 <div><b>{graph_data["unique_documents_with_text"]}</b>Distinct PDFs with text</div>
@@ -296,7 +301,7 @@ edge width shows shared document count. Only the first {data["limits"]["pages_pe
 Missing or unsampled files are not negative observations. Local PDF paths only; this is not the full report catalog.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Status</th><th scope="col">Paths</th></tr></thead>
 <tbody>{state_rows}</tbody></table></div></section>
-</main><footer>Catalog snapshot SHA-256: <code>{data["catalog_sha256"]}</code>{colophon()}</footer></body></html>
+</details></main><footer>Catalog snapshot SHA-256: <code>{data["catalog_sha256"]}</code>{colophon()}</footer></body></html>
 """
 
 

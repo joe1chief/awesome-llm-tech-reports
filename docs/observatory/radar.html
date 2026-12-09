@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Radar · Technical Observatory</title>
+  <link rel="stylesheet" href="../css/almanac-fonts.css">
+  <link rel="stylesheet" href="../css/almanac.css">
+  <link rel="stylesheet" href="atlas/atlas.css">
+  <link rel="stylesheet" href="assets/observatory-v22.css">
+  <script defer src="assets/echarts.min.js"></script>
+  <script defer src="assets/archival_theme.js"></script>
+  <script defer src="assets/radar.js"></script>
+</head>
+<body class="almanac-reading atlas v22-reading">
+  <a class="atlas-skip" href="#atlas-view">Skip to radar</a>
+  <div class="atlas-sheet">
+    <nav class="atlas-return" aria-label="Site">
+      <a href="../">Technical reports catalog</a>
+      <a href="../timeline.html">Release timeline</a>
+    </nav>
+    <header class="atlas-mast">
+      <div class="atlas-kicker">Living Technical Almanac · Observatory</div>
+      <h1>Research Radar</h1>
+      <p>Follow observed paths from academic publication to model adoption and framework support. Watch signals are leads, not forecasts or adoption facts.</p>
+      <p id="radar-snapshot" class="atlas-provenance" role="status">Loading the Observatory snapshot…</p>
+    </header>
+    <nav class="atlas-nav v22-nav" aria-label="Observatory views">
+      <a href="index.html">Overview &amp; Matrix</a>
+      <a href="landscape.html">Concept Star-Map</a>
+      <a href="radar.html" aria-current="page">Research Radar</a>
+      <a href="topics.html">Technical Briefs</a>
+      <a href="corpus.html">Source Corpus</a>
+    </nav>
+    <main id="atlas-view" aria-busy="true">
+      <iframe class="snapshot-notice" title="Snapshot freshness" src="status.html" height="92"></iframe>
+      <noscript><p>Turn on JavaScript for the charts, or read the <a href="atlas/signals/crossing_watchlist.json">watchlist JSON</a> and <a href="atlas/data.json">evidence JSON</a>.</p></noscript>
+      <section class="atlas-section" aria-labelledby="maturity-title">
+        <div class="atlas-kicker">01 / Observatory plate</div>
+        <h2 id="maturity-title">Technical maturity</h2>
+        <p class="atlas-note" id="maturity-scope"></p>
+        <div class="atlas-radar-plate">
+          <div id="maturity-chart" class="v22-radar-chart" data-chart aria-label="Observed technical maturity by domain and stage"></div>
+          <div id="maturity-legend"></div>
+        </div>
+        <details class="atlas-card">
+          <summary>Concept register, including unplaced concepts</summary>
+          <label>Find a concept <input id="maturity-search" type="search"></label>
+          <p id="maturity-results" role="status"></p>
+          <div id="maturity-registry"></div>
+        </details>
+      </section>
+      <section class="atlas-section" aria-labelledby="watchlist-title">
+        <div class="atlas-kicker">02 / Public research signals</div>
+        <h2 id="watchlist-title">Crossing Watchlist</h2>
+        <p class="atlas-note" id="watch-scope"></p>
+        <div id="watch-controls" class="atlas-controls" role="group" aria-label="Crossing target and horizon"></div>
+        <div class="atlas-card" id="trajectory-panel" aria-labelledby="trajectory-title" hidden>
+          <div class="atlas-kicker">Recorded signals</div>
+          <h3 id="trajectory-title" tabindex="-1">Crossing trajectory</h3>
+          <p id="trajectory-scope" class="atlas-note"></p>
+          <div id="trajectory-chart" class="v22-trajectory-chart" data-chart aria-label="Monthly observed papers and documented milestone stages"></div>
+          <div id="trajectory-events"></div>
+        </div>
+        <p id="watch-status" role="status" class="atlas-note"></p>
+        <div id="watch-list"></div>
+      </section>
+      <section class="atlas-section" aria-labelledby="gap-title">
+        <div class="atlas-kicker">03 / Evidence and proposed research</div>
+        <h2 id="gap-title">Research gap &amp; hypothesis register</h2>
+        <p id="gap-scope" class="atlas-note"></p>
+        <div id="gap-controls" class="atlas-controls" role="group" aria-label="Research gap type"></div>
+        <div id="gap-list" aria-live="polite"></div>
+      </section>
+    </main>
+    <footer class="atlas-footer">
+      <a href="atlas/data.json">Evidence snapshot (JSON)</a>
+      <a href="atlas/signals/concept_trajectories.json">Public signal trajectories (JSON)</a>
+      <a href="status.html">Archive publication status</a>
+    </footer>
+  </div>
+</body>
+</html>

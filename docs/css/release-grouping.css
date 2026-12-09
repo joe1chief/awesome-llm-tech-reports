@@ -1,0 +1,17 @@
+.release-grouping[hidden],
+.almanac-timeline [data-raw-timeline-stats][hidden],
+.almanac-timeline [data-grouped-timeline-stats][hidden],
+.almanac-timeline [data-release-id][hidden] { display: none; }
+.release-grouping { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 12px 0; }
+.release-grouping-button {
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-page);
+  color: var(--ink-primary);
+  font: 500 .75rem/1.4 var(--font-mono);
+  padding: 6px 9px;
+  cursor: pointer;
+}
+.release-grouping-button[aria-pressed="true"] { border-color: var(--accent-cobalt); color: var(--accent-cobalt); }
+.release-grouping-button:focus-visible { outline: 2px solid var(--accent-cobalt); outline-offset: 2px; }
+.release-grouping-status { flex-basis: 100%; color: var(--ink-muted); font-size: .8rem; margin: 3px 0 0; }
+.release-grouping-count { font: 500 .75rem/1.4 var(--font-mono); margin: 0 0 6px; }
