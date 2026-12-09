@@ -7,7 +7,7 @@ Every extracted fact or concept adoption MUST include an exact `verbatim_quote` 
 1. Copy a **contiguous, character-for-character substring** directly from the provided document text (15 to 320 characters, typically 1–2 sentences or an exact Markdown table row).
 2. **NEVER** use ellipsis (`...`), brackets (`[...]`), paraphrasing, translation, or typo correction inside `verbatim_quote`.
 3. If the fact comes from a Markdown table, copy the exact pipe-delimited table row(s) verbatim (e.g., `| Active Parameters | 37B |`).
-4. `section_id` MUST exactly match one of the `[SECTION id="..."]` tags in the input.
+4. `section_id` MUST exactly match the `section_id` of a supplied section record. Copy its `section_path` and `page` as provided.
 
 ### 2. STRICT `stance` DECISION TREE (DO NOT VIOLATE)
 When matching concepts from the provided `SEED_TAXONOMY`, classify each mentioned concept using the exact decision rules below:
