@@ -386,6 +386,9 @@ def write_text(path, content):
 
 
 def run(root, args, *, extractor_factory=Extractor):
+    if getattr(args, "structured_preview", False):
+        from analytics.extraction.structured import run_preview
+        return run_preview(root, args, extractor_factory)
     recover = getattr(args, "recover_pilot", False)
     cache_only = getattr(args, "cache_only", False) or recover
     resume = getattr(args, "resume_incomplete", False)
@@ -510,10 +513,14 @@ def main():
     mode.add_argument("--cache-only", action="store_true", help="revalidate cached responses with a zero-cost cap")
     mode.add_argument("--recover-pilot", action="store_true",
                       help="materialize the interrupted initial pilot from same-source cache only; no API traffic")
+    parser.add_argument("--structured-preview", action="store_true",
+                        help="use strict schemas and write only to the ignored Phase 2 preview directory")
     parser.add_argument("--offline", action="store_true", help="use only cached and archived sources")
     parser.add_argument("--resume-incomplete", action="store_true",
                         help="select only incomplete IDs from the checked pilot and keep the old outputs")
     args = parser.parse_args()
+    if args.structured_preview and (args.resume_incomplete or args.recover_pilot):
+        parser.error("structured preview cannot alter the sealed pilot or its replay")
     if args.resume_incomplete and (args.cache_only or args.recover_pilot):
         parser.error("resume accepts live or dry-run mode only")
     try:

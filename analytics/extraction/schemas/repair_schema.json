@@ -1,0 +1,79 @@
+{
+  "name": "phase2_repair",
+  "strict": true,
+  "schema": {
+    "type": "object",
+    "required": [
+      "repairs"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "repairs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "item_index",
+            "action",
+            "reason",
+            "fixed_section_id",
+            "fixed_verbatim_quote",
+            "fixed_numeric_value",
+            "fixed_stance"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "item_index": {
+              "type": "integer"
+            },
+            "action": {
+              "type": "string",
+              "enum": [
+                "fix",
+                "drop"
+              ]
+            },
+            "reason": {
+              "type": "string"
+            },
+            "fixed_section_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fixed_verbatim_quote": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fixed_numeric_value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "fixed_stance": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "adopted_production",
+                    "ablated_rejected",
+                    "baseline_compared",
+                    "cited_only",
+                    "not_disclosed"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

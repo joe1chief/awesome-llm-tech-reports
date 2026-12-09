@@ -186,13 +186,18 @@ class Extractor:
         self.cache = root / ".cache/extractions"
         self.stopped = threading.Event()
 
-    def call(self, document, taxonomy_hash, system, prompt, *, stage, attempt):
+    def call(self, document, taxonomy_hash, system, prompt, *, stage, attempt, response_schema=None):
         body = {
             "model": self.config.model, "max_completion_tokens": MAX_OUTPUT,
             "response_format": {"type": "json_object"},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": canonical(prompt)}],
             "store": False,
         }
+        if response_schema is not None:
+            if response_schema.get("strict") is not True:
+                raise ValueError("Structured extraction requires a strict schema")
+            body["response_format"] = {"type": "json_schema", "json_schema": response_schema}
+            body["max_completion_tokens"] = 8000
         if self.config.model.startswith("gpt-6"):
             body["reasoning_effort"] = "none"
         key = digest([
