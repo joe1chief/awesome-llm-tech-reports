@@ -11,6 +11,9 @@
   <link rel="stylesheet" href="css/almanac.css"/>
   <link rel="stylesheet" href="css/lmsys.css"/>
   <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/release-grouping.css"/>
+  <link rel="stylesheet" href="observatory/assets/observatory-v22.css"/>
+  <link rel="stylesheet" href="observatory/assets/overview.css"/>
 </head>
 <body class="almanac-home" id="top">
   <nav class="site-header" aria-label="Site navigation">
@@ -69,13 +72,8 @@
           <h2 class="hero-section-title" id="technical-observatory-title">Technical Observatory</h2>
           <p>Explore what model reports disclose about data, algorithms, infrastructure, and evaluation.</p>
         </div>
-        <div class="observatory-home-links">
-          <a class="observatory-home-primary" href="observatory/">Evidence matrix</a>
-          <a class="observatory-link" href="observatory/landscape.html">Concept landscape</a>
-          <a class="observatory-link" href="observatory/corpus.html">Source corpus</a>
-          <a class="observatory-link" href="observatory/topics.html">Technical briefs</a>
-          <a class="observatory-link" href="observatory/atlas/">Evidence atlas</a>
-        </div>
+        <nav class="v22-nav" aria-label="Observatory views"><a href="observatory/">Overview &amp; Matrix</a><a href="observatory/landscape.html">Concept Star-Map</a><a href="observatory/radar.html">Research Radar</a><a href="observatory/topics.html">Technical Briefs</a><a href="observatory/corpus.html">Source Corpus</a></nav>
+        <div id="v22-observatory-kpis" data-atlas-url="observatory/atlas/data.json" data-catalog-url="observatory/matrix.json"></div>
       </section>
       <div class="hero-stats">
         <div class="hero-stat">
@@ -119,6 +117,7 @@
       <!-- Filter Tabs (All, Reasoning, Coding, Vision, Audio, Video, Medical, Open Weights) -->
       <div class="blog-tabs" id="archive-filter-tabs">
       </div>
+      <div id="catalog-release-grouping"></div>
       <div class="blog-list-full" id="archive-list-container">
       </div>
     </section>
@@ -274,6 +273,8 @@
 
   <!-- Scripts -->
   <script src="js/arena_compare.js"></script>
+  <script src="js/release-grouping.js"></script>
   <script src="js/app.js"></script>
+  <script defer src="observatory/assets/overview.js"></script>
 </body>
 </html>

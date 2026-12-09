@@ -245,6 +245,8 @@ def timeline_html(by_year):
 <title>Model Release Timeline | Awesome LLM Technical Reports</title>
 <meta name="description" content="Browse cataloged model releases by month with links to official announcements and technical documentation.">
 <link rel="stylesheet" href="css/almanac-fonts.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="css/almanac.css">
+<link rel="stylesheet" href="css/release-grouping.css">
+<script defer src="js/release-grouping.js"></script>
 <style>
 :root{color:var(--ink-primary);background:var(--bg-page);font:15px/1.5 var(--font-sans)}
 body{max-width:var(--measure-grid);margin:0 auto;padding:clamp(16px,4vw,48px)}
@@ -268,22 +270,23 @@ article a{color:var(--accent-cobalt);font-weight:600;overflow-wrap:anywhere}
 <body class="almanac-reading almanac-timeline">
 <header><a class="almanac-mastlink" href="./">← Living Technical Almanac</a> · <a class="almanac-mastlink" href="observatory/">Technical Observatory</a><h1>Model release timeline</h1>
 <p class="note">Browse releases by month. The timeline includes distinct release stages and releases awaiting documentation.</p>
-<p class="note">The 72-day count uses day-level dates and appears when the latest release in the year has a known day.</p></header>
+<p class="note">The 72-day count uses day-level dates and appears when the latest release in the year has a known day.</p><div id="timeline-release-grouping"></div></header>
 <main>"""
     ]
     for year, rows in by_year.items():
-        parts.append(f'<section class="year"><h2>{year}</h2><div class="stats">')
+        parts.append(f'<section class="year"><h2>{year}</h2><div class="stats" data-raw-timeline-stats>')
         for value, label in year_stats(rows):
             parts.append(f"<span><strong>{value}</strong> {label}</span>")
-        parts.append('</div><div class="months">')
+        parts.append('</div><p class="note" data-grouped-timeline-stats hidden></p><div class="months">')
         for month in range(1, 13):
             group = month_rows(rows, month)
-            parts.append(f'<section class="month"><h3>{MONTHS[month - 1]} <small>{len(group)}</small></h3>')
+            parts.append(f'<section class="month"><h3>{MONTHS[month - 1]} <small data-month-count>{len(group)}</small></h3>')
             for row in group:
                 report = row.get("report")
                 url = report["url"] if report and not row.get("follow_up") else row["release_url"]
                 parts.append(
-                    '<article class="timeline-event"><span class="kicker">'
+                    f'<article class="timeline-event" data-release-id="{escape(row.get("id", ""))}" '
+                    f'data-release-follow-up="{int(bool(row.get("follow_up")))}"><span class="kicker">'
                     f"{escape(row['released_on'])} · {escape(row['org'])}</span>"
                     f'<a href="{escape(url)}">{escape(row["model"])}</a>'
                 )

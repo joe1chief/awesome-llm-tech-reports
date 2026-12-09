@@ -56,6 +56,8 @@ def test_midcentury_palette_and_motion_are_shared_by_pages():
                   "(prefers-reduced-motion: reduce)", "(hover: hover) and (pointer: fine)"):
         assert token in css
     for f in (p for p in DOCS.rglob("*") if p.suffix in {".html", ".css", ".svg", ".js"}):
+        if f == DOCS / "observatory/assets/echarts.min.js":
+            continue  # Version and digest are separately checked in the V2.2 contract.
         content = f.read_text(encoding="utf-8").lower()
         for value in ("#141b34", "#4f6b9b", "#14171f", "#eef2f8", "#e8edf5", "#000000",
                       "transition: all", "transition:all", "scale(0)"):

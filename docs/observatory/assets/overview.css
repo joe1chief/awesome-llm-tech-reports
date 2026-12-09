@@ -1,0 +1,47 @@
+/* Overview rail · color comes from the shared Archival Engraving sheet. */
+:is(#v22-overview,#v22-observatory-kpis) .v22-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr));
+  margin: 0;
+  border-block: 1px solid var(--v22-rule);
+  gap: 0 .8rem;
+}
+:is(#v22-overview,#v22-observatory-kpis) .v22-kpis div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: .65rem 0;
+}
+:is(#v22-overview,#v22-observatory-kpis) .v22-kpis dt {
+  font: .75rem/1.45 var(--font-mono);
+  white-space: normal;
+}
+:is(#v22-overview,#v22-observatory-kpis) .v22-kpis dd {
+  color: var(--v22-blue);
+  font: 1.75rem/1.2 var(--font-mono);
+  font-variant-numeric: tabular-nums lining-nums;
+  margin: 0 0 .2rem;
+}
+:is(#v22-overview,#v22-observatory-kpis) .v22-method {
+  max-width: 80ch;
+  font-size: .89rem;
+  overflow-wrap: anywhere;
+}
+#v22-overview .v22-panel {
+  border-top: 1px solid var(--v22-rule);
+  padding-block: .85rem 1.3rem;
+}
+#v22-overview .v22-controls label {
+  display: grid;
+  gap: .2rem;
+  min-width: 0;
+  font: .8rem/1.4 var(--font-mono);
+}
+#v22-overview .v22-controls select { min-width: 0; width: 100%; }
+#v22-overview .v22-chart { min-width: 0; min-height: 14rem; }
+#v22-overview .v22-data-table { margin-block: .55rem; }
+#v22-overview .v22-data-table summary { font-family: var(--font-mono); font-size: .8rem; }
+#v22-overview .v22-table-wrap { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+#v22-overview .v22-data-table table { min-width: 31rem; }
+#v22-overview .v22-empty { padding: 1.2rem; border: 1px solid var(--v22-rule); }

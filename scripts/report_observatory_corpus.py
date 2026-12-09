@@ -4,6 +4,8 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from hashlib import file_digest, sha256
 from html import escape
+
+from observatory_views import CATALOG_LINK, assets, navigation
 import json
 import re
 from urllib.parse import quote
@@ -117,20 +119,19 @@ def render(bundle):
     jumps = "".join(f'<a href="#{d}">{d.title()}</a>' for d in DOMAINS)
     return f"""<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Core reading corpus · Technical Observatory</title><link rel="stylesheet" href="../css/almanac-fonts.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="../css/almanac.css">
+<title>Source Corpus · Technical Observatory</title><link rel="stylesheet" href="../css/almanac-fonts.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="../css/almanac.css">
 <style>{STYLES}</style>
-<body class="almanac-reading"><nav aria-label="Primary"><a href="index.html">← Evidence matrix</a>
-<a href="landscape.html">Concept landscape</a><a href="topics.html">Technical briefs</a><a href="corpus.json">Download corpus (JSON)</a></nav>
-<header><div class="kicker">Technical Observatory / {escape(bundle["sample_id"])}</div><h1>Core reading corpus</h1>
-<p class="lead">A frozen, purposive sample of technical reports, cards and captured publisher documentation.
-Screening verifies the archived document’s identity and reading fit; it does not verify all claims.</p></header>
+{assets('corpus.js', charts=False)}
+<body class="almanac-reading v22-reading">{CATALOG_LINK}{navigation('corpus.html')}
+<header><div class="kicker">Living Technical Almanac / Source Corpus</div><h1>Source Corpus</h1>
+<p class="lead">Browse the document inventory tied to the Evidence Atlas, with original sources and the actual verified quote coverage.</p></header>
 <iframe class="snapshot-notice" title="Snapshot freshness" src="status.html"></iframe>
-<main><div class="summary">{cards}</div><section><h2>How to read this sample</h2>
+<main><section id="v22-corpus" aria-label="Source Corpus"></section><details class="v22-reference"><summary>Historical reading collection</summary><div class="summary">{cards}</div><section><h2>How to read this sample</h2>
 <p>Each document has one primary reading stratum, not an exclusive domain label. Publisher files are neither
 independent replications nor representative of all models. Dates are catalog metadata, not archive public availability.
 Use the pinned PDF to inspect the screening anchor and follow evidence records for individually checked claims.</p>
 <nav aria-label="Corpus strata">{jumps}{"<a href='#historical-coverage'>Historical coverage</a>" if timeline else ""}</nav>
-</section>{timeline}{"".join(sections)}</main><footer>{colophon()}</footer></body></html>
+</section>{timeline}{"".join(sections)}<p><a href="corpus.json">Download historical corpus (JSON)</a></p></details></main><footer>{colophon()}</footer></body></html>
 """
 
 

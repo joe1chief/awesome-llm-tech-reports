@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Archive Landscape · Technical Observatory</title><link rel="stylesheet" href="../css/almanac-fonts.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="../css/almanac.css">
+<title>Concept Star-Map · Technical Observatory</title><link rel="stylesheet" href="../css/almanac-fonts.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="../css/almanac.css">
 <style>
 :root { color-scheme:light; --paper:var(--bg-page); --ink:var(--ink-primary); --navy:var(--accent-cobalt); --line:var(--border-hairline);
         --muted:var(--ink-secondary); --tint:var(--bg-plate); color:var(--ink); background:var(--paper); }
@@ -38,13 +38,19 @@ blockquote { margin:8px 0; padding-left:12px; border-left:2px solid var(--line);
 code { overflow-wrap:anywhere; }
 footer { border-top:1px solid var(--line); margin-top:30px; padding-top:12px; }
 </style>
-<body class="almanac-reading">
-<nav><a href="./">← Evidence matrix</a><a href="archive-cooccurrence.json">Download graph data (JSON)</a></nav>
-<header><div class="kicker">Technical Observatory / sampled archive</div><h1>Concept landscape</h1>
-<p class="lead">Two concepts are connected if their vocabulary appears on the same sampled PDF page.
-These are navigation signals, not claims of adoption, causality, or research novelty.</p></header>
+<link rel="stylesheet" href="assets/observatory-v22.css">
+<script defer src="assets/echarts.min.js"></script>
+<script defer src="assets/archival_theme.js"></script>
+<script defer src="assets/star.js"></script>
+<body class="almanac-reading v22-reading">
+<p class="v22-return"><a class="almanac-mastlink" href="../">← Technical reports catalog</a></p><nav class="v22-nav" aria-label="Observatory views"><a href="index.html">Overview &amp; Matrix</a><a href="landscape.html" aria-current="page">Concept Star-Map</a><a href="radar.html">Research Radar</a><a href="topics.html">Technical Briefs</a><a href="corpus.html">Source Corpus</a></nav>
+<header><div class="kicker">Living Technical Almanac / Concept Star-Map</div><h1>Concept Star-Map</h1>
+<p class="lead">Explore verified adoption and scoped concept co-occurrence on the Evidence Atlas star chart.</p></header>
 <iframe class="snapshot-notice" title="Snapshot freshness" src="status.html"></iframe>
 <main>
+<section id="v22-star" aria-label="Concept Star-Map"></section>
+<details class="v22-reference"><summary>Historical same-page archive analysis</summary>
+<p>These are navigation signals, not claims of adoption, causality, or research novelty.</p>
 <div class="summary"><div><b>111</b>Catalog PDF paths</div>
 <div><b>111</b>Attempted paths</div>
 <div><b>100</b>Distinct PDFs with text</div>
@@ -106,4 +112,4 @@ edge width shows shared document count. Only the first 3 pages per sampled archi
 Missing or unsampled files are not negative observations. Local PDF paths only; this is not the full report catalog.</p>
 <div class="scroll" tabindex="0"><table><thead><tr><th scope="col">Status</th><th scope="col">Paths</th></tr></thead>
 <tbody><tr><th scope="row">Duplicate Bytes</th><td>1</td></tr><tr><th scope="row">Outside Sample</th><td>0</td></tr><tr><th scope="row">Scanned</th><td>100</td></tr><tr><th scope="row">Size Limit</th><td>10</td></tr></tbody></table></div></section>
-</main><footer>Catalog snapshot SHA-256: <code>9f18b8c5999e3d91e93255c66e906fab210c025451e2d193a64eaea1447ee715</code><p class="almanac-colophon"><span>ARCHIVAL EDITION · REV 2026.12 · SET IN NEWSREADER, NOTO SERIF SC &amp; IBM PLEX MONO</span></p></footer></body></html>
+</details></main><footer>Catalog snapshot SHA-256: <code>9f18b8c5999e3d91e93255c66e906fab210c025451e2d193a64eaea1447ee715</code><p class="almanac-colophon"><span>ARCHIVAL EDITION · REV 2026.12 · SET IN NEWSREADER, NOTO SERIF SC &amp; IBM PLEX MONO</span></p></footer></body></html>

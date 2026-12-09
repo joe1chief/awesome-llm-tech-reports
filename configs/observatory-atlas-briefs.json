@@ -40,7 +40,7 @@
     },
     {
       "id": "agentic-post-training-evaluation",
-      "title": "Agentic Post-Training & Evaluation",
+      "title": "Agentic Post-Training & Reliable Evaluation",
       "question": "Does the result describe the model, its training environment, the harness, or the whole system?",
       "reading": "Track adoption evidence separately from task scores. A tool-use or browser score is not evidence of a particular training recipe. Attempt count, execution environment, verifier, and aggregation are part of the measurement.",
       "legacy_topic": "agent-evaluation",

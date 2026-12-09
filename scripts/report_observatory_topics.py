@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 from hashlib import file_digest, sha256
 from html import escape
+
+from observatory_views import CATALOG_LINK, assets, navigation
 import json
 from pathlib import Path
 from urllib.parse import quote
@@ -108,13 +110,13 @@ def render(data):
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Technical briefs · Technical Observatory</title><link rel="stylesheet" href="../css/almanac-fonts.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="../css/almanac.css">
 <style>{STYLES} article {{border-top:1px solid var(--line); padding:.75rem 0;}} summary {{cursor:pointer;}}</style>
-<body class="almanac-reading">
-<nav><a href="index.html">← Evidence matrix</a><a href="corpus.html">Core reading corpus</a>
-<a href="topics.json">Download data (JSON)</a></nav>
-<header><div class="kicker">Technical Observatory / topic briefs</div><h1>Technical briefs</h1>
+{assets('technical-briefs.js', charts=True)}
+<body class="almanac-reading v22-reading atlas">
+{CATALOG_LINK}{navigation('topics.html')}
+<header><div class="kicker">Technical Observatory / topic briefs</div><h1>Technical Briefs</h1>
 <p class="lead">Read the metric with its test conditions, not as a standalone number.</p></header>
 <iframe class="snapshot-notice" title="Snapshot freshness" src="status.html"></iframe>
-<main><p>{escape(data["comparison_policy"])}</p><p>{nav}</p>{"".join(sections)}{ledger_html}{research_html}</main><footer>{colophon()}</footer></body></html>
+<main><div id="observatory-briefs"></div><details class="v22-reference"><summary>Historical articles and experiment ledger</summary><p>{escape(data["comparison_policy"])}</p><p>{nav}</p>{"".join(sections)}{ledger_html}{research_html}<p><a href="topics.json">Download historical briefs (JSON)</a></p></details></main><footer>{colophon()}</footer></body></html>
 """
 
 
