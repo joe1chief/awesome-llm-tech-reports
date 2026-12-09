@@ -1,0 +1,383 @@
+"""Rate-limited arXiv Atom collector. Raw metadata and resume pages stay in the cold cache."""
+
+from argparse import ArgumentParser
+from calendar import monthrange
+from collections import Counter, deque
+from datetime import date, datetime, timedelta, timezone
+import fcntl
+from hashlib import sha256
+import json
+import re
+from pathlib import Path
+import tempfile
+import time
+import unicodedata
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+from xml.etree import ElementTree
+
+from analytics.extraction.taxonomy import load_taxonomy
+
+ROOT = Path(__file__).resolve().parents[2]
+TAXONOMY = Path("data/taxonomy/seed_taxonomy.yaml")
+CACHE = Path(".cache/signal_layer")
+API = "https://export.arxiv.org/api/query"
+CATEGORIES = ("cs.CL", "cs.LG", "cs.AI", "cs.DC", "cs.PF", "cs.AR")
+PAGE_SIZE = 180
+SPLIT_AT = 950
+MAX_BODY = 12_000_000
+MIN_INTERVAL = 3.0
+NS = {"a": "http://www.w3.org/2005/Atom", "o": "http://a9.com/-/spec/opensearch/1.1/",
+      "arxiv": "http://arxiv.org/schemas/atom"}
+PAPER_ID = re.compile(r"(?P<id>\d{4}\.\d{4,5}|[a-zA-Z][a-zA-Z.\-]*/\d{7})v(?P<version>[1-9]\d*)")
+DOI = re.compile(r"10\.\d{4,9}/[^\s<>]+", re.I)
+DOMAINS = ("data", "algorithm", "infrastructure", "evaluation")
+
+
+class ArxivError(RuntimeError):
+    """Unusable API data; do not silently interpret it as an empty corpus."""
+
+
+class RequestLimit(ArxivError):
+    """The selected run's network request budget was used."""
+
+
+class _NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def _now():
+    return datetime.now(timezone.utc)
+
+
+def _utc(value):
+    z = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if z.tzinfo is None:
+        raise ValueError("A UTC offset is required")
+    return z.astimezone(timezone.utc)
+
+
+def _stamp(value):
+    return value.isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def _canonical(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def _write(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as handle:
+        pending = Path(handle.name)
+        try:
+            handle.write(data)
+            handle.flush()
+            pending.replace(path)
+        finally:
+            pending.unlink(missing_ok=True)
+
+
+def _term(value):
+    term = " ".join(re.findall(r"[\w]+", unicodedata.normalize("NFKC", value).replace("_", " ")))
+    if not term or len(term) > 120:
+        raise ValueError("Unusable taxonomy phrase")
+    return term
+
+
+def query_batches(taxonomy, *, max_terms=10):
+    """One canonical search term per concept plus specific long aliases, no short tokens."""
+    if not 1 <= max_terms <= 20:
+        raise ValueError("Invalid phrase count per query")
+    batches = {domain: [] for domain in DOMAINS}
+    seen = {domain: set() for domain in DOMAINS}
+    for concept in sorted(taxonomy["concepts"], key=lambda row: row["concept_id"]):
+        domain = concept["domains"][0]
+        canonical = _term(concept["canonical_name"])
+        aliases = [_term(alias) for alias in concept["aliases"]]
+        terms = [canonical, *(alias for alias in aliases if len(alias) > 8 and " " in alias)][:3]
+        for phrase in terms:
+            clause = f'(ti:"{phrase}" OR abs:"{phrase}")'
+            if clause.casefold() not in seen[domain]:
+                seen[domain].add(clause.casefold())
+                batches[domain].append(clause)
+    return [(domain, " OR ".join(clauses[i:i + max_terms]))
+            for domain, clauses in batches.items() for i in range(0, len(clauses), max_terms)]
+
+
+def search_expression(phrases, since, until):
+    classes = " OR ".join(f"cat:{value}" for value in CATEGORIES)
+    return (f"({classes}) AND ({phrases}) AND "
+            f"submittedDate:[{since:%Y%m%d}0000 TO {until:%Y%m%d}2359]")
+
+
+def _identity(value):
+    parts = urlsplit(value)
+    if (parts.scheme not in {"https", "http"} or parts.netloc not in {"arxiv.org", "www.arxiv.org",
+            "export.arxiv.org"} or not parts.path.startswith("/abs/") or parts.query or parts.fragment):
+        raise ValueError("Invalid arXiv feed identifier")
+    match = PAPER_ID.fullmatch(parts.path[5:])
+    if match is None:
+        raise ValueError("Versioned arXiv identifier is required")
+    return match["id"], int(match["version"])
+
+
+def _plain(node, limit):
+    value = " ".join("".join(node.itertext()).split()) if node is not None else ""
+    if not value or len(value) > limit:
+        raise ValueError("Missing or oversized descriptive metadata")
+    return value
+
+
+def parse_feed(raw, retrieved_at, since, until):
+    if len(raw) > MAX_BODY or re.search(rb"<!\s*(?:DOCTYPE|ENTITY)\b", raw, re.I):
+        raise ArxivError("Unexpected arXiv XML payload")
+    try:
+        feed = ElementTree.fromstring(raw)
+        if feed.tag != "{" + NS["a"] + "}feed":
+            raise ValueError("Not an Atom feed")
+        total = int(feed.findtext("o:totalResults", namespaces=NS))
+        start = int(feed.findtext("o:startIndex", namespaces=NS))
+        if total < 0 or start < 0:
+            raise ValueError("Invalid OpenSearch pagination")
+    except (ElementTree.ParseError, ValueError, TypeError) as exc:
+        raise ArxivError("Invalid arXiv Atom response") from exc
+    entries = feed.findall("a:entry", NS)
+    rows = []
+    for entry in entries:
+        raw_id = entry.findtext("a:id", default="", namespaces=NS)
+        if "/api/errors" in raw_id or entry.findtext("a:title", namespaces=NS) == "Error":
+            raise ArxivError("arXiv returned an Atom error")
+        try:
+            aid, version = _identity(raw_id)
+            published = _utc(entry.findtext("a:published", default="", namespaces=NS))
+            updated = _utc(entry.findtext("a:updated", default="", namespaces=NS))
+            if not since <= published.date() <= until or not published <= updated <= retrieved_at:
+                continue
+            cats = sorted({cat.attrib.get("term", "") for cat in entry.findall("a:category", NS)
+                           if re.fullmatch(r"[A-Za-z][A-Za-z.-]{1,30}", cat.attrib.get("term", ""))})
+            if not set(cats).intersection(CATEGORIES):
+                continue
+            title = _plain(entry.find("a:title", NS), 1000)
+            abstract = _plain(entry.find("a:summary", NS), 14_000)
+            doi = entry.findtext("arxiv:doi", default="", namespaces=NS).strip().lower()
+            doi = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", doi)
+            rows.append({
+                "arxiv_id": aid, "title": title, "abstract": abstract,
+                "published_v1_date": published.date().isoformat(), "updated_at": _stamp(updated),
+                "observed_at": _stamp(retrieved_at), "version": version,
+                "url": f"https://arxiv.org/abs/{aid}v{version}", "doi": doi if DOI.fullmatch(doi) else None,
+                "categories": cats,
+            })
+        except (ValueError, OverflowError):
+            continue
+    return {"total": total, "start": start, "received": len(entries), "rows": rows}
+
+
+def _fetch(expression, offset, page_size):
+    params = urlencode({"search_query": expression, "start": offset, "max_results": page_size,
+                        "sortBy": "submittedDate", "sortOrder": "descending"})
+    request = Request(f"{API}?{params}", headers={
+        "Accept": "application/atom+xml", "User-Agent": "EvidenceAtlas/1.0 (github.com/joe1chief/awesome-llm-tech-reports)"
+    })
+    with build_opener(_NoRedirect()).open(request, timeout=40) as response:
+        return response.read(MAX_BODY + 1)
+
+
+class Requester:
+    def __init__(self, maximum, rate_file, *, fetch=_fetch, sleep=time.sleep, wall=time.time):
+        self.maximum = maximum
+        self.rate_file = rate_file
+        self.fetch, self.sleep, self.wall = fetch, sleep, wall
+        self.attempts = 0
+
+    def page(self, expression, offset, size):
+        for retry in range(4):
+            if self.attempts >= self.maximum:
+                raise RequestLimit("Request cap reached")
+            if self.rate_file.is_file():
+                try:
+                    previous = float(self.rate_file.read_text(encoding="utf-8"))
+                    elapsed = self.wall() - previous
+                    if not -60 <= elapsed < float("inf"):
+                        raise ValueError
+                except ValueError:
+                    raise ArxivError("Invalid or future arXiv rate-limit receipt") from None
+                self.sleep(max(0, MIN_INTERVAL - elapsed))
+            _write(self.rate_file, str(self.wall()))
+            self.attempts += 1
+            pause = MIN_INTERVAL * (2 ** retry)
+            try:
+                return self.fetch(expression, offset, size)
+            except HTTPError as exc:
+                code = exc.code
+                retry_after = exc.headers.get("Retry-After", "") if exc.headers else ""
+                exc.close()
+                if code not in {408, 429, 500, 502, 503, 504} or retry == 3:
+                    raise ArxivError(f"arXiv HTTP {code}") from None
+                if retry_after:
+                    if not retry_after.isdigit() or int(retry_after) > 120:
+                        raise ArxivError(f"arXiv HTTP {code}; retry deferred by server") from None
+                    pause = max(pause, int(retry_after))
+            except (URLError, TimeoutError, OSError):
+                if retry == 3:
+                    raise ArxivError("arXiv transport retry limit reached") from None
+            if self.attempts < self.maximum:
+                self.sleep(pause)
+        raise AssertionError("Unreachable retry state")
+
+
+def _cold_path(root, path):
+    resolved = path.resolve()
+    cold = (root / CACHE).resolve()
+    if not cold.is_relative_to(root.resolve()) or not resolved.is_relative_to(cold):
+        raise ValueError("Raw arXiv output must be beneath .cache/signal_layer/")
+    if resolved.suffix != ".jsonl":
+        raise ValueError("ArXiv output must have a .jsonl suffix")
+    return resolved
+
+
+def _merge_record(index, row):
+    previous = index.get(row["arxiv_id"])
+    if previous and previous["published_v1_date"] != row["published_v1_date"]:
+        raise ArxivError("Conflicting arXiv first-version dates")
+    # Retain the earliest confirmed observation only for identical metadata.
+    prior_key = (previous["version"], previous["updated_at"]) if previous else None
+    next_key = (row["version"], row["updated_at"])
+    if prior_key is not None and prior_key > next_key:
+        return
+    if prior_key == next_key and previous["observed_at"] <= row["observed_at"]:
+        if all(previous[key] == value for key, value in row.items() if key != "observed_at"):
+            return
+        if previous["observed_at"] == row["observed_at"]:
+            raise ArxivError("Conflicting arXiv page metadata at identical observation times")
+    index[row["arxiv_id"]] = row
+
+
+def _page_record(data, query, offset, page_size):
+    if (data["schema_version"] != 1 or data["query"] != query or data["start"] != offset
+            or not 0 <= data["received"] <= page_size or data["received"] < len(data["rows"])
+            or data["total"] < 0 or (not data["received"] and data["total"] > offset)
+            or (data["received"] and data["total"] < offset + data["received"])):
+        raise ArxivError("ArXiv page receipt or pagination mismatch")
+    return data
+
+
+def collect(root, output, since, until, *, max_requests, page_size=PAGE_SIZE, fetch=_fetch,
+            clock=_now, sleep=time.sleep, wall=time.time):
+    """Bounded collector; per-query Atom pages are committed atomically before advancing offsets."""
+    if since > until or until > clock().date() or (until - since).days > 1100:
+        raise ValueError("Expected a past UTC date window of up to 36 months")
+    if not 1 <= page_size <= 500 or not 1 <= max_requests <= 1000:
+        raise ValueError("Invalid arXiv request or page limits")
+    root = Path(root).resolve()
+    output = _cold_path(root, Path(output))
+    cold = root / CACHE
+    cold.mkdir(parents=True, exist_ok=True)
+    batches = query_batches(load_taxonomy(root / TAXONOMY))
+    tasks = deque((d, q, since, until, 0) for d, q in batches)
+    memo = cold / "arxiv-pages"
+    memo.mkdir(exist_ok=True)
+    if not memo.resolve().is_relative_to(cold.resolve()):
+        raise ValueError("ArXiv page cache escapes .cache/signal_layer")
+    index = {}
+    counters = Counter()
+    error = None
+    rq = Requester(max_requests, cold / "arxiv-last-request.txt", fetch=fetch, sleep=sleep, wall=wall)
+    with (cold / "arxiv-single-connection.lock").open("a+") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise ArxivError("Another arXiv collector is already running") from None
+        if output.is_file():
+            for line in output.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    _merge_record(index, json.loads(line))
+        while tasks:
+            domain, phrases, lo, hi, offset = tasks.popleft()
+            query = search_expression(phrases, lo, hi)
+            token = sha256(_canonical([1, query, offset, page_size]).encode()).hexdigest()
+            receipt = memo / f"{token}.json"
+            try:
+                if receipt.is_file():
+                    data = _page_record(json.loads(receipt.read_text(encoding="utf-8")),
+                                        query, offset, page_size)
+                    counters["cache_hits"] += 1
+                else:
+                    raw = rq.page(query, offset, page_size)
+                    now = clock()
+                    data = {"schema_version": 1, "query": query, "retrieved_at": _stamp(now),
+                            **parse_feed(raw, now, lo, hi)}
+                    _page_record(data, query, offset, page_size)
+                    _write(receipt, _canonical(data) + "\n")
+                counters["received"] += data["received"]
+                counters["rejected"] += data["received"] - len(data["rows"])
+                for row in data["rows"]:
+                    _merge_record(index, row)
+                if data["total"] > SPLIT_AT and lo < hi and offset == 0:
+                    half = lo + (hi - lo) // 2
+                    tasks.extend(((domain, phrases, half + timedelta(days=1), hi, 0),
+                                  (domain, phrases, lo, half, 0)))
+                    counters["split"] += 1
+                elif offset + data["received"] < data["total"]:
+                    if offset + data["received"] >= 30_000:
+                        raise ArxivError("Single-day query exceeds the arXiv pagination cap")
+                    tasks.append((domain, phrases, lo, hi, offset + data["received"]))
+                else:
+                    counters["completed"] += 1
+            except RequestLimit:
+                tasks.appendleft((domain, phrases, lo, hi, offset))
+                break
+            except ArxivError as exc:
+                tasks.appendleft((domain, phrases, lo, hi, offset))
+                error = str(exc)
+                break
+        _write(output, "".join(_canonical(index[key]) + "\n" for key in sorted(index)))
+        run = {
+            "schema_version": 1, "status": "partial" if tasks else "complete", "error": error,
+            "since": since.isoformat(), "until": until.isoformat(), "observed_at": _stamp(clock()),
+            "taxonomy_sha256": sha256((root / TAXONOMY).read_bytes()).hexdigest(),
+            "requests": rq.attempts, "phrase_batches": len(batches),
+            "completed_queries": counters["completed"], "pending_queries": len(tasks),
+            "split_queries": counters["split"], "results_received": counters["received"],
+            "results_rejected": counters["rejected"], "cached_pages_reused": counters["cache_hits"],
+            "papers_in_window": sum(since.isoformat() <= row["published_v1_date"] <= until.isoformat()
+                                     for row in index.values()),
+            "total_cached_papers": len(index), "categories": list(CATEGORIES),
+        }
+        _write(output.with_suffix(".receipt.json"), _canonical(run) + "\n")
+        return run
+
+
+def _months_before(day, months):
+    n = day.year * 12 + day.month - 1 - months
+    year, month = n // 12, n % 12 + 1
+    return date(year, month, min(day.day, monthrange(year, month)[1]))
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--since", type=date.fromisoformat)
+    parser.add_argument("--until", type=date.fromisoformat, default=_now().date())
+    parser.add_argument("--catalog-root", type=Path, default=ROOT)
+    parser.add_argument("--max-requests", type=int, default=96)
+    parser.add_argument("--page-size", type=int, default=PAGE_SIZE)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    root = args.catalog_root.resolve()
+    output = args.output or CACHE / "arxiv.jsonl"
+    if not output.is_absolute():
+        output = root / output
+    try:
+        run = collect(root, output, args.since or _months_before(args.until, 36), args.until,
+                      max_requests=args.max_requests, page_size=args.page_size)
+    except (ValueError, ArxivError) as exc:
+        parser.exit(2, str(exc) + "\n")
+    print(_canonical(run))
+    if run["error"]:
+        raise SystemExit(2)
+
+
+if __name__ == "__main__":
+    main()

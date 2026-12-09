@@ -30,6 +30,7 @@ on:
       - .github/workflows/refresh-reports.yml
       - .github/workflows/deploy.yml
       - .github/workflows/deep-track.yml
+      - .github/workflows/signal_weekly.yml
       - .github/actions/wait-pages-artifact/**
   workflow_dispatch:
     inputs:
@@ -55,6 +56,7 @@ on:
       - .github/workflows/refresh-reports.yml
       - .github/workflows/deploy.yml
       - .github/workflows/deep-track.yml
+      - .github/workflows/signal_weekly.yml
       - .github/actions/wait-pages-artifact/**
       - scripts/**
       - configs/**

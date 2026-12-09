@@ -1,3 +1,5 @@
+import {crossingData, crossingWatchlist} from './crossing.js';
+
 const view = document.querySelector('#atlas-view');
 const nav = document.querySelector('#atlas-nav');
 const status = document.querySelector('#atlas-snapshot');
@@ -103,7 +105,7 @@ function overview(root, data) {
   rows(briefs, data.briefTemplates.topics.map(b => [b.title, '', '#briefs']));
 }
 
-function radar(root, data) {
+function radar(root, data, signals) {
   const plate = section(root, 'Research Radar',
     'Four fields and four stages. A dot requires a stage-specific evidence chain; the empty rings do not mean no research or no adoptions.');
   const labels = names(data);
@@ -171,6 +173,7 @@ function radar(root, data) {
     `${domainName[d]} · Early Flagship · ${[...units].map(id => unitNames.get(id) ?? id).join(', ')}`,
   ]));
   plate.append(html('p', `${unplaced.length} leads have no placeable concept. Inspect the register below. Placement is based on observed scope, not a probability.`, 'atlas-note'));
+  crossingWatchlist(root, signals, data.taxonomy);
   const search = section(root, 'Gap register');
   const controls = html('div', undefined, 'atlas-controls');
   controls.setAttribute('role','group'); controls.setAttribute('aria-label','Gap category');
@@ -229,10 +232,16 @@ function radar(root, data) {
 
 const routes = {
   overview,
-  landscape: async (...args) => (await import('./landscape.js')).landscape(...args),
+  landscape: async (root, data) => {
+    const [m, signals] = await Promise.all([import('./landscape.js'), crossingData()]);
+    m.landscape(root, {...data, signals});
+  },
   matrix: async (...args) => (await import('./matrix.js')).matrix(...args),
-  evolution: async (...args) => (await import('./landscape.js')).evolution(...args),
-  radar,
+  evolution: async (root, data) => {
+    const [m, signals] = await Promise.all([import('./landscape.js'), crossingData()]);
+    m.evolution(root, {...data, signals});
+  },
+  radar: async (root, data) => radar(root, data, await crossingData()),
   compare: async (...args) => (await import('./matrix.js')).compare(...args),
   briefs: async (root, data) => {
     const legacyTopics = await json('../topics.json').catch(() => null);

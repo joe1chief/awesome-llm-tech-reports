@@ -5,6 +5,8 @@ check:
 	node --test .github/actions/wait-pages-artifact/test.cjs tests/test_pdf_links.cjs
 	node --check docs/js/app.js
 	node --check docs/js/arena_compare.js
+	node --input-type=module --check < docs/observatory/atlas/crossing.js
+	uv run python -m analytics.signals.build_signal_layer --check
 	uv run python scripts/report_catalog.py check $(CATALOG_CHECK_ARGS)
 
 header:

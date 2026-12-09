@@ -1,0 +1,34 @@
+# An explicit research cohort, not a definition of all frontier labs.
+# Unresolved IDs stay absent; aliases match exact normalized institution names only.
+version: 1
+institutions:
+  - label: OpenAI
+    openalex_ids: [I4210161460]
+    aliases: [OpenAI, OpenAI (United States)]
+  - label: Anthropic
+    openalex_ids: [I4387930290]
+    aliases: [Anthropic, Anthropic (United States)]
+  - label: Google DeepMind
+    openalex_ids: []
+    aliases: [Google DeepMind, DeepMind, Google DeepMind (United Kingdom)]
+  - label: Meta
+    openalex_ids: []
+    aliases: [Meta Platforms, Meta Platforms (United States), Meta AI, Facebook AI Research]
+  - label: NVIDIA
+    openalex_ids: []
+    aliases: [NVIDIA, NVIDIA (United States), NVIDIA Research]
+  - label: Microsoft
+    openalex_ids: []
+    aliases: [Microsoft, Microsoft (United States), Microsoft Research, Microsoft Research Asia]
+  - label: DeepSeek
+    openalex_ids: []
+    aliases: [DeepSeek, DeepSeek AI, DeepSeek (China)]
+  - label: Alibaba
+    openalex_ids: []
+    aliases: [Alibaba Group, Alibaba (China), Alibaba Group (China), Alibaba Cloud, Alibaba DAMO Academy, Qwen Team]
+  - label: ByteDance
+    openalex_ids: []
+    aliases: [ByteDance, ByteDance (China), ByteDance Seed]
+  - label: Tencent
+    openalex_ids: []
+    aliases: [Tencent, Tencent (China), Tencent AI Lab, Tencent Hunyuan]

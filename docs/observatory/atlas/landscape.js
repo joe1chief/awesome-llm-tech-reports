@@ -1,3 +1,5 @@
+import {crossingTrajectory} from './crossing.js';
+
 /* Observatory plates. No layout simulation or inferred lifecycle events. */
 const SV = 'http://www.w3.org/2000/svg';
 const DOMAINS = {
@@ -298,6 +300,7 @@ export function landscape(root, data) {
                 newNode('p', concept.definition || `Definition: ${NO_FIELD}`),
                 newNode('p', `Aliases: ${concept.aliases?.join(', ') || NO_FIELD}`, 'muted'));
             if (nodes.has(id)) panel.append(localNetwork(id, visibleEdges));
+            crossingTrajectory(panel, data.signals?.trajectories, id, {allowLatest: cutoff === latest});
             const observations = selectedFacts(id, cutoff);
             unitsForFacts(panel, 'Production adoption', observations.filter(fact => fact.relation === 'adopts'),
                 units, variants);
@@ -526,13 +529,16 @@ export function evolution(root, data) {
     const plate = newNode('div', undefined, 'p4-chart');
     const ribbon = newNode('div', undefined, 'p4-lanes');
     const summary = newNode('p', '', 'muted'); summary.setAttribute('aria-live', 'polite');
+    const transfer = newNode('div');
     const initial = facts.find(edge => edge.relation === 'adopts' && dictionary.has(edge.concept_id))?.concept_id ||
         catalog[0]?.concept_id;
     root.append(newNode('p', 'Follow cited events within this evidence snapshot. An empty lane means no verified event for this concept; it is not a claim that the event never happened.', 'muted'),
-        toolbar, summary, plate, ribbon);
+        toolbar, summary, transfer, plate, ribbon);
     function render() {
         ribbon.replaceChildren();
         const id = picker.value;
+        transfer.replaceChildren();
+        crossingTrajectory(transfer, data.signals?.trajectories, id);
         const grouped = LANES.map(() => []), lanePoints = LANES.map(() => []);
         if (id) for (const edge of facts) {
             if (![edge.concept_id, edge.target, edge.source].includes(id)) continue;

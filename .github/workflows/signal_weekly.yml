@@ -1,0 +1,172 @@
+name: Observatory public research signals
+
+on:
+  schedule:
+    - cron: '17 19 * * 2'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [check, collect]
+        default: check
+      lookback:
+        type: choice
+        options: [14d, 36m]
+        default: 14d
+      arxiv_requests:
+        type: number
+        description: Bounded sequential arXiv request count
+        default: 45
+
+permissions:
+  contents: read
+
+concurrency:
+  group: observatory-arxiv-public-collector
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      collected: ${{ steps.build.outputs.collected }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e
+      - name: Verify existing published material without provider calls
+        run: uv run python -m analytics.signals.build_signal_layer --check
+      - name: Restore raw public signals and point-in-time records
+        if: github.event_name == 'schedule' || inputs.mode == 'collect'
+        uses: actions/cache@v4
+        with:
+          path: .cache/signal_layer/
+          key: phase6-public-signals-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: phase6-public-signals-v1-
+      - name: Collect bounded public metadata only
+        if: github.event_name == 'schedule' || inputs.mode == 'collect'
+        env:
+          OPENALEX_MAILTO: ${{ secrets.OPENALEX_MAILTO }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          ARXIV_REQUESTS: ${{ inputs.arxiv_requests || '45' }}
+          LOOKBACK: ${{ inputs.lookback || '14d' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$ARXIV_REQUESTS" =~ ^[0-9]+$ ]] && (( ARXIV_REQUESTS >= 1 && ARXIV_REQUESTS <= 96 ))
+          if [[ "$LOOKBACK" == 36m ]]; then since=$(date -u -d '36 months ago' +%F); else since=$(date -u -d '13 days ago' +%F); fi
+          until=$(date -u +%F)
+          uv run python -m analytics.signals.ingest_arxiv --since "$since" --until "$until" --max-requests "$ARXIV_REQUESTS"
+          uv run --no-sync python -m analytics.signals.ingest_openalex --since "$since" --until "$until" --max-requests 65
+          uv run --no-sync python -m analytics.signals.ingest_infra_releases --since "$since" --until "$until" --max-pages 2 --max-requests 18
+      - name: Build and validate the compact result
+        if: github.event_name == 'schedule' || inputs.mode == 'collect'
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --no-sync python -m analytics.signals.build_signal_layer --emit
+          uv run --no-sync python -m analytics.evaluation.backtest_crossing
+          uv run --no-sync python -m analytics.signals.build_signal_layer --check
+          make check
+          report="$RUNNER_TEMP/signals"
+          mkdir -p "$report"/data/{signals,snapshots} "$report"/docs/observatory/atlas/signals "$report"/reports
+          d=$(date -u +%F)
+          cp data/signals/{crossing_watchlist,concept_trajectories}.json "$report/data/signals/"
+          cp "data/snapshots/crossing_$d.json" "$report/data/snapshots/"
+          cp docs/observatory/atlas/signals/{crossing_watchlist,concept_trajectories}.json "$report/docs/observatory/atlas/signals/"
+          cp reports/phase6_crossing_backtest.md "$report/reports/"
+          echo 'collected=true' >> "$GITHUB_OUTPUT"
+      - name: Retain only derived publish candidates
+        if: steps.build.outputs.collected == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase6-signal-preview-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/signals/
+          if-no-files-found: error
+
+  publish:
+    if: needs.collect.outputs.collected == 'true' && vars.REPORTS_SIGNAL_AUTO_PUBLISH == 'true'
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      deployed_ref: ${{ steps.commit.outputs.deployed_ref }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase6-signal-preview-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/signals
+      - name: Confirm current base and verify immutable published assets
+        id: commit
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)" == "$GITHUB_SHA" ]]
+          export SOURCE="$RUNNER_TEMP/signals"
+          python - <<'PY'
+          from pathlib import Path
+          import json, os, re, shutil
+          src=Path(os.environ["SOURCE"])
+          filenames=("crossing_watchlist.json","concept_trajectories.json")
+          expected={f"{p}/{n}" for p in ("data/signals","docs/observatory/atlas/signals") for n in filenames}
+          expected.add("reports/phase6_crossing_backtest.md")
+          paths={p.relative_to(src).as_posix():p for p in src.rglob("*") if p.is_file()}
+          snapshots=[k for k in paths if re.fullmatch(r"data/snapshots/crossing_\d{4}-\d{2}-\d{2}\.json",k)]
+          if len(snapshots)!=1 or set(paths)!=expected|set(snapshots):
+              raise SystemExit("Unexpected public artifact paths")
+          watch="data/signals/crossing_watchlist.json"
+          if Path(watch).exists():
+              prior=json.loads(Path(watch).read_bytes())["coverage"]
+              current=json.loads(paths[watch].read_bytes())["coverage"]
+              if (current["arxiv_papers"] < prior["arxiv_papers"]
+                    or prior.get("oldest_v1") and (not current.get("oldest_v1") or current["oldest_v1"] > prior["oldest_v1"])):
+                  raise SystemExit("Cold cache is incomplete; keep the published baseline and prime history first")
+          for name,path in sorted(paths.items()):
+              dest=Path(name)
+              if path.is_symlink() or not dest.resolve().is_relative_to(Path.cwd()):
+                  raise SystemExit("Path escapes publication")
+              if name in snapshots and dest.exists() and dest.read_bytes()!=path.read_bytes():
+                  raise SystemExit("Immutable snapshot already exists")
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(path,dest)
+          PY
+          uv run python -m analytics.signals.build_signal_layer --check
+          git add -- data/signals docs/observatory/atlas/signals ':(glob)data/snapshots/crossing_*.json' reports/phase6_crossing_backtest.md
+          uv run --no-sync python -m analytics.storage.sync_artifacts audit --staged
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Refresh public Observatory crossing signals'
+          git push origin "HEAD:refs/heads/$BRANCH"
+          echo "deployed_ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: publish
+    if: needs.publish.outputs.deployed_ref != ''
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.publish.outputs.deployed_ref }}
+      require_current: true
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

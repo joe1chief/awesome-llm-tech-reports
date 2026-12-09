@@ -51,3 +51,7 @@ The optional export writes Parquet, a Dataset Card and a SHA-256 manifest. Use t
 2. Inspect the Job Summary and `data/quarantine/deep/rejected.jsonl`. Record reason, model/prompt or source revision, attempted correction, and outcome. Never add rejected rows directly to the fact graph.
 3. Copy `data/eval/golden_set_template.jsonl` to a reviewed JSONL after inspecting the pinned sources. Mark independently reviewed scopes, not predictions as ground truth. Run `uv run python -m analytics.evaluation.eval_extraction --input path/to/reviewed.jsonl`.
 4. Keep contemporaneous captures in Git. Run `uv run python -m analytics.evaluation.backtest_prediction --cutoff YYYY-MM-DD --through YYYY-MM-DD` once two verified snapshots bracket an outcome window. Use only frozen candidates and document versions; absent labels, missing versions and lost coverage are not negative observations. See the [initial coverage report](../reports/backtest_baseline.md).
+
+## Phase 6 public research layer
+
+See [Signal Layer](SIGNAL_LAYER.md) for the separate weekly collector, cost controls and abstaining backtest.
