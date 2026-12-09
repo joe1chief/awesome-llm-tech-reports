@@ -56,3 +56,31 @@ Raw acquisitions and point-in-time capture tables stay under
 `.cache/signal_layer/`. Only compact watchlist and trajectory JSON, dated
 prediction metadata and the backtest report are tracked. An empty or inconclusive
 historical comparison is reported as **N/A**, not as zero or a confirmed win.
+
+### Seed vocabulary and organization identity
+
+- The active user-provided seed lives at `data/taxonomy/seed_taxonomy.yaml`.
+  New closed-set extraction receives IDs, names, aliases, node types, and definitions
+  grouped by the declared problem group. Multiple domains remain explicit tags.
+- The original Phase 2 pilot keeps its hash-pinned vocabulary. Neither existing
+  evidence nor concept IDs are relabeled by alias. Old Phase 3/4 snapshots remain
+  readable; new displays group newly verified facts by the active seed.
+- Phase 6 gates both short acronyms and declared ambiguous terms on nearby required
+  context and rejects nearby exclusion anchors. arXiv search terms are recall candidates;
+  only the deterministic match counts toward a signal.
+- The shared institution table is `data/taxonomy/frontier_institutions.yaml`. The
+  OpenAlex importer preserves all joint affiliations and uses the exact OpenAlex ID
+  first. It searches for missing IDs using configured display names and caches exact,
+  unambiguous results in `.cache/signal_layer/institution_id_cache.json`. No raw
+  response or credential is written to that cache. Papers without known affiliations
+  are excluded from the frontier-share denominator. Papers with several flagship
+  institutions count once.
+- Phase 1 can emit a read-only publisher join for the disclosure and design matrices:
+  `uv run python -m analytics.normalization.build_release_units --institution-map`.
+  Unknown publishers retain their name and have a null canonical institution ID.
+  For a deliberately scoped lookup, add `--institution <slug>` and a separate
+  `--output .cache/signal_layer/<cohort>.jsonl` path to the OpenAlex command.
+  The broad signal refresh stays unfiltered by institution to retain its denominator.
+- A changed seed does not authorize bulk LLM replay. Deep Track reports the new
+  scope in dry-run; live publication fails closed until the verified cohort has
+  been explicitly migrated.

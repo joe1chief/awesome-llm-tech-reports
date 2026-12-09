@@ -9,7 +9,7 @@ import yaml
 from analytics.extraction.taxonomy import DOMAINS, TaxonomyError, load_taxonomy, normalize_label
 
 
-SEED = Path(__file__).resolve().parents[1] / "data/taxonomy/seed_taxonomy.yaml"
+SEED = Path(__file__).resolve().parents[1] / "data/taxonomy/seed_taxonomy_phase2_v1.yaml"
 
 
 def test_seed_scope_and_named_aliases():

@@ -4,7 +4,7 @@ from analytics.extraction.taxonomy import load_taxonomy
 from analytics.signals.map_concepts import aggregate_features, citation_velocity_pit, match_concepts
 
 
-TAX = load_taxonomy(Path("data/taxonomy/seed_taxonomy.yaml"))
+TAX = load_taxonomy(Path("data/taxonomy/seed_taxonomy_phase2_v1.yaml"))
 DSA = "learned_top_k_token_attention"
 MOE = "sparse_mixture_of_experts"
 PD = "prefill_decode_disaggregation"

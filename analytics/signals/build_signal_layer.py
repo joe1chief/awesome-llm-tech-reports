@@ -11,14 +11,14 @@ import re
 from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
 
-import yaml
-
 from analytics.evaluation.backtest_crossing import make_snapshot
 from analytics.extraction.taxonomy import load_taxonomy
+from analytics.normalization.institutions import PATH as INSTITUTION_PATH, load_institutions
 from analytics.operations.state import install, read
 from analytics.prediction.adoption_crossing import build_watchlist
 from analytics.prediction.build_phase3 import json_text
 from analytics.prediction.inputs import jsonl
+from analytics.signals.ingest_infra_releases import signals as release_signals
 from analytics.signals.map_concepts import aggregate_features
 from analytics.publish_atlas import build_atlas
 
@@ -125,7 +125,13 @@ def infra_events(root, infos, cutoff):
             continue
         releases[(row["repo"],row["release_id"])] = row
     for row in releases.values():
-        for rec in row.get("signals", ()):
+        # Reclassify cached raw release text under the active vocabulary without
+        # rewriting the provider receipt or backdating the feature contract.
+        if isinstance(row.get("title"), str) and isinstance(row.get("body"), str):
+            records = release_signals(row["title"], row["body"], taxonomy["concepts"])
+        else:
+            records = row.get("signals", ())
+        for rec in records:
             cid = rec.get("concept_id")
             url = https(row.get("url"))
             if cid not in concept_ids or not url or not rec.get("quote") or rec.get("kind") != "release_note_support":
@@ -187,13 +193,12 @@ def build(root, *, cold, since, as_of):
     coverage["core_snapshot"] = atlas["metadata"]["as_of"]
     coverage["framework_inventory_complete"] = False
     names = {r["concept_id"]:r["canonical_name"] for r in tax["concepts"]}
-    frontier_path = root / "data/taxonomy/frontier_institutions.yaml"
-    frontier = yaml.safe_load(frontier_path.read_text(encoding="utf-8"))["institutions"]
-    frontier_ids = {i for row in frontier for i in row["openalex_ids"]}
+    frontier_path = root / INSTITUTION_PATH
+    frontier_ids = {i for row in load_institutions(frontier_path) if row.tier == "tier_1_flagship" for i in row.openalex_ids}
     identity = sha256(json_text({
         "seed": sha256((root/"data/taxonomy/seed_taxonomy.yaml").read_bytes()).hexdigest(),
         "frontier": sha256(frontier_path.read_bytes()).hexdigest(),
-        "feature_contract": "crossing-v1",
+        "feature_contract": "crossing-v2-institutions-and-disambiguation",
     }).encode()).hexdigest()
     pit = aggregate_features(tax,papers,enriched,echoes,frontier_ids,as_of=as_of,since=since,mode="pit")
     descriptive = aggregate_features(tax,papers,enriched,echoes,frontier_ids,as_of=as_of,since=since,mode="descriptive")

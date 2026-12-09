@@ -13,7 +13,7 @@ import unicodedata
 
 import yaml
 
-from analytics.extraction.taxonomy import load_taxonomy
+from analytics.extraction.taxonomy import ID, load_taxonomy, short_term
 
 UTC = timezone.utc
 ARXIV = re.compile(r"(?:[0-9]{4}\.[0-9]{4,5}|[a-z-]+(?:\.[A-Z]{2})?/[0-9]{7})", re.I)
@@ -69,33 +69,50 @@ class ConceptMapper:
     def __init__(self, concepts):
         self.patterns = []
         labels = defaultdict(set)
+        options = {}
+        extended = isinstance(concepts, dict) and concepts.get("schema_version") == "2.0"
+
+        def phrase(term):
+            return re.compile(rf"(?<!\w){re.escape(normalized(term))}(?!\w)")
+
         for c in _taxonomy(concepts):
             cid = c["concept_id"]
-            for alias in {c["canonical_name"], *c.get("aliases", [])}:
+            config = c.get("disambiguation", {})
+            ambiguous = {normalized(x) for x in config.get("ambiguous_terms", [])}
+            options[cid] = (ambiguous,
+                            tuple(phrase(x) for x in config.get("require_any_anchor", [])),
+                            tuple(phrase(x) for x in config.get("exclude_anchors", [])))
+            for alias in {c["canonical_name"], *c.get("aliases", []), *ambiguous}:
                 key = normalized(alias)
                 if key:
                     labels[key].add(cid)
         for key, ids in sorted(labels.items()):
             if len(ids) != 1:
                 continue  # one shared label does not resolve either sense
-            compact = re.sub(r"[^a-z0-9]", "", key)
-            short = len(compact) <= 4
-            if short and key not in SHORT:
-                continue
-            gates = tuple(re.compile(group) for group in SHORT[key]) if short else ()
-            self.patterns.append((next(iter(ids)), key, re.compile(rf"(?<!\w){re.escape(key)}(?!\w)"),
-                                  gates, NEGATIVE.get(key) if short else None))
+            cid = next(iter(ids))
+            terms, any_anchors, exclude = options[cid]
+            if key in terms:
+                # The term itself is never its own disambiguation anchor.
+                anchors = tuple(rx for rx in any_anchors if rx.pattern != phrase(key).pattern)
+                if anchors:
+                    self.patterns.append((cid, key, phrase(key), (), anchors, exclude))
+            elif not short_term(key):
+                self.patterns.append((cid, key, phrase(key), (), (), ()))
+            elif not extended and key in SHORT:
+                self.patterns.append((cid, key, phrase(key), tuple(re.compile(g) for g in SHORT[key]),
+                                      (), (NEGATIVE[key],) if key in NEGATIVE else ()))
 
     def match(self, title, abstract):
         result = set()
         for index, raw in enumerate((title, abstract, " ".join((title or "", abstract or "")))):
             text = normalized(raw or "")
-            for cid, term, pattern, gates, negative in self.patterns:
-                if cid in result or index == 2 and not gates or term not in text:
+            for cid, term, pattern, gates, any_anchors, exclude in self.patterns:
+                if cid in result or (index == 2) != bool(gates or any_anchors) or term not in text:
                     continue
                 for found in pattern.finditer(text):
                     context = text[max(0, found.start()-120):found.end()+120]
-                    if (not negative or not negative.search(context)) and all(g.search(context) for g in gates):
+                    if (not any(g.search(context) for g in exclude) and all(g.search(context) for g in gates)
+                            and (not any_anchors or any(g.search(context) for g in any_anchors))):
                         result.add(cid)
                         break
         return result
@@ -189,6 +206,28 @@ def _institution_ids(items):
     return ids
 
 
+def _affiliation_ids(meta, canonical_ids):
+    values = meta.get("institution_ids")
+    if not isinstance(values, list):
+        values = _institution_ids(meta.get("institutions"))
+    return {canonical_ids.get(code, code) for code in values
+            if isinstance(code, str) and (ID.fullmatch(code) or re.fullmatch(r"I[0-9]+", code))}
+
+
+def _known_id_links(visible_metadata):
+    """Collapse old OpenAlex IDs only using mappings observed by this cutoff."""
+    candidates = defaultdict(set)
+    for meta in visible_metadata:
+        for row in meta.get("institutions") or ():
+            if not isinstance(row, dict):
+                continue
+            code, alias = row.get("id"), row.get("institution_id")
+            if (isinstance(code, str) and re.fullmatch(r"I[0-9]+", code)
+                    and isinstance(alias, str) and ID.fullmatch(alias)):
+                candidates[code].add(alias)
+    return {code: next(iter(values)) for code, values in candidates.items() if len(values) == 1}
+
+
 def _code_link(row, paper):
     supplied = [u for u in row.get("code_links", ()) or () if isinstance(u, str)]
     return bool(CODE.search(paper.get("abstract") or "") or any(CODE.fullmatch(u) for u in supplied))
@@ -251,8 +290,8 @@ def aggregate_features(concepts, papers, openalex=(), core_echoes=(), frontier_i
     start = _month(parse_day(since)) if since else close - 35
     if not 0 <= close - start <= 180:
         raise ValueError("Unsupported month window")
-    concepts = _taxonomy(concepts)
     mapper = ConceptMapper(concepts)
+    concepts = _taxonomy(concepts)
     domains = {r["concept_id"]: set(r.get("domains", ())) for r in concepts}
     heads = _institution_ids(frontier_ids)
     paper_rows = []
@@ -276,6 +315,8 @@ def aggregate_features(concepts, papers, openalex=(), core_echoes=(), frontier_i
         visible_at = as_of if mode == "descriptive" else cutoff
         by_concept = defaultdict(list)
         affiliation = dict(_known(metadata, visible_at))
+        canonical_ids = _known_id_links(affiliation.values())
+        canon_frontier = {canonical_ids.get(code, code) for code in heads}
         known_papers = 0
         latest_known_paper = None
         for key, paper in _known(histories, visible_at):
@@ -294,11 +335,11 @@ def aggregate_features(concepts, papers, openalex=(), core_echoes=(), frontier_i
             complete_month = cutoff == _utc_end(month)
             trend = windows[-12:] if complete_month else windows[:-1]
             recent = [r for r in group if r[1]["_month"] >= month-5]
-            supplied = [(m.get("institutions") or (), _institution_ids(m.get("institutions"))) for _, _, m in recent]
+            supplied = [(m.get("institutions") or (), _affiliation_ids(m, canonical_ids)) for _, _, m in recent]
             known_aff = [(raw, ids) for raw, ids in supplied if ids]
             all_aff = set().union(*(ids for _, ids in known_aff))
             explicit_labels = any("frontier" in i for raw, _ in known_aff for i in raw if isinstance(i, dict))
-            frontier_papers = sum(bool(ids & heads) or any(isinstance(i, dict) and i.get("frontier") is True
+            frontier_papers = sum(bool(ids & canon_frontier) or any(isinstance(i, dict) and i.get("frontier") is True
                                                          for i in raw) for raw, ids in known_aff)
             cites = [q for _, _, m in group if (q := _citation_window(m, cutoff)) is not None]
             bridge = sum(any(other != cid and (domains[other] & {"infrastructure", "data", "evaluation"})

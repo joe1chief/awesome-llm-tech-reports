@@ -1,34 +1,99 @@
 # An explicit research cohort, not a definition of all frontier labs.
 # Unresolved IDs stay absent; aliases match exact normalized institution names only.
-version: 1
+version: 2
 institutions:
-  - label: OpenAI
+  - institution_id: openai
+    label: OpenAI
+    tier: tier_1_flagship
+    openalex_display_names: [OpenAI]
+    model_families: [GPT, o-series]
     openalex_ids: [I4210161460]
     aliases: [OpenAI, OpenAI (United States)]
-  - label: Anthropic
+  - institution_id: anthropic
+    label: Anthropic
+    tier: tier_1_flagship
+    openalex_display_names: [Anthropic]
+    model_families: [Claude]
     openalex_ids: [I4387930290]
     aliases: [Anthropic, Anthropic (United States)]
-  - label: Google DeepMind
+  - institution_id: google_deepmind
+    label: Google DeepMind
+    tier: tier_1_flagship
+    openalex_display_names: [Google DeepMind, DeepMind]
+    model_families: [Gemini, Gemma]
     openalex_ids: []
     aliases: [Google DeepMind, DeepMind, Google DeepMind (United Kingdom)]
-  - label: Meta
+  - institution_id: meta
+    label: Meta
+    tier: tier_1_flagship
+    openalex_display_names: [Meta Platforms, Meta Platforms (United States)]
+    model_families: [Llama]
     openalex_ids: []
     aliases: [Meta Platforms, Meta Platforms (United States), Meta AI, Facebook AI Research]
-  - label: NVIDIA
+  - institution_id: nvidia
+    label: NVIDIA
+    tier: tier_1_flagship
+    openalex_display_names: [NVIDIA, NVIDIA (United States)]
+    model_families: [Nemotron]
     openalex_ids: []
     aliases: [NVIDIA, NVIDIA (United States), NVIDIA Research]
-  - label: Microsoft
+  - institution_id: microsoft
+    label: Microsoft
+    tier: tier_1_flagship
+    openalex_display_names: [Microsoft, Microsoft (United States)]
+    model_families: [Phi]
     openalex_ids: []
     aliases: [Microsoft, Microsoft (United States), Microsoft Research, Microsoft Research Asia]
-  - label: DeepSeek
+  - institution_id: deepseek
+    label: DeepSeek
+    tier: tier_1_flagship
+    openalex_display_names: [DeepSeek, DeepSeek (China)]
+    model_families: [DeepSeek]
     openalex_ids: []
     aliases: [DeepSeek, DeepSeek AI, DeepSeek (China)]
-  - label: Alibaba
+  - institution_id: alibaba
+    label: Alibaba
+    tier: tier_1_flagship
+    openalex_display_names: [Alibaba Group, Alibaba (China)]
+    model_families: [Qwen]
     openalex_ids: []
     aliases: [Alibaba Group, Alibaba (China), Alibaba Group (China), Alibaba Cloud, Alibaba DAMO Academy, Qwen Team]
-  - label: ByteDance
+  - institution_id: bytedance
+    label: ByteDance
+    tier: tier_1_flagship
+    openalex_display_names: [ByteDance, ByteDance (China)]
+    model_families: [Seed]
     openalex_ids: []
     aliases: [ByteDance, ByteDance (China), ByteDance Seed]
-  - label: Tencent
+  - institution_id: tencent
+    label: Tencent
+    tier: tier_1_flagship
+    openalex_display_names: [Tencent, Tencent (China)]
+    model_families: [Hunyuan]
     openalex_ids: []
     aliases: [Tencent, Tencent (China), Tencent AI Lab, Tencent Hunyuan]
+  - institution_id: zhipu
+    label: Zhipu AI
+    tier: tier_1_flagship
+    aliases: [Zhipu, Zhipu AI, Z.ai]
+    openalex_ids: []
+    openalex_display_names: [Zhipu AI]
+    model_families: [GLM]
+  - institution_id: tsinghua
+    label: Tsinghua University
+    tier: tier_2_university
+    aliases: [Tsinghua University, 清华大学]
+    openalex_ids: []
+    openalex_display_names: [Tsinghua University]
+  - institution_id: uc_berkeley
+    label: UC Berkeley
+    tier: tier_2_university
+    aliases: [UC Berkeley, University of California Berkeley, "University of California, Berkeley"]
+    openalex_ids: []
+    openalex_display_names: ["University of California, Berkeley"]
+  - institution_id: vllm_project
+    label: vLLM Project
+    tier: tier_3_community
+    aliases: [vLLM Project]
+    openalex_ids: []
+    openalex_display_names: [vLLM Project]

@@ -2,8 +2,10 @@
 
 import argparse
 from collections import Counter
+from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -15,8 +17,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, unquote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from analytics.extraction.taxonomy import TaxonomyLoader, normalize_label
-import yaml
+from analytics.extraction.taxonomy import normalize_label
+from analytics.normalization.institutions import PATH as INSTITUTION_PATH, indexes, load_institutions, provider_id
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / ".cache/signal_layer"
@@ -24,7 +26,6 @@ BASE = "https://api.openalex.org"
 ARXIV = re.compile(r"^(?:[0-9]{4}\.[0-9]{4,5}|[a-z.\-]+/[0-9]{7})(?:v[1-9][0-9]*)?$", re.I)
 DOI = re.compile(r"^10\.[0-9]{4,9}/[^\s,|]+$", re.I)
 WORK = re.compile(r"^(?:https://openalex\.org/)?W[0-9]+$")
-INST = re.compile(r"^(?:https://openalex\.org/)?I[0-9]+$")
 CODE = re.compile(r"https://(?:www\.)?(?:github\.com|huggingface\.co)/[\w./%-]+", re.I)
 SELECT = "id,doi,display_name,publication_date,counts_by_year,authorships,primary_location,locations,referenced_works_count"
 DATE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
@@ -149,7 +150,7 @@ class Client:
         self.budget = None
 
     def _request(self, route, params):
-        if route not in {"works", "rate-limit"}:
+        if route not in {"works", "rate-limit", "institutions"}:
             raise ValueError("Unknown OpenAlex route")
         query = {**params, **({"api_key": self.key} if self.key else {})}
         req = Request(f"{BASE}/{route}?{urlencode(query)}", headers={
@@ -217,9 +218,16 @@ class Client:
         except (ValueError, TypeError, KeyError, InvalidOperation):
             raise ProviderError("unverified_free_budget") from None
 
+    def institutions(self, name):
+        return self._collection("institutions", {"search": name},
+                                select="id,display_name", kind="search", max_pages=1)
+
     def works(self, query, *, max_pages):
-        self._budget()
         kind = "search" if "search" in query or "display_name.search" in str(query.get("filter", "")) else "list"
+        return self._collection("works", query, select=SELECT, kind=kind, max_pages=max_pages)
+
+    def _collection(self, route, query, *, select, kind, max_pages):
+        self._budget()
         cursor = "*"
         rows = []
         for _ in range(max_pages):
@@ -228,8 +236,8 @@ class Client:
             if self.budget["remaining"] < cost:
                 raise ProviderError("free_budget_guard")
             self.budget["remaining"] -= cost
-            params = {**query, "select": SELECT, "per_page": 100, "cursor": cursor}
-            payload = self._request("works", params)
+            params = {**query, "select": select, "per_page": 100, "cursor": cursor}
+            payload = self._request(route, params)
             found = payload.get("results")
             meta = payload.get("meta")
             if not isinstance(found, list) or not isinstance(meta, dict):
@@ -247,40 +255,107 @@ class Client:
         return rows, False
 
 
-def _load_frontier(path):
-    config = yaml.load(path.read_text(encoding="utf-8"), Loader=TaxonomyLoader)
-    if config.get("version") != 1:
-        raise ValueError("Unsupported institution vocabulary")
-    ids, aliases = {}, {}
-    for row in config["institutions"]:
-        for val in row["openalex_ids"]:
-            if not INST.fullmatch(val) or val.split("/")[-1] in ids:
-                raise ValueError("Invalid or repeated institution ID")
-            ids[val.split("/")[-1]] = row["label"]
-        for val in row["aliases"]:
-            norm = normalize_label(val)
-            if norm in aliases:
-                raise ValueError("Repeated institution alias")
-            aliases[norm] = row["label"]
-    return ids, aliases
+@dataclass(frozen=True)
+class InstitutionIndex:
+    by_provider: dict
+    by_alias: dict
+
+
+def hydrate_institutions(rows, client, cache):
+    """Search missing entries once; accept exact, unique results only."""
+    history = json.loads(cache.read_bytes()) if cache.is_file() else {}
+    if not isinstance(history, dict):
+        raise ValueError("Invalid institution hydration cache")
+    hydrated, counts, claimed = {}, Counter(), set(indexes(rows)[0])
+    for row in rows:
+        if row.openalex_ids or not row.openalex_display_names:
+            continue
+        key = sha256(_canonical([row.institution_id, sorted(row.openalex_display_names)]).encode()).hexdigest()
+        if key not in history:
+            candidates, complete = set(), True
+            for name in row.openalex_display_names:
+                try:
+                    found, done = client.institutions(name)
+                except ProviderError as error:
+                    counts[str(error)] += 1
+                    complete = False
+                    break
+                complete &= done
+                candidates.update(pid for item in found if isinstance(item, dict)
+                                  and isinstance(item.get("display_name"), str)
+                                  and normalize_label(item["display_name"]) == normalize_label(name)
+                                  and (pid := provider_id(item.get("id"))))
+            if not complete:
+                counts["deferred"] += 1
+                if "request_limit" in counts or "free_budget_guard" in counts or "daily_budget" in counts:
+                    break
+                continue
+            history[key] = next(iter(candidates)) if len(candidates) == 1 else None
+        else:
+            counts["cache_hits"] += 1
+        pid = history[key]
+        if pid is not None and provider_id(pid) != pid:
+            raise ValueError("Invalid cached OpenAlex institution ID")
+        if pid is None or pid in claimed:
+            counts["unresolved_or_conflicting"] += 1
+            continue
+        hydrated[row.institution_id] = (pid,)
+        claimed.add(pid)
+        counts["resolved"] += 1
+    # Atomic write; no provider body or key is stored.
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=cache.parent, delete=False) as out:
+        temporary = Path(out.name)
+        try:
+            out.write(_canonical(history) + "\n")
+            out.flush()
+            os.fsync(out.fileno())
+            temporary.replace(cache)
+        finally:
+            temporary.unlink(missing_ok=True)
+    by_provider, by_alias, _, _ = indexes(rows, hydrated)
+    return InstitutionIndex(by_provider, by_alias), dict(counts)
 
 
 def _institutions(work, frontier):
-    ids, aliases = frontier
     result = {}
+    current = isinstance(frontier, InstitutionIndex)
     for author in work.get("authorships") or []:
         if not isinstance(author, dict):
             continue
         for item in author.get("institutions") or []:
-            if not isinstance(item, dict) or not INST.fullmatch(str(item.get("id") or "")):
+            if not isinstance(item, dict) or not (iid := provider_id(item.get("id"))):
                 continue
-            iid = item["id"].split("/")[-1]
             name = item.get("display_name") or ""
-            label = ids.get(iid) or aliases.get(normalize_label(name))
+            name = name if isinstance(name, str) else ""
+            if current:
+                org = frontier.by_provider.get(iid)
+                if org is None:
+                    alias = frontier.by_alias.get(normalize_label(name))
+                    if alias and alias not in frontier.by_provider.values():
+                        org = alias
+                label = org.label if org and org.tier == "tier_1_flagship" else None
+                institution_id = org.institution_id if org else iid
+            else:
+                ids, aliases = frontier
+                label = ids.get(iid) or aliases.get(normalize_label(name))
+                institution_id = iid
             result[iid] = {
-                "id": iid, "display_name": name, "type": item.get("type"),
-                "frontier": bool(label), "frontier_label": label,
+                "id": iid, "institution_id": institution_id, "display_name": name,
+                "type": item.get("type"), "frontier": bool(label), "frontier_label": label,
             }
+        if current:
+            # A project can appear as a literal raw affiliation but have no OpenAlex ID.
+            for name in author.get("raw_affiliation_strings") or []:
+                if not isinstance(name, str):
+                    continue
+                org = frontier.by_alias.get(normalize_label(name))
+                if org and not any(r["institution_id"] == org.institution_id for r in result.values()):
+                    result[org.institution_id] = {
+                        "id": None, "institution_id": org.institution_id, "display_name": name,
+                        "type": None, "frontier": org.tier == "tier_1_flagship",
+                        "frontier_label": org.label if org.tier == "tier_1_flagship" else None,
+                    }
     return [result[k] for k in sorted(result)]
 
 
@@ -312,11 +387,13 @@ def enrich(paper, work, strategy, frontier, *, observed_at):
             if isinstance(url, str) and CODE.fullmatch(url):
                 links.add(url)
     referenced = work.get("referenced_works_count")
+    institutions = _institutions(work, frontier)
     return {
         "arxiv_id": _aid(paper.get("arxiv_id")), "arxiv_version": paper.get("version"),
         "openalex_id": work["id"].split("/")[-1], "match_strategy": strategy,
         "doi": _doi(work.get("doi")) or None, "observed_at": observed_at,
-        "counts_by_year": _counts(work, observed_at), "institutions": _institutions(work, frontier),
+        "counts_by_year": _counts(work, observed_at), "institutions": institutions,
+        "institution_ids": sorted({row["institution_id"] for row in institutions}),
         "primary_location": {k: source.get(k) for k in ("landing_page_url", "pdf_url", "is_oa", "version")},
         "referenced_works_count": referenced if type(referenced) is int and referenced >= 0 else None,
         "code_links": sorted(links), "code_link_scope": "paper_abstract_or_openalex_location",
@@ -345,7 +422,17 @@ def write_jsonl(path, rows):
 
 
 def ingest(papers, prior, frontier, client, *, since, until, max_pages=2,
-           refresh_after_days=28, now=_now):
+           refresh_after_days=28, now=_now, institution_ids=()):
+    selected_ids = sorted(set(institution_ids))
+    if any(provider_id(code) != code for code in selected_ids) or len(selected_ids) > 100:
+        raise ValueError("Expected up to 100 canonical OpenAlex institution IDs")
+    cohort = "institutions.id:" + "|".join(selected_ids) if selected_ids else ""
+
+    def queries(params):
+        if not cohort:
+            return params
+        return {**params, "filter": ",".join(filter(None, (params.get("filter"), cohort)))}
+
     observed_at = now()
     stale = date.fromisoformat(observed_at[:10]) - timedelta(days=refresh_after_days)
     latest = {}
@@ -369,7 +456,7 @@ def ingest(papers, prior, frontier, client, *, since, until, max_pages=2,
         for offset in range(0, len(pending), BATCH):
             group = pending[offset:offset + BATCH]
             ids = sorted({x for p in group for x in {_doi(p.get("doi")), "10.48550/arxiv." + _aid(p["arxiv_id"])} if x})
-            fetched, complete = client.works({"filter": "doi:" + "|".join("https://doi.org/" + d for d in ids)}, max_pages=max_pages)
+            fetched, complete = client.works(queries({"filter": "doi:" + "|".join("https://doi.org/" + d for d in ids)}), max_pages=max_pages)
             if not complete:
                 counters["truncated_queries"] += 1
             for paper in group:
@@ -386,7 +473,7 @@ def ingest(papers, prior, frontier, client, *, since, until, max_pages=2,
             if titles[title] != 1 or len(title) < 20 or len(title.split()) < 4 or len(title) > 350:
                 counters["unmatched"] += 1
                 continue
-            found, complete = client.works({"search": '"' + title + '"'}, max_pages=max_pages)
+            found, complete = client.works(queries({"search": '"' + title + '"'}), max_pages=max_pages)
             if not complete:
                 counters["truncated_queries"] += 1
                 continue
@@ -414,7 +501,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=CACHE / "arxiv.jsonl")
     parser.add_argument("--output", type=Path, default=CACHE / "openalex.jsonl")
-    parser.add_argument("--institutions", type=Path, default=ROOT / "data/taxonomy/frontier_institutions.yaml")
+    parser.add_argument("--institutions", type=Path, default=ROOT / INSTITUTION_PATH)
+    parser.add_argument("--institution", action="append", default=[],
+                        help="optional canonical institution slug; writes a separate cohort cache")
     parser.add_argument("--since", type=date.fromisoformat, default=date.min)
     parser.add_argument("--until", type=date.fromisoformat, default=datetime.now(timezone.utc).date())
     parser.add_argument("--max-requests", type=int, default=120)
@@ -430,10 +519,23 @@ def main(argv=None):
         parser.error("first collect arXiv observations")
     cli = Client(api_key=os.environ.get("OPENALEX_API_KEY"), mailto=os.environ.get("OPENALEX_MAILTO"),
                  max_requests=args.max_requests)
-    output, summary = ingest(read_jsonl(args.input), read_jsonl(args.output), _load_frontier(args.institutions), cli,
+    if args.institution and args.output.resolve() == (CACHE / "openalex.jsonl").resolve():
+        parser.error("--institution requires a separate --output within .cache/signal_layer")
+    cache = _in_cache(CACHE / "institution_id_cache.json")
+    frontier, hydration = hydrate_institutions(load_institutions(args.institutions), cli, cache)
+    ids = {slug: [code for code, org in frontier.by_provider.items() if org.institution_id == slug]
+           for slug in args.institution}
+    if any(not values for values in ids.values()):
+        parser.error("institution filter requires a pinned or resolved OpenAlex ID")
+    cohort = sorted({code for values in ids.values() for code in values})
+    prior = read_jsonl(args.output)
+    if any(row.get("institution_scope", []) != cohort for row in prior):
+        parser.error("output already contains observations from a different institution scope")
+    output, summary = ingest(read_jsonl(args.input), prior, frontier, cli,
                              since=args.since, until=args.until, max_pages=args.max_pages,
-                             refresh_after_days=args.refresh_after_days)
-    write_jsonl(args.output, output)
+                             refresh_after_days=args.refresh_after_days, institution_ids=cohort)
+    summary["institution_hydration"] = hydration
+    write_jsonl(args.output, ({**row, "institution_scope": cohort} for row in output) if cohort else output)
     print(_canonical(summary), file=sys.stdout)
     return 0
 
