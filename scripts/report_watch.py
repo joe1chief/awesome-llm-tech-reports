@@ -1172,6 +1172,7 @@ def main():
     parser.add_argument(
         "--publish", action="store_true", help="Write the catalog and regenerate the public archive"
     )
+    parser.add_argument("--no-mirror", action="store_true", help="Keep existing archive links but do not add raw PDF mirrors")
     parser.add_argument("--pdf-manifest", type=Path)
     args = parser.parse_args()
     since = args.since or BASELINE
@@ -1213,7 +1214,7 @@ def main():
         )
         original = {row["key"]: row for row in baseline}
         manifest = set(args.pdf_manifest.read_text().splitlines()) if args.pdf_manifest else None
-        projection = project(rows, settings, mirror=args.publish)
+        projection = project(rows, settings, mirror=args.publish and not args.no_mirror)
         changed = [row for row in projection if original.get(row["key"]) != row]
         removed = sorted(original.keys() - {row["key"] for row in projection})
         print(json.dumps({"changes": changed, "removed": removed, "sources": summaries}, ensure_ascii=False, indent=2))

@@ -19,6 +19,12 @@ An index of language and generative multimodal model releases and their public t
 
 The collector checks configured publisher sources and Hugging Face organizations when scheduled refresh is enabled. See the [scope and source policy](REPORT_AUTOMATION.md) and [workflow history](https://github.com/joe1chief/awesome-llm-tech-reports/actions/workflows/refresh-reports.yml) for actual runs and source coverage.
 
+## Running the Observatory
+
+**Fast Track** refreshes the directory, timeline and normalized metadata without LLM calls. **Deep Track** checks a bounded daily set of full reports and system cards and stages verified changes for review; live model access and automatic publication require opt-in.
+
+Run an offline preview with `make phase5-preview`. See [V2 architecture and setup](docs/ARCHITECTURE_V2.md), [review templates](data/eval/golden_set_template.jsonl), and the [backtest coverage report](reports/backtest_baseline.md). An unreviewed extraction or an unverified research lead is not a confirmed finding.
+
 <!-- REPORT-CATALOG:START -->
 
 ## Catalog at a Glance

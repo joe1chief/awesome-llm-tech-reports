@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 from datetime import date
 import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from analytics.extraction.taxonomy import load_taxonomy
+from analytics.operations.state import ACTIVE, active_workspace
 from analytics.prediction.build_phase3 import assert_layer_boundaries, json_text
 from analytics.prediction.inputs import BASE_PATH, DATASETS, file_hash, jsonl, prepared_inputs
 
@@ -32,7 +34,10 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def build_atlas(root=ROOT):
+def build_atlas(root=ROOT, *, prepared=False):
+    if not prepared and (root / ACTIVE).is_file():
+        with active_workspace(root) as (work, _):
+            return build_atlas(work, prepared=True)
     as_of = date.fromisoformat(read_json(root / PHASE3["cooccurrence"])["as_of"]).isoformat()
     manifest_path = root / "data/snapshots" / as_of / "manifest.json"
     manifest = read_json(manifest_path)
@@ -43,7 +48,8 @@ def build_atlas(root=ROOT):
         if file_hash(root / path) != manifest["output_sha256"][path]:
             raise ValueError(f"Phase 3 output changed without a matching snapshot: {path}")
         data[key] = read_json(root / path)
-    with prepared_inputs(root, as_of=as_of) as (inputs, _):
+    sources = nullcontext((root, [])) if prepared else prepared_inputs(root, as_of=as_of)
+    with sources as (inputs, _):
         source_paths = {
             BASE_PATH.as_posix(), DATASETS["facts"], DATASETS["evidence"], DATASETS["experiments"],
             *NORMALIZED.values(), "data/normalized/manifest.json", "data/taxonomy/seed_taxonomy.yaml",

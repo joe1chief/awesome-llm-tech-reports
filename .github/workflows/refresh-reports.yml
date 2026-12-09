@@ -29,6 +29,7 @@ on:
       - scripts/generate_header_figs.py
       - .github/workflows/refresh-reports.yml
       - .github/workflows/deploy.yml
+      - .github/workflows/deep-track.yml
       - .github/actions/wait-pages-artifact/**
   workflow_dispatch:
     inputs:
@@ -53,6 +54,7 @@ on:
       - scripts/generate_header_figs.py
       - .github/workflows/refresh-reports.yml
       - .github/workflows/deploy.yml
+      - .github/workflows/deep-track.yml
       - .github/actions/wait-pages-artifact/**
       - scripts/**
       - configs/**
@@ -175,7 +177,7 @@ jobs:
           VENDOR: ${{ inputs.vendor }}
           REPORTS_DATABASE_URL: ${{ (github.event_name != 'workflow_dispatch' || inputs.mode == 'publish') && secrets.REPORTS_DATABASE_URL || '' }}
         run: |
-          args=()
+          args=(--no-mirror)
           if [ -n "$SINCE" ]; then args+=(--since "$SINCE"); fi
           if [ -n "$VENDOR" ]; then args+=(--vendor "$VENDOR"); fi
           if [ "$MODE" = publish ]; then args+=(--publish); fi
@@ -195,7 +197,9 @@ jobs:
         if: github.event_name != 'workflow_dispatch' || inputs.mode == 'publish'
         id: publish
         run: |
+          uv run --no-sync python -m analytics.operations.fast_track
           uv run --no-sync bash scripts/stage-report-snapshot.sh
+          uv run --no-sync python -m analytics.storage.sync_artifacts audit --staged
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' \
                 -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
@@ -223,8 +227,8 @@ jobs:
           OBSERVATORY_ARCHIVE_CACHE: ${{ runner.temp }}/observatory-archive-cache.json
         run: |
           uv run --no-sync python scripts/report_observatory_publish.py isolate
-          if ! uv run --no-sync python -m analytics.publish_atlas; then
-            echo "::warning::Evidence Atlas build failed; retaining the previous verified bundle."
+          if ! uv run --no-sync python -m analytics.publish_atlas --check; then
+            echo "::warning::Evidence Atlas verification failed; retaining the existing bundle."
           fi
           git add -A -- docs/observatory
           if ! git diff --cached --quiet; then

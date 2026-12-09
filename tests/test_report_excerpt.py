@@ -49,3 +49,12 @@ def test_generated_card_excerpts_contain_no_truncated_markdown_after_cleanup():
     for model in portal_models(read_catalog())["models"]:
         prose = model["highlights"]
         assert not any(mark in prose for mark in ("**", "> [!", "](", "-->", chr(96))), model["model"]
+
+
+def test_publisher_community_preface_is_not_a_technical_abstract():
+    preface = ("Since the release of Qwen3.8-Flash-Next, the community has embraced the Qwen4 architecture "
+               "with remarkable creativity. Built for efficient inference, the Qwen4 architecture has already "
+               "found its way into a wide range of new use cases through community-driven work.")
+    statement = "The new checkpoint uses a sparse expert layer and was measured with fixed token budgets."
+    assert editorial_excerpt(preface) == ""
+    assert editorial_excerpt(preface + "\n\n" + statement) == statement

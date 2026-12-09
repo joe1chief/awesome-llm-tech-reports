@@ -32,3 +32,8 @@ atlas-build:
 
 atlas-check:
 	uv run python -m analytics.publish_atlas --check
+
+.PHONY: phase5-preview
+phase5-preview:
+	uv run python -m analytics.operations.deep_track --dry-run --max-docs 5
+	$(MAKE) atlas-check observatory-check observatory-publish
