@@ -59,8 +59,8 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Agent & Coding": 137,
-      "Vision & Multimodal": 160,
+      "Agent & Coding": 138,
+      "Vision & Multimodal": 159,
       "Video": 39,
       "Medical & Science": 60,
       "MoE": 82,
@@ -4525,14 +4525,14 @@
       "month": 8,
       "org": "Alibaba",
       "model": "Qwen3.8-2.4T-A95B",
-      "highlights": "",
+      "highlights": "Qwen3.8 features the following enhancements: - Core Capabilities: Comprehensive improvements across coding, professional work, research, and long-horizon agentic tasks. - Agent Execution: Stronger autonomous planning and better handling of environment feedback, leading to more reliable end-to-end task completion. - Downstream Compatibility: Broader support for popular harnesses and development tools, making it easier to integrate into your existing stack. - Flexible Thinking Control: Reasoning depth can be tuned with reasoning_effort, and reasoning",
       "link": "https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/4f885e51d6bbfee5866446d56d3f96f336c39723/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": true,
       "tags": [
         "Reasoning / CoT",
-        "Vision & Multimodal"
+        "Agent & Coding"
       ],
       "released_on": "2026-08-08",
       "report_kind": "model card"
@@ -4898,7 +4898,7 @@
       "month": 7,
       "org": "InternLM",
       "model": "Intern-S2-Preview-397B",
-      "highlights": "We introduce Intern-S2-Preview-397B, our most capable multimodal foundation model for scientific intelligence and long-horizon agents. Intern-S2-Preview-397B scales along three critical dimensions: pre-training, reinforcement-learning task coverage, and interactive agent environments. By combining a new vision-language pre-training paradigm with large-scale multi-task reinforcement learning and long-horizon agent reinforcement learning, Intern-S2-Preview-397B delivers a step change in general reasoning, scientific problem solving, and agentic capabil",
+      "highlights": "We introduce Intern-S2-Preview-397B, our most capable multimodal foundation model for scientific intelligence and long-horizon agents. Intern-S2-Preview-397B scales along three critical dimensions: pre-training, reinforcement-learning task coverage, and interactive agent environments. By combining a new vision-language pre-training paradigm with large-scale multi-task reinforcement learning and long-horizon agent reinforcement learning, Intern-S2-Preview-397B delivers a step change in general reasoning, scientific problem solving, and agentic",
       "link": "https://huggingface.co/internlm/Intern-S2-Preview-397B/blob/f4ed28782e23ad9fb4e4895b9069dcd889f5e2a1/README.md",
       "file": "",
       "camp": "China-based Labs",
@@ -5122,7 +5122,7 @@
       "month": 7,
       "org": "NVIDIA",
       "model": "Nemotron-Labs-Audex-30B-A3B",
-      "highlights": "We're excited to introduce Nemotron-Labs-Audex-30B-A3B, a unified audio-text LLM built on Nemotron-Cascade-2-30B-A3B, a strong text-only MoE LLM with 30B MoE model with 3B activated parameters. Audex-30B-A3B extends the vocabulary for discrete audio tokens used for speech and general audio outputs, as well as an audio encoder for speech and general audio inputs. Audex-30B-A3B delivers strong abilities on audio tasks (audio understandin",
+      "highlights": "We're excited to introduce Nemotron-Labs-Audex-30B-A3B, a unified audio-text LLM built on Nemotron-Cascade-2-30B-A3B, a strong text-only MoE LLM with 30B MoE model with 3B activated parameters. Audex-30B-A3B extends the vocabulary for discrete audio tokens used for speech and general audio outputs, as well as an audio encoder for speech and general audio inputs. Audex-30B-A3B delivers strong abilities on audio tasks (audio understanding, speech recognition and translation, text-to-speech, audio generation, and speech-to-speech generation) while",
       "link": "https://huggingface.co/nvidia/Nemotron-Labs-Audex-30B-A3B/blob/4e7e342045736382ddf3e2952c313847a08642b8/README.md",
       "file": "",
       "camp": "Other Global",
