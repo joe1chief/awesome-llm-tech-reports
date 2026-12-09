@@ -73,6 +73,7 @@ def load_institutions(path):
 
 def indexes(rows, hydrated=None):
     by_id, by_name, by_slug, by_family = {}, {}, {}, {}
+    conflicting_families = set()
     for row in rows:
         if row.institution_id in by_slug:
             raise ValueError("Duplicate institution identity")
@@ -89,8 +90,11 @@ def indexes(rows, hydrated=None):
         for name in row.model_families:
             key = normalize_label(name)
             if key in by_family and by_family[key] != row:
-                raise ValueError("Model family belongs to multiple organizations")
+                conflicting_families.add(key)
             by_family[key] = row
+    # Shared family names are reportable warnings, not sufficient attribution.
+    for key in conflicting_families:
+        del by_family[key]
     return by_id, by_name, by_slug, by_family
 
 
