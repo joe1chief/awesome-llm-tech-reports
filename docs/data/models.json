@@ -6,7 +6,7 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 375,
+    "total_models": 377,
     "total_orgs": 36,
     "milestones_count": 58,
     "date_range": {
@@ -14,23 +14,23 @@
       "end": "2026-12"
     },
     "camp_breakdown": {
-      "China-based Labs": 184,
+      "Google": 41,
+      "China-based Labs": 185,
       "Other Global": 116,
-      "Google": 40,
       "OpenAI": 18,
       "Anthropic": 17
     },
     "org_breakdown": {
+      "Google": 41,
       "InclusionAI (Ant Group)": 45,
       "Microsoft": 10,
       "MiniMax": 9,
       "OpenBMB": 11,
+      "InternLM": 14,
       "Alibaba": 21,
       "NVIDIA": 58,
       "Allen AI": 16,
-      "Google": 40,
       "Amazon": 2,
-      "InternLM": 13,
       "Sber / Salute": 2,
       "Baidu": 4,
       "KRAFTON": 1,
@@ -59,11 +59,11 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
+      "Agent & Coding": 137,
       "Vision & Multimodal": 160,
       "Video": 39,
       "Medical & Science": 60,
-      "MoE": 81,
-      "Agent & Coding": 135,
+      "MoE": 82,
       "Reasoning / CoT": 142,
       "Audio & Speech": 45,
       "Open Weights": 38
@@ -163,11 +163,29 @@
       },
       {
         "month": "2026-12",
-        "count": 12
+        "count": 14
       }
     ]
   },
   "models": [
+    {
+      "id": "google--magenta-realtime-3",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "Google",
+      "model": "magenta-realtime-3",
+      "highlights": "Music generation models, in particular ones targeted for continuous real-time generation and control, have a wide range of applications across various industries and domains. The following list of potential uses is not comprehensive. The purpose of this list is to provide contextual information about the possible use-cases that the model creators considered as part of model training and development.",
+      "link": "https://huggingface.co/google/magenta-realtime-3/blob/d432ee581d834114ee99e1b11cca1b1d91f5b61b/README.md",
+      "file": "",
+      "camp": "Google",
+      "is_milestone": false,
+      "tags": [
+        "Agent & Coding"
+      ],
+      "released_on": "2026-12-07",
+      "report_kind": "model card"
+    },
     {
       "id": "inclusionai--ling-3-2-flash",
       "date": "2026-12",
@@ -273,6 +291,26 @@
       "total_parameters": 15000000000
     },
     {
+      "id": "internlm--sage-evolve-35b",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "InternLM",
+      "model": "Sage-Evolve-35B",
+      "highlights": "Sage-Evolve-35B is a 35B-parameter Mixture-of-Experts (MoE) language model evolved through Sage Evolve 1.0, an automated post-training self-evolution framework driven by black-box dynamic capability observation. Given explicit capability objectives, autonomous research agents run a continuous, verifiable loop of diagnosis → planning → data construction → training → outcome validation to iteratively advance model capabilities.",
+      "link": "https://huggingface.co/internlm/Sage-Evolve-35B/blob/c411848dbe0badadb89ba2107dbf560996252d28/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Agent & Coding",
+        "MoE"
+      ],
+      "released_on": "2026-12-03",
+      "report_kind": "model card",
+      "total_parameters": 35951822704
+    },
+    {
       "id": "alibaba_qwen--qwen4-a3b",
       "date": "2026-12",
       "year": 2026,
@@ -280,7 +318,7 @@
       "org": "Alibaba",
       "model": "Qwen4-A3B",
       "highlights": "",
-      "link": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/e45bb9529f2e6c3f4c2c91984926a3e1619f296d/README.md",
+      "link": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -491,7 +529,7 @@
       "org": "InclusionAI (Ant Group)",
       "model": "ZwZ2-27B-Qwen3.8",
       "highlights": "ZwZ2-27B-Qwen3.8 is the Qwen3.8-27B-based model in Zooming-without-Zooming-v2 (ZwZ2). It learns to connect visual evidence across regions through comparison, aggregation, matching, and multi-step reasoning. Training uses full images; inference requires no zooming tools.",
-      "link": "https://huggingface.co/inclusionAI/ZwZ2-27B-Qwen3.8/blob/7165ab61a4da23569eaa8510657e5e5e846ea387/README.md",
+      "link": "https://huggingface.co/inclusionAI/ZwZ2-27B-Qwen3.8/blob/a423671148742e4b277a591ebf07ec600cd98d67/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": true,

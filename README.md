@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/diagrams/banner.svg?v=d4af4477f656eb98" alt="Awesome LLM Technical Reports: A living technical almanac" width="100%">
+  <img src="assets/diagrams/banner.svg?v=b205df18a4a4c54a" alt="Awesome LLM Technical Reports: A living technical almanac" width="100%">
 </p>
 
 <p align="center">
@@ -29,13 +29,13 @@ Run an offline preview with `make phase5-preview`. See [V2 architecture and setu
 
 ## Catalog at a Glance
 
-**379 model releases** · **375 with a source document** · **4 awaiting documentation** · **111 archived PDFs**
+**381 model releases** · **377 with a source document** · **4 awaiting documentation** · **111 archived PDFs**
 
 Latest recorded release event: `2026-12-07`. This date describes catalog coverage, not the last refresh.
 
 ## Release Timeline
 
-The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 386 events, including follow-up release stages and releases awaiting documentation.
+The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 388 events, including follow-up release stages and releases awaiting documentation.
 
 ![2026 model release overview](assets/diagrams/release-timeline-2026.svg)
 
@@ -43,7 +43,7 @@ The 2026 preview shows up to 10 events per month. [Open the full timeline](https
 
 Terms from documents for models first released in 2026. Each term counts once per distinct document. Frequency of mention does not measure adoption.
 
-**285 distinct documents:** 279 with source text, 6 using a catalog excerpt, and 0 without usable text.
+**287 distinct documents:** 281 with source text, 6 using a catalog excerpt, and 0 without usable text.
 
 ![2026 technical terms sized by document frequency](assets/diagrams/technical-word-cloud-2026.svg)
 
@@ -82,23 +82,25 @@ Browse archived PDFs by organization and year, or open the [flat PDF directory](
 Models with a source document, grouped by first release year. Month-only dates reflect the available date precision. Highlights are excerpts, not benchmark comparisons.
 
 <details open>
-<summary><b>2026 (309 models)</b></summary>
+<summary><b>2026 (311 models)</b></summary>
 
 | Release Date | Organization | Model | Highlights | Source | Archived PDF or Document Type |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-07 | InclusionAI (Ant Group) | Ling-3.2-flash | We introduce Ling-3.2-flash, a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token. It supports text, image, and video inputs in a 1M-token context window. On DeepSWE, Ling-3.2-flash solves 72.1% of multi-step engineering tasks in existing codebases, up from 59.7% for Ling-3.1-flash-1019. It also completes 19.1% of the terminal-based scientific workflows on Terminal-Bench-Science 0.1, more than four times the earlier model’s 4.3% p | https://huggingface.co/inclusionAI/Ling-3.2-flash/blob/e3042e5f03c61d012b1574a0956bb03b16f464fc/README.md | Model card |
+| 2026-12-07 | Google | magenta-realtime-3 | Music generation models, in particular ones targeted for continuous real-time generation and control, have a wide range of applications across various industries and domains. The following list of potential uses is not comprehensive. The purpose of this list is to provide contextual information about the possible use-cases that the model creators considered as part of model training and development. | https://huggingface.co/google/magenta-realtime-3/blob/d432ee581d834114ee99e1b11cca1b1d91f5b61b/README.md | Model card |
 | 2026-12-04 | MiniMax | MiniMax M4 | A natively multimodal MoE model with 2.74 trillion total parameters, 66 billion active parameters per token and a 1-million-token context window. The report covers MSA2 sparse attention, MFlashKV SSD offloading and multi-cluster reinforcement learning. | https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/d9eb072eccf724f68ad96c53d0a57cd887d4843c/docs/MiniMax_M4_Technical_Report.pdf | Technical report |
 | 2026-12-04 | OpenBMB | MiniCPM5-15B-A2.5B | MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device. | https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/blob/7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6/README.md | Model card |
 | 2026-12-04 | Microsoft | Sico-GUI-9B | We introduce Sico-GUI1, a framework for training graphical user interface (GUI) agents through data and model co-evolution. | https://raw.githubusercontent.com/microsoft/Sico/e473a7e42cd48bac5ae2cf9bed92edc8da9a4121/docs/papers/sico-gui.pdf | Technical report |
 | 2026-12-04 | Microsoft | Sico-GUI-4B | We introduce Sico-GUI1, a framework for training graphical user interface (GUI) agents through data and model co-evolution. | https://raw.githubusercontent.com/microsoft/Sico/e473a7e42cd48bac5ae2cf9bed92edc8da9a4121/docs/papers/sico-gui.pdf | Technical report |
-| 2026-12-03 | Alibaba | Qwen4-A3B | See source document. | https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/e45bb9529f2e6c3f4c2c91984926a3e1619f296d/README.md | Model card |
+| 2026-12-03 | Alibaba | Qwen4-A3B | See source document. | https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md | Model card |
+| 2026-12-03 | InternLM | Sage-Evolve-35B | Sage-Evolve-35B is a 35B-parameter Mixture-of-Experts (MoE) language model evolved through Sage Evolve 1.0, an automated post-training self-evolution framework driven by black-box dynamic capability observation. Given explicit capability objectives, autonomous research agents run a continuous, verifiable loop of diagnosis → planning → data construction → training → outcome validation to iteratively advance model capabilities. | https://huggingface.co/internlm/Sage-Evolve-35B/blob/c411848dbe0badadb89ba2107dbf560996252d28/README.md | Model card |
 | 2026-12-02 | Allen AI | MolmoWeb 2 | See source document. | https://allenai.org/papers/molmoweb2 | Technical report |
 | 2026-12-02 | Google | Gemini 4 Live | We’re introducing Gemini 4 Live and Gemini 4 Live Translate to provide faster, more natural real-time voice interactions and speech translation. These models reduce latency and improve reasoning, helping you communicate and complete tasks more effectively across languages and devices. You can try these updates today in the Gemini app, Google Translate, and Google AI Studio, or look for them in our upcoming intelligent eyewear launching on December 10. | https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/ | Official technical page |
 | 2026-12-02 | NVIDIA | asenavln-4b | Part of ASENA: Self-evolving Agents for Embodied Navigation (arXiv). The inference code is the asena\_vln/ folder of the ASENA code release. | https://huggingface.co/nvidia/asenavln-4b/blob/99061da317e612db070ce3eeef3e3fade5bc2bc4/README.md | Model card |
 | 2026-12-02 | Allen AI | Molmo3-8B | Molmo3-ER Molmo3-SR Spatial QAs Balance + subsample Original Condensed Data volume Performance Diverse scenes Unified scene parsing Entities Fact Value O1→ O2 Dir. C1 right O1 – O2 Distance 1.70 m O1 Length 2.81 m O2 – C1 Visibility 75% Spatial fact curation LLM Q A QA synthesis Synthesis &amp; Condensation Perspective From the man’s perspective, where is the woman? On his left. State reasoning Did the robot place the plate in the rack? No, it is on the table. Planning Which actions are needed to cook the meat? 3, 6, 7. Affordance Find free space inside the | https://allenai.org/papers/molmo3 | Technical report |
 | 2026-12-01 | InclusionAI (Ant Group) | SingVL\_S1\_27B | The full public runs used the Scheme1 v2 evaluation adapter with BF16 SDPA, one forward pass per question, the original candidate order, and temperature 1. The maximum prompt length was 65,536 tokens for Text and 10,000 for Vision. The Vision evaluation used an image area range of 65,536–1,806,336 pixels. The downloadable inference adapter uses the same attention and candidate readout with native Transformers preprocessing and text question batching. | https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/31cb3c0661f88addd272a686583411ab62bcac1d/README.md | Model card |
 | 2026-12-01 | Amazon | Amazon Ergo | An open-weight mixture-of-experts model for software engineering and agentic workflows, with 1.1 trillion total and 55 billion active parameters. The AWS service card covers use cases, evaluations and limitations. | https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html | System card |
-| 2026-11-30 | InclusionAI (Ant Group) | ZwZ2-27B-Qwen3.8 | ZwZ2-27B-Qwen3.8 is the Qwen3.8-27B-based model in Zooming-without-Zooming-v2 (ZwZ2). It learns to connect visual evidence across regions through comparison, aggregation, matching, and multi-step reasoning. Training uses full images; inference requires no zooming tools. | https://huggingface.co/inclusionAI/ZwZ2-27B-Qwen3.8/blob/7165ab61a4da23569eaa8510657e5e5e846ea387/README.md | Model card |
+| 2026-11-30 | InclusionAI (Ant Group) | ZwZ2-27B-Qwen3.8 | ZwZ2-27B-Qwen3.8 is the Qwen3.8-27B-based model in Zooming-without-Zooming-v2 (ZwZ2). It learns to connect visual evidence across regions through comparison, aggregation, matching, and multi-step reasoning. Training uses full images; inference requires no zooming tools. | https://huggingface.co/inclusionAI/ZwZ2-27B-Qwen3.8/blob/a423671148742e4b277a591ebf07ec600cd98d67/README.md | Model card |
 | 2026-11-30 | Allen AI | DR-Tulu2-4B | See source document. | https://huggingface.co/allenai/DR-Tulu2-4B/blob/bde87918a2252548660c1ed7cdb46bc87fc341d9/README.md | Model card |
 | 2026-11-30 | Allen AI | molmoweb2\_9B\_stage2 | This is an intermediate training checkpoint. To use MolmoWeb2 as an agent, use the final RL model allenai/molmoweb2\_9B. | https://huggingface.co/allenai/molmoweb2_9B_stage2/blob/38b4c9e5fb287a17d7925417cdc60b98cf57df73/README.md | Model card |
 | 2026-11-30 | Allen AI | molmoweb2\_9B\_stage1 | This is an intermediate training checkpoint. To use MolmoWeb2 as an agent, use the final RL model allenai/molmoweb2\_9B. | https://huggingface.co/allenai/molmoweb2_9B_stage1/blob/72a98a8ddef4ac2e3f4b1a8d9d72c7e475aa12b5/README.md | Model card |

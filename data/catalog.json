@@ -4457,7 +4457,7 @@
       "release_url": "https://huggingface.co/nvidia/Kimi-K2.7-Code-NVFP4",
       "released_on": "2026-07-06",
       "report": {
-        "highlights": "The NVIDIA Kimi-K2.7-Code NVFP4 model is the quantized version of the Moonshot AI's Kimi-K2.7-Code model, which is an auto-regressive language model that uses an optimized transformer architecture. For more information, please check [here](https://huggingface.co/moonshotai/Kimi-K2.7-Code). The NVIDIA Kimi-K2.7-Code NVFP4 model is quantized with [Model Optimizer](https://github.com/NVIDIA/Model-Optimizer).",
+        "highlights": "The NVIDIA Kimi-K2.7-Code NVFP4 model is the quantized version of the Moonshot AI's Kimi-K2.7-Code model, which is an auto-regressive language model that uses an optimized transformer architecture. For more information, please check here. The NVIDIA Kimi-K2.7-Code NVFP4 model is quantized with Model Optimizer.",
         "id": "https://huggingface.co/nvidia/Kimi-K2.7-Code-NVFP4/README.md",
         "kind": "model card",
         "revision": "9f28d60908c98034bb288e755566764eac77cc0d",
@@ -4620,7 +4620,7 @@
       "release_url": "https://huggingface.co/tencent/Hy4-flash",
       "released_on": "2026-11-17",
       "report": {
-        "highlights": "**Hy4 flash** is our most cost-effective Hy model to date, featuring 220B total parameters (including 64B Engram parameters) with just 12B active parameters per token. It natively accepts text and image inputs, generates text, and supports a context window of up to 1M tokens.",
+        "highlights": "Hy4 flash is our most cost-effective Hy model to date, featuring 220B total parameters (including 64B Engram parameters) with just 12B active parameters per token. It natively accepts text and image inputs, generates text, and supports a context window of up to 1M tokens.",
         "id": "https://huggingface.co/tencent/Hy4-flash/README.md",
         "kind": "model card",
         "revision": "1e3e4005da28b6ef7f53c1298b09c8e00bfc659e",
@@ -5445,11 +5445,11 @@
       "release_url": "https://huggingface.co/inclusionAI/ZwZ2-27B-Qwen3.8",
       "released_on": "2026-11-30",
       "report": {
-        "highlights": "**ZwZ2-27B-Qwen3.8** is the **Qwen3.8-27B**-based model in **Zooming-without-Zooming-v2 (ZwZ2)**. It learns to connect visual evidence across regions through comparison, aggregation, matching, and multi-step reasoning. Training uses full images; inference requires no zooming tools.",
+        "highlights": "ZwZ2-27B-Qwen3.8 is the Qwen3.8-27B-based model in Zooming-without-Zooming-v2 (ZwZ2). It learns to connect visual evidence across regions through comparison, aggregation, matching, and multi-step reasoning. Training uses full images; inference requires no zooming tools.",
         "id": "https://huggingface.co/inclusionAI/ZwZ2-27B-Qwen3.8/README.md",
         "kind": "model card",
-        "revision": "7165ab61a4da23569eaa8510657e5e5e846ea387",
-        "url": "https://huggingface.co/inclusionAI/ZwZ2-27B-Qwen3.8/blob/7165ab61a4da23569eaa8510657e5e5e846ea387/README.md"
+        "revision": "a423671148742e4b277a591ebf07ec600cd98d67",
+        "url": "https://huggingface.co/inclusionAI/ZwZ2-27B-Qwen3.8/blob/a423671148742e4b277a591ebf07ec600cd98d67/README.md"
       },
       "total_parameters": 27356728560
     },
@@ -5663,11 +5663,11 @@
       "release_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "released_on": "2026-12-03",
       "report": {
-        "highlights": "> [!Tip] > For users seeking managed, scalable inference without infrastructure maintenance, the official Qwen API service is provided by [Qwen Cloud](https://www.qwencloud.com). > > In particular, **Qwen4-35B-A3B** is served under the model name `qwen4-35b-a3b`, with more production features, e.g., official built-in tools. For more information, please refer to the [Qwen4-35B-A3B Overview](https://www.qwencloud.com/models/qwen4-35b-a3b).",
+        "highlights": "Since the release of Qwen3.8-Flash-Next, the community has embraced the Qwen4 architecture with remarkable creativity. Built for efficient inference, the Qwen4 architecture has already found its way into a wide range of new use cases through community-driven work, especially in local, self-hosted deployment.",
         "id": "https://huggingface.co/Qwen/Qwen4-35B-A3B/README.md",
         "kind": "model card",
-        "revision": "e45bb9529f2e6c3f4c2c91984926a3e1619f296d",
-        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/e45bb9529f2e6c3f4c2c91984926a3e1619f296d/README.md"
+        "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md"
       },
       "total_parameters": 35000000000
     },
@@ -6250,6 +6250,39 @@
         "url": "https://huggingface.co/thinkingmachines/Inkling/blob/828496eeae4c243ff1a22f7f28ff83694f2f7bc9/README.md"
       },
       "total_parameters": 952377623626
+    },
+    {
+      "hub_task": "audio-to-audio",
+      "id": "google--magenta-realtime-3",
+      "key": "google/magenta-realtime-3",
+      "model": "magenta-realtime-3",
+      "org": "Google",
+      "release_url": "https://huggingface.co/google/magenta-realtime-3",
+      "released_on": "2026-12-07",
+      "report": {
+        "highlights": "Music generation models, in particular ones targeted for continuous real-time generation and control, have a wide range of applications across various industries and domains. The following list of potential uses is not comprehensive. The purpose of this list is to provide contextual information about the possible use-cases that the model creators considered as part of model training and development.",
+        "id": "https://huggingface.co/google/magenta-realtime-3/README.md",
+        "kind": "model card",
+        "revision": "d432ee581d834114ee99e1b11cca1b1d91f5b61b",
+        "url": "https://huggingface.co/google/magenta-realtime-3/blob/d432ee581d834114ee99e1b11cca1b1d91f5b61b/README.md"
+      }
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "internlm--sage-evolve-35b",
+      "key": "internlm/sage-evolve-35b",
+      "model": "Sage-Evolve-35B",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-Evolve-35B",
+      "released_on": "2026-12-03",
+      "report": {
+        "highlights": "Sage-Evolve-35B is a 35B-parameter Mixture-of-Experts (MoE) language model evolved through Sage Evolve 1.0, an automated post-training self-evolution framework driven by black-box dynamic capability observation. Given explicit capability objectives, autonomous research agents run a continuous, verifiable loop of diagnosis → planning → data construction → training → outcome validation to iteratively advance model capabilities.",
+        "id": "https://huggingface.co/internlm/Sage-Evolve-35B/README.md",
+        "kind": "model card",
+        "revision": "c411848dbe0badadb89ba2107dbf560996252d28",
+        "url": "https://huggingface.co/internlm/Sage-Evolve-35B/blob/c411848dbe0badadb89ba2107dbf560996252d28/README.md"
+      },
+      "total_parameters": 35951822704
     }
   ],
   "version": 1
