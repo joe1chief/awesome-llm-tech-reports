@@ -1744,7 +1744,7 @@
       "release_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "released_on": "2026-10-17",
       "report": {
-        "highlights": "**DeepSeek-V4.1-Flash-1017** is a minor update to [**DeepSeek-V4.1-Flash**](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash), delivering substantial improvements across reasoning, coding, agentic tasks, and visual benchmarks. Alongside these gains, the model reduces task execution time and output length, enabling users to complete tasks faster and at lower cost and advancing the performance–cost Pareto frontier across multiple agent harnesses.",
+        "highlights": "DeepSeek-V4.1-Flash-1017 is a minor update to DeepSeek-V4.1-Flash, delivering substantial improvements across reasoning, coding, agentic tasks, and visual benchmarks. Alongside these gains, the model reduces task execution time and output length, enabling users to complete tasks faster and at lower cost and advancing the performance–cost Pareto frontier across multiple agent harnesses.",
         "id": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/README.md",
         "kind": "model card",
         "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
@@ -1824,7 +1824,7 @@
       "release_url": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
       "released_on": "2026-08-24",
       "report": {
-        "highlights": "> [!Tip] > For users seeking managed, scalable inference without infrastructure maintenance, the official Qwen API service is provided by [Qwen Cloud](https://www.qwencloud.com). > > In particular, **Qwen3.8-Flash** is the official version based on Qwen3.8-Flash-Next with more production features, e.g., 1M context length by default, official built-in tools. For more information, please refer to the [Qwen3.8-Flash Overview](https://www.qwencloud.com/models/qwen3.8-flash).",
+        "highlights": "This experimental preview of the architecture that will underpin Qwen4 is built around a fundamental rethinking of how the core components of modern large language models (LLMs) interact at scale.",
         "id": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/README.md",
         "kind": "model card",
         "revision": "812d96e10a0dd82b69d749e68693698cf6c36daa",
@@ -1888,7 +1888,7 @@
       "release_url": "https://huggingface.co/allenai/AstaBrief_8B_SFT",
       "released_on": "2026-09-10",
       "report": {
-        "highlights": ">[!NOTE] >**Recommended prompt**: This checkpoint was fine-tuned using this [SFT prompt](https://huggingface.co/datasets/allenai/AstaBrief_prompts/blob/main/sft_prompt.txt). For best results, we recommend using the same prompt format at inference time with your input query and section references. Using a different prompt or interaction format may lead to degraded or inconsistent behavior.",
+        "highlights": "Our SFT training procedure improves the performance of the base Qwen3-8B model on the ScholarQA-CS2 test set, a set of 100 user-written computer science research questions.",
         "id": "https://huggingface.co/allenai/AstaBrief_8B_SFT/README.md",
         "kind": "model card",
         "revision": "d2d57580d2255422a4c1e4ca4efb6b169a134351",
@@ -2121,7 +2121,7 @@
       "release_url": "https://huggingface.co/internlm/InternLumina-U2",
       "released_on": "2026-09-01",
       "report": {
-        "highlights": "Intern Lumina U2 is a unified multimodal model that brings language, image, video and 3D into a single framework, covering text QA, text-to-image generation, image understanding, image editing, video understanding and 3D understanding with one model. It is a 16B-parameter MoE with 1B active parameters (16B-A1B), pairing an efficient sparse backbone with an 8-codebook fully-discrete visual representation built on [AToken](https://github.com/apple/ml-atoken).",
+        "highlights": "Intern Lumina U2 is a unified multimodal model that brings language, image, video and 3D into a single framework, covering text QA, text-to-image generation, image understanding, image editing, video understanding and 3D understanding with one model. It is a 16B-parameter MoE with 1B active parameters (16B-A1B), pairing an efficient sparse backbone with an 8-codebook fully-discrete visual representation built on AToken.",
         "id": "https://huggingface.co/internlm/InternLumina-U2/README.md",
         "kind": "model card",
         "revision": "8e3d57f3cb190323334752952a622bb5b97086c1",
@@ -2996,7 +2996,7 @@
       "release_url": "https://huggingface.co/inclusionAI/LBS-27B",
       "released_on": "2026-10-26",
       "report": {
-        "highlights": "Training uses **only synthetic GUI grounding data**, with no general-domain data or VQA questions: approximately **10K cold-start SFT examples**, followed by **80 GRPO steps** with a batch size of **64** and **8 rollouts per prompt**.",
+        "highlights": "Training uses only synthetic GUI grounding data, with no general-domain data or VQA questions: approximately 10K cold-start SFT examples, followed by 80 GRPO steps with a batch size of 64 and 8 rollouts per prompt.",
         "id": "https://huggingface.co/inclusionAI/LBS-27B/README.md",
         "kind": "model card",
         "revision": "e6ab883fa2b1d2579bf2616d38b6989b4af0333d",
@@ -4636,7 +4636,7 @@
       "release_url": "https://huggingface.co/tencent/Hy4-flash-base",
       "released_on": "2026-11-17",
       "report": {
-        "highlights": "**Hy4 flash** is our most cost-effective Hy model to date, featuring 220B total parameters (including 64B Engram parameters) with just 12B active parameters per token. It natively accepts text and image inputs, generates text, and supports a context window of up to 1M tokens.",
+        "highlights": "Hy4 flash is our most cost-effective Hy model to date, featuring 220B total parameters (including 64B Engram parameters) with just 12B active parameters per token. It natively accepts text and image inputs, generates text, and supports a context window of up to 1M tokens.",
         "id": "https://huggingface.co/tencent/Hy4-flash-base/README.md",
         "kind": "model card",
         "revision": "92ea759bac93e6eda1837d474d180b368dcb69a8",
@@ -6283,6 +6283,42 @@
         "url": "https://huggingface.co/internlm/Sage-Evolve-35B/blob/c411848dbe0badadb89ba2107dbf560996252d28/README.md"
       },
       "total_parameters": 35951822704
+    },
+    {
+      "hub_task": "text-to-speech",
+      "id": "meituan--longcat-audiodit2-nar",
+      "key": "meituan/longcat-audiodit2-nar",
+      "model": "LongCat-AudioDiT2-NAR",
+      "org": "Meituan",
+      "release_url": "https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B",
+      "released_on": "2026-12-09",
+      "report": {
+        "highlights": "LongCat-AudioDiT2 builds on LongCat-AudioDiT by introducing a block-autoregressive variant and a unified post-training framework for both autoregressive (AR) and non-autoregressive (NAR) diffusion TTS. The framework combines few-step distillation with reinforcement learning.",
+        "id": "https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B/README.md",
+        "kind": "model card",
+        "revision": "0697b64cfd792c801a93e3045e18bc2bba9693e3",
+        "url": "https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B/blob/0697b64cfd792c801a93e3045e18bc2bba9693e3/README.md"
+      },
+      "total_parameters": 3500000000
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "meituan--vgr-searcher",
+      "key": "meituan/vgr-searcher",
+      "model": "VGR-Searcher",
+      "org": "Meituan",
+      "release_url": "https://huggingface.co/meituan-longcat/VGR-Searcher-9B",
+      "released_on": "2026-11-27",
+      "report": {
+        "highlights": "With recent advances in training data synthesis, multimodal deep search agents can integrate interleaved textual and visual evidence to guide subsequent searches and answer complex questions. Yet many questions in existing training datasets require little further visual reasoning once the agent identifies the entity depicted in the image. To encourage visual evidence gathering and multimodal reasoning, we introduce a novel data synthesis pipeline for questions that require agents to continuously resolve visual clues across successive searches. Specifical",
+        "id": "arxiv:2611.35691",
+        "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2611.35691v2",
+        "published_on": "2026-11-26",
+        "revision": "2",
+        "url": "https://arxiv.org/abs/2611.35691v2"
+      },
+      "total_parameters": 9409813744
     }
   ],
   "version": 1

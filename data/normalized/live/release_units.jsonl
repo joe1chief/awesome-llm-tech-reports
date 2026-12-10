@@ -165,6 +165,7 @@
 {"first_catalog_date":"2026-11-25","name":"Raon-1 mini","publisher":"KRAFTON","release_unit_id":"ru:krafton/raon-1-mini","variant_ids":["krafton--raon-1-mini"]}
 {"first_catalog_date":"2026-07","name":"LongCat-2.0","publisher":"Meituan","release_unit_id":"ru:meituan/longcat-2-0","variant_ids":["2026-07_longcat_2_0"]}
 {"first_catalog_date":"2026-11-04","name":"LongCat-2.5","publisher":"Meituan","release_unit_id":"ru:meituan/longcat-2-5","variant_ids":["meituan--longcat-2-5"]}
+{"first_catalog_date":"2026-12-09","name":"LongCat-AudioDiT2-NAR","publisher":"Meituan","release_unit_id":"ru:meituan/longcat-audiodit2-nar","variant_ids":["meituan--longcat-audiodit2-nar"]}
 {"first_catalog_date":"2025-09","name":"LongCat-Flash","publisher":"Meituan","release_unit_id":"ru:meituan/longcat-flash","variant_ids":["2025-09_longcat_flash"]}
 {"first_catalog_date":"2026-01","name":"LongCat-Flash-Lite","publisher":"Meituan","release_unit_id":"ru:meituan/longcat-flash-lite","variant_ids":["2026-01_longcat_flash_lite"]}
 {"first_catalog_date":"2026-07-31","name":"LongCat-Flash-Lite-Sparse","publisher":"Meituan","release_unit_id":"ru:meituan/longcat-flash-lite-sparse","variant_ids":["meituan--longcat-flash-lite-sparse"]}
@@ -177,6 +178,7 @@
 {"first_catalog_date":"2025-10","name":"LongCat-Video","publisher":"Meituan","release_unit_id":"ru:meituan/longcat-video","variant_ids":["2025-10_longcat_video"]}
 {"first_catalog_date":"2026-05","name":"LongCat-Video-Avatar-1.5","publisher":"Meituan","release_unit_id":"ru:meituan/longcat-video-avatar-1-5","variant_ids":["2026-05_longcat_video_avatar_1_5"]}
 {"first_catalog_date":"2026-11-13","name":"LongCat-Video-Avatar-1.6","publisher":"Meituan","release_unit_id":"ru:meituan/longcat-video-avatar-1-6","variant_ids":["meituan--longcat-video-avatar-1-6"]}
+{"first_catalog_date":"2026-11-27","name":"VGR-Searcher","publisher":"Meituan","release_unit_id":"ru:meituan/vgr-searcher","variant_ids":["meituan--vgr-searcher"]}
 {"first_catalog_date":"2025-04","name":"Llama 4 Scout/Maverick","publisher":"Meta","release_unit_id":"ru:meta/llama-4-scout-maverick","variant_ids":["2025-04_llama_4_scout_maverick"]}
 {"first_catalog_date":"2026-11-09","name":"Muse Ember","publisher":"Meta","release_unit_id":"ru:meta/muse-ember","variant_ids":["meta--muse-ember"]}
 {"first_catalog_date":"2026-04-08","name":"Muse Spark","publisher":"Meta","release_unit_id":"ru:meta/muse-spark","variant_ids":["meta--muse-spark"]}

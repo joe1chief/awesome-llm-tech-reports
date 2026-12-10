@@ -6,7 +6,7 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 377,
+    "total_models": 379,
     "total_orgs": 36,
     "milestones_count": 58,
     "date_range": {
@@ -14,13 +14,14 @@
       "end": "2026-12"
     },
     "camp_breakdown": {
+      "China-based Labs": 187,
       "Google": 41,
-      "China-based Labs": 185,
       "Other Global": 116,
       "OpenAI": 18,
       "Anthropic": 17
     },
     "org_breakdown": {
+      "Meituan": 16,
       "Google": 41,
       "InclusionAI (Ant Group)": 45,
       "Microsoft": 10,
@@ -40,7 +41,6 @@
       "Tencent": 32,
       "Cloudflare": 2,
       "OpenAI": 18,
-      "Meituan": 14,
       "Nex-AGI": 1,
       "ByteDance": 8,
       "Meta": 4,
@@ -59,13 +59,13 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Agent & Coding": 138,
-      "Vision & Multimodal": 159,
+      "Audio & Speech": 46,
+      "Agent & Coding": 139,
+      "Vision & Multimodal": 160,
       "Video": 39,
-      "Medical & Science": 60,
+      "Medical & Science": 61,
       "MoE": 82,
-      "Reasoning / CoT": 142,
-      "Audio & Speech": 45,
+      "Reasoning / CoT": 144,
       "Open Weights": 38
     },
     "monthly_trend": [
@@ -159,15 +159,34 @@
       },
       {
         "month": "2026-11",
-        "count": 90
+        "count": 91
       },
       {
         "month": "2026-12",
-        "count": 14
+        "count": 15
       }
     ]
   },
   "models": [
+    {
+      "id": "meituan--longcat-audiodit2-nar",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "Meituan",
+      "model": "LongCat-AudioDiT2-NAR",
+      "highlights": "LongCat-AudioDiT2 builds on LongCat-AudioDiT by introducing a block-autoregressive variant and a unified post-training framework for both autoregressive (AR) and non-autoregressive (NAR) diffusion TTS. The framework combines few-step distillation with reinforcement learning.",
+      "link": "https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B/blob/0697b64cfd792c801a93e3045e18bc2bba9693e3/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Audio & Speech"
+      ],
+      "released_on": "2026-12-09",
+      "report_kind": "model card",
+      "total_parameters": 3500000000
+    },
     {
       "id": "google--magenta-realtime-3",
       "date": "2026-12",
@@ -557,6 +576,29 @@
       "released_on": "2026-11-30",
       "report_kind": "model card",
       "total_parameters": 4539265536
+    },
+    {
+      "id": "meituan--vgr-searcher",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "Meituan",
+      "model": "VGR-Searcher",
+      "highlights": "With recent advances in training data synthesis, multimodal deep search agents can integrate interleaved textual and visual evidence to guide subsequent searches and answer complex questions. Yet many questions in existing training datasets require little further visual reasoning once the agent identifies the entity depicted in the image. To encourage visual evidence gathering and multimodal reasoning, we introduce a novel data synthesis pipeline for questions that require agents to continuously resolve visual clues across successive searches. Specifical",
+      "link": "https://arxiv.org/abs/2611.35691v2",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Reasoning / CoT",
+        "Agent & Coding",
+        "Vision & Multimodal"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.35691v2",
+      "released_on": "2026-11-27",
+      "report_kind": "technical report",
+      "total_parameters": 9409813744,
+      "document_published_on": "2026-11-26"
     },
     {
       "id": "internlm--sage-med-preview",
@@ -3463,12 +3505,14 @@
       "month": 9,
       "org": "Allen AI",
       "model": "AstaBrief_8B_SFT",
-      "highlights": "",
+      "highlights": "Our SFT training procedure improves the performance of the base Qwen3-8B model on the ScholarQA-CS2 test set, a set of 100 user-written computer science research questions.",
       "link": "https://huggingface.co/allenai/AstaBrief_8B_SFT/blob/d2d57580d2255422a4c1e4ca4efb6b169a134351/README.md",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
-      "tags": [],
+      "tags": [
+        "Medical & Science"
+      ],
       "released_on": "2026-09-10",
       "report_kind": "model card"
     },
@@ -4077,12 +4121,14 @@
       "month": 8,
       "org": "Alibaba",
       "model": "Qwen3.8-Flash-Next",
-      "highlights": "",
+      "highlights": "This experimental preview of the architecture that will underpin Qwen4 is built around a fundamental rethinking of how the core components of modern large language models (LLMs) interact at scale.",
       "link": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/812d96e10a0dd82b69d749e68693698cf6c36daa/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": true,
-      "tags": [],
+      "tags": [
+        "Reasoning / CoT"
+      ],
       "released_on": "2026-08-24",
       "report_kind": "model card"
     },

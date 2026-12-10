@@ -4865,6 +4865,19 @@
         "Training Data"
       ]
     },
+    "d0d222a55666cb822a57842f9a75279a269bf786fed5c6d9aed7c0445abbca99": {
+      "check_on": "2036-12-07",
+      "revision": "18b9d8fd1a710933fc847c5524a82afde0eef1efd593887214d715129e5fda1e",
+      "source": "model card",
+      "terms": [
+        "Diffusion",
+        "Distillation",
+        "Fine-tuning",
+        "LoRA",
+        "Post-training",
+        "Reinforcement Learning"
+      ]
+    },
     "d170283db76935dac692295e9f2ae17f195f49dc68e2bd52845f61048cacc1f8": {
       "check_on": "2026-12-13",
       "revision": "bf25dcde63a10151bafcd90755e83313af8d6a7d3474ecc611f0cdba87b5bc98",
@@ -5325,6 +5338,29 @@
         "Reasoning",
         "Reinforcement Learning",
         "Supervised Fine-tuning"
+      ]
+    },
+    "e54f66245de4c40926e5218a563dd53ada3c74b5f5aa6ddf1f9a04f23d2a47c9": {
+      "check_on": "2036-12-07",
+      "revision": "8a0ebd94429285654f83c3a6b49c862a534e8e9310e535802877965045e2c95a",
+      "source": "source PDF",
+      "terms": [
+        "Asynchronous Training",
+        "Fine-tuning",
+        "Image Retrieval",
+        "Multimodal",
+        "Multimodal Evaluation",
+        "Multimodal Reasoning",
+        "Multimodal Retrieval",
+        "Policy Optimization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Retrieval",
+        "Sequence Policy Optimization",
+        "Supervised Fine-tuning",
+        "Tool Use",
+        "Training Data",
+        "Vision-Language"
       ]
     },
     "e635a17533d223726ba21a87bfe69dc7fe64cb5064d071bc265519ea94f42b57": {
