@@ -36,6 +36,49 @@ METRICS = {
     "tpot": ("tpot", "time", r"\btpot\b|time.per.output.token"),
     "speedup": ("speedup", "factor", r"\bspeed\w*\b|\bfaster\b"),
 }
+# Shared by the outbound extraction contract and the authoritative offline gate.
+BASE_ITEM_FIELDS = frozenset({"release_unit_id", "variant_id", "section_id", "section_path", "verbatim_quote"})
+ITEM_FIELDS = {
+    "facts": frozenset({"concept_id", "stance"}),
+    "experiments": frozenset({"metric", "value", "unit", "conditions"}),
+    "candidates": frozenset({"canonical_name", "reason"}),
+}
+CONDITION_KEYS = frozenset({
+    "benchmark", "task", "split", "protocol", "hardware", "batch_size", "precision", "configuration",
+    "temperature", "sequence_length", "dataset", "workload", "metric_variant", "benchmark_version",
+})
+UNIT_DIMENSIONS = {
+    "parameters": frozenset({"parameters"}), "tokens": frozenset({"tokens"}),
+    "score": frozenset({"percent", "points"}), "time": frozenset({"ms"}),
+    "throughput": frozenset({"tokens/s", "requests/s"}), "factor": frozenset({"×"}),
+}
+PREFERRED_SOURCE_UNITS = {
+    "parameters": ("parameters", "thousand parameters", "million parameters", "billion parameters", "trillion parameters"),
+    "tokens": ("tokens", "thousand tokens", "million tokens", "billion tokens", "trillion tokens"),
+    "score": ("percent", "points"), "time": ("s", "ms", "us"),
+    "throughput": ("tokens/s", "requests/s"), "factor": ("×",),
+}
+
+
+def extraction_contract(collections):
+    contract = {"items": {
+        field: {
+            "required_keys": sorted((BASE_ITEM_FIELDS | ITEM_FIELDS[field]) - {"variant_id"}),
+            "optional_keys": ["variant_id"],
+            "additional_keys_allowed": False,
+        } for field in collections
+    }}
+    if "facts" in collections:
+        contract["stances"] = sorted(STANCES)
+    if "experiments" in collections:
+        contract["metric_units"] = {
+            name: PREFERRED_SOURCE_UNITS[kind] for name, kind, _ in METRICS.values()
+        }
+        contract["condition_keys"] = sorted(CONDITION_KEYS)
+        contract["max_conditions"] = 12
+    return contract
+
+
 CUES = {
     "author_use": re.compile(r"\b(?:we\s+(?:(?:also|further|then|jointly|explicitly|now)\s+)?(?:use|adopt|employ|implement|integrate|introduce|utili[sz]e|deploy|train|pretrain|design)|(?:our|the proposed|this)\s+(?:model|architecture|approach|method|system|implementation|training|framework|decoder)\b[^.;\n]{0,75}\b(?:uses?|adopts?|employs?|integrates?|incorporates?|features?|consists|leverages?|trains?|implements?|applies)|(?:is|are|was|were)\s+(?:trained|pretrained|implemented|built|equipped|deployed)\s+(?:with|using|on))\b", re.I),
     "baseline": re.compile(r"\bbaselines?\b|\bas (?:a|the) baseline\b|\bcompared (?:to|with|against)\b", re.I),
@@ -246,12 +289,9 @@ def _conditions(item, quote):
     ctx = item.get("conditions", {})
     if not isinstance(ctx, dict) or len(ctx) > 12:
         raise Reject("invalid_conditions")
-    permitted = {"benchmark", "task", "split", "protocol", "hardware", "batch_size", "precision",
-                 "configuration", "temperature", "sequence_length", "dataset", "workload", "metric_variant",
-                 "benchmark_version"}
     result = {}
     for key, val in ctx.items():
-        if key not in permitted:
+        if key not in CONDITION_KEYS:
             raise Reject("unknown_condition")
         if val is None:
             continue
@@ -293,11 +333,7 @@ def _experiment(item, quote, section, context):
         raise Reject("unsupported_metric")
     metric, kind, cue = METRICS[metric]
     dim, scale = _dimension(_text(item.get("unit"), 80))
-    allowed = {
-        "parameters": {"parameters"}, "tokens": {"tokens"}, "score": {"percent", "points"},
-        "time": {"ms"}, "throughput": {"tokens/s", "requests/s"}, "factor": {"×"},
-    }
-    if dim not in allowed[kind]:
+    if dim not in UNIT_DIMENSIONS[kind]:
         raise Reject("metric_unit_mismatch")
     value = _decimal(item.get("value")) * scale
     if value < 0 or dim in {"tokens", "parameters"} and (value <= 0 or value != value.to_integral_value()):
@@ -471,13 +507,7 @@ def validate_response(document, payload, concepts, allowed_release_units, *, all
             try:
                 if not isinstance(item, dict):
                     raise Reject("invalid_item")
-                base_fields = {"release_unit_id", "variant_id", "section_id", "section_path", "verbatim_quote"}
-                extra = {
-                    "facts": {"concept_id", "stance"},
-                    "experiments": {"metric", "value", "unit", "conditions"},
-                    "candidates": {"canonical_name", "reason"},
-                }[field]
-                if set(item) - (base_fields | extra):
+                if set(item) - (BASE_ITEM_FIELDS | ITEM_FIELDS[field]):
                     raise Reject("unknown_item_fields")
                 unit, variant = _scope(item, allowed_release_units, allowed_variant_ids, variant_to_unit)
                 sid = item.get("section_id")
