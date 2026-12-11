@@ -126,7 +126,8 @@ def preview(root, output, as_of):
             hashes[relative] = file_hash(staged / relative)
         manifest = {
             "preview_only": True, "taxonomy_sha256": TO, "catalog_sha256": current["catalog_sha256"],
-            "as_of": as_of, "documents": [row for row in before["documents"] if row["doc_id"] in admitted_docs],
+            "as_of": as_of, "documents": [{**row, "vocabulary_rescan_required": True}
+                                       for row in before["documents"] if row["doc_id"] in admitted_docs],
             "counts": {label: len(bucket) for label, bucket in rows.items()}, "output_sha256": hashes,
         }
         install(staged, BASE_PATH, json_text(manifest).encode())

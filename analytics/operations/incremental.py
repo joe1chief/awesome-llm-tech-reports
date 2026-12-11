@@ -117,7 +117,8 @@ def _ordered(inventory, previous, prev_docs, today, interval):
             retained[identifier] = current
         last = _iso(current.get("last_attempt_on"))
         complete = current.get("extraction") == "complete"
-        if (not complete or current.get("last_check_status") == "parse_failed"
+        if (not complete or current.get("vocabulary_rescan_required") is True
+                or current.get("last_check_status") == "parse_failed"
                 or (not _immutable(doc, current) and today - last >= interval)):
             # Untouched entries first; a retry never blocks every subsequent document.
             due.append((last, complete, identifier))
@@ -206,16 +207,17 @@ def run_incremental(
             rows["rejected"].append({"doc_id": did, "collection": "document", "code": "parse_failed"})
             continue
         seen = parsed["source_sha256"]
-        if (did in preserved and prior.get("source_sha256") == seen
-                and prior.get("parser_version") == parsed["parser_version"]):
+        same_verified_source = (did in preserved and prior.get("source_sha256") == seen
+                                and prior.get("parser_version") == parsed["parser_version"])
+        if same_verified_source and prior.get("vocabulary_rescan_required") is not True:
             ledger[did] = {**prior, "last_attempt_on": as_of, "last_check_status": "unchanged",
                            "source_fingerprint": fingerprint}
             stats["reused"] += 1
             continue
-        if did in preserved:
+        if did in preserved and not same_verified_source:
             stats["invalidated"] += 1
-        preserved.discard(did)
-        touched.add(did)
+            preserved.discard(did)
+            touched.add(did)
         entry = {
             "doc_id": did, "parser": "parsed", "parser_version": parsed["parser_version"],
             "source_sha256": seen, "source_kind": parsed.get("source_kind"),
@@ -235,13 +237,20 @@ def run_incremental(
             stats["failed"] += 1
             failure_code = ("budget_exhausted" if str(failure).startswith("budget")
                             else "extraction_incomplete")
-            ledger[did] = {**entry, "extraction": failure_code, "last_check_status": failure_code}
+            if same_verified_source:
+                # Previously verified evidence remains valid, but still needs a new-vocabulary scan.
+                ledger[did] = {**prior, "last_attempt_on": as_of, "last_check_status": failure_code,
+                               "source_fingerprint": fingerprint}
+            else:
+                ledger[did] = {**entry, "extraction": failure_code, "last_check_status": failure_code}
             rows["rejected"].append({"doc_id": did, "collection": "document", "code": failure_code})
             # Still observe selected source revisions. Never retry charged requests
             # after a failed provider or exhausted budget within the same run.
             provider_blocked = True
             continue
         stats["extracted"] += 1
+        preserved.discard(did)
+        touched.add(did)
         ledger[did] = {**entry, "extraction": "complete", "first_observed_on": as_of,
                        "last_check_status": "extracted"}
         for key in DATASETS:

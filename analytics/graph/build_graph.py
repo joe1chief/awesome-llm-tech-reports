@@ -375,6 +375,11 @@ def build_graph(root: Path, as_of: str) -> dict:
         "verified_evidence_used_in_layer1": len(cited_ids),
         "pilot_only": True,
     }
+    migrated = {doc_id for doc_id, _ in observation_dates
+                if ledger.get(doc_id, {}).get("vocabulary_rescan_required") is True}
+    if migrated:
+        coverage["migrated_documents_pending_rescan"] = len(migrated)
+        coverage["complete_current_vocabulary_documents"] = coverage["complete_documents"] - len(migrated)
     windows = _months(cutoff)
     sampled_by_month = {month: len(cohort.get(month, set())) for month in windows}
     scope_coverage = {"document": coverage["documents_with_graph_quote"], "section": len(section_count)}

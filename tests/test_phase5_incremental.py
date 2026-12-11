@@ -145,3 +145,30 @@ def test_same_bytes_retains_cursor_and_transient_fallback_preserves_pins(tmp_pat
     ledger = json.loads((failed / "data/extracted/manifest.json").read_bytes())["documents"]
     assert {row["source_kind"] for row in ledger} == {"arxiv_html"}
     assert {row["last_check_status"] for row in ledger} == {"parse_failed"}
+
+
+def test_reviewed_migration_rescans_same_bytes_even_before_revalidation_interval(tmp_path, monkeypatch):
+    monkeypatch.setenv("LLM_API_KEY", "unit-test-placeholder")
+    before, failed, after = [tmp_path / d for d in ("before", "failed", "after")]
+    for root in (before, failed, after):
+        create_source(root, docs=(("a", "tier_1_full_report"),))
+    assert live(before, None)["extracted"] == 1
+    manifest_path = before / "data/extracted/manifest.json"
+    prior = json.loads(manifest_path.read_bytes())
+    prior["documents"][0]["vocabulary_rescan_required"] = True
+    manifest_path.write_text(json.dumps(prior))
+    attempts = []
+
+    def failure(*args):
+        attempts.append("attempt")
+        return {}, {}, "provider failed"
+
+    out = live(failed, before, as_of="2026-12-10", extract=failure)
+    assert (out["scanned"], out["reused"], out["failed"], out["retained_completed"]) == (1, 0, 1, 1)
+    assert attempts == ["attempt"]
+    assert json.loads((failed / "data/extracted/manifest.json").read_bytes())["documents"][0][
+        "vocabulary_rescan_required"] is True
+    out = live(after, failed, as_of="2026-12-11")
+    assert (out["reused"], out["extracted"]) == (0, 1)
+    assert "vocabulary_rescan_required" not in json.loads(
+        (after / "data/extracted/manifest.json").read_bytes())["documents"][0]

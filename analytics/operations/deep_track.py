@@ -116,7 +116,7 @@ def apply_delta(root, delta):
     return meta
 
 
-def run(root, *, as_of, dry_run, max_docs, max_cost_usd, output):
+def run(root, *, as_of, dry_run, max_docs, max_cost_usd, output, reviewed_migration=False):
     exact_date(as_of)
     if not 1 <= max_docs <= 100:
         raise ValueError("max_docs must be between 1 and 100")
@@ -126,11 +126,22 @@ def run(root, *, as_of, dry_run, max_docs, max_cost_usd, output):
         raise ValueError("A snapshot already exists at or after this cutoff; no API calls issued")
     if not dry_run and as_of != datetime.now(timezone.utc).date().isoformat():
         raise ValueError("Live observations must use the current UTC day")
+    if not dry_run and (not output or output.exists() and any(output.iterdir())):
+        raise ValueError("Live mode needs an empty staging destination before any API call")
+    if reviewed_migration and max_docs > 5:
+        raise ValueError("The reviewed migration pilot permits at most five document checks")
     with ExitStack() as stack:
         cache = root / ".cache"
         cache.mkdir(exist_ok=True)
         work = Path(stack.enter_context(TemporaryDirectory(prefix="deep-work-", dir=cache)))
-        if current.is_file():
+        migration_receipt = None
+        if reviewed_migration:
+            from analytics.operations.taxonomy_migration_preview import preview
+
+            prior_dir = Path(stack.enter_context(TemporaryDirectory(prefix="deep-migration-", dir=cache)))
+            previous = prior_dir / "reviewed"
+            migration_receipt = preview(root, previous, as_of)
+        elif current.is_file():
             previous, _ = stack.enter_context(active_workspace(root))
         else:
             # Phase 2–3 baseline is admitted unchanged; it is not a Phase 5 historical replay.
@@ -148,14 +159,25 @@ def run(root, *, as_of, dry_run, max_docs, max_cost_usd, output):
         base = commit(root)
         receipt = run_incremental(work, root, previous, as_of=as_of, max_docs=max_docs,
                                   max_cost_usd=max_cost_usd, dry_run=dry_run)
+        if migration_receipt:
+            receipt["migrated_facts"] = migration_receipt["after"]["facts"]
+            receipt["migration_quarantined"] = migration_receipt["after"]["rejected"]
+            receipt["migration_source_taxonomy"] = migration_receipt["source_taxonomy_sha256"]
+            receipt["migration_target_taxonomy"] = migration_receipt["target_taxonomy_sha256"]
         if dry_run:
             # Exercise pinned graph/atlas integrity without live reads or producing a fake observation.
             atlas = build_atlas(root)
             receipt["validated_snapshot"] = atlas["metadata"]["as_of"]
             receipt["graph_edges_checked"] = len(atlas["technical_kg"]["edges"])
             return receipt
-        if not output:
-            raise ValueError("Live mode requires an explicit staging directory")
+        if migration_receipt:
+            # Do not stage a replacement snapshot from migration-only or failed extraction.
+            if not receipt.get("extracted"):
+                return {**receipt, "published_stage": False}
+            manifest = work / "data/extracted/manifest.json"
+            install(work, manifest.relative_to(work), json_text({
+                **read(manifest), "reviewed_vocabulary_migration": migration_receipt,
+            }).encode())
         if not receipt.get("state_changed"):
             return {**receipt, "published_stage": False}
         stamp = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
@@ -169,7 +191,7 @@ def run(root, *, as_of, dry_run, max_docs, max_cost_usd, output):
 def summary(receipt):
     counts = receipt.get("counts", {})
     fields = {k: receipt[k] for k in ("mode", "eligible", "due", "selected", "scanned", "reused", "extracted", "failed", "deferred",
-              "validated_snapshot", "graph_edges_checked", "api_calls", "input_tokens", "output_tokens",
+              "validated_snapshot", "graph_edges_checked", "migrated_facts", "migration_quarantined", "api_calls", "input_tokens", "output_tokens",
               "estimated_billed_usd", "unreported_usage_reserve_usd", "published_stage") if k in receipt}
     budget = receipt.get("budget", {})
     for k in ("api_calls", "input_tokens", "output_tokens", "estimated_billed_usd", "unreported_usage_reserve_usd"):
@@ -191,6 +213,8 @@ def main():
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--reviewed-taxonomy-migration", action="store_true",
+                        help="Rebuild the exact audited legacy migration before a bounded manual pilot")
     parser.add_argument("--apply-delta", type=Path)
     args = parser.parse_args()
     if args.apply_delta:
@@ -209,7 +233,8 @@ def main():
         except (ArithmeticError, ValueError):
             parser.error("Cost cap must be finite and non-negative.")
     receipt = run(ROOT, as_of=args.as_of, dry_run=not args.live, max_docs=args.max_docs,
-                  max_cost_usd=args.max_cost_usd, output=args.output)
+                  max_cost_usd=args.max_cost_usd, output=args.output,
+                  reviewed_migration=args.reviewed_taxonomy_migration)
     report = summary(receipt)
     print(report, end="")
     if filename := os.environ.get("GITHUB_STEP_SUMMARY"):
