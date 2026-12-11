@@ -1,197 +1,59 @@
 name: Technical Observatory Deep Track
 
 on:
-  schedule:
-    - cron: '41 17 * * *'
   workflow_dispatch:
     inputs:
       mode:
+        description: Confirm this one-time, artifact-only five-document pilot
         type: choice
         options: [dry-run, live]
         default: dry-run
-      max_docs:
-        description: Maximum Tier 1 or Tier 2 source checks
-        type: number
-        default: 5
-      max_cost_usd:
-        description: Optional explicit USD cap, or leave blank and permit uncapped explicitly
-        type: string
-      allow_uncapped:
-        type: boolean
-        default: false
-      publish:
-        type: choice
-        options: [artifact, pr, direct]
-        default: artifact
 
 permissions:
   contents: read
 
 concurrency:
-  group: observatory-deep-track
+  group: observatory-deep-track-one-time-pilot
   cancel-in-progress: false
 
 jobs:
   extract:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref == 'refs/heads/dot/deep-track-pilot-20261211' && inputs.mode == 'live' && github.run_attempt == 1
+    environment: openai
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    outputs:
-      staged: ${{ steps.deep.outputs.staged }}
-      publish: ${{ steps.plan.outputs.publish }}
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ github.sha }}
+          ref: aa46b004933fd6ad1fd1c8495dd0c53e40aa3d5c
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e
-      - name: Validate requested operating mode
-        id: plan
-        env:
-          EVENT: ${{ github.event_name }}
-          REQUESTED_MODE: ${{ inputs.mode }}
-          REQUESTED_PUBLISH: ${{ inputs.publish }}
-          REQUESTED_MAX_DOCS: ${{ inputs.max_docs }}
-          REQUESTED_CAP: ${{ inputs.max_cost_usd }}
-          REQUESTED_UNCAPPED: ${{ inputs.allow_uncapped }}
-          ENABLE_LIVE: ${{ vars.REPORTS_DEEP_LIVE }}
-          SCHEDULE_PUBLISH: ${{ vars.REPORTS_DEEP_PUBLISH }}
-          SCHEDULE_DOCS: ${{ vars.REPORTS_DEEP_MAX_DOCS }}
-          SCHEDULE_CAP: ${{ vars.REPORTS_DEEP_MAX_COST_USD }}
-          SCHEDULE_UNCAPPED: ${{ vars.REPORTS_DEEP_ALLOW_UNCAPPED }}
-          ENABLE_DIRECT: ${{ vars.REPORTS_DEEP_ALLOW_DIRECT }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          if [[ "$EVENT" == schedule ]]; then
-            mode=dry-run
-            [[ "$ENABLE_LIVE" != true ]] || mode=live
-            publish=${SCHEDULE_PUBLISH:-artifact}
-            docs=${SCHEDULE_DOCS:-5}
-            cap=$SCHEDULE_CAP
-            uncapped=$SCHEDULE_UNCAPPED
-          else
-            mode=${REQUESTED_MODE:-dry-run}
-            publish=${REQUESTED_PUBLISH:-artifact}
-            docs=${REQUESTED_MAX_DOCS:-5}
-            cap=$REQUESTED_CAP
-            uncapped=$REQUESTED_UNCAPPED
-          fi
-          [[ "$mode" == live || "$mode" == dry-run ]]
-          [[ "$publish" == artifact || "$publish" == pr || "$publish" == direct ]]
-          [[ "$docs" =~ ^[1-9][0-9]{0,2}$ ]] && (( docs <= 100 ))
-          [[ -z "$cap" || "$cap" =~ ^[0-9]+([.][0-9]+)?$ ]]
-          if [[ "$mode" == live ]]; then
-            [[ "$ENABLE_LIVE" == true ]]
-            if [[ -n "$cap" ]]; then [[ "$uncapped" != true ]]; else [[ "$uncapped" == true ]]; fi
-            [[ "$publish" != direct || "$ENABLE_DIRECT" == true ]]
-          else
-            publish=artifact
-          fi
-          printf 'mode=%s\npublish=%s\ndocs=%s\ncap=%s\nuncapped=%s\n' \
-            "$mode" "$publish" "$docs" "$cap" "$uncapped" >> "$GITHUB_OUTPUT"
-      - name: Run offline dry-run
-        if: steps.plan.outputs.mode == 'dry-run'
-        env:
-          BATCH: ${{ steps.plan.outputs.docs }}
-        run: uv run python -m analytics.operations.deep_track --dry-run --max-docs "$BATCH"
-      - name: Process changed source documents
+      - name: Run one live batch and seal the delta
         id: deep
-        if: steps.plan.outputs.mode == 'live'
         env:
-          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'https://api.openai.com/v1' }}
-          LLM_MODEL: ${{ secrets.LLM_MODEL || 'gpt-6-luna' }}
-          LLM_INPUT_USD_PER_MTOK: ${{ vars.LLM_INPUT_USD_PER_MTOK }}
-          LLM_OUTPUT_USD_PER_MTOK: ${{ vars.LLM_OUTPUT_USD_PER_MTOK }}
-          BATCH: ${{ steps.plan.outputs.docs }}
-          CAP: ${{ steps.plan.outputs.cap }}
+          LLM_API_KEY: ${{ secrets.OPENAI }}
+          LLM_BASE_URL: https://api.openai.com/v1
         shell: bash
         run: |
           set -euo pipefail
-          [[ -n "$LLM_API_KEY" ]] || { echo "::error::Configure a repository LLM_API_KEY for Deep Track."; exit 1; }
-          [[ -n "$LLM_INPUT_USD_PER_MTOK" ]] || unset LLM_INPUT_USD_PER_MTOK
-          [[ -n "$LLM_OUTPUT_USD_PER_MTOK" ]] || unset LLM_OUTPUT_USD_PER_MTOK
-          cost=(--no-cost-cap)
-          if [[ -n "$CAP" ]]; then cost=(--max-cost-usd "$CAP"); fi
+          [[ -n "$LLM_API_KEY" ]] || { echo "::error::Missing OPENAI environment Secret."; exit 1; }
           uv run --group phase2-pdf python -m analytics.operations.deep_track \
-            --live --max-docs "$BATCH" "${cost[@]}" --output "$RUNNER_TEMP/deep-delta"
-      - name: Upload only gated derived assets
+            --live --max-docs 5 --no-cost-cap --output "$RUNNER_TEMP/deep-delta"
+      - name: Verify the sealed delta in the disposable checkout
+        if: steps.deep.outputs.staged == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --no-sync python -m analytics.operations.deep_track --apply-delta "$RUNNER_TEMP/deep-delta"
+          uv run --no-sync python -m analytics.publish_atlas --check
+      - name: Upload sealed verification artifact
         if: steps.deep.outputs.staged == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: deep-delta-${{ github.run_id }}-${{ github.run_attempt }}
+          name: deep-track-pilot-${{ github.run_id }}
           path: ${{ runner.temp }}/deep-delta/
           if-no-files-found: error
-          retention-days: 14
-
-  publish:
-    needs: extract
-    if: needs.extract.outputs.staged == 'true' && needs.extract.outputs.publish != 'artifact'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: write
-      pull-requests: write
-    outputs:
-      live_ref: ${{ steps.ship.outputs.live_ref }}
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: ${{ github.sha }}
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e
-      - uses: actions/download-artifact@v4
-        with:
-          name: deep-delta-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/deep-delta
-      - name: Validate staged content before authorized publication
-        shell: bash
-        run: |
-          set -euo pipefail
-          uv run python -m analytics.operations.deep_track --apply-delta "$RUNNER_TEMP/deep-delta" > "$RUNNER_TEMP/deep-files"
-          uv run --no-sync python -m analytics.publish_atlas --check
-          make check
-          while IFS= read -r file; do git add -- "$file"; done < "$RUNNER_TEMP/deep-files"
-          uv run --no-sync python -m analytics.storage.sync_artifacts audit --staged
-      - name: Publish only against the unchanged default branch
-        id: ship
-        env:
-          GH_TOKEN: ${{ github.token }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-          MODE: ${{ needs.extract.outputs.publish }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          [[ "$(git ls-remote origin "refs/heads/$DEFAULT_BRANCH" | cut -f1)" == "$GITHUB_SHA" ]] || {
-            echo "::error::Fast Track or a contributor advanced main; no writes made. Review the sealed artifact."; exit 1;
-          }
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -m "Refresh sealed Observatory evidence"
-          if [[ "$MODE" == direct ]]; then
-            git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"
-            echo "live_ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          else
-            branch="bot/observatory-deep-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-            git push origin "HEAD:refs/heads/$branch"
-            uv run --no-sync python -c 'from pathlib import Path; from analytics.operations.deep_track import summary; from analytics.operations.state import read; m=read(Path("data/extracted/deep/manifest.json")); print(summary({**m.get("incremental", {}), **m}))' > "$RUNNER_TEMP/deep-pr.md"
-            gh pr create --base "$DEFAULT_BRANCH" --head "$branch" --title "Refresh sealed Observatory evidence" \
-              --body-file "$RUNNER_TEMP/deep-pr.md"
-          fi
-
-  deploy:
-    needs: publish
-    if: needs.publish.outputs.live_ref != ''
-    uses: ./.github/workflows/deploy.yml
-    with:
-      ref: ${{ needs.publish.outputs.live_ref }}
-      require_current: true
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
+          retention-days: 7
