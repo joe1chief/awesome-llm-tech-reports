@@ -2283,7 +2283,7 @@
       "release_url": "https://huggingface.co/microsoft/FrogNano-4B-2609",
       "released_on": "2026-09-17",
       "report": {
-        "highlights": "FrogNano is derived from Qwen/Qwen3.5-4B, a general-purpose post-trained model designed for language, reasoning, coding, agentic, and multimodal tasks. FrogNano inherits Qwen3.5-4B's dense 32-layer hybrid Gated DeltaNet and gated-attention architecture, but its additional post-training is text-only and focused on repository-level software engineering. The model is further trained using reinforcement learning on approximately 1,500 synthetic SWE task environments generated and calibrated against the evolving policy using TaskPilot. Training uses the five-",
+        "highlights": "FrogNano is derived from Qwen/Qwen3.5-4B, a general-purpose post-trained model designed for language, reasoning, coding, agentic, and multimodal tasks. FrogNano inherits Qwen3.5-4B's dense 32-layer hybrid Gated DeltaNet and gated-attention architecture, but its additional post-training is text-only and focused on repository-level software engineering. The model is further trained using reinforcement learning on approximately 1,500 synthetic SWE task environments generated and calibrated against the evolving policy using TaskPilot. Training uses the",
         "id": "https://huggingface.co/microsoft/FrogNano-4B-2609/README.md",
         "kind": "model card",
         "revision": "b90468c11a913c1916b4542b4b7a530ec42024a4",
@@ -4422,7 +4422,7 @@
       "release_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16",
       "released_on": "2026-08-05",
       "report": {
-        "highlights": "> *Looking for the post-trained model? See [NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16) for the full-precision release, or [NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4) for optimized inference.*",
+        "highlights": "Looking for the post-trained model? See NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 for the full-precision release, or NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4 for optimized inference.",
         "id": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16/README.md",
         "kind": "model card",
         "revision": "434456c9a6753f29d24e23c95d622aaf17111b3b",
@@ -4639,8 +4639,8 @@
         "highlights": "Hy4 flash is our most cost-effective Hy model to date, featuring 220B total parameters (including 64B Engram parameters) with just 12B active parameters per token. It natively accepts text and image inputs, generates text, and supports a context window of up to 1M tokens.",
         "id": "https://huggingface.co/tencent/Hy4-flash-base/README.md",
         "kind": "model card",
-        "revision": "92ea759bac93e6eda1837d474d180b368dcb69a8",
-        "url": "https://huggingface.co/tencent/Hy4-flash-base/blob/92ea759bac93e6eda1837d474d180b368dcb69a8/README.md"
+        "revision": "03e6bd9b999947851848f0b6ee9657919c7f88d3",
+        "url": "https://huggingface.co/tencent/Hy4-flash-base/blob/03e6bd9b999947851848f0b6ee9657919c7f88d3/README.md"
       }
     },
     {
@@ -4758,11 +4758,11 @@
       "release_url": "https://huggingface.co/tencent/Hy4-base",
       "released_on": "2026-11-18",
       "report": {
-        "highlights": "**Hy4** is a new-generation Mixture-of-Experts (MoE) flagship model developed by the Tencent Hy Team, supporting text and image understanding. The language backbone comprises 770B total parameters, of which 49B are activated per token. It consists of 78 layers, with a standard dense FFN in the first layer and MoE FFNs in the remaining 77 layers. Each MoE layer contains 256 routed experts and 1 shared expert; every token activates the top-8 routed experts along with the shared expert. In addition to the backbone, a 5-layer DFly2 drafter (3.3B parameters) ",
+        "highlights": "Hy4 is a new-generation Mixture-of-Experts (MoE) flagship model developed by the Tencent Hy Team, supporting text and image understanding. The language backbone comprises 770B total parameters, of which 49B are activated per token. It consists of 78 layers, with a standard dense FFN in the first layer and MoE FFNs in the remaining 77 layers. Each MoE layer contains 256 routed experts and 1 shared expert; every token activates the top-8 routed experts along with the shared expert. In addition to the backbone, a 5-layer DFly2 drafter (3.3B parameters) is",
         "id": "https://huggingface.co/tencent/Hy4-base/README.md",
         "kind": "model card",
-        "revision": "675c0473ce606f8f8f1e9c079de1caa79eb1db40",
-        "url": "https://huggingface.co/tencent/Hy4-base/blob/675c0473ce606f8f8f1e9c079de1caa79eb1db40/README.md"
+        "revision": "0ba747eda9d6fda230a9145482eb9b331e4ce55d",
+        "url": "https://huggingface.co/tencent/Hy4-base/blob/0ba747eda9d6fda230a9145482eb9b331e4ce55d/README.md"
       },
       "total_parameters": 771142535581
     },
@@ -5428,11 +5428,11 @@
       "release_url": "https://huggingface.co/inclusionAI/SingVL_S1_27B",
       "released_on": "2026-12-01",
       "report": {
-        "highlights": "The full public runs used the Scheme1 v2 evaluation adapter with BF16 SDPA, one forward pass per question, the original candidate order, and temperature 1. The maximum prompt length was 65,536 tokens for Text and 10,000 for Vision. The Vision evaluation used an image area range of 65,536–1,806,336 pixels. The downloadable inference adapter uses the same attention and candidate readout with native Transformers preprocessing and text question batching.",
+        "highlights": "The full public runs used the Scheme1 v2 evaluation adapter with BF16 SDPA, one forward pass per question, the original candidate order, and temperature 1. The maximum prompt length was 65,536 tokens for Text and 10,000 for Vision. The Vision evaluation used 64–2,304 image tokens (65,536–2,359,296 pixels with a 32-pixel merge grid). The downloadable inference adapter uses the same attention and candidate readout with native Transformers preprocessing and text question batching.",
         "id": "https://huggingface.co/inclusionAI/SingVL_S1_27B/README.md",
         "kind": "model card",
-        "revision": "31cb3c0661f88addd272a686583411ab62bcac1d",
-        "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/31cb3c0661f88addd272a686583411ab62bcac1d/README.md"
+        "revision": "70b27f6f80e7566a74ecae8a0470854dae9f77f3",
+        "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/70b27f6f80e7566a74ecae8a0470854dae9f77f3/README.md"
       },
       "total_parameters": 27781427952
     },
@@ -5680,7 +5680,7 @@
       "release_url": "https://huggingface.co/allenai/Molmo3-8B",
       "released_on": "2026-12-02",
       "report": {
-        "highlights": "Molmo3-ER Molmo3-SR Spatial QAs Balance + subsample Original Condensed Data volume Performance Diverse scenes Unified scene parsing Entities Fact Value O1→ O2 Dir. C1 right O1 – O2 Distance 1.70 m O1 Length 2.81 m O2 – C1 Visibility 75% Spatial fact curation LLM Q A QA synthesis Synthesis & Condensation Perspective From the man’s perspective, where is the woman? On his left. State reasoning Did the robot place the plate in the rack? No, it is on the table. Planning Which actions are needed to cook the meat? 3, 6, 7. Affordance Find free space inside the ",
+        "highlights": "Vision-language models (VLMs) remain unreliable at recovering 3D geometry, establishing corre- spondences across viewpoints, and precisely grounding spatial queries. Unifying these capabilities is challenging because spatial supervision is fragmented across tasks and precise spatial outputs are difficult to express through language alone. These limitations are particularly pronounced in open models, limiting the academic and open-source communities in building upon advances in spatial understanding. We introduce Molmo3, a fully open VLM that unifies",
         "id": "https://allenai.org/papers/molmo3",
         "kind": "technical report",
         "pdf": "https://allenai.org/papers/molmo3",
@@ -5698,7 +5698,7 @@
       "release_url": "https://huggingface.co/allenai/Molmo3-4B",
       "released_on": "2026-11-24",
       "report": {
-        "highlights": "Molmo3-ER Molmo3-SR Spatial QAs Balance + subsample Original Condensed Data volume Performance Diverse scenes Unified scene parsing Entities Fact Value O1→ O2 Dir. C1 right O1 – O2 Distance 1.70 m O1 Length 2.81 m O2 – C1 Visibility 75% Spatial fact curation LLM Q A QA synthesis Synthesis & Condensation Perspective From the man’s perspective, where is the woman? On his left. State reasoning Did the robot place the plate in the rack? No, it is on the table. Planning Which actions are needed to cook the meat? 3, 6, 7. Affordance Find free space inside the ",
+        "highlights": "Vision-language models (VLMs) remain unreliable at recovering 3D geometry, establishing corre- spondences across viewpoints, and precisely grounding spatial queries. Unifying these capabilities is challenging because spatial supervision is fragmented across tasks and precise spatial outputs are difficult to express through language alone. These limitations are particularly pronounced in open models, limiting the academic and open-source communities in building upon advances in spatial understanding. We introduce Molmo3, a fully open VLM that unifies",
         "id": "https://allenai.org/papers/molmo3",
         "kind": "technical report",
         "pdf": "https://allenai.org/papers/molmo3",
@@ -6208,11 +6208,11 @@
       "release_url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner",
       "released_on": "2026-11-23",
       "report": {
-        "highlights": "**Network Architecture:** Qwen3.5-9B (`Qwen3_5ForConditionalGeneration`). A 27-layer vision encoder processes the images, and a 32-layer language decoder uses linear and full attention to generate the report. [Model configuration](config.json)",
+        "highlights": "Network Architecture: Qwen3.5-9B (Qwen3_5ForConditionalGeneration). A 27-layer vision encoder processes the images, and a 32-layer language decoder uses linear and full attention to generate the report. Model configuration",
         "id": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/README.md",
         "kind": "model card",
-        "revision": "5f2669f10539f2b15cf39f10f3ce8d37b59db2ce",
-        "url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/5f2669f10539f2b15cf39f10f3ce8d37b59db2ce/README.md"
+        "revision": "667a7c5d3423741eb0571f58cb2d23f67f2cdcc3",
+        "url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/667a7c5d3423741eb0571f58cb2d23f67f2cdcc3/README.md"
       },
       "total_parameters": 9409813744
     },
