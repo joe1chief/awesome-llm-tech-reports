@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "taxonomy_sha256": "f1be9441096a4430bb67f463a1284e9a4dd5c2c6be4f5275a3a7df899fe6311f",
+  "parser_version": "phase2-parser-1:pypdf=7.3.0:pymupdf=1.26.7",
+  "cases": [
+    {
+      "doc_id": "doc:04eb74b45d38ed5eebaff8aa",
+      "release_unit_id": "ru:meituan/longcat-flash-omni",
+      "source_url": "https://arxiv.org/html/2511.00279#S4.SS2",
+      "source_sha256": "832f7acf7002fe06f52408268d580ae7f01d8a46518eb45138e8cceee3871e45",
+      "positives": [
+        {
+          "id": "longcat-dpo-adopted",
+          "bucket": "facts",
+          "section_path": ["LongCat-Flash-Omni Technical Report", "4 Post-Training", "4.2 Reinforcement Learning"],
+          "excerpt": "we employ the Direct Preference Optimization (DPO) (Rafailov et al., 2023) during the reinforcement learning stage.",
+          "match": {"concept_id": "direct_preference_optimization", "stance": "adopted_production"}
+        }
+      ]
+    },
+    {
+      "doc_id": "doc:091ab744310c99cafcef9a5e",
+      "release_unit_id": "ru:anthropic/claude-opus-5-5",
+      "source_url": "https://www.anthropic.com/claude-opus-5-5-system-card#page=179",
+      "source_sha256": "7311c9c6bbb16d012f1c12c7418b05949fcf7ae3e30d2c40f22050074b2a7378",
+      "positives": [
+        {
+          "id": "opus-frontierswe-v2",
+          "bucket": "experiments",
+          "page": 179,
+          "excerpt": "Claude Opus 5.5 scored 62.3% on FrontierSWE v2",
+          "match": {"metric": "score", "value": 62.3, "unit": "percent", "conditions": {"benchmark": "frontierswe v2"}}
+        },
+        {
+          "id": "opus-cursorbench-max",
+          "bucket": "experiments",
+          "page": 179,
+          "excerpt": "Opus 5.5 scored 57.8% on CursorBench at max effort",
+          "match": {
+            "metric": "score", "value": 57.8, "unit": "percent", "conditions": {"benchmark": "cursorbench"},
+            "any_condition": {"configuration": ["max", "max effort"], "protocol": ["max", "max effort"]}
+          }
+        }
+      ]
+    }
+  ]
+}
