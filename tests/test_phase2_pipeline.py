@@ -227,3 +227,86 @@ def test_conflicting_acronym_is_quarantined_and_evidence_is_deduplicated():
     assert len(checked) == 1 and checked[0]["evidence_ids"] == ["one", "two"]
     assert rejected[0]["item_id"] == "f:drop"
     assert reconcile_document_facts(facts[::-1], sources[::-1], concepts) == (checked, rejected)
+
+
+@pytest.mark.parametrize("sample", ["longcat_evidence", "opus_experiment_shape"])
+def test_source_first_contract_and_targeted_repair(tmp_path, sample):
+    from analytics.extraction import validators
+
+    is_fact = sample == "longcat_evidence"
+    # Public LongCat report excerpt; the Opus system-card field error is
+    # represented by a synthetic number, not a claim about that model.
+    passage = (
+        "we employ the Direct Preference Optimization (DPO) (Rafailov et al., 2023) during the reinforcement learning stage."
+        if is_fact else "Benchmark DemoEval accuracy is 72 percent."
+    )
+    unrelated = "The next section describes the remainder of the training pipeline."
+    doc = {**REPORT, "sections": [{**REPORT["sections"][0], "text": passage + "\n" + unrelated}]}
+    ontology = {**ONTOLOGY, "concepts": [{
+        **ONTOLOGY["concepts"][0], "concept_id": "dpo", "canonical_name": "Direct Preference Optimization", "aliases": ["DPO"]
+    }]}
+    evidence = {"section_id": "s0", "section_path": ["Architecture"], "release_unit_id": "ru:demo"}
+    calls = []
+
+    def transport(_, body):
+        request = json.loads(body["messages"][1]["content"])
+        instruction = body["messages"][0]["content"]
+        contract = request["output_contract"]
+        calls.append(request)
+        assert "Select evidence BEFORE assigning labels" in instruction
+        assert "no ellipses" in instruction
+        if "candidates array" in instruction:
+            assert set(contract["items"]) == {"candidates"}
+            return {"candidates": []}, {}, None
+        assert set(contract["items"]) == {"facts", "experiments"}
+        for metric, units in contract["metric_units"].items():
+            for unit in units:
+                assert validators._dimension(unit)[0] in validators.UNIT_DIMENSIONS[validators.METRICS[metric][1]]
+        assert "benchmark" not in contract["items"]["experiments"]["required_keys"]
+        assert "benchmark" in contract["condition_keys"]
+        assert not contract["items"]["experiments"]["additional_keys_allowed"]
+        repair = "gate_failures" in request
+        if is_fact:
+            row = {**evidence, "concept_id": "dpo", "stance": "adopted_production",
+                   "verbatim_quote": passage if repair else unrelated}
+            expected = "concept_not_in_quote"
+            result = {"facts": [row], "experiments": []}
+        else:
+            row = {**evidence, "metric": "accuracy", "value": 72, "unit": "percent", "verbatim_quote": passage,
+                   "conditions": {"benchmark": "DemoEval"}}
+            if not repair:
+                row["benchmark"] = row.pop("conditions")["benchmark"]
+            expected = "unknown_item_fields"
+            result = {"facts": [], "experiments": [row]}
+        if repair:
+            assert request["gate_failures"][0]["code"] == expected
+            assert request["repair_actions"][expected]
+        return result, {}, None
+
+    result, metrics, error = pipeline.extract_document(
+        Extractor(tmp_path, CONFIG, Budget("1"), transport=transport), doc, SCOPE, ontology
+    )
+    assert not error and not result["rejected"]
+    assert (metrics["initial_valid"], metrics["retry_valid"]) == (0, 1)
+    assert len(calls) == 3
+    assert len(result["facts" if is_fact else "experiments"]) == 1
+    assert result["evidence"][0]["verbatim_quote"] == passage
+    if is_fact:
+        assert metrics["initial_quote_pass"] == 1  # Exact source text alone cannot validate the concept.
+
+
+def test_legacy_recovery_keeps_original_request_contract(tmp_path):
+    def transport(_, body):
+        prompt = json.loads(body["messages"][1]["content"])
+        instruction = body["messages"][0]["content"]
+        assert set(prompt) == {"subjects", "taxonomy_by_problem", "sections", "metric_names"}
+        assert prompt["metric_names"] == list(pipeline.METRICS)
+        assert instruction in (pipeline.SYSTEM + "\n" + pipeline.FACT_INSTRUCTION,
+                               pipeline.SYSTEM + "\n" + pipeline.CANDIDATE_INSTRUCTION)
+        result = {"candidates": []} if "candidates array" in instruction else {"facts": [], "experiments": []}
+        return result, {}, None
+
+    _, _, error = pipeline.extract_document(
+        Extractor(tmp_path, CONFIG, Budget("1"), transport=transport), REPORT, SCOPE, ONTOLOGY, replay_legacy=True
+    )
+    assert not error

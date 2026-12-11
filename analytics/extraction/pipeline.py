@@ -16,7 +16,7 @@ from analytics.extraction.llm_extractor import (
 from analytics.extraction.parser import ParserError, parse_document
 from analytics.extraction.semantics import reconcile_document_facts
 from analytics.extraction.taxonomy import load_taxonomy, sealed_taxonomy
-from analytics.extraction.validators import reconcile_conflicts, validate_response
+from analytics.extraction.validators import extraction_contract, reconcile_conflicts, validate_response
 from analytics.schemas import DisclosureTier
 
 
@@ -54,6 +54,39 @@ CANDIDATE_INSTRUCTION = (
     "release_unit_id, section_id, section_path and a short verbatim_quote mentioning the term. "
     "An empty array is valid. These items are review candidates, never facts."
 )
+
+
+SOURCE_FIRST = (
+    " Select evidence BEFORE assigning labels. Copy a single contiguous passage from the same supplied section; "
+    "no ellipses, paraphrase, stitched spans, or invented table labels. "
+    "For a fact, check that this passage literally contains a supplied concept name or alias AND an explicit "
+    "stance cue for the scoped model; a concept elsewhere in the document cannot support the row. "
+    "Prefer a direct first-party use sentence in the methods or training section. Do not turn another model's "
+    "baseline, a citation, a hypothetical, or a missing detail into adoption. If the same passage cannot support "
+    "the concept, subject and stance, omit the item. For a candidate use the actual technical term from the "
+    "passage as canonical_name; do not coin a label. For an experiment use only the supplied output_contract keys, "
+    "metric-unit pairs and conditions. Use value (a number or decimal string) and unit separately; preserve the "
+    "source scale, e.g. 32 and thousand tokens. The quote must support the metric, value, unit AND every stated "
+    "condition. Omit unsupported optional conditions, but omit the whole experiment if retaining it would lose "
+    "context needed to interpret or compare the measurement. Put all supported conditions inside conditions "
+    "(use {} when none); never add top-level benchmark, notes, or confidence. Skip unsupported metrics instead "
+    "of relabeling them as score."
+)
+
+REPAIR_ACTIONS = {
+    "concept_not_in_quote": "Find a contiguous quote containing a listed alias and the same stance; otherwise drop.",
+    "candidate_not_in_quote": "Use the literal technical term in the quote or drop the candidate.",
+    "adoption_not_explicit": "Find direct scoped author-use evidence, never infer adoption from Related Work.",
+    "missing_citation_signal": "Use a quote and section with explicit citation evidence or drop.",
+    "quote_not_found_in_section": "Copy directly from the supplied section or omit; do not paraphrase.",
+    "unknown_item_fields": "Use only the declared keys; preserve supported conditions inside conditions.",
+    "unsupported_metric": "Use only a faithfully equivalent contract metric or drop; do not substitute generic score.",
+    "metric_unit_mismatch": "Check the metric/unit pair against the contract and the original text or drop.",
+    "numeric_value_or_unit_not_in_quote": "Use the source value and unit without rounding, or drop.",
+    "unsupported_unit": "Use a dimension-compatible source unit listed in the contract or drop.",
+    "unknown_condition": "Use the allowed condition keys without changing the measurement scope.",
+    "condition_not_in_quote": "Quote the condition with the value, or drop if needed to interpret the result.",
+}
 
 
 def load_jsonl(path):
@@ -250,9 +283,15 @@ def extract_document(extractor, document, scope, taxonomy, *, replay_legacy=Fals
     for chunk_index, sections in enumerate(chunks(document["sections"])):
         # Validate only text actually sent, even if a claimed quote occurs elsewhere.
         subset = {**document, "sections": sections}
-        prompt = {**binding, "sections": sections, "metric_names": METRICS}
         for idx, (keys, instruction) in enumerate(((CLOSED, FACT_INSTRUCTION), (OPEN, CANDIDATE_INSTRUCTION))):
             stage_key = "closed" if idx == 0 else "open"
+            # Keep the exact historical body for pinned cache-only recovery.
+            prompt = {**binding, "sections": sections}
+            if replay_legacy:
+                prompt["metric_names"] = METRICS
+            else:
+                prompt["output_contract"] = extraction_contract(keys)
+                instruction += SOURCE_FIRST
             try:
                 payload, error = extractor.call(document, signature, SYSTEM + "\n" + instruction, prompt,
                                                 stage=stage_key, attempt=0)
@@ -284,6 +323,11 @@ def extract_document(extractor, document, scope, taxonomy, *, replay_legacy=Fals
                 for r in correction_receipts if isinstance(payload, dict) and isinstance(payload.get(r["collection"]), list)
                 and type(r["index"]) is int and 0 <= r["index"] < len(payload[r["collection"]])
             ], "correction": "Return only corrected rejected proposals; drop any without exact source support."}
+            if not replay_legacy:
+                correction["repair_actions"] = {
+                    code: REPAIR_ACTIONS[code]
+                    for code in sorted({r["code"] for r in correction_receipts} & REPAIR_ACTIONS.keys())
+                }
             try:
                 result, error = extractor.call(document, signature, SYSTEM + "\n" + instruction, correction,
                                                stage=stage_key, attempt=1)
