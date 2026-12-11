@@ -2895,7 +2895,7 @@
       "status": "scanned"
     }
   ],
-  "catalog_sha256": "4af72e9cd984164f9d341268d4ed85f834afb3b0dd71ba70e566777200aca6fa",
+  "catalog_sha256": "11f1f39290a11c741d4b09155283c095847b523e420c37949e70e7171cc3d7a2",
   "concept_labels": {
     "agent-evaluation": "Agent evaluation",
     "aime-2024": "AIME 2024",
