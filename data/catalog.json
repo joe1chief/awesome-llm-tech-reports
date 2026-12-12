@@ -3290,11 +3290,11 @@
       "release_url": "https://huggingface.co/nvidia/Nemotron-3.5-Parse",
       "released_on": "2026-09-03",
       "report": {
-        "highlights": "One H200, BF16, 2,078 pages, median of three runs, using the best tested native draft length at each concurrency. See the [benchmark protocol and data](dflash2/performance/README.md). This direct-engine, greedy benchmark is separate from the HTTP pass-mode timings.",
+        "highlights": "One H200, BF16, 2,078 pages, median of three runs, using the best tested native draft length at each concurrency. See the benchmark protocol and data. This direct-engine, greedy benchmark is separate from the HTTP pass-mode timings.",
         "id": "https://huggingface.co/nvidia/Nemotron-3.5-Parse/README.md",
         "kind": "model card",
-        "revision": "b2df0e5fcedd292f502e92255d5d3db5b8070685",
-        "url": "https://huggingface.co/nvidia/Nemotron-3.5-Parse/blob/b2df0e5fcedd292f502e92255d5d3db5b8070685/README.md"
+        "revision": "c06ae3d0360b0c7ad02dd2c8ca678eb8d379f423",
+        "url": "https://huggingface.co/nvidia/Nemotron-3.5-Parse/blob/c06ae3d0360b0c7ad02dd2c8ca678eb8d379f423/README.md"
       }
     },
     {
@@ -4775,7 +4775,7 @@
       "release_url": "https://huggingface.co/tencent/Hy4-FP8",
       "released_on": "2026-11-18",
       "report": {
-        "highlights": "**Hy4** is a new-generation Mixture-of-Experts (MoE) flagship model developed by the Tencent Hy Team, supporting text and image understanding. The language backbone comprises 770B total parameters, of which 49B are activated per token. It consists of 78 layers, with a standard dense FFN in the first layer and MoE FFNs in the remaining 77 layers. Each MoE layer contains 256 routed experts and 1 shared expert; every token activates the top-8 routed experts along with the shared expert. In addition to the backbone, a 5-layer DFly2 drafter (3.3B parameters) ",
+        "highlights": "Hy4 is a new-generation Mixture-of-Experts (MoE) flagship model developed by the Tencent Hy Team, supporting text and image understanding. The language backbone comprises 770B total parameters, of which 49B are activated per token. It consists of 78 layers, with a standard dense FFN in the first layer and MoE FFNs in the remaining 77 layers. Each MoE layer contains 256 routed experts and 1 shared expert; every token activates the top-8 routed experts along with the shared expert. In addition to the backbone, a 5-layer DFly2 drafter (3.3B parameters) is",
         "id": "https://huggingface.co/tencent/Hy4-FP8/README.md",
         "kind": "model card",
         "revision": "78037597c0ed338334957bd94f881f6853cf5dc5",
@@ -4792,11 +4792,11 @@
       "release_url": "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
       "released_on": "2026-11-19",
       "report": {
-        "highlights": "**LingSante-3.1-flash** is an open-weight Mixture-of-Experts model that combines complex medical reasoning, professional healthcare communication, evidence-based deep research, and long-horizon medical tasks. Built on [Ling-3.1-flash](https://huggingface.co/inclusionAI/Ling-3.1-flash), it has **560 billion total parameters**, activates **25 billion parameters per token**, and supports a **1-million-token context window**.",
+        "highlights": "LingSante-3.1-flash is an open-weight Mixture-of-Experts model that combines complex medical reasoning, professional healthcare communication, evidence-based deep research, and long-horizon medical tasks. Built on Ling-3.1-flash, it has 560 billion total parameters, activates 25 billion parameters per token, and supports a 1-million-token context window.",
         "id": "https://huggingface.co/inclusionAI/LingSante-3.1-flash/README.md",
         "kind": "model card",
-        "revision": "fd356b3ba21ab6835db85b5d834d96e5f0ab6f5f",
-        "url": "https://huggingface.co/inclusionAI/LingSante-3.1-flash/blob/fd356b3ba21ab6835db85b5d834d96e5f0ab6f5f/README.md"
+        "revision": "7a6274439e29a425e62f0189dee2b4068ced0301",
+        "url": "https://huggingface.co/inclusionAI/LingSante-3.1-flash/blob/7a6274439e29a425e62f0189dee2b4068ced0301/README.md"
       },
       "total_parameters": 560000000000
     },
@@ -5462,11 +5462,12 @@
       "release_url": "https://huggingface.co/allenai/DR-Tulu2-4B",
       "released_on": "2026-11-30",
       "report": {
-        "highlights": "[Model Details](#model-details) · [Model Sources](#model-sources) · [Uses](#uses) · [Training Details](#training-details) · [Evaluation](#evaluation) · [Model Examination](#model-examination) · [Environmental Impact](#environmental-impact) · [Technical Specifications](#technical-specifications) · [Citation](#citation) · [Glossary](#glossary) · [More Information](#more-information) · [Model Card Authors](#model-card-authors) · [Model Card Contact](#model-card-contact)",
-        "id": "https://huggingface.co/allenai/DR-Tulu2-4B/README.md",
-        "kind": "model card",
-        "revision": "bde87918a2252548660c1ed7cdb46bc87fc341d9",
-        "url": "https://huggingface.co/allenai/DR-Tulu2-4B/blob/bde87918a2252548660c1ed7cdb46bc87fc341d9/README.md"
+        "highlights": "Long-horizon reinforcement learning (RL) for Deep Research agents is challenging to scale. Repeated live web search API calls make long rollouts slow and costly, and synthesizing realistic tasks beyond entity-centric web questions remains difficult. Inspired by automatic environment construction for coding agents, we introduce DR-Anything, a framework that co-designs research tasks and simulated search environments for long-horizon RL. Given a document collection and a small set of seeds, DR-Anything uses a Deep Research agent to synthesize questions and",
+        "id": "https://allenai.org/papers/dr-tulu2",
+        "kind": "technical report",
+        "pdf": "https://allenai.org/papers/dr-tulu2",
+        "revision": "533a6ea2bb14c1d3008147b1543efa27bedee5663edc339968ccfa8c0d1d416f",
+        "url": "https://allenai.org/papers/dr-tulu2"
       },
       "total_parameters": 4539265536
     },
@@ -6319,6 +6320,36 @@
         "url": "https://arxiv.org/abs/2611.35691v2"
       },
       "total_parameters": 9409813744
+    },
+    {
+      "id": "openai--gpt-6-3-astra",
+      "key": "openai/gpt-6-3-astra",
+      "model": "GPT-6.3 Astra",
+      "org": "OpenAI",
+      "release_url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
+      "released_on": "2026-12-11",
+      "report": {
+        "id": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf",
+        "kind": "system card",
+        "revision": "42562edbe2cb3a90550ac051fdf20c9e5c63d50d01b350b315efe836b2a42136",
+        "url": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf"
+      }
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "thinking_machines--inkling-2-mini-base",
+      "key": "thinking_machines/inkling-2-mini-base",
+      "model": "Inkling-2-Mini-Base",
+      "org": "Thinking Machines Lab",
+      "release_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base",
+      "released_on": "2026-12-09",
+      "report": {
+        "highlights": "Inkling 2 Mini Base is a pretrained multimodal base model (text and image inputs, text outputs) released prior to post-training. It is intended as a research and fine-tuning checkpoint—for example, for character and non-assistant persona training, controlled experiments on midtraining and post-training methods, interpretability research, and direct base-model exploration. It is not intended for direct end-user or production deployment as a chatbot or assistant; for production use, we recommend Inkling 2 Mini.",
+        "id": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base/README.md",
+        "kind": "model card",
+        "revision": "b733a3f3232b24bf3f8015d80ca16705d972d40a",
+        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base/blob/b733a3f3232b24bf3f8015d80ca16705d972d40a/README.md"
+      }
     }
   ],
   "version": 1

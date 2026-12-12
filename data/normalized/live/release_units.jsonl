@@ -259,6 +259,7 @@
 {"first_catalog_date":"2026-10-26","name":"GPT-6.1 Terra","publisher":"OpenAI","release_unit_id":"ru:openai/gpt-6-1-terra","variant_ids":["openai--gpt-6-1-terra"]}
 {"first_catalog_date":"2026-11-17","name":"GPT-6.2","publisher":"OpenAI","release_unit_id":"ru:openai/gpt-6-2","variant_ids":["openai--gpt-6-2"]}
 {"first_catalog_date":"2026-11-17","name":"GPT-6.2 Astra","publisher":"OpenAI","release_unit_id":"ru:openai/gpt-6-2-astra","variant_ids":["openai--gpt-6-2-astra"]}
+{"first_catalog_date":"2026-12-11","name":"GPT-6.3 Astra","publisher":"OpenAI","release_unit_id":"ru:openai/gpt-6-3-astra","variant_ids":["openai--gpt-6-3-astra"]}
 {"first_catalog_date":"2026-09-03","name":"GPT-6 Astra","publisher":"OpenAI","release_unit_id":"ru:openai/gpt-6-astra","variant_ids":["openai--gpt-6-astra"]}
 {"first_catalog_date":"2026-11-05","name":"GPT-6 Cyber","publisher":"OpenAI","release_unit_id":"ru:openai/gpt-6-cyber","variant_ids":["openai--gpt-6-cyber"]}
 {"first_catalog_date":"2026-10-29","name":"GPT-6 Luna","publisher":"OpenAI","release_unit_id":"ru:openai/gpt-6-luna","variant_ids":["openai--gpt-6-luna"]}
@@ -304,7 +305,7 @@
 {"first_catalog_date":"2026-11-17","name":"wemm-video","publisher":"Tencent","release_unit_id":"ru:tencent/wemm-video@1118f87e9c4b3f35","variant_ids":["tencent--wemm-video-35ba3b","tencent--wemm-video-4b","tencent--wemm-video-9b"]}
 {"first_catalog_date":"2026-11-17","name":"WePocketModel1.0-4B","publisher":"Tencent","release_unit_id":"ru:tencent/wepocketmodel1-0-4b","variant_ids":["tencent--wepocketmodel1-0-4b"]}
 {"first_catalog_date":"2026-07-14","name":"Inkling","publisher":"Thinking Machines Lab","release_unit_id":"ru:thinking_machines/inkling","variant_ids":["thinking_machines--inkling"]}
-{"first_catalog_date":"2026-11-20","name":"Inkling 2 Mini","publisher":"Thinking Machines Lab","release_unit_id":"ru:thinking_machines/inkling-2-mini","variant_ids":["thinking_machines--inkling-2-mini"]}
+{"first_catalog_date":"2026-11-20","name":"Inkling 2 Mini","publisher":"Thinking Machines Lab","release_unit_id":"ru:thinking_machines/inkling-2-mini","variant_ids":["thinking_machines--inkling-2-mini","thinking_machines--inkling-2-mini-base"]}
 {"first_catalog_date":"2026-11-05","name":"Inkling 2 Small","publisher":"Thinking Machines Lab","release_unit_id":"ru:thinking_machines/inkling-2-small","variant_ids":["thinking_machines--inkling-2-small"]}
 {"first_catalog_date":"2026-07-30","name":"Inkling-Small","publisher":"Thinking Machines Lab","release_unit_id":"ru:thinking_machines/inkling-small","variant_ids":["thinking_machines--inkling-small"]}
 {"first_catalog_date":"2026-11-20","name":"TML-d24-varloop-research","publisher":"Thinking Machines Lab","release_unit_id":"ru:thinking_machines/tml-d24-varloop-research","variant_ids":["thinking_machines--tml-d24-varloop-research"]}

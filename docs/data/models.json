@@ -6,7 +6,7 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 379,
+    "total_models": 381,
     "total_orgs": 36,
     "milestones_count": 58,
     "date_range": {
@@ -14,14 +14,16 @@
       "end": "2026-12"
     },
     "camp_breakdown": {
+      "OpenAI": 19,
       "China-based Labs": 187,
+      "Other Global": 117,
       "Google": 41,
-      "Other Global": 116,
-      "OpenAI": 18,
       "Anthropic": 17
     },
     "org_breakdown": {
+      "OpenAI": 19,
       "Meituan": 16,
+      "Thinking Machines Lab": 6,
       "Google": 41,
       "InclusionAI (Ant Group)": 45,
       "Microsoft": 10,
@@ -37,10 +39,8 @@
       "KRAFTON": 1,
       "SenseTime": 2,
       "Zhipu AI": 14,
-      "Thinking Machines Lab": 5,
       "Tencent": 32,
       "Cloudflare": 2,
-      "OpenAI": 18,
       "Nex-AGI": 1,
       "ByteDance": 8,
       "Meta": 4,
@@ -60,12 +60,12 @@
     },
     "tag_breakdown": {
       "Audio & Speech": 46,
-      "Agent & Coding": 139,
-      "Vision & Multimodal": 162,
+      "Reasoning / CoT": 143,
+      "Vision & Multimodal": 163,
+      "Agent & Coding": 140,
       "Video": 39,
       "Medical & Science": 61,
       "MoE": 82,
-      "Reasoning / CoT": 142,
       "Open Weights": 38
     },
     "monthly_trend": [
@@ -163,11 +163,27 @@
       },
       {
         "month": "2026-12",
-        "count": 15
+        "count": 17
       }
     ]
   },
   "models": [
+    {
+      "id": "openai--gpt-6-3-astra",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "OpenAI",
+      "model": "GPT-6.3 Astra",
+      "highlights": "",
+      "link": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf",
+      "file": "",
+      "camp": "OpenAI",
+      "is_milestone": false,
+      "tags": [],
+      "released_on": "2026-12-11",
+      "report_kind": "system card"
+    },
     {
       "id": "meituan--longcat-audiodit2-nar",
       "date": "2026-12",
@@ -186,6 +202,25 @@
       "released_on": "2026-12-09",
       "report_kind": "model card",
       "total_parameters": 3500000000
+    },
+    {
+      "id": "thinking_machines--inkling-2-mini-base",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "Thinking Machines Lab",
+      "model": "Inkling-2-Mini-Base",
+      "highlights": "Inkling 2 Mini Base is a pretrained multimodal base model (text and image inputs, text outputs) released prior to post-training. It is intended as a research and fine-tuning checkpoint—for example, for character and non-assistant persona training, controlled experiments on midtraining and post-training methods, interpretability research, and direct base-model exploration. It is not intended for direct end-user or production deployment as a chatbot or assistant; for production use, we recommend Inkling 2 Mini.",
+      "link": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base/blob/b733a3f3232b24bf3f8015d80ca16705d972d40a/README.md",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Reasoning / CoT",
+        "Vision & Multimodal"
+      ],
+      "released_on": "2026-12-09",
+      "report_kind": "model card"
     },
     {
       "id": "google--magenta-realtime-3",
@@ -567,14 +602,17 @@
       "month": 11,
       "org": "Allen AI",
       "model": "DR-Tulu2-4B",
-      "highlights": "",
-      "link": "https://huggingface.co/allenai/DR-Tulu2-4B/blob/bde87918a2252548660c1ed7cdb46bc87fc341d9/README.md",
+      "highlights": "Long-horizon reinforcement learning (RL) for Deep Research agents is challenging to scale. Repeated live web search API calls make long rollouts slow and costly, and synthesizing realistic tasks beyond entity-centric web questions remains difficult. Inspired by automatic environment construction for coding agents, we introduce DR-Anything, a framework that co-designs research tasks and simulated search environments for long-horizon RL. Given a document collection and a small set of seeds, DR-Anything uses a Deep Research agent to synthesize questions and",
+      "link": "https://allenai.org/papers/dr-tulu2",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
-      "tags": [],
+      "tags": [
+        "Agent & Coding"
+      ],
+      "pdf_url": "https://allenai.org/papers/dr-tulu2",
       "released_on": "2026-11-30",
-      "report_kind": "model card",
+      "report_kind": "technical report",
       "total_parameters": 4539265536
     },
     {
@@ -1009,7 +1047,7 @@
       "org": "InclusionAI (Ant Group)",
       "model": "LingSante-3.1-flash",
       "highlights": "LingSante-3.1-flash is an open-weight Mixture-of-Experts model that combines complex medical reasoning, professional healthcare communication, evidence-based deep research, and long-horizon medical tasks. Built on Ling-3.1-flash, it has 560 billion total parameters, activates 25 billion parameters per token, and supports a 1-million-token context window.",
-      "link": "https://huggingface.co/inclusionAI/LingSante-3.1-flash/blob/fd356b3ba21ab6835db85b5d834d96e5f0ab6f5f/README.md",
+      "link": "https://huggingface.co/inclusionAI/LingSante-3.1-flash/blob/7a6274439e29a425e62f0189dee2b4068ced0301/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -1253,7 +1291,7 @@
       "month": 11,
       "org": "Tencent",
       "model": "Hy4-FP8",
-      "highlights": "Hy4 is a new-generation Mixture-of-Experts (MoE) flagship model developed by the Tencent Hy Team, supporting text and image understanding. The language backbone comprises 770B total parameters, of which 49B are activated per token. It consists of 78 layers, with a standard dense FFN in the first layer and MoE FFNs in the remaining 77 layers. Each MoE layer contains 256 routed experts and 1 shared expert; every token activates the top-8 routed experts along with the shared expert. In addition to the backbone, a 5-layer DFly2 drafter (3.3B parameters)",
+      "highlights": "Hy4 is a new-generation Mixture-of-Experts (MoE) flagship model developed by the Tencent Hy Team, supporting text and image understanding. The language backbone comprises 770B total parameters, of which 49B are activated per token. It consists of 78 layers, with a standard dense FFN in the first layer and MoE FFNs in the remaining 77 layers. Each MoE layer contains 256 routed experts and 1 shared expert; every token activates the top-8 routed experts along with the shared expert. In addition to the backbone, a 5-layer DFly2 drafter (3.3B parameters) is",
       "link": "https://huggingface.co/tencent/Hy4-FP8/blob/78037597c0ed338334957bd94f881f6853cf5dc5/README.md",
       "file": "",
       "camp": "China-based Labs",
@@ -3650,7 +3688,7 @@
       "org": "NVIDIA",
       "model": "Nemotron-3.5-Parse",
       "highlights": "One H200, BF16, 2,078 pages, median of three runs, using the best tested native draft length at each concurrency. See the benchmark protocol and data. This direct-engine, greedy benchmark is separate from the HTTP pass-mode timings.",
-      "link": "https://huggingface.co/nvidia/Nemotron-3.5-Parse/blob/b2df0e5fcedd292f502e92255d5d3db5b8070685/README.md",
+      "link": "https://huggingface.co/nvidia/Nemotron-3.5-Parse/blob/c06ae3d0360b0c7ad02dd2c8ca678eb8d379f423/README.md",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
