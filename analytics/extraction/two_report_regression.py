@@ -89,9 +89,12 @@ def main():
         budget = Budget(None)
         extractor = Extractor(root, config, budget)
         items, quality, error = extract_document(extractor, parsed, scope, taxonomy)
+        entry["broad_verified_before_final_admission"] = {k: len(v) for k, v in items.items()}
+        entry["broad_error"] = error
         focused_stats = {}
         if not error:
             supplement, focused_stats, error = focused_extract(extractor, parsed, scope, taxonomy)
+            entry["focused_error"] = error
             merge(items, supplement)
         entry.update(status='extraction_failed' if error else 'complete', billing=budget.receipt(),
                      quality=dict(quality), focused=focused_stats, error=error)

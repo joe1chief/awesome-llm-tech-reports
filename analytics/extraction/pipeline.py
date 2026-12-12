@@ -260,9 +260,14 @@ def verify(document, payload, keys, concepts, scope, *, normalize_aliases=True):
                         elif unit == "score points":
                             row["unit"] = "points"
                 valid[key].append(row)
+    names = {}
+    for subject in scope:
+        if isinstance(subject.get("name"), str):
+            names.setdefault(subject["release_unit_id"], []).append(subject["name"])
     checked = validate_response(
         document, {key: valid.get(key, []) for key in (*CLOSED, *OPEN)}, concepts,
         set(subjects.values()), allowed_variant_ids=set(subjects), numeric_anchors=normalize_aliases,
+        subject_names=names if normalize_aliases else None,
     )
     for key in BUCKETS:
         out[key].extend(checked[key])

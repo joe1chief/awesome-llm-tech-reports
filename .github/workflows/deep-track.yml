@@ -13,12 +13,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: observatory-focused-recall-probe-20261212
+  group: observatory-role-binding-20261212
   cancel-in-progress: false
 
 jobs:
   compare:
-    if: github.ref == 'refs/heads/dot/deep-track-recall-probe-20261212' && inputs.mode == 'live' && github.run_attempt == 1
+    if: github.ref == 'refs/heads/dot/deep-track-role-binding-20261212' && inputs.mode == 'live' && github.run_attempt == 1
     environment: openai
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -32,7 +32,7 @@ jobs:
           python-version: '3.12'
       - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e
       - name: Check gold positives and negative controls offline
-        run: uv run --group phase2-pdf python -m pytest -q tests/test_extraction_gold_regression.py tests/test_extraction_recall.py
+        run: uv run --group phase2-pdf python -m pytest -q tests/test_extraction_gold_regression.py tests/test_extraction_recall.py tests/test_extraction_role_binding.py
       - name: Match both baseline sources and run isolated comparison
         env:
           LLM_API_KEY: ${{ secrets.OPENAI }}

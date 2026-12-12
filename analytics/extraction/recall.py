@@ -1,10 +1,11 @@
 """Bounded, source-only retrieval pass for claims missed in long-context extraction."""
 
+from collections import Counter
 import re
 
 from analytics.extraction.llm_extractor import BudgetExceeded, ProviderError, digest
 from analytics.extraction.pipeline import SYSTEM, empty_result, verify
-from analytics.extraction.validators import CUES, RELATED, _norm, extraction_contract
+from analytics.extraction.validators import CUES, RELATED, _norm, _score_clauses, extraction_contract
 
 MAX_SECTIONS = 8
 MAX_CHARS = 26_000
@@ -20,7 +21,10 @@ INSTRUCTION = (
     "using conditions.configuration for stated effort. Prefer a short span that contains only one value "
     "and its condition. Use the release_unit_id from subjects. Use concept_id only when the quote contains "
     "the supplied concept or alias and an explicit stance, e.g. the authors themselves employ the method. "
-    "Evidence hints are retrieval cues, not accepted findings. Omit ambiguous items. Maximum 20 per array."
+    "In scores focus, inspect each score_clauses entry independently first; it is a literal snippet from "
+    "the named section, not a model answer. Return the explicitly stated score with the named effort, if any. "
+    "Do not add harness, task counts, versions, or inferred settings from outside the result clause. "
+    "Omit ambiguous items. Maximum 20 per array."
 )
 
 
@@ -87,8 +91,15 @@ def focused_extract(extractor, document, scope, taxonomy):
             for row in taxonomy["concepts"] if row["concept_id"] in concept_ids
         ]
         keys = ("facts", "experiments")
+        hints = [
+            {"section_id": section["section_id"], "span": span}
+            for section in sections
+            for _, _, _, span in _score_clauses(section["text"], [scope[0]["name"]])[:3]
+        ] if mode == "scores" else []
+        metrics[f"{mode}_section_ids"] = [section["section_id"] for section in sections]
+        metrics[f"{mode}_anchored_sections"] = sorted({hint["section_id"] for hint in hints})
         request = {"subjects": scope, "sections": sections, "candidate_concepts": relevant,
-                   "focus": mode, "output_contract": extraction_contract(keys)}
+                   "focus": mode, "score_clauses": hints, "output_contract": extraction_contract(keys)}
         try:
             response, error = extractor.call(document, digest(taxonomy), SYSTEM + "\n" + INSTRUCTION, request,
                                              stage=f"focused_{mode}", attempt=0)
@@ -96,6 +107,18 @@ def focused_extract(extractor, document, scope, taxonomy):
             return out, metrics, str(exc)
         subset = {**document, "sections": sections}
         checked = verify(subset, response, keys, taxonomy["concepts"], scope)
+        if isinstance(response, dict):
+            rows = response.get("experiments")
+            if isinstance(rows, list):
+                metrics[f"{mode}_proposed_by_section"] = dict(sorted(Counter(
+                    row["section_id"] for row in rows
+                    if isinstance(row, dict) and isinstance(row.get("section_id"), str)
+                    and row["section_id"] in metrics[f"{mode}_section_ids"]
+                ).items()))
+        evidence_sections = {e["evidence_id"]: e["section_id"] for e in checked["evidence"]}
+        metrics[f"{mode}_verified_by_section"] = dict(sorted(Counter(
+            evidence_sections[eid] for row in checked["experiments"] for eid in row["evidence_ids"]
+        ).items()))
         if error:
             checked["rejected"] = [{"doc_id": document["doc_id"], "collection": "response", "code": error}]
         for r in checked["rejected"]:

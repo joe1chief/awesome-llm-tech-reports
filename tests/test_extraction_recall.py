@@ -26,7 +26,8 @@ def test_focus_uses_source_not_gold_and_reuses_admission():
         evidence = {"release_unit_id": "ru:test", "section_id": sec["section_id"], "verbatim_quote": sec["text"]}
         if stage == "focused_concepts":
             return {"facts": [{**evidence, "concept_id": "gqa", "stance": "adopted_production"}], "experiments": []}, None
-        wrong = {**evidence, "metric": "score", "value": 79, "unit": "percent", "conditions": {"benchmark": "TestBench"}}
+        assert len(prompt["score_clauses"]) == 1
+        wrong = {**evidence, "metric": "score", "value": 79, "unit": "percent", "conditions": {"benchmark": "TestBench", "configuration": "max effort"}}
         return {"facts": [], "experiments": [{**wrong, "value": 80}, wrong]}, None
 
     checked, stats, error = focused_extract(SimpleNamespace(call=respond), doc, scope, ontology)

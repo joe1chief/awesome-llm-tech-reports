@@ -327,7 +327,80 @@ def _metric_name(value):
     }.get(name, name)
 
 
-def _experiment(item, quote, section, context):
+# A score and a condition found independently in the same sentence do not
+# establish that they belong to each other. Match a conservative, explicit
+# subject/result/benchmark clause and attach an effort only to its own value.
+_EFFORT = r"very high|xhigh|max(?:imum)?|high|medium|low|min(?:imum)?"
+
+
+def _score_clauses(text, names):
+    aliases = set()
+    for name in names:
+        words = _norm(name).split()
+        if not words:
+            continue
+        aliases.add(" ".join(words))
+        if len(words) >= 3 and any(c.isdigit() for c in words[-1]):
+            aliases.add(" ".join(words[-2:]))
+    if not aliases:
+        return []
+    names_re = "|".join(re.escape(n) for n in sorted(aliases, key=lambda n: (-len(n), n)))
+    pat = (
+        rf"(?<![\w-])(?:{names_re})\s+(?:scored|achieved|reached|obtained)\s+"
+        rf"(?P<score>{NUMBER})\s*%\s+on\s+"
+        r"(?P<bench>\w(?:[\w.-]*\w)?(?:[ \t]+(?:v(?:ersion)?[ \t]*)?[0-9]+(?:\.[0-9]+)*)?)"
+        rf"(?:\s+at\s+(?P<effort>{_EFFORT})(?:\s+(?:reasoning\s+)?effort)?)?"
+        r"(?=\s*(?:[,;!?]|\.(?:\s|$)|$))"
+    )
+    return [(_decimal(m["score"]), m["bench"], m["effort"], m.group()) for m in re.finditer(pat, _norm(text), re.I)]
+
+
+def _effort_alias(value):
+    text = _norm(value).casefold()
+    m = re.fullmatch(rf"({_EFFORT})(?: (?:reasoning )?effort)?", text)
+    if not m:
+        return None
+    return {"maximum": "max", "minimum": "min"}.get(m[1], m[1])
+
+
+def _check_score_roles(metric, value, dim, conditions, quote, context, names):
+    if metric not in {"score", "accuracy", "pass_at_1"} or dim != "percent" or not names:
+        return
+    clauses = _score_clauses(context, names)
+    if not clauses:
+        if len(_values(context, "score", "percent", metric)) > 1:
+            raise Reject("score_role_unbound")
+        return
+    efforts = {e for k in ("configuration", "protocol") if (e := _effort_alias(conditions.get(k, "")))}
+    for amount, benchmark, effort, span in clauses:
+        if (amount == _decimal(value) and benchmark.casefold() == (conditions.get("benchmark") or conditions.get("task"))
+                and efforts == ({_effort_alias(effort)} if effort else set())
+                and _norm(span).casefold() in _norm(quote).casefold()):
+            return
+    raise Reject("score_role_unbound")
+
+
+def _training_values(quote):
+    text = _norm(quote)
+    scale = r"thousand|million|billion|trillion|[kmbt]"
+    pat = rf"(?<![\w.+-])(?P<num>{NUMBER})\s*(?P<scale>{scale})?\s+(?:training\s+)?tokens?\b"
+    exact = set()
+    for m in re.finditer(pat, text, re.I):
+        before = text[max(0, m.start()-110):m.start()]
+        after = text[m.end():m.end()+48]
+        if re.search(r"(?:more than|over|at least|less than|under|at most|approximately|about|~|[<>≤≥])\s*$", before, re.I):
+            continue
+        explicit = bool(re.search(r"training\s+tokens?$", m[0], re.I)
+                        or re.match(r"\s+of (?:pre[- ]?)?training\b", after, re.I))
+        if not explicit and re.search(
+            r"(?:context (?:window|length)|sequence length)[^.;,]{0,90}$", before, re.I
+        ):
+            continue
+        exact.add(_decimal(m["num"]) * MULT[(m["scale"] or "").casefold()])
+    return exact
+
+
+def _experiment(item, quote, section, context, *, check_training_roles=False):
     metric = _metric_name(item.get("metric"))
     if metric not in METRICS:
         raise Reject("unsupported_metric")
@@ -342,7 +415,10 @@ def _experiment(item, quote, section, context):
         raise Reject("numeric_bounds")
     if cue and not re.search(cue, quote, flags=re.I):
         raise Reject("metric_not_supported_by_quote")
-    if value not in _values(quote, kind, dim, metric):
+    amounts = (_training_values(quote) & _training_values(context)
+               if check_training_roles and metric == "training_tokens"
+               else _values(quote, kind, dim, metric))
+    if value not in amounts:
         raise Reject("numeric_value_or_unit_not_in_quote")
     # A sentence with both values is not unambiguous unless the corresponding
     # active/total cue accompanies the exact value in the same clause.
@@ -430,7 +506,7 @@ def _anchored_experiment(item, quote, section, context):
     metric = _metric_name(item.get("metric"))
     metric = "context_length" if metric == "context_window" else metric
     if metric not in _GENERIC_SCOPES:
-        return _experiment(item, quote, section, context)
+        return _experiment(item, quote, section, context, check_training_roles=True)
     try:
         return _experiment(item, quote, section, context)
     except Reject as old:
@@ -476,7 +552,7 @@ def _reject(doc_id, collection, index, code, item_id=None):
 
 
 def validate_response(document, payload, concepts, allowed_release_units, *, allowed_variant_ids=None,
-                      variant_to_unit=None, numeric_anchors=False):
+                      variant_to_unit=None, numeric_anchors=False, subject_names=None):
     """Return admissible rows and redacted reject receipts. Call on cached data too."""
     result = {key: [] for key in (*FIELDS, "evidence", "rejected")}
     doc_id = document["doc_id"]
@@ -548,6 +624,8 @@ def validate_response(document, payload, concepts, allowed_release_units, *, all
                 elif field == "experiments":
                     check = _anchored_experiment if numeric_anchors else _experiment
                     metric, value, dim, conditions = check(item, quote, section, context)
+                    if subject_names:
+                        _check_score_roles(metric, value, dim, conditions, quote, context, subject_names.get(unit, ()))
                     rid = _id("exp", unit, variant, metric, value, dim, conditions, ev_id)
                     data = {**common, "record_type": "experiment", "experiment_id": rid,
                             "metric": metric, "value": value, "unit": dim, "conditions": conditions}
@@ -585,7 +663,15 @@ def reconcile_conflicts(facts, experiments):
         if "adopted_production" in stances and stances & {"ablated_rejected", "not_disclosed"}:
             blocked_facts.update({row["fact_id"]: "mutually_exclusive_stance" for row in group})
     for row in experiments:
-        condition_key = json.dumps(row["conditions"], sort_keys=True, separators=(",", ":"))
+        conditions = dict(row["conditions"])
+        if row["metric"] in {"score", "accuracy", "pass_at_1"}:
+            effort = {_effort_alias(conditions.get(key, "")) for key in ("protocol", "configuration")} - {None}
+            if len(effort) == 1:
+                for key in ("protocol", "configuration"):
+                    if _effort_alias(conditions.get(key, "")):
+                        conditions.pop(key)
+                conditions["_canonical_effort"] = effort.pop()
+        condition_key = json.dumps(conditions, sort_keys=True, separators=(",", ":"))
         scope = (row["release_unit_id"], row.get("variant_id"), condition_key)
         exp_groups[(*scope, row["metric"])].append(row)
         if row["metric"] in {"active_params", "total_params"}:
