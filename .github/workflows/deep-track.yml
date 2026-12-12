@@ -13,12 +13,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: observatory-role-binding-20261212
+  group: observatory-evidence-selector-20261212
   cancel-in-progress: false
 
 jobs:
   compare:
-    if: github.ref == 'refs/heads/dot/deep-track-role-binding-20261212' && inputs.mode == 'live' && github.run_attempt == 1
+    if: github.ref == 'refs/heads/dot/deep-track-evidence-selector-20261212' && inputs.mode == 'live' && github.run_attempt == 1
     environment: openai
     runs-on: ubuntu-latest
     timeout-minutes: 35

@@ -85,6 +85,7 @@ def main():
     ledger['status'] = 'running'
     atomic_json(receipt_path, ledger)
     completed = []
+    selected_experiment_ids = set()
     for entry, parsed, scope in entries:
         budget = Budget(None)
         extractor = Extractor(root, config, budget)
@@ -95,6 +96,10 @@ def main():
         if not error:
             supplement, focused_stats, error = focused_extract(extractor, parsed, scope, taxonomy)
             entry["focused_error"] = error
+            selected_evidence = {e["evidence_id"] for e in supplement["evidence"]
+                                 if e["extraction_method"] == "llm_selected_source_clause"}
+            selected_experiment_ids.update(row["experiment_id"] for row in supplement["experiments"]
+                                           if selected_evidence.intersection(row["evidence_ids"]))
             merge(items, supplement)
         entry.update(status='extraction_failed' if error else 'complete', billing=budget.receipt(),
                      quality=dict(quality), focused=focused_stats, error=error)
@@ -120,6 +125,11 @@ def main():
         entry['accepted_metrics'] = dict(Counter(r['metric'] for r in rows['experiments']))
     gold = json.loads(GOLD.read_text())
     ledger['regression'] = score({**combined, 'taxonomy_sha256': taxonomy_hash}, gold)
+    selector_rows = [r for r in combined["experiments"] if r["experiment_id"] in selected_experiment_ids]
+    ledger["selector_assisted_experiments"] = len(selector_rows)
+    ledger["selector_assisted_gold_hits"] = score(
+        {**combined, "facts": [], "experiments": selector_rows, "taxonomy_sha256": taxonomy_hash}, gold
+    )["hits"]
     ledger['status'] = 'complete' if len(completed) == len(entries) else 'incomplete'
     atomic_json(receipt_path, ledger)
     if ledger['status'] != 'complete':

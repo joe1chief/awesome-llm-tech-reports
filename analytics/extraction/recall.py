@@ -5,12 +5,12 @@ import re
 
 from analytics.extraction.llm_extractor import BudgetExceeded, ProviderError, digest
 from analytics.extraction.pipeline import SYSTEM, empty_result, verify
-from analytics.extraction.validators import CUES, RELATED, _norm, _score_clauses, extraction_contract
+from analytics.extraction.validators import CUES, RELATED, Reject, _find_quote, _norm, _quote_index, _score_clauses, extraction_contract
 
 MAX_SECTIONS = 8
 MAX_CHARS = 26_000
 RESULT = re.compile(r"\b(?:scored|achieved|reached|obtained)\s+(?:an?\s+average\s+of\s+)?\d+(?:\.\d+)?\s*%", re.I)
-INSTRUCTION = (
+CONCEPT_INSTRUCTION = (
     "Independently inspect the short source sections. For every clearly attributed benchmark result or explicit "
     "use of a listed technical concept, propose the applicable experiment or fact. Do not copy competitors' scores, "
     "mix effort settings, invent conditions, or infer adoption from comparisons. "
@@ -26,6 +26,14 @@ INSTRUCTION = (
     "Do not add harness, task counts, versions, or inferred settings from outside the result clause. "
     "Omit ambiguous items. Maximum 20 per array."
 )
+SCORE_SELECTOR = (
+    "Return exactly one JSON object with one key, selected_ids, whose value is an array of distinct candidate IDs. "
+    "Select every candidate that expressly reports the named subject's own measured score on a benchmark, "
+    "not a hypothetical, comparison-only score of another model, or a generic dataset statistic. "
+    "Use only IDs supplied in candidates and copy them literally. Return an empty array if none qualify. "
+    "Never output measurements, quotes, conditions, section labels or additional fields."
+)
+
 
 
 def _matcher(terms):
@@ -66,6 +74,84 @@ def evidence_windows(document, scope, taxonomy):
     return sorted(scores), sorted(concepts)
 
 
+def _score_candidates(document, sections, subject):
+    """Bind values before the model call, retaining only literal result clauses."""
+    candidates, contexts = {}, {}
+    for section in sections:
+        sid = section["section_id"]
+        raw = section["text"]
+        anchors = _score_clauses(raw, [subject["name"]])[:3]
+        if not anchors:
+            continue
+        index = _quote_index(raw)
+        for number, benchmark, effort, span in anchors:
+            try:
+                quote, context = _find_quote(span, raw, index)
+            except Reject:
+                continue
+            if len(context) > 2000:
+                continue
+            candidate_id = "s-" + digest([document["source_sha256"], sid, span])[:16]
+            conditions = {"benchmark": benchmark}
+            if effort:
+                conditions["configuration"] = effort
+            candidates[candidate_id] = {
+                "release_unit_id": subject["release_unit_id"], "section_id": sid,
+                "metric": "score", "unit": "percent", "value": float(number),
+                "conditions": conditions, "verbatim_quote": quote,
+            }
+            contexts[candidate_id] = context
+    return candidates, contexts
+
+
+def _select_scores(extractor, document, sections, scope, taxonomy):
+    out = empty_result()
+    candidates, contexts = _score_candidates(document, sections, scope[0])
+    metrics = {
+        "scores_sections": len(sections),
+        "scores_section_ids": [section["section_id"] for section in sections],
+        "scores_candidate_by_section": dict(Counter(row["section_id"] for row in candidates.values())),
+    }
+    if not candidates:
+        return out, metrics, None
+    request = {"subject": scope[0]["name"], "candidates": [
+        {"id": cid, "section_id": row["section_id"], "source_span": row["verbatim_quote"],
+         "source_context": contexts[cid]}
+        for cid, row in candidates.items()
+    ]}
+    try:
+        response, error = extractor.call(document, digest(taxonomy), SCORE_SELECTOR, request,
+                                         stage="focused_score_selector", attempt=0)
+    except (BudgetExceeded, ProviderError) as exc:
+        return out, metrics, str(exc)
+    selected_ids = response.get("selected_ids") if isinstance(response, dict) else None
+    if (error or not isinstance(selected_ids, list) or set(response) != {"selected_ids"}
+            or len(selected_ids) > len(candidates)
+            or any(not isinstance(cid, str) or cid not in candidates for cid in selected_ids)
+            or len(set(selected_ids)) != len(selected_ids)):
+        code = error or "invalid_score_selection"
+        out["rejected"].append({"doc_id": document["doc_id"], "collection": "response",
+                                "code": code, "stage": "focused_score_selector", "attempt": 0})
+        return out, metrics, code
+
+    rows = [candidates[cid] for cid in selected_ids]
+    subset = {**document, "sections": sections}
+    checked = verify(subset, {"experiments": rows}, ("experiments",), taxonomy["concepts"], scope)
+    for r in checked["rejected"]:
+        r.update(stage="focused_score_selector", attempt=0)
+    evidence_sections = {e["evidence_id"]: e["section_id"] for e in checked["evidence"]}
+    for e in checked["evidence"]:
+        e["extraction_method"] = "llm_selected_source_clause"
+    metrics.update(
+        scores_selected_by_section=dict(Counter(row["section_id"] for row in rows)),
+        scores_verified_by_section=dict(Counter(
+            evidence_sections[eid] for row in checked["experiments"] for eid in row["evidence_ids"]
+        )),
+        scores_experiments=len(checked["experiments"]), scores_rejected=len(checked["rejected"]),
+    )
+    return checked, metrics, None
+
+
 def focused_extract(extractor, document, scope, taxonomy):
     """Add at most two requests per singleton document; reapply the unchanged verifier."""
     selected = evidence_windows(document, scope, taxonomy)
@@ -86,47 +172,31 @@ def focused_extract(extractor, document, scope, taxonomy):
                 break
         if not sections:
             continue
-        relevant = [
-            {k: row[k] for k in ("concept_id", "canonical_name", "aliases")}
-            for row in taxonomy["concepts"] if row["concept_id"] in concept_ids
-        ]
-        keys = ("facts", "experiments")
-        hints = [
-            {"section_id": section["section_id"], "span": span}
-            for section in sections
-            for _, _, _, span in _score_clauses(section["text"], [scope[0]["name"]])[:3]
-        ] if mode == "scores" else []
-        metrics[f"{mode}_section_ids"] = [section["section_id"] for section in sections]
-        metrics[f"{mode}_anchored_sections"] = sorted({hint["section_id"] for hint in hints})
-        request = {"subjects": scope, "sections": sections, "candidate_concepts": relevant,
-                   "focus": mode, "score_clauses": hints, "output_contract": extraction_contract(keys)}
-        try:
-            response, error = extractor.call(document, digest(taxonomy), SYSTEM + "\n" + INSTRUCTION, request,
-                                             stage=f"focused_{mode}", attempt=0)
-        except (BudgetExceeded, ProviderError) as exc:
-            return out, metrics, str(exc)
-        subset = {**document, "sections": sections}
-        checked = verify(subset, response, keys, taxonomy["concepts"], scope)
-        if isinstance(response, dict):
-            rows = response.get("experiments")
-            if isinstance(rows, list):
-                metrics[f"{mode}_proposed_by_section"] = dict(sorted(Counter(
-                    row["section_id"] for row in rows
-                    if isinstance(row, dict) and isinstance(row.get("section_id"), str)
-                    and row["section_id"] in metrics[f"{mode}_section_ids"]
-                ).items()))
-        evidence_sections = {e["evidence_id"]: e["section_id"] for e in checked["evidence"]}
-        metrics[f"{mode}_verified_by_section"] = dict(sorted(Counter(
-            evidence_sections[eid] for row in checked["experiments"] for eid in row["evidence_ids"]
-        ).items()))
-        if error:
-            checked["rejected"] = [{"doc_id": document["doc_id"], "collection": "response", "code": error}]
-        for r in checked["rejected"]:
-            r.update(stage=f"focused_{mode}", attempt=0)
+        if mode == "scores":
+            checked, score_metrics, error = _select_scores(extractor, document, sections, scope, taxonomy)
+            metrics.update(score_metrics)
+        else:
+            relevant = [
+                {k: row[k] for k in ("concept_id", "canonical_name", "aliases")}
+                for row in taxonomy["concepts"] if row["concept_id"] in concept_ids
+            ]
+            keys = ("facts", "experiments")
+            request = {"subjects": scope, "sections": sections, "candidate_concepts": relevant,
+                       "focus": mode, "score_clauses": [], "output_contract": extraction_contract(keys)}
+            try:
+                response, error = extractor.call(document, digest(taxonomy), SYSTEM + "\n" + CONCEPT_INSTRUCTION,
+                                                 request, stage="focused_concepts", attempt=0)
+            except (BudgetExceeded, ProviderError) as exc:
+                return out, metrics, str(exc)
+            checked = verify({**document, "sections": sections}, response, keys, taxonomy["concepts"], scope)
+            if error:
+                checked["rejected"] = [{"doc_id": document["doc_id"], "collection": "response", "code": error}]
+            for r in checked["rejected"]:
+                r.update(stage="focused_concepts", attempt=0)
+            metrics.update(concepts_sections=len(sections), concepts_facts=len(checked["facts"]),
+                           concepts_experiments=len(checked["experiments"]), concepts_rejected=len(checked["rejected"]))
         for key in out:
             out[key].extend(checked[key])
-        metrics[f"{mode}_sections"] = len(sections)
-        metrics[f"{mode}_facts"] = len(checked["facts"])
-        metrics[f"{mode}_experiments"] = len(checked["experiments"])
-        metrics[f"{mode}_rejected"] = len(checked["rejected"])
+        if error:
+            return out, metrics, error
     return out, metrics, None
