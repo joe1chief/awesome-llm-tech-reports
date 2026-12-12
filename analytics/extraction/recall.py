@@ -5,6 +5,7 @@ import re
 
 from analytics.extraction.llm_extractor import BudgetExceeded, ProviderError, digest
 from analytics.extraction.pipeline import SYSTEM, empty_result, verify
+from analytics.extraction.table_evidence import table_measurements
 from analytics.extraction.validators import CUES, RELATED, Reject, _find_quote, _norm, _quote_index, _score_clauses, extraction_contract
 
 MAX_SECTIONS = 8
@@ -28,7 +29,7 @@ CONCEPT_INSTRUCTION = (
 )
 SCORE_SELECTOR = (
     "Return exactly one JSON object with one key, selected_ids, whose value is an array of distinct candidate IDs. "
-    "Select every candidate that expressly reports the named subject's own measured score on a benchmark, "
+    "Select each measured benchmark score or supported context cap of the named subject, "
     "not a hypothetical, comparison-only score of another model, or a generic dataset statistic. "
     "Use only IDs supplied in candidates and copy them literally. Return an empty array if none qualify. "
     "Never output measurements, quotes, conditions, section labels or additional fields."
@@ -59,45 +60,76 @@ def evidence_windows(document, scope, taxonomy):
         if not 20 <= len(text) <= 8000 or RELATED.search(heading):
             continue
         # Count results in which the named model appears nearby, ignoring rows with numbers alone.
-        hits = sum(bool(subject.search(text[max(0, m.start()-90):m.start()])) for m in RESULT.finditer(text))
+        scored = _score_clauses(text, [scope[0]["name"]])
+        tabular = table_measurements(section["text"], [scope[0]["name"]])
+        caps = _context_caps(text, scope[0]["name"])
+        hits = 10 * len(scored) + min(len(tabular), 6) + 10 * len(caps)
+        hits += sum(bool(subject.search(text[max(0, m.start()-90):m.start()])) for m in RESULT.finditer(text))
         if hits:
             scores.append((-hits, pos, section))
-        cue = CUES["author_use"].search(text)
-        if cue:
+        cues = list(CUES["author_use"].finditer(text))
+        if "architecture" in heading.casefold() and subject.search(text[:700]):
+            cues.extend(re.finditer(r"\bthe architecture\s+(?:incorporates?|uses?|employs?|integrates?)\b", text, re.I))
+        if cues:
             term_hits = [
                 cid for cid, term in expressions.items()
                 if any(term.search(text, verb.end(), min(len(text), verb.end()+150))
-                       for verb in CUES["author_use"].finditer(text))
+                       for verb in cues)
             ]
             if term_hits:
                 concepts.append((-len(term_hits), pos, section, sorted(term_hits)))
     return sorted(scores), sorted(concepts)
 
 
+def _context_caps(text, name):
+    pattern = (
+        rf"(?<![\w-]){re.escape(name)}(?=\s)(?:\s+series)?"
+        r"(?:[\w ,'-]|\.(?=\d)|\([^()]{1,70}\)){0,165}?"
+        r"\b(?:supports?|offers?)\s+"
+        r"(?:an?\s+)?(?:maximum\s+)?context (?:length|window)\s+(?:of|up to)\s+"
+        r"(?P<n>[0-9]+(?:,[0-9]{3})*)(?:\s*(?P<scale>k|m|thousand|million))?\s+tokens?\b"
+    )
+    scale = {"": 1, "k": 1000, "m": 1000000, "thousand": 1000, "million": 1000000}
+    return [(int(m["n"].replace(",", "")) * scale[(m["scale"] or "").casefold()], m.group())
+            for m in re.finditer(pattern, text, re.I)]
+
+
 def _score_candidates(document, sections, subject):
-    """Bind values before the model call, retaining only literal result clauses."""
+    """Bind values before the model call, retaining only literal source spans."""
     candidates, contexts = {}, {}
     for section in sections:
-        sid = section["section_id"]
-        raw = section["text"]
-        anchors = _score_clauses(raw, [subject["name"]])[:3]
+        sid, raw = section["section_id"], section["text"]
+        if RELATED.search(" / ".join(section["section_path"])):
+            continue
+        anchors = [
+            (number, benchmark, effort, span, metric, "percent", False)
+            for number, benchmark, effort, span, metric in _score_clauses(raw, [subject["name"]])
+        ] + [
+            (number, None, None, span, "context_length", "tokens", False)
+            for number, span in _context_caps(_norm(raw), subject["name"])
+        ] + [
+            (number, benchmark, None, span, metric, "percent", True)
+            for number, benchmark, metric, span in table_measurements(raw, [subject["name"]])
+        ]
         if not anchors:
             continue
         index = _quote_index(raw)
-        for number, benchmark, effort, span in anchors:
+        for number, benchmark, effort, span, metric, unit, in_table in anchors[:24]:
             try:
                 quote, context = _find_quote(span, raw, index)
             except Reject:
                 continue
-            if len(context) > 2000:
+            if in_table:
+                context = quote  # Column and row are validated independently against the exact source section.
+            if len(context) > 2000 or len(candidates) >= 36:
                 continue
             candidate_id = "s-" + digest([document["source_sha256"], sid, span])[:16]
-            conditions = {"benchmark": benchmark}
+            conditions = {"benchmark": benchmark} if benchmark else {}
             if effort:
                 conditions["configuration"] = effort
             candidates[candidate_id] = {
                 "release_unit_id": subject["release_unit_id"], "section_id": sid,
-                "metric": "score", "unit": "percent", "value": float(number),
+                "metric": metric, "unit": unit, "value": float(number),
                 "conditions": conditions, "verbatim_quote": quote,
             }
             contexts[candidate_id] = context
@@ -116,7 +148,8 @@ def _select_scores(extractor, document, sections, scope, taxonomy):
         return out, metrics, None
     request = {"subject": scope[0]["name"], "candidates": [
         {"id": cid, "section_id": row["section_id"], "source_span": row["verbatim_quote"],
-         "source_context": contexts[cid]}
+         "source_context": contexts[cid], "bound_value": row["value"],
+         "bound_unit": row["unit"], "bound_metric": row["metric"], "bound_conditions": row["conditions"]}
         for cid, row in candidates.items()
     ]}
     try:

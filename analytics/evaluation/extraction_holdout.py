@@ -9,11 +9,12 @@ from analytics.evaluation.extraction_regression import normalize, score
 from analytics.extraction.llm_extractor import Budget, Config, Extractor, atomic_json, digest
 from analytics.extraction.parser import parse_document
 from analytics.extraction.pipeline import empty_result, extract_document, merge, verify
-from analytics.extraction.recall import focused_extract
+from analytics.extraction.recall import _score_candidates, focused_extract
 from analytics.extraction.taxonomy import load_taxonomy
 from analytics.operations.incremental import _admit_rows, _inventory
 
-GOLD_PATH = Path("data/eval/extraction_holdout_v1.json")
+REGRESSION_PATH = Path("data/eval/extraction_holdout_v1.json")
+GOLD_PATH = Path("data/eval/extraction_holdout_v2.json")
 MODEL = "gpt-6-luna"
 
 
@@ -27,7 +28,9 @@ def prepare(root, gold, taxonomy):
         doc, scope, fingerprint = inventory[case["doc_id"]]
         if len(scope) != 1 or fingerprint != case["scope_fingerprint"]:
             raise ValueError("Held-out binding mismatch")
-        parsed = parse_document(root, doc, offline=True)
+        # Preserve the exact archived variant, even if an arXiv HTML cache is present.
+        parsed = {**parse_document(root, {**doc, "arxiv_id": None, "url": None}, offline=True),
+                  "source_url": doc["url"]}
         matched = (
             (parsed["source_kind"], parsed["source_sha256"], parsed["parser_version"], len(parsed["sections"]))
             == (case["source_kind"], case["source_sha256"], gold["parser_version"], case["sections"])
@@ -51,6 +54,28 @@ def prepare(root, gold, taxonomy):
     return result, controls
 
 
+def replay_regression(root, taxonomy):
+    """Deterministic source-candidate and validator gates; no model access."""
+    gold = json.loads((root / REGRESSION_PATH).read_text())
+    entries, negatives = prepare(root, gold, taxonomy)
+    output = empty_result()
+    for (_, parsed, scope), case in zip(entries, gold["cases"], strict=True):
+        candidates, _ = _score_candidates(parsed, parsed["sections"], scope[0])
+        proposals = {"facts": [], "experiments": list(candidates.values())}
+        # Adoption is checked from an annotated quote, not claimed as independent recall.
+        for row in case["positives"]:
+            if row["bucket"] == "facts":
+                proposals["facts"].append({
+                    **row["match"], "release_unit_id": case["release_unit_id"],
+                    "section_id": row["section_id"], "verbatim_quote": row["excerpt"],
+                })
+        merge(output, verify(parsed, proposals, ("facts", "experiments"), taxonomy["concepts"], scope))
+    _admit_rows(output, {d["doc_id"] for _, d, _ in entries}, taxonomy["concepts"])
+    report = score({**output, "taxonomy_sha256": digest(taxonomy)}, gold)
+    return {**report, "negatives": negatives,
+            "passed": report["passed"] and all(c["rejected"] for c in negatives)}
+
+
 def evaluate(root, receipt, offline=False):
     gold = json.loads((root / GOLD_PATH).read_text())
     taxonomy = load_taxonomy(root / "data/taxonomy/seed_taxonomy.yaml")
@@ -60,6 +85,7 @@ def evaluate(root, receipt, offline=False):
               "model": MODEL, "documents": []}
     atomic_json(receipt, ledger)
     try:
+        ledger["previous_cohort_offline_regression"] = replay_regression(root, taxonomy)
         if taxonomy_sha != gold["taxonomy_sha256"]:
             raise ValueError("Held-out taxonomy mismatch")
         entries, controls = prepare(root, gold, taxonomy)
@@ -75,7 +101,7 @@ def evaluate(root, receipt, offline=False):
     ]
     ledger["status"] = "preflight_passed"
     atomic_json(receipt, ledger)
-    if not all(c["rejected"] for c in controls):
+    if not (ledger["previous_cohort_offline_regression"]["passed"] and all(c["rejected"] for c in controls)):
         ledger["status"] = "blocked_before_api"
         atomic_json(receipt, ledger)
         return 2

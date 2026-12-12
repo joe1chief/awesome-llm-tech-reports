@@ -1,0 +1,128 @@
+{
+  "scope": "Two version-pinned archive PDFs; labels used only after live extraction. Exact model size, training count, and explicit variant-scoped benchmark score.",
+  "development_runs": [
+    48921268508,
+    48924637784
+  ],
+  "parser_version": "phase2-parser-1:pypdf=7.3.0:pymupdf=1.26.7",
+  "taxonomy_sha256": "f1be9441096a4430bb67f463a1284e9a4dd5c2c6be4f5275a3a7df899fe6311f",
+  "cases": [
+    {
+      "name": "Kimi K2: Open Agentic Intelligence",
+      "doc_id": "doc:bbdc8ae7bb9d8c039b558a40",
+      "release_unit_id": "ru:moonshot/kimi-k2-open-agentic-intelligence",
+      "source_url": "https://arxiv.org/pdf/2507.20534",
+      "source_sha256": "035062b5e1ab865ffad9f90f81d6c8332f8af805063fac54cc6f2cca1fe608b5",
+      "source_kind": "archived_pdf",
+      "scope_fingerprint": "21239f90c9f4c19fbc55f383dfe72300c33a0c3f3087b11257c435dea7096191",
+      "sections": 109,
+      "positives": [
+        {
+          "id": "kimi-k2-active-32b",
+          "section_id": "s00002",
+          "section_path": [
+            "ABSTRACT"
+          ],
+          "page": 1,
+          "excerpt": "32 billion activated parameters",
+          "match": {
+            "metric": "active_params",
+            "value": 32000000000,
+            "unit": "parameters"
+          },
+          "bucket": "experiments"
+        },
+        {
+          "id": "kimi-k2-pretraining-15-5t",
+          "section_id": "s00031",
+          "section_path": [
+            "2 Pre-training",
+            "2.5 Training recipe"
+          ],
+          "page": 9,
+          "excerpt": "processing a total of 15.5T tokens",
+          "match": {
+            "metric": "training_tokens",
+            "value": 15500000000000,
+            "unit": "tokens"
+          },
+          "bucket": "experiments"
+        }
+      ],
+      "negatives": [
+        {
+          "id": "kimi-k2-total-mislabeled-active",
+          "section_id": "s00002",
+          "section_path": [
+            "ABSTRACT"
+          ],
+          "page": 1,
+          "excerpt": "32 billion activated parameters and 1 trillion total parameters",
+          "match": {
+            "metric": "active_params",
+            "value": 1000000000000,
+            "unit": "parameters",
+            "conditions": {}
+          },
+          "bucket": "experiments"
+        }
+      ]
+    },
+    {
+      "name": "Qwen3-Omni",
+      "doc_id": "doc:2aaa428be736f6a62af251a9",
+      "release_unit_id": "ru:alibaba_qwen/qwen3-omni",
+      "source_url": "https://arxiv.org/pdf/2509.17765",
+      "source_sha256": "4608d7f5d0694dd09a66144dac921797e161331d92b5eef133615bec392ec928",
+      "source_kind": "archived_pdf",
+      "scope_fingerprint": "8a6d1aed123a1c3db2b27b138f6ecbbb31b42ee54aae8505cc67817c0cfae61a",
+      "sections": 52,
+      "positives": [
+        {
+          "id": "omni-thinking-voicebench",
+          "section_id": "s00029",
+          "section_path": [
+            "5 Evaluation",
+            "5.1 Evaluation of X\u2192Text",
+            "5.1.2 Performance of Audio\u2192Text"
+          ],
+          "page": 11,
+          "excerpt": "Qwen3-Omni-Thinking achieves an impressive average score of 89.5",
+          "match": {
+            "metric": "score",
+            "value": 89.5,
+            "unit": "points",
+            "conditions": {
+              "benchmark": "voicebench",
+              "configuration": "qwen3-omni-thinking"
+            }
+          },
+          "bucket": "experiments"
+        }
+      ],
+      "negatives": [
+        {
+          "id": "omni-voicebench-other-model",
+          "section_id": "s00029",
+          "section_path": [
+            "5 Evaluation",
+            "5.1 Evaluation of X\u2192Text",
+            "5.1.2 Performance of Audio\u2192Text"
+          ],
+          "page": 11,
+          "excerpt": "on VoiceBench shown in Table 7, Qwen3-Omni-Thinking achieves an impressive average score of 89.5, surpassing all other audio language models except Gemini-2.5-Pro (89.6).",
+          "match": {
+            "metric": "score",
+            "value": 89.6,
+            "unit": "points",
+            "conditions": {
+              "benchmark": "VoiceBench",
+              "configuration": "Qwen3-Omni-Thinking"
+            }
+          },
+          "bucket": "experiments"
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,8 @@ import json
 import re
 import unicodedata
 
+from analytics.extraction.table_evidence import table_measurements
+
 
 FIELDS = ("facts", "experiments", "candidates")
 STANCES = {"adopted_production", "ablated_rejected", "baseline_compared", "cited_only", "not_disclosed"}
@@ -169,7 +171,7 @@ def _term(text, term):
     return re.search(r"(?<!\w)" + re.escape(clean) + r"(?!\w)", _norm(text), re.I) is not None
 
 
-def _stance(value, section, context, aliases):
+def _stance(value, section, context, aliases, names=()):
     if value not in STANCES:
         raise Reject("invalid_stance")
     section_title = " / ".join(section["section_path"])
@@ -184,7 +186,17 @@ def _stance(value, section, context, aliases):
             raise Reject("adoption_in_excluded_section")
         # The quote must assert a positive author action. An isolated comparison,
         # negation, proposal for future work or rejection cannot establish it.
-        if (not CUES["author_use"].search(support) or
+        architecture_self = (
+            bool(re.search(r"\barchitecture\b", section_title, re.I))
+            and any(re.search(
+                rf"(?:^|\.\s){re.escape(_norm(name))}(?:\s+(?:series|models?))?\s+(?:is|are|uses?|supports?|retains?)\b",
+                re.sub(r"^(?:\d+(?:\.\d+)*[. ]+)?(?:model\s+)?architecture\s+", "", _norm(section["text"][:700]), count=1, flags=re.I),
+                re.I,
+            ) for name in names)
+            and bool(re.search(r"\b(?:specifically,?\s+)?the architecture\s+(?:incorporates?|uses?|employs?|integrates?)\b",
+                               _norm(support), re.I))
+        )
+        if (not (CUES["author_use"].search(support) or architecture_self) or
             any(CUES[name].search(context) for name in
                 ("negated_adoption", "non_disclosure", "reject", "baseline", "ablation", "citation"))):
             raise Reject("adoption_not_explicit")
@@ -340,19 +352,25 @@ def _score_clauses(text, names):
         if not words:
             continue
         aliases.add(" ".join(words))
+        if ":" in name:
+            prefix = _norm(name.split(":", 1)[0])
+            if len(prefix.split()) >= 2:
+                aliases.add(prefix)
         if len(words) >= 3 and any(c.isdigit() for c in words[-1]):
             aliases.add(" ".join(words[-2:]))
     if not aliases:
         return []
     names_re = "|".join(re.escape(n) for n in sorted(aliases, key=lambda n: (-len(n), n)))
     pat = (
-        rf"(?<![\w-])(?:{names_re})\s+(?:scored|achieved|reached|obtained)\s+"
-        rf"(?P<score>{NUMBER})\s*%\s+on\s+"
+        rf"(?<![\w-])(?:{names_re})\s+(?:scores?|scored|achiev(?:e|es|ed)|reach(?:es|ed)|obtain(?:s|ed))"
+        r"\s+(?:a\s+score\s+of\s+)?"
+        rf"(?P<score>{NUMBER})\s*%\s+(?:(?P<metric>Pass@1)\s+)?on\s+"
         r"(?P<bench>\w(?:[\w.-]*\w)?(?:[ \t]+(?:v(?:ersion)?[ \t]*)?[0-9]+(?:\.[0-9]+)*)?)"
         rf"(?:\s+at\s+(?P<effort>{_EFFORT})(?:\s+(?:reasoning\s+)?effort)?)?"
         r"(?=\s*(?:[,;!?]|\.(?:\s|$)|$))"
     )
-    return [(_decimal(m["score"]), m["bench"], m["effort"], m.group()) for m in re.finditer(pat, _norm(text), re.I)]
+    return [(_decimal(m["score"]), m["bench"], m["effort"], m.group(),
+             "pass_at_1" if m["metric"] else "score") for m in re.finditer(pat, _norm(text), re.I)]
 
 
 def _effort_alias(value):
@@ -372,12 +390,30 @@ def _check_score_roles(metric, value, dim, conditions, quote, context, names):
             raise Reject("score_role_unbound")
         return
     efforts = {e for k in ("configuration", "protocol") if (e := _effort_alias(conditions.get(k, "")))}
-    for amount, benchmark, effort, span in clauses:
-        if (amount == _decimal(value) and benchmark.casefold() == (conditions.get("benchmark") or conditions.get("task"))
+    for amount, benchmark, effort, span, bound_metric in clauses:
+        if (bound_metric in {metric, "score"} and amount == _decimal(value) and benchmark.casefold() == (conditions.get("benchmark") or conditions.get("task"))
                 and efforts == ({_effort_alias(effort)} if effort else set())
                 and _norm(span).casefold() in _norm(quote).casefold()):
             return
     raise Reject("score_role_unbound")
+
+
+def _table_result(item, quote, section, names):
+    if (not names or RELATED.search(" / ".join(section["section_path"]))
+            or _metric_name(item.get("metric")) not in {"score", "accuracy", "pass_at_1"}):
+        return None
+    rows = [row for row in table_measurements(section["text"], names) if _norm(quote) == _norm(row[-1])]
+    if not rows:
+        return None
+    unit, scale = _dimension(_text(item.get("unit"), 80))
+    number = _decimal(item.get("value")) * scale
+    conditions = _conditions(item, quote)
+    for amount, benchmark, metric, _ in rows:
+        if (unit == "percent" and number == amount
+                and _metric_name(item["metric"]) == metric
+                and conditions == {"benchmark": benchmark.casefold()}):
+            return metric, float(amount), unit, conditions
+    raise Reject("table_cell_role_unbound")
 
 
 def _training_values(quote):
@@ -617,15 +653,17 @@ def validate_response(document, payload, concepts, allowed_release_units, *, all
                     stance = item.get("stance")
                     if not isinstance(stance, str):
                         raise Reject("invalid_stance")
-                    _stance(stance, section, context, terms[code])
+                    _stance(stance, section, context, terms[code], (subject_names or {}).get(unit, ()))
                     rid = _id("fact", unit, variant, code, stance, ev_id)
                     data = {**common, "record_type": "adoption_fact", "fact_id": rid, "concept_id": code,
                             "stance": stance}
                 elif field == "experiments":
                     check = _anchored_experiment if numeric_anchors else _experiment
-                    metric, value, dim, conditions = check(item, quote, section, context)
-                    if subject_names:
-                        _check_score_roles(metric, value, dim, conditions, quote, context, subject_names.get(unit, ()))
+                    names = (subject_names or {}).get(unit, ())
+                    table = _table_result(item, quote, section, names)
+                    metric, value, dim, conditions = table or check(item, quote, section, context)
+                    if names and not table:
+                        _check_score_roles(metric, value, dim, conditions, quote, context, names)
                     rid = _id("exp", unit, variant, metric, value, dim, conditions, ev_id)
                     data = {**common, "record_type": "experiment", "experiment_id": rid,
                             "metric": metric, "value": value, "unit": dim, "conditions": conditions}
