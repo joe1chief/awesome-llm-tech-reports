@@ -10,7 +10,7 @@ import yaml
 
 from analytics.normalization.documents import build_documents
 from analytics.normalization.grouping import Overrides, classify_groups, packaging
-from analytics.normalization.institutions import PATH as INSTITUTION_PATH, indexes, load_institutions, resolve_publisher
+from analytics.normalization.institutions import PATH as INSTITUTION_PATH, indexes, load_institutions, publisher_reference
 from analytics.schemas import DisclosureTier, ModelVariant, Phase1Snapshot, ReleaseUnit
 
 
@@ -205,10 +205,8 @@ def institution_bindings(snapshot, index):
     """A join keyed by release unit; keep unknown publishers and sealed inputs intact."""
     return [
         {"release_unit_id": unit.release_unit_id,
-         "institution_id": org.institution_id if org else None,
-         "publisher": org.label if org else unit.publisher}
+         **publisher_reference(unit.publisher, index)}
         for unit in snapshot.release_units
-        for org in [resolve_publisher(unit.publisher, "", index)]
     ]
 
 

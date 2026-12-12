@@ -4,11 +4,13 @@ from __future__ import annotations
 import argparse
 from contextlib import nullcontext
 from datetime import date
+from hashlib import sha256
 import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from analytics.extraction.taxonomy import load_taxonomy
+from analytics.normalization.institutions import PATH as INSTITUTIONS, indexes, load_institutions, publisher_reference
 from analytics.operations.state import ACTIVE, active_workspace
 from analytics.prediction.build_phase3 import assert_layer_boundaries, json_text
 from analytics.prediction.inputs import BASE_PATH, DATASETS, file_hash, jsonl, prepared_inputs
@@ -100,6 +102,16 @@ def write_atlas(path, payload):
         temporary.unlink(missing_ok=True)
 
 
+def institution_display(root, atlas):
+    aliases = indexes(load_institutions(root / INSTITUTIONS))
+    publishers = {u["publisher"] for u in atlas["units"]}
+    publishers.update(r["organization"] for r in atlas["statistics"]["disclosure_matrix"])
+    return {
+        "registry_sha256": sha256((root / INSTITUTIONS).read_bytes()).hexdigest(),
+        "publishers": {name: publisher_reference(name, aliases) for name in sorted(publishers)},
+    }
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", type=Path, default=ROOT / DEST)
@@ -107,11 +119,13 @@ def main():
     opts = p.parse_args()
     data = build_atlas()
     output = json_text(data)
-    if opts.check:
-        if not opts.output.exists() or opts.output.read_bytes() != output.encode():
-            p.exit(1, "Atlas data out of date. Run make atlas-build.\n")
-    elif not opts.output.exists() or opts.output.read_bytes() != output.encode():
-        write_atlas(opts.output, output)
+    display = opts.output.with_name("institution-display.json")
+    for path, content in ((opts.output, output), (display, json_text(institution_display(ROOT, data)))):
+        current = path.read_bytes() if path.exists() else None
+        if opts.check and current != content.encode():
+            p.exit(1, f"{path.name} out of date. Run make atlas-build.\n")
+        if not opts.check and current != content.encode():
+            write_atlas(path, content)
     print(f"Atlas: {len(data['units'])} release units, {len(data['documents'])} source documents, "
           f"snapshot {data['metadata']['as_of']}; {len(output.encode()):,} bytes")
 

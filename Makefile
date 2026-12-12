@@ -2,7 +2,7 @@
 check:
 	uv run ruff check
 	uv run pytest
-	node --test .github/actions/wait-pages-artifact/test.cjs tests/test_pdf_links.cjs
+	node --test .github/actions/wait-pages-artifact/test.cjs tests/test_pdf_links.cjs tests/test_institution_matrix.cjs
 	node --check docs/js/app.js
 	node --check docs/js/arena_compare.js
 	node --input-type=module --check < docs/observatory/atlas/crossing.js

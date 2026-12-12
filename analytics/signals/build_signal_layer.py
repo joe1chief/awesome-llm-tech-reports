@@ -13,7 +13,9 @@ from urllib.parse import urlsplit
 
 from analytics.evaluation.backtest_crossing import make_snapshot
 from analytics.extraction.taxonomy import load_taxonomy
-from analytics.normalization.institutions import PATH as INSTITUTION_PATH, load_institutions
+from analytics.normalization.institutions import (
+    FLAGSHIP, PATH as INSTITUTION_PATH, github_index, load_institutions,
+)
 from analytics.operations.state import install, read
 from analytics.prediction.adoption_crossing import build_watchlist
 from analytics.prediction.build_phase3 import json_text
@@ -118,6 +120,7 @@ def infra_events(root, infos, cutoff):
         return [], []
     taxonomy = load_taxonomy(root / "data/taxonomy/seed_taxonomy.yaml")
     concept_ids = {x["concept_id"] for x in taxonomy["concepts"]}
+    owners = github_index(load_institutions(root / INSTITUTION_PATH))
     outcomes, milestones = [], []
     releases = {}
     for row in sorted(infos, key=lambda x: x.get("observed_at", "")):
@@ -142,7 +145,8 @@ def infra_events(root, infos, cutoff):
             outcomes.append({"concept_id":cid,"target":"lab_to_infra","actor_id":row["repo"],
                              "event_id":f"{row['repo']}:{row['release_id']}:{cid}","event_date":published[:10],"observed_at":seen,"verified":True,"event_date_verified":True,
                              "evidence_ids":[rid]})
-            milestones.append((cid, {"stage":"infra","date":published[:10],
+            owner_ids = owners.get(row["repo"].split("/", 1)[0].casefold(), ())
+            milestones.append((cid, {"stage":"infra","date":published[:10], "institution_ids":list(owner_ids),
                                     "label":row["repo"] + " " + row.get("tag", ""),
                                     "date_basis":"publisher_release","source_url":url,"evidence_ids":[rid]}))
     return outcomes, milestones
@@ -194,14 +198,19 @@ def build(root, *, cold, since, as_of):
     coverage["framework_inventory_complete"] = False
     names = {r["concept_id"]:r["canonical_name"] for r in tax["concepts"]}
     frontier_path = root / INSTITUTION_PATH
-    frontier_ids = {i for row in load_institutions(frontier_path) if row.tier == "tier_1_flagship" for i in row.openalex_ids}
+    flagship = [row for row in load_institutions(frontier_path) if row.tier == FLAGSHIP]
+    frontier_ids = {i for row in flagship for i in row.openalex_ids}
+    flagship_slugs = {row.institution_id for row in flagship}
+    registry_hash = sha256(frontier_path.read_bytes()).hexdigest()
     identity = sha256(json_text({
         "seed": sha256((root/"data/taxonomy/seed_taxonomy.yaml").read_bytes()).hexdigest(),
-        "frontier": sha256(frontier_path.read_bytes()).hexdigest(),
-        "feature_contract": "crossing-v2-institutions-and-disambiguation",
+        "frontier": registry_hash,
+        "feature_contract": "crossing-v3-affiliation-registry",
     }).encode()).hexdigest()
-    pit = aggregate_features(tax,papers,enriched,echoes,frontier_ids,as_of=as_of,since=since,mode="pit")
-    descriptive = aggregate_features(tax,papers,enriched,echoes,frontier_ids,as_of=as_of,since=since,mode="descriptive")
+    pit = aggregate_features(tax,papers,enriched,echoes,frontier_ids,as_of=as_of,since=since,mode="pit",flagship_slugs=flagship_slugs,
+                             institution_registry_sha256=registry_hash)
+    descriptive = aggregate_features(tax,papers,enriched,echoes,frontier_ids,as_of=as_of,since=since,mode="descriptive",flagship_slugs=flagship_slugs,
+                             institution_registry_sha256=registry_hash)
     date_stamp = as_of[:10]
     for r in descriptive:
         for paper in (r.get("representative_papers") or [])[:1]:
