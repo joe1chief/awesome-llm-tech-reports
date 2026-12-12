@@ -2,16 +2,16 @@
   "audit": {
     "all": {
       "local_pdf_paths": 111,
-      "releases": 383,
+      "releases": 385,
       "report_kinds": {
         "archive": 111,
         "model card": 162,
         "official technical page": 21,
-        "system card": 16,
-        "technical report": 69
+        "system card": 17,
+        "technical report": 70
       },
-      "unique_catalog_document_ids": 353,
-      "with_document": 379,
+      "unique_catalog_document_ids": 355,
+      "with_document": 381,
       "with_total_parameters": 174,
       "without_document": 4
     },
@@ -30,21 +30,21 @@
       },
       "2026": {
         "local_pdf_paths": 46,
-        "releases": 317,
+        "releases": 319,
         "report_kinds": {
           "archive": 46,
           "model card": 162,
           "official technical page": 20,
-          "system card": 16,
-          "technical report": 69
+          "system card": 17,
+          "technical report": 70
         },
-        "unique_catalog_document_ids": 289,
-        "with_document": 313,
+        "unique_catalog_document_ids": 291,
+        "with_document": 315,
         "with_total_parameters": 170,
         "without_document": 4
       }
     },
-    "catalog_sha256": "11f1f39290a11c741d4b09155283c095847b523e420c37949e70e7171cc3d7a2",
+    "catalog_sha256": "e5dba797c411b7f40555f4496e0d43838859c01d994a7ec1286c881c22156e12",
     "interpretation": "Metadata coverage only; no inference about adoption, live URL health, or unobserved models.",
     "unit": "catalog release row; secondary release events excluded",
     "version": 1
@@ -827,28 +827,28 @@
       "checked": 7,
       "mentioned": 0,
       "uncertain": 0,
-      "unknown": 376
+      "unknown": 378
     },
     "data": {
       "candidate": 0,
       "checked": 5,
       "mentioned": 0,
       "uncertain": 0,
-      "unknown": 378
+      "unknown": 380
     },
     "evaluation": {
       "candidate": 0,
       "checked": 5,
       "mentioned": 0,
       "uncertain": 0,
-      "unknown": 378
+      "unknown": 380
     },
     "infrastructure": {
       "candidate": 2,
       "checked": 6,
       "mentioned": 0,
       "uncertain": 0,
-      "unknown": 377
+      "unknown": 379
     }
   },
   "facts": [
