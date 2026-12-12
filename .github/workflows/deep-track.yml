@@ -13,12 +13,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: observatory-evidence-selector-20261212
+  group: observatory-heldout-20261212
   cancel-in-progress: false
 
 jobs:
   compare:
-    if: github.ref == 'refs/heads/dot/deep-track-evidence-selector-20261212' && inputs.mode == 'live' && github.run_attempt == 1
+    if: github.ref == 'refs/heads/dot/deep-track-heldout-20261212' && inputs.mode == 'live' && github.run_attempt == 1
     environment: openai
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -33,18 +33,23 @@ jobs:
       - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e
       - name: Check gold positives and negative controls offline
         run: uv run --group phase2-pdf python -m pytest -q tests/test_extraction_gold_regression.py tests/test_extraction_recall.py tests/test_extraction_role_binding.py
-      - name: Match both baseline sources and run isolated comparison
+      - name: Verify pinned held-out PDFs and negative controls without model access
+        env:
+          HOLDOUT_OFFLINE: "1"
+          PAIR_RECEIPT: ${{ runner.temp }}/pair-receipt.json
+        run: uv run --group phase2-pdf python -m analytics.evaluation.extraction_holdout
+      - name: Run paired broad and selector-assisted evaluation
         env:
           LLM_API_KEY: ${{ secrets.OPENAI }}
           LLM_BASE_URL: https://api.openai.com/v1
           LLM_MODEL: gpt-6-luna
           PAIR_RECEIPT: ${{ runner.temp }}/pair-receipt.json
-        run: uv run --group phase2-pdf python -m analytics.extraction.two_report_regression
+        run: uv run --group phase2-pdf python -m analytics.evaluation.extraction_holdout
       - name: Upload aggregate receipt only
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: deep-track-focused-recall-${{ github.run_id }}
+          name: deep-track-heldout-${{ github.run_id }}
           path: ${{ runner.temp }}/pair-receipt.json
           if-no-files-found: warn
           retention-days: 7

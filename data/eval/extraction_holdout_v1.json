@@ -1,0 +1,143 @@
+{
+  "scope": "Two version-pinned archive PDFs; labels used only after live extraction. Prose, table, context, adoption.",
+  "development_run": 48921268508,
+  "parser_version": "phase2-parser-1:pypdf=7.3.0:pymupdf=1.26.7",
+  "taxonomy_sha256": "f1be9441096a4430bb67f463a1284e9a4dd5c2c6be4f5275a3a7df899fe6311f",
+  "cases": [
+    {
+      "name": "DeepSeek-R1",
+      "doc_id": "doc:21b75b3729e591604482ac0d",
+      "release_unit_id": "ru:deepseek/deepseek-r1",
+      "source_url": "https://github.com/deepseek-ai/DeepSeek-R1/raw/main/DeepSeek_R1.pdf",
+      "source_sha256": "f03fc7290a99b48cb02f374b16f18a9b984a28170933111f0dde58822fdd5269",
+      "source_kind": "archived_pdf",
+      "scope_fingerprint": "bc39b2939b3047b2a24ab65e01172794fe94ce22bd0f352c3b427f2016091754",
+      "sections": 56,
+      "positives": [
+        {
+          "id": "r1-aime24-pass1",
+          "section_id": "s00014",
+          "section_path": [
+            "1. Introduction",
+            "1.2. Summary of Evaluation Results"
+          ],
+          "page": 4,
+          "excerpt": "DeepSeek-R1 achieves a score of 79.8% Pass@1 on AIME 2024",
+          "match": {
+            "metric": "pass_at_1",
+            "value": 79.8,
+            "unit": "percent",
+            "conditions": {
+              "benchmark": "aime 2024"
+            }
+          },
+          "bucket": "experiments"
+        },
+        {
+          "id": "r1-swe-verified-table",
+          "section_id": "s00037",
+          "section_path": [
+            "3. Experiment",
+            "3.1. DeepSeek-R1 Evaluation"
+          ],
+          "page": 13,
+          "excerpt": "SWE Verified (Resolved)",
+          "match": {
+            "metric": "score",
+            "value": 49.2,
+            "unit": "percent",
+            "any_condition": {
+              "benchmark": [
+                "swe verified",
+                "swe-bench verified",
+                "swe-bench verified (resolved)",
+                "swe verified (resolved)"
+              ]
+            }
+          },
+          "bucket": "experiments"
+        }
+      ],
+      "negatives": [
+        {
+          "id": "r1-swe-competitor-column",
+          "section_id": "s00037",
+          "section_path": [
+            "3. Experiment",
+            "3.1. DeepSeek-R1 Evaluation"
+          ],
+          "page": 13,
+          "excerpt": "SWE Verified (Resolved) 50.8 38.8 42.0 41.6 48.9 49.2",
+          "match": {
+            "metric": "score",
+            "value": 48.9,
+            "unit": "percent",
+            "conditions": {
+              "benchmark": "SWE Verified"
+            }
+          },
+          "bucket": "experiments"
+        }
+      ]
+    },
+    {
+      "name": "Qwen2.5-1M",
+      "doc_id": "doc:4ee0380ab462152c965019ee",
+      "release_unit_id": "ru:alibaba_qwen/qwen2-5-1m",
+      "source_url": "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen2.5-1M/Qwen2_5_1M_Technical_Report.pdf",
+      "source_sha256": "9fe4f46a6f9a945499aa702edb26c64daa6da7192f05cb995dc4e03eff6cee83",
+      "source_kind": "archived_pdf",
+      "scope_fingerprint": "bfa5ab9a632b2d5b2d597265c37e5771682c2178bfd459568cd4dbdcacee0832",
+      "sections": 45,
+      "positives": [
+        {
+          "id": "qwen-context-limit",
+          "section_id": "s00004",
+          "section_path": [
+            "2 Architecture"
+          ],
+          "page": 2,
+          "excerpt": "support context length up to 1M tokens",
+          "match": {
+            "metric": "context_length",
+            "value": 1000000,
+            "unit": "tokens"
+          },
+          "bucket": "experiments"
+        },
+        {
+          "id": "qwen-gqa-adopted",
+          "section_id": "s00004",
+          "section_path": [
+            "2 Architecture"
+          ],
+          "page": 2,
+          "excerpt": "the architecture incorporates Grouped Query Attention",
+          "match": {
+            "concept_id": "grouped_query_attention",
+            "stance": "adopted_production"
+          },
+          "bucket": "facts"
+        }
+      ],
+      "negatives": [
+        {
+          "id": "qwen-context-as-training-count",
+          "section_id": "s00002",
+          "section_path": [
+            "Abstract"
+          ],
+          "page": 1,
+          "excerpt": "extend the context length to 1 million tokens. Compared to the previous 128K version, the Qwen2.5-1M series have significantly enhanced long-context capabilities through long-context pre- training and post-training.",
+          "match": {
+            "metric": "training_tokens",
+            "value": 1000000,
+            "unit": "tokens",
+            "conditions": {}
+          },
+          "bucket": "experiments"
+        }
+      ]
+    }
+  ]
+}
