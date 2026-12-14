@@ -1,6 +1,9 @@
+from copy import deepcopy
+import json
+
 import pytest
 
-from report_catalog import portal_models, read_catalog
+from report_catalog import MODELS, ROOT, portal_models
 from report_excerpt import editorial_excerpt
 from report_resolution import technical_excerpt
 
@@ -33,20 +36,34 @@ def test_resolver_moves_past_alert_and_toc_to_real_technical_prose():
     assert technical_excerpt(body) == real
 
 
-def test_published_catalog_preserves_source_and_uses_real_sico_abstract():
-    rows = read_catalog()
-    source = next(r for r in rows if r["model"] == "Sico-GUI-9B")
-    before = source["report"]["highlights"]
-    actual = {m["model"]: m["highlights"] for m in portal_models(rows)["models"]}
-    assert actual["Sico-GUI-9B"].startswith("We introduce Sico-GUI1, a framework")
-    assert "Equal contribution" in before and source["report"]["highlights"] == before
-    assert actual["DR-Tulu2-4B"] == ""
-    assert actual["Qwen4-A3B"] == ""
-    assert actual["LongCat-Video-Avatar-1.6"] == ""
+@pytest.mark.parametrize("initial", [
+    "[Model Details](#model-details) · [Evaluation](#evaluation) · [Usage](#usage)",
+    "Training ........................................................................................ 7",
+    "*Equal contribution. †Corresponding authors. author@example.test",
+])
+def test_catalog_accepts_real_report_after_boilerplate_without_mutating_source(initial):
+    row = {
+        "id": "example",
+        "model": "Example Model",
+        "org": "Example",
+        "released_on": "2026-12-01",
+        "report": {"highlights": initial, "url": "https://example.test/card", "kind": "model card"},
+    }
+    before = deepcopy(row)
+    assert portal_models([row])["models"][0]["highlights"] == ""
+    assert row == before
+
+    prose = "We introduce a reasoning model trained on verified solutions and evaluate it on held-out tasks."
+    row["report"].update(kind="technical report", url="https://example.test/paper", highlights=prose)
+    before = deepcopy(row)
+    assert portal_models([row])["models"][0]["highlights"] == prose
+    assert row == before
 
 
 def test_generated_card_excerpts_contain_no_truncated_markdown_after_cleanup():
-    for model in portal_models(read_catalog())["models"]:
+    models = json.loads((ROOT / MODELS).read_text(encoding="utf-8"))["models"]
+    assert models, "Generated site catalog is empty"
+    for model in models:
         prose = model["highlights"]
         assert not any(mark in prose for mark in ("**", "> [!", "](", "-->", chr(96))), model["model"]
 

@@ -198,9 +198,13 @@ jobs:
       - name: Publish verified changes
         if: github.event_name != 'workflow_dispatch' || inputs.mode == 'publish'
         id: publish
+        shell: bash
         run: |
+          set -euo pipefail
           uv run --no-sync python -m analytics.operations.fast_track
           uv run --no-sync bash scripts/stage-report-snapshot.sh
+          # The first job checks the input checkout, not the newly collected site data.
+          uv run --no-sync pytest -q tests/test_report_excerpt.py
           uv run --no-sync python -m analytics.storage.sync_artifacts audit --staged
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' \
