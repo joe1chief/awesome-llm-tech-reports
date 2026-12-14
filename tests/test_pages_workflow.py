@@ -1,6 +1,10 @@
 """Offline contract checks for the shared Pages workflow."""
+import os
 from pathlib import Path
 import re
+import subprocess
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -51,3 +55,27 @@ def test_pull_request_exercises_real_upload_and_visibility_without_deploy():
     assert './.github/actions/wait-pages-artifact' in smoke
     assert 'actions/deploy-pages' not in smoke
     assert 'artifact-id: ${{ steps.upload.outputs.artifact_id }}' in smoke
+
+
+def test_refresh_does_not_publish_when_new_snapshot_fails_validation(tmp_path):
+    workflow = yaml.safe_load((ROOT / ".github/workflows/refresh-reports.yml").read_text())
+    step = next(step for step in workflow["jobs"]["refresh"]["steps"] if step.get("id") == "publish")
+    trace = tmp_path / "trace"
+    output = tmp_path / "output"
+    for command, body in {
+        "uv": """if [[ "$*" == *pytest* ]]; then exit 42; fi""",
+        "git": "exit 81",
+    }.items():
+        executable = tmp_path / command
+        executable.write_text(f'#!/usr/bin/env bash\nprintf "%s %s\\n" "{command}" "$*" >> "$TRACE"\n{body}\n')
+        executable.chmod(0o755)
+    env = {**os.environ, "PATH": f"{tmp_path}{os.pathsep}{os.environ['PATH']}",
+           "TRACE": str(trace), "GITHUB_OUTPUT": str(output)}
+    result = subprocess.run([step["shell"], "-c", step["run"]], cwd=tmp_path, env=env)
+    assert result.returncode == 42
+    assert trace.read_text().splitlines() == [
+        "uv run --no-sync python -m analytics.operations.fast_track",
+        "uv run --no-sync bash scripts/stage-report-snapshot.sh",
+        "uv run --no-sync pytest -q tests/test_report_excerpt.py",
+    ]
+    assert not output.exists()
