@@ -6,7 +6,7 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 381,
+    "total_models": 383,
     "total_orgs": 36,
     "milestones_count": 58,
     "date_range": {
@@ -14,13 +14,15 @@
       "end": "2026-12"
     },
     "camp_breakdown": {
+      "China-based Labs": 189,
       "OpenAI": 19,
-      "China-based Labs": 187,
       "Other Global": 117,
       "Google": 41,
       "Anthropic": 17
     },
     "org_breakdown": {
+      "ByteDance": 9,
+      "DeepSeek": 7,
       "OpenAI": 19,
       "Meituan": 16,
       "Thinking Machines Lab": 6,
@@ -42,7 +44,6 @@
       "Tencent": 32,
       "Cloudflare": 2,
       "Nex-AGI": 1,
-      "ByteDance": 8,
       "Meta": 4,
       "Anthropic": 17,
       "Nous Research": 1,
@@ -51,7 +52,6 @@
       "Beipo": 1,
       "Deep Principle": 1,
       "Moonshot AI": 3,
-      "DeepSeek": 6,
       "xAI": 5,
       "StepFun": 3,
       "Snowflake": 1,
@@ -59,10 +59,10 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Audio & Speech": 46,
-      "Reasoning / CoT": 143,
       "Vision & Multimodal": 163,
-      "Agent & Coding": 140,
+      "Agent & Coding": 142,
+      "Audio & Speech": 46,
+      "Reasoning / CoT": 141,
       "Video": 39,
       "Medical & Science": 61,
       "MoE": 82,
@@ -163,11 +163,47 @@
       },
       {
         "month": "2026-12",
-        "count": 17
+        "count": 19
       }
     ]
   },
   "models": [
+    {
+      "id": "bytedance--seed3",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "ByteDance",
+      "model": "Seed3",
+      "highlights": "On component integrity, the model now performs semantic component planning on the reference image: based on its understanding of how the object is put together, it decides which parts should become separate components, then cuts the input model's 3D structure accordingly, making splitting more controllable and more stable. Optimized training strategies and data construction also improve geometric completion in occluded areas, so every split-out piece is completed into a closed, hole-free model on its own.",
+      "link": "https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Vision & Multimodal"
+      ],
+      "released_on": "2026-12-14",
+      "report_kind": "official technical page"
+    },
+    {
+      "id": "deepseek--deepseek-v4-1-flash-1214",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "DeepSeek",
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "highlights": "Coding-agent benchmarks for DeepSeek-V4.1-Flash-1214 are evaluated using the Claude Code harness. On OSWorld V2.1, scores marked with * are evaluated on the official offline subset (82 tasks without internet access) to prevent models from retrieving answers online; unmarked scores are cited from their respective official reports. THU-ResearchMath is a private benchmark from Tsinghua University comprising 65 research-level mathematics problems.",
+      "link": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/1589ebaad349c28fa53ee02584ff0b48c1728522/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Agent & Coding"
+      ],
+      "released_on": "2026-12-12",
+      "report_kind": "model card"
+    },
     {
       "id": "openai--gpt-6-3-astra",
       "date": "2026-12",
@@ -192,7 +228,7 @@
       "org": "Meituan",
       "model": "LongCat-AudioDiT2-NAR",
       "highlights": "LongCat-AudioDiT2 builds on LongCat-AudioDiT by introducing a block-autoregressive variant and a unified post-training framework for both autoregressive (AR) and non-autoregressive (NAR) diffusion TTS. The framework combines few-step distillation with reinforcement learning.",
-      "link": "https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B/blob/0697b64cfd792c801a93e3045e18bc2bba9693e3/README.md",
+      "link": "https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B/blob/ee73b9399a2c3ee4dca55de1b3c9006a3e8ec375/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -331,7 +367,7 @@
       "org": "OpenBMB",
       "model": "MiniCPM5-15B-A2.5B",
       "highlights": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device.",
-      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/blob/7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6/README.md",
+      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/blob/060a32668a2363f99451509bac436c103e7c5268/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -342,7 +378,7 @@
       ],
       "released_on": "2026-12-04",
       "report_kind": "model card",
-      "total_parameters": 15000000000
+      "total_parameters": 15002556640
     },
     {
       "id": "internlm--sage-evolve-35b",
@@ -727,7 +763,7 @@
       "org": "OpenBMB",
       "model": "MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF",
       "highlights": "MiniCPM5-15B-A2_5B-Q4_K_M-LCO.gguf is a repacked GGUF of MiniCPM5-15B-A2.5B for on-device inference. It requires llama.cpp-omni and cannot be loaded by stock llama.cpp. For those, use MiniCPM5-15B-A2.5B-GGUF instead.",
-      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF/blob/c38d52c83036aec7effd7c4e2c25a7f1ae321d15/README.md",
+      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF/blob/cddaee7311219f8c53e42d01b669d4aa2ca2b7fd/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -746,7 +782,7 @@
       "org": "OpenBMB",
       "model": "MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF",
       "highlights": "MiniCPM5-15B-A2_5B-Q3_gud-LCO.gguf is a repacked GGUF of MiniCPM5-15B-A2.5B for on-device inference. It requires llama.cpp-omni and cannot be loaded by stock llama.cpp. For those, use MiniCPM5-15B-A2.5B-GGUF instead.",
-      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF/blob/5e10aca7bbd2f70c129040bd3b3c44255ca93918/README.md",
+      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF/blob/14ca103cf45a13b7d4bc0be0bf1958e907a40821/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -807,7 +843,7 @@
       "org": "Baidu",
       "model": "Unlimited-SVG",
       "highlights": "On the decoding side, its mixture-of-experts (MoE) architecture activates only ~0.5B parameters per token. Minimal visual prefix meets sparse active compute: Unlimited SVG sustains real-time generation well past 10,000 tokens—making long-horizon, complex SVG conversion practical on a compact, locally deployable model rather than relying on heavy frontier APIs like GPT-6.2 Astra and Claude Fable 5.2.",
-      "link": "https://huggingface.co/baidu/Unlimited-SVG/blob/b639846504cd82058351bd2db65da17c4a848b6c/README.md",
+      "link": "https://huggingface.co/baidu/Unlimited-SVG/blob/cc45db73d62f570bc36e40fbee094ef09b132a2f/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -968,14 +1004,12 @@
       "month": 11,
       "org": "NVIDIA",
       "model": "Halos-Safety-Reasoner",
-      "highlights": "Network Architecture: Qwen3.5-9B (Qwen3_5ForConditionalGeneration). A 27-layer vision encoder processes the images, and a 32-layer language decoder uses linear and full attention to generate the report. Model configuration",
-      "link": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/667a7c5d3423741eb0571f58cb2d23f67f2cdcc3/README.md",
+      "highlights": "The NVIDIA Halos SAFE repository contains the code to evaluate completed AlpaSim rollouts with Halos Safety Reasoner. Follow the Halos Safety Reasoner tutorial to run the evaluation on your rollout logs and review the event verdicts and supporting evidence.",
+      "link": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/1b886dd181da2ee71a91edc1180ae695a620247a/README.md",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
-      "tags": [
-        "Vision & Multimodal"
-      ],
+      "tags": [],
       "released_on": "2026-11-23",
       "report_kind": "model card",
       "total_parameters": 9409813744
@@ -1189,7 +1223,7 @@
       "org": "OpenBMB",
       "model": "MiniCPM5-15B-A2.5B-SFT",
       "highlights": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device.",
-      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-SFT/blob/599a1ba822f8f35e073e5ae5f2ceec89eba9dfb1/README.md",
+      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-SFT/blob/8c67b8f45f65a06d42fffa3eba82ae4d59d52a9c/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -1210,7 +1244,7 @@
       "org": "OpenBMB",
       "model": "MiniCPM5-15B-A2.5B-Midtrain",
       "highlights": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device.",
-      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Midtrain/blob/3f9e7e41385b3ce02d36a9b30519db14f7aaf11a/README.md",
+      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Midtrain/blob/e9d93313b1ab9b11b01728f4d236a2a35077561e/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -1231,7 +1265,7 @@
       "org": "OpenBMB",
       "model": "MiniCPM5-15B-A2.5B-Base",
       "highlights": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device.",
-      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Base/blob/88145055cc2c2a0960b3b4fe646053d1b7a3dc9e/README.md",
+      "link": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Base/blob/68a7552930bdd2d49e6e3bb596551d6d7d687fee/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -2269,13 +2303,13 @@
       "month": 11,
       "org": "Deep Principle",
       "model": "Hydrogen-1.0",
-      "highlights": "Deep Principle describes a scientific reasoning checkpoint produced by post-training GLM-5.3. The official release describes methodology, evaluations and availability.",
+      "highlights": "Today, we are introducing Hydrogen-1.0, a scientific model built by post-training GLM-5.3 on domain data from chemistry, materials science, and life sciences, together with records and agent trajectories from our own laboratories.",
       "link": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
-        "Reasoning / CoT",
+        "Agent & Coding",
         "Medical & Science",
         "Open Weights"
       ],
@@ -4779,14 +4813,12 @@
       "month": 7,
       "org": "DeepSeek",
       "model": "DeepSeek-V4-Flash-0731",
-      "highlights": "For example, the command below serves the model with vLLM on a single 4×GB300 node. See the vLLM recipe for detailed instructions and other hardware configurations.",
+      "highlights": "Please refer to the inference folder for detailed instructions on running DeepSeek-V4 locally, including model weight conversion and interactive chat demos.",
       "link": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/blob/7872f01b1d1fe23eabc4c98b48bffcef5a386062/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
-      "tags": [
-        "Reasoning / CoT"
-      ],
+      "tags": [],
       "released_on": "2026-07-31",
       "report_kind": "model card"
     },

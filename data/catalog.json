@@ -1792,7 +1792,7 @@
       "release_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731",
       "released_on": "2026-07-31",
       "report": {
-        "highlights": "For example, the command below serves the model with vLLM on a single 4×GB300 node. See the [vLLM recipe](https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4-Flash?hardware=b300&features=tool_calling,reasoning) for detailed instructions and other hardware configurations.",
+        "highlights": "Please refer to the inference folder for detailed instructions on running DeepSeek-V4 locally, including model weight conversion and interactive chat demos.",
         "id": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/README.md",
         "kind": "model card",
         "revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
@@ -3116,7 +3116,7 @@
       "release_url": "https://huggingface.co/inclusionAI/Ling-3.0-flash",
       "released_on": "2026-08-02",
       "report": {
-        "highlights": "We're introducing Ling-3.0-flash, our next-generation native hybrid reasoning model. Operating with **124B** total and **5.1B** active parameters (~12.4% and ~8.1% of our previous 1T-class flagship Ring-2.6-1T), Ling-3.0-flash matches or outperforms its predecessor across key benchmarks.",
+        "highlights": "We're introducing Ling-3.0-flash, our next-generation native hybrid reasoning model. Operating with 124B total and 5.1B active parameters (~12.4% and ~8.1% of our previous 1T-class flagship Ring-2.6-1T), Ling-3.0-flash matches or outperforms its predecessor across key benchmarks.",
         "id": "https://huggingface.co/inclusionAI/Ling-3.0-flash/README.md",
         "kind": "model card",
         "revision": "fcc60a52b34c69c6271d0ac8a8cb0815020b6a43",
@@ -5030,7 +5030,7 @@
       "release_url": "https://huggingface.co/internlm/Sage-Med-Preview",
       "released_on": "2026-11-27",
       "report": {
-        "highlights": "**Sage-Med-Preview** is a medical multimodal model developed by the **Shanghai Artificial Intelligence Laboratory**, built on **Intern-S2-Preview** with **35B total and 3B active parameters**. It brings medical knowledge, image understanding, report generation and visual grounding into one model.",
+        "highlights": "Sage-Med-Preview is a medical multimodal model developed by the Shanghai Artificial Intelligence Laboratory, built on Intern-S2-Preview with 35B total and 3B active parameters. It brings medical knowledge, image understanding, report generation and visual grounding into one model.",
         "id": "https://huggingface.co/internlm/Sage-Med-Preview/README.md",
         "kind": "model card",
         "revision": "aff4a4afe26cceddd2c71999e605823b802e7aba",
@@ -5336,7 +5336,7 @@
       "release_url": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
       "released_on": "2026-11-02",
       "report": {
-        "highlights": "Deep Principle describes a scientific reasoning checkpoint produced by post-training GLM-5.3. The official release describes methodology, evaluations and availability.",
+        "highlights": "Today, we are introducing Hydrogen-1.0, a scientific model built by post-training GLM-5.3 on domain data from chemistry, materials science, and life sciences, together with records and agent trajectories from our own laboratories.",
         "id": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
         "kind": "official technical page",
         "revision": "cca8fc0071f8d040144fe6588c729e42efa1b8bedc8d63315ee6a022897511e2",
@@ -5414,8 +5414,8 @@
         "highlights": "On the decoding side, its mixture-of-experts (MoE) architecture activates only ~0.5B parameters per token. Minimal visual prefix meets sparse active compute: Unlimited SVG sustains real-time generation well past 10,000 tokens—making long-horizon, complex SVG conversion practical on a compact, locally deployable model rather than relying on heavy frontier APIs like GPT-6.2 Astra and Claude Fable 5.2.",
         "id": "https://huggingface.co/baidu/Unlimited-SVG/README.md",
         "kind": "model card",
-        "revision": "b639846504cd82058351bd2db65da17c4a848b6c",
-        "url": "https://huggingface.co/baidu/Unlimited-SVG/blob/b639846504cd82058351bd2db65da17c4a848b6c/README.md"
+        "revision": "cc45db73d62f570bc36e40fbee094ef09b132a2f",
+        "url": "https://huggingface.co/baidu/Unlimited-SVG/blob/cc45db73d62f570bc36e40fbee094ef09b132a2f/README.md"
       },
       "total_parameters": 3336106240
     },
@@ -5769,10 +5769,10 @@
         "highlights": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device.",
         "id": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/README.md",
         "kind": "model card",
-        "revision": "7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6",
-        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/blob/7fb38b9e63b56bf2bf9558a961bccca65fc2d2b6/README.md"
+        "revision": "060a32668a2363f99451509bac436c103e7c5268",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B/blob/060a32668a2363f99451509bac436c103e7c5268/README.md"
       },
-      "total_parameters": 15000000000
+      "total_parameters": 15002556640
     },
     {
       "hub_task": "text-generation",
@@ -5786,8 +5786,8 @@
         "highlights": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device.",
         "id": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-SFT/README.md",
         "kind": "model card",
-        "revision": "599a1ba822f8f35e073e5ae5f2ceec89eba9dfb1",
-        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-SFT/blob/599a1ba822f8f35e073e5ae5f2ceec89eba9dfb1/README.md"
+        "revision": "8c67b8f45f65a06d42fffa3eba82ae4d59d52a9c",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-SFT/blob/8c67b8f45f65a06d42fffa3eba82ae4d59d52a9c/README.md"
       },
       "total_parameters": 15002552320
     },
@@ -5803,8 +5803,8 @@
         "highlights": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device.",
         "id": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Midtrain/README.md",
         "kind": "model card",
-        "revision": "3f9e7e41385b3ce02d36a9b30519db14f7aaf11a",
-        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Midtrain/blob/3f9e7e41385b3ce02d36a9b30519db14f7aaf11a/README.md"
+        "revision": "e9d93313b1ab9b11b01728f4d236a2a35077561e",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Midtrain/blob/e9d93313b1ab9b11b01728f4d236a2a35077561e/README.md"
       },
       "total_parameters": 15002552320
     },
@@ -5820,8 +5820,8 @@
         "highlights": "MiniCPM5-15B-A2.5B is a sparse Mixture-of-Experts (MoE) model, designed for native on-device agents. It runs locally on phones, PCs, and other edge devices, providing general work, coding, tool-use, and complex reasoning capabilities under constrained resources. The model supports hybrid thinking and long-context understanding, enabling it to fit into real personal workflows while keeping data and execution on the user's device.",
         "id": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Base/README.md",
         "kind": "model card",
-        "revision": "88145055cc2c2a0960b3b4fe646053d1b7a3dc9e",
-        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Base/blob/88145055cc2c2a0960b3b4fe646053d1b7a3dc9e/README.md"
+        "revision": "68a7552930bdd2d49e6e3bb596551d6d7d687fee",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Base/blob/68a7552930bdd2d49e6e3bb596551d6d7d687fee/README.md"
       },
       "total_parameters": 15002552320
     },
@@ -5851,11 +5851,11 @@
       "release_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF",
       "released_on": "2026-11-26",
       "report": {
-        "highlights": "`MiniCPM5-15B-A2_5B-Q4_K_M-LCO.gguf` is a repacked GGUF of [MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) for on-device inference. It requires [llama.cpp-omni](https://github.com/tc-mb/llama.cpp-omni) and cannot be loaded by stock llama.cpp. For those, use [MiniCPM5-15B-A2.5B-GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) instead.",
+        "highlights": "MiniCPM5-15B-A2_5B-Q4_K_M-LCO.gguf is a repacked GGUF of MiniCPM5-15B-A2.5B for on-device inference. It requires llama.cpp-omni and cannot be loaded by stock llama.cpp. For those, use MiniCPM5-15B-A2.5B-GGUF instead.",
         "id": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF/README.md",
         "kind": "model card",
-        "revision": "c38d52c83036aec7effd7c4e2c25a7f1ae321d15",
-        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF/blob/c38d52c83036aec7effd7c4e2c25a7f1ae321d15/README.md"
+        "revision": "cddaee7311219f8c53e42d01b669d4aa2ca2b7fd",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q4_K_M-LCO-GGUF/blob/cddaee7311219f8c53e42d01b669d4aa2ca2b7fd/README.md"
       },
       "total_parameters": 15000000000
     },
@@ -5868,11 +5868,11 @@
       "release_url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF",
       "released_on": "2026-11-26",
       "report": {
-        "highlights": "`MiniCPM5-15B-A2_5B-Q3_gud-LCO.gguf` is a repacked GGUF of [MiniCPM5-15B-A2.5B](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B) for on-device inference. It requires [llama.cpp-omni](https://github.com/tc-mb/llama.cpp-omni) and cannot be loaded by stock llama.cpp. For those, use [MiniCPM5-15B-A2.5B-GGUF](https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GGUF) instead.",
+        "highlights": "MiniCPM5-15B-A2_5B-Q3_gud-LCO.gguf is a repacked GGUF of MiniCPM5-15B-A2.5B for on-device inference. It requires llama.cpp-omni and cannot be loaded by stock llama.cpp. For those, use MiniCPM5-15B-A2.5B-GGUF instead.",
         "id": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF/README.md",
         "kind": "model card",
-        "revision": "5e10aca7bbd2f70c129040bd3b3c44255ca93918",
-        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF/blob/5e10aca7bbd2f70c129040bd3b3c44255ca93918/README.md"
+        "revision": "14ca103cf45a13b7d4bc0be0bf1958e907a40821",
+        "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-Q3_gud-LCO-GGUF/blob/14ca103cf45a13b7d4bc0be0bf1958e907a40821/README.md"
       },
       "total_parameters": 15000000000
     },
@@ -6209,11 +6209,11 @@
       "release_url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner",
       "released_on": "2026-11-23",
       "report": {
-        "highlights": "Network Architecture: Qwen3.5-9B (Qwen3_5ForConditionalGeneration). A 27-layer vision encoder processes the images, and a 32-layer language decoder uses linear and full attention to generate the report. Model configuration",
+        "highlights": "The NVIDIA Halos SAFE repository contains the code to evaluate completed AlpaSim rollouts with Halos Safety Reasoner. Follow the Halos Safety Reasoner tutorial to run the evaluation on your rollout logs and review the event verdicts and supporting evidence.",
         "id": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/README.md",
         "kind": "model card",
-        "revision": "667a7c5d3423741eb0571f58cb2d23f67f2cdcc3",
-        "url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/667a7c5d3423741eb0571f58cb2d23f67f2cdcc3/README.md"
+        "revision": "1b886dd181da2ee71a91edc1180ae695a620247a",
+        "url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/1b886dd181da2ee71a91edc1180ae695a620247a/README.md"
       },
       "total_parameters": 9409813744
     },
@@ -6297,8 +6297,8 @@
         "highlights": "LongCat-AudioDiT2 builds on LongCat-AudioDiT by introducing a block-autoregressive variant and a unified post-training framework for both autoregressive (AR) and non-autoregressive (NAR) diffusion TTS. The framework combines few-step distillation with reinforcement learning.",
         "id": "https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B/README.md",
         "kind": "model card",
-        "revision": "0697b64cfd792c801a93e3045e18bc2bba9693e3",
-        "url": "https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B/blob/0697b64cfd792c801a93e3045e18bc2bba9693e3/README.md"
+        "revision": "ee73b9399a2c3ee4dca55de1b3c9006a3e8ec375",
+        "url": "https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B/blob/ee73b9399a2c3ee4dca55de1b3c9006a3e8ec375/README.md"
       },
       "total_parameters": 3500000000
     },
@@ -6349,6 +6349,37 @@
         "kind": "model card",
         "revision": "b733a3f3232b24bf3f8015d80ca16705d972d40a",
         "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base/blob/b733a3f3232b24bf3f8015d80ca16705d972d40a/README.md"
+      }
+    },
+    {
+      "id": "bytedance--seed3",
+      "key": "bytedance/seed3",
+      "model": "Seed3",
+      "org": "ByteDance",
+      "release_url": "https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control",
+      "released_on": "2026-12-14",
+      "report": {
+        "highlights": "On component integrity, the model now performs semantic component planning on the reference image: based on its understanding of how the object is put together, it decides which parts should become separate components, then cuts the input model's 3D structure accordingly, making splitting more controllable and more stable. Optimized training strategies and data construction also improve geometric completion in occluded areas, so every split-out piece is completed into a closed, hole-free model on its own.",
+        "id": "https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control",
+        "kind": "official technical page",
+        "revision": "6a33b230bd9bce32c603b2212bb1055ff729afb2fae7c5944e06c41f9293ecf5",
+        "url": "https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control"
+      }
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "deepseek--deepseek-v4-1-flash-1214",
+      "key": "deepseek/deepseek-v4-1-flash-1214",
+      "model": "DeepSeek-V4.1-Flash-1214",
+      "org": "DeepSeek",
+      "release_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "released_on": "2026-12-12",
+      "report": {
+        "highlights": "Coding-agent benchmarks for DeepSeek-V4.1-Flash-1214 are evaluated using the Claude Code harness. On OSWorld V2.1, scores marked with * are evaluated on the official offline subset (82 tasks without internet access) to prevent models from retrieving answers online; unmarked scores are cited from their respective official reports. THU-ResearchMath is a private benchmark from Tsinghua University comprising 65 research-level mathematics problems.",
+        "id": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/README.md",
+        "kind": "model card",
+        "revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/1589ebaad349c28fa53ee02584ff0b48c1728522/README.md"
       }
     }
   ],

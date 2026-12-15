@@ -56,6 +56,7 @@
 {"first_catalog_date":"2026-10-29","name":"GenFirst","publisher":"ByteDance","release_unit_id":"ru:bytedance/genfirst","variant_ids":["bytedance--genfirst"]}
 {"first_catalog_date":"2026-02","name":"MedXIAOHE: A Comprehensive Recipe for Building Medical MLLMs","publisher":"ByteDance","release_unit_id":"ru:bytedance/medxiaohe-a-comprehensive-recipe-for-building-medical-mllms","variant_ids":["2026-02_medxiaohe__a_comprehensive_recipe_for_building_medical_mllms"]}
 {"first_catalog_date":"2025-05","name":"Seed1.5-VL","publisher":"ByteDance","release_unit_id":"ru:bytedance/seed1-5-vl","variant_ids":["2025-05_seed1_5_vl"]}
+{"first_catalog_date":"2026-12-14","name":"Seed3","publisher":"ByteDance","release_unit_id":"ru:bytedance/seed3","variant_ids":["bytedance--seed3"]}
 {"first_catalog_date":"2026-07-31","name":"Seedance 2.5","publisher":"ByteDance","release_unit_id":"ru:bytedance/seedance-2-5","variant_ids":["bytedance--seedance-2-5"]}
 {"first_catalog_date":"2026-11-09","name":"Seedream 5.5","publisher":"ByteDance","release_unit_id":"ru:bytedance/seedream-5-5","variant_ids":["bytedance--seedream-5-5"]}
 {"first_catalog_date":"2026-11-18","name":"Clairic","publisher":"Cloudflare","release_unit_id":"ru:cloudflare/clairic","variant_ids":["cloudflare--clairic"]}
@@ -64,6 +65,7 @@
 {"first_catalog_date":"2025-01","name":"DeepSeek-R1","publisher":"DeepSeek","release_unit_id":"ru:deepseek/deepseek-r1","variant_ids":["2025-01_deepseek_r1"]}
 {"first_catalog_date":"2026-09-10","name":"DeepSeek-V4.1-Flash","publisher":"DeepSeek","release_unit_id":"ru:deepseek/deepseek-v4-1-flash","variant_ids":["deepseek--deepseek-v4-1-flash"]}
 {"first_catalog_date":"2026-10-17","name":"DeepSeek-V4.1-Flash-1017","publisher":"DeepSeek","release_unit_id":"ru:deepseek/deepseek-v4-1-flash-1017","variant_ids":["deepseek--deepseek-v4-1-flash-1017"]}
+{"first_catalog_date":"2026-12-12","name":"DeepSeek-V4.1-Flash-1214","publisher":"DeepSeek","release_unit_id":"ru:deepseek/deepseek-v4-1-flash-1214","variant_ids":["deepseek--deepseek-v4-1-flash-1214"]}
 {"first_catalog_date":"2026-07-31","name":"DeepSeek-V4-Flash-0731","publisher":"DeepSeek","release_unit_id":"ru:deepseek/deepseek-v4-flash-0731","variant_ids":["deepseek--deepseek-v4-flash-0731"]}
 {"first_catalog_date":"2026-08-31","name":"DeepSeek-V4-Flash-Vision-Exp","publisher":"DeepSeek","release_unit_id":"ru:deepseek/deepseek-v4-flash-vision-exp","variant_ids":["deepseek--deepseek-v4-flash-vision-exp"]}
 {"first_catalog_date":"2026-08-13","name":"DeepSeek-V4-Pro-0813","publisher":"DeepSeek","release_unit_id":"ru:deepseek/deepseek-v4-pro-0813","variant_ids":["deepseek--deepseek-v4-pro-0813"]}
