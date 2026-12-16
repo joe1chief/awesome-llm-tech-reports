@@ -1041,6 +1041,7 @@
       }
     },
     {
+      "hub_task": "text-generation",
       "id": "2025-10_smollm3",
       "key": "huggingface/smollm3",
       "model": "SmolLM3",
@@ -2303,7 +2304,7 @@
       "release_url": "https://www.minimax.io/blog/minimax-h3-image",
       "released_on": "2026-11-11",
       "report": {
-        "highlights": "It generates images of about 16 megapixels at every aspect ratio, from 4096x4096 (1:1) to 6272x2688 (21:9), directly and without an upscaler (see [Sizes](#sizes)). The checkpoint is distilled to 6 sampling steps (6 NFEs) with no classifier-free guidance. Its diffusion transformer (DiT) has the H3 architecture without the audio layers, and it uses the MiniMax-H3 text encoder unchanged.",
+        "highlights": "It generates images of about 16 megapixels at every aspect ratio, from 4096x4096 (1:1) to 6272x2688 (21:9), directly and without an upscaler (see Sizes). The checkpoint is distilled to 6 sampling steps (6 NFEs) with no classifier-free guidance. Its diffusion transformer (DiT) has the H3 architecture without the audio layers, and it uses the MiniMax-H3 text encoder unchanged.",
         "id": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/README.md",
         "kind": "model card",
         "revision": "8ced60068623def5b74b4d10558117cb61d6482d",
@@ -2344,7 +2345,7 @@
       "release_url": "https://www.kimi.com/en/blog/kimi-k3-1-pro",
       "released_on": "2026-10-23",
       "report": {
-        "highlights": "Architecture Mixture-of-Experts (MoE) Total Parameters 2.8T Activated Parameters 104B Number of Layers 93 Number of Dense Layers 1 Attention-Layer Composition 69 KDA + 24 Gated DSA * Attention Hidden Dimension 7168 Number of Attention Heads 96 DSA Index Head Dimension 128 DSA Index Number of Heads 32 DSA Index Top-K 2048 Latent MoE Dimension 3584 MoE Hidden Dimension (per Expert) 3072 Number of Experts 896 Selected Experts per Token 16 Number of Shared Experts 2 Vocabulary Size 160K Context Length 1048576 Attention Mechanism KDA &amp; Gated DSA Activatio",
+        "highlights": "Architecture Mixture-of-Experts (MoE) Total Parameters 2.8T Activated Parameters 104B Number of Layers 93 Number of Dense Layers 1 Attention-Layer Composition 69 KDA + 24 Gated DSA * Attention Hidden Dimension 7168 Number of Attention Heads 96 DSA Index Head Dimension 128 DSA Index Number of Heads 32 DSA Index Top-K 2048 Latent MoE Dimension 3584 MoE Hidden Dimension (per Expert) 3072 Number of Experts 896 Selected Experts per Token 16 Number of Shared Experts 2 Vocabulary Size 160K Context Length 1048576 Attention Mechanism KDA & Gated DSA Activation",
         "id": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/README.md",
         "kind": "model card",
         "revision": "80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
@@ -5033,8 +5034,8 @@
         "highlights": "Sage-Med-Preview is a medical multimodal model developed by the Shanghai Artificial Intelligence Laboratory, built on Intern-S2-Preview with 35B total and 3B active parameters. It brings medical knowledge, image understanding, report generation and visual grounding into one model.",
         "id": "https://huggingface.co/internlm/Sage-Med-Preview/README.md",
         "kind": "model card",
-        "revision": "aff4a4afe26cceddd2c71999e605823b802e7aba",
-        "url": "https://huggingface.co/internlm/Sage-Med-Preview/blob/aff4a4afe26cceddd2c71999e605823b802e7aba/README.md"
+        "revision": "aace683e49e7dced7b247f16492094c365e98f03",
+        "url": "https://huggingface.co/internlm/Sage-Med-Preview/blob/aace683e49e7dced7b247f16492094c365e98f03/README.md"
       },
       "total_parameters": 35253613888
     },
@@ -5414,8 +5415,8 @@
         "highlights": "On the decoding side, its mixture-of-experts (MoE) architecture activates only ~0.5B parameters per token. Minimal visual prefix meets sparse active compute: Unlimited SVG sustains real-time generation well past 10,000 tokens—making long-horizon, complex SVG conversion practical on a compact, locally deployable model rather than relying on heavy frontier APIs like GPT-6.2 Astra and Claude Fable 5.2.",
         "id": "https://huggingface.co/baidu/Unlimited-SVG/README.md",
         "kind": "model card",
-        "revision": "cc45db73d62f570bc36e40fbee094ef09b132a2f",
-        "url": "https://huggingface.co/baidu/Unlimited-SVG/blob/cc45db73d62f570bc36e40fbee094ef09b132a2f/README.md"
+        "revision": "a27441c54c291c31693184e3dbdfc8eab4e0d46e",
+        "url": "https://huggingface.co/baidu/Unlimited-SVG/blob/a27441c54c291c31693184e3dbdfc8eab4e0d46e/README.md"
       },
       "total_parameters": 3336106240
     },
@@ -5428,11 +5429,11 @@
       "release_url": "https://huggingface.co/inclusionAI/SingVL_S1_27B",
       "released_on": "2026-12-01",
       "report": {
-        "highlights": "The full public runs used the Scheme1 v2 evaluation adapter with BF16 SDPA, one forward pass per question, the original candidate order, and temperature 1. The maximum prompt length was 65,536 tokens for Text and 10,000 for Vision. The Vision evaluation used 64–2,304 image tokens (65,536–2,359,296 pixels with a 32-pixel merge grid). The downloadable inference adapter uses the same attention and candidate readout with native Transformers preprocessing and text question batching.",
+        "highlights": "The full public runs used the Scheme1 v2 evaluation adapter with BF16 SDPA, one forward pass per question, the original candidate order, and temperature 1. The maximum prompt length was 65,536 tokens for Text and 10,000 for Vision. The scores above come from the original public run. The current adapter follows SingVL S1 4B #436 with 27B weights. The original Vision run used different image preprocessing. No new full-suite scores are reported.",
         "id": "https://huggingface.co/inclusionAI/SingVL_S1_27B/README.md",
         "kind": "model card",
-        "revision": "70b27f6f80e7566a74ecae8a0470854dae9f77f3",
-        "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/70b27f6f80e7566a74ecae8a0470854dae9f77f3/README.md"
+        "revision": "0987fe2146768fc0532450a447825fb4b087bd3a",
+        "url": "https://huggingface.co/inclusionAI/SingVL_S1_27B/blob/0987fe2146768fc0532450a447825fb4b087bd3a/README.md"
       },
       "total_parameters": 27781427952
     },
@@ -6381,6 +6382,74 @@
         "revision": "1589ebaad349c28fa53ee02584ff0b48c1728522",
         "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/1589ebaad349c28fa53ee02584ff0b48c1728522/README.md"
       }
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "internlm--sage-decision-1-5-27b",
+      "key": "internlm/sage-decision-1-5-27b",
+      "model": "Sage-Decision-1.5-27B",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-Decision-1.5-27B",
+      "released_on": "2026-12-15",
+      "report": {
+        "highlights": "This API performs structured candidate scoring in one forward pass. It does not call generate() or sample free-form text. A request can contain multiple fields; no gold answers are inserted into the prompt. The inference compiler uses only state, questions, and optional images.",
+        "id": "https://huggingface.co/internlm/Sage-Decision-1.5-27B/README.md",
+        "kind": "model card",
+        "revision": "455842e3e4e728536369920554037de8e3df6936",
+        "url": "https://huggingface.co/internlm/Sage-Decision-1.5-27B/blob/455842e3e4e728536369920554037de8e3df6936/README.md"
+      },
+      "total_parameters": 27356728560
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "internlm--sage-decision-1-5-9b",
+      "key": "internlm/sage-decision-1-5-9b",
+      "model": "Sage-Decision-1.5-9B",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-Decision-1.5-9B",
+      "released_on": "2026-12-15",
+      "report": {
+        "highlights": "This API performs structured candidate scoring in one forward pass. It does not call generate() or sample free-form text. A request can contain multiple fields; no gold answers are inserted into the prompt. The inference compiler uses only state, questions, and optional images.",
+        "id": "https://huggingface.co/internlm/Sage-Decision-1.5-9B/README.md",
+        "kind": "model card",
+        "revision": "0ff9435aca4c1bb4048224085e67606748a417b2",
+        "url": "https://huggingface.co/internlm/Sage-Decision-1.5-9B/blob/0ff9435aca4c1bb4048224085e67606748a417b2/README.md"
+      },
+      "total_parameters": 9409813744
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "internlm--sage-decision-1-5-4b",
+      "key": "internlm/sage-decision-1-5-4b",
+      "model": "Sage-Decision-1.5-4B",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-Decision-1.5-4B",
+      "released_on": "2026-12-15",
+      "report": {
+        "highlights": "This API performs structured candidate scoring in one forward pass. It does not call generate() or sample free-form text. A request can contain multiple fields; no gold answers are inserted into the prompt. The inference compiler uses only state, questions, and optional images.",
+        "id": "https://huggingface.co/internlm/Sage-Decision-1.5-4B/README.md",
+        "kind": "model card",
+        "revision": "a430ce69a3fc0147ab24e6bbb17aa3e38e015485",
+        "url": "https://huggingface.co/internlm/Sage-Decision-1.5-4B/blob/a430ce69a3fc0147ab24e6bbb17aa3e38e015485/README.md"
+      },
+      "total_parameters": 4539265536
+    },
+    {
+      "base_model": "nvidia/nvidia-nemotron-3.5-decision-8b-bf16",
+      "id": "nvidia--nvidia-nemotron-3-5-decision-8b-nvfp4",
+      "key": "nvidia/nvidia-nemotron-3-5-decision-8b-nvfp4",
+      "model": "NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "released_on": "2026-11-12",
+      "report": {
+        "highlights": "NVIDIA Nemotron™ is a family of open models with open weights, training data, and recipes, delivering leading efficiency and accuracy for building specialized AI agents.",
+        "id": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4/README.md",
+        "kind": "model card",
+        "revision": "ef1a265d1bb1cf78685ef48cf249a9e3e0b28535",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4/blob/ef1a265d1bb1cf78685ef48cf249a9e3e0b28535/README.md"
+      },
+      "total_parameters": 8000000000
     }
   ],
   "version": 1

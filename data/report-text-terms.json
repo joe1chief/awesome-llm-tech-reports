@@ -719,6 +719,30 @@
         "Training Data"
       ]
     },
+    "2007315f69a5afde45010b097ef8218f468fe607c2aceed71cbc64a0a5085cf9": {
+      "check_on": "2036-12-13",
+      "revision": "38b10141168defebc69b2683d485e1a25e8a9e69921731cc8e7f0330068a0e73",
+      "source": "model card",
+      "terms": [
+        "Diffusion",
+        "Distillation",
+        "Dynamic Batching",
+        "Embeddings",
+        "Fine-tuning",
+        "FP4 Inference",
+        "FP8",
+        "Long Context",
+        "Native FP4 Inference",
+        "Post-training",
+        "Pre-training",
+        "Quantization",
+        "Reasoning",
+        "Retrieval",
+        "Text Training",
+        "Tool Use",
+        "Training Data"
+      ]
+    },
     "2182ec196c839eb29f8d489a4e0f2baf330f156ed7185f5148deeb449e64983e": {
       "check_on": "2036-12-08",
       "revision": "c71632a170cb720658689c79ab524a007e25cd6aefd2bc382abe3a864b97930f",
@@ -842,15 +866,6 @@
         "Long Context",
         "Reasoning",
         "Retrieval"
-      ]
-    },
-    "29f554ec366d41976b80ac8111ac8d0c90e732bbf7c6dfd2a3ffa8858f388f45": {
-      "check_on": "2036-12-08",
-      "revision": "7fef3e05687bcf6504855cf0d1243fd194cda764b523c0d7eb04ad52304142be",
-      "source": "model card",
-      "terms": [
-        "Multimodal",
-        "Vision Evaluation"
       ]
     },
     "2c32588ad33e3d1e075d85e3dd94c4d7619b341ba40c327b638868bf54ac74cb": {
@@ -1169,6 +1184,18 @@
         "Vision-Language"
       ]
     },
+    "36d3a2e4636d56adae505695ae3bb01ea70b4bbe945577330907adf94bea8eff": {
+      "check_on": "2036-12-13",
+      "revision": "7ea2b53136f829b3f9dc564e996512022b90a130b509aca21a273c6934d3aa93",
+      "source": "model card",
+      "terms": [
+        "Flash Linear Attention",
+        "FlashAttention",
+        "Linear Attention",
+        "Multimodal",
+        "Retrieval"
+      ]
+    },
     "376d1bd4d29fdc72e2b18d6d4d96b79bf7cd473befd0e98b719d34298573ac80": {
       "check_on": "2036-11-10",
       "revision": "383637d3b1fb583783b9ec8986c0e48b2e2c7c2aaf8397dadd017e21fb6e9d8c",
@@ -1353,6 +1380,16 @@
         "Vision-Language"
       ]
     },
+    "44b0862776feac9f9e8667f54a55bb1021133a2fe04bf69820ec7c77a77fa7bc": {
+      "check_on": "2036-12-13",
+      "revision": "ea5f3e5bd7327180eead2513fed8dc923415112e981cdc09295d8548743d39e2",
+      "source": "model card",
+      "terms": [
+        "Long Context",
+        "MoE",
+        "Multimodal"
+      ]
+    },
     "45604591897cfb9beb5ad8b57db1a635bb6a16eee35e92846c41fae12262da0b": {
       "check_on": "2027-01-03",
       "revision": "5c61ad855a9df37bd8c8ffc2b76c6981e373c7f3d1e94969637b7749b56ed2b4",
@@ -1423,16 +1460,6 @@
         "Preference Optimization",
         "Reasoning",
         "Supervised Fine-tuning"
-      ]
-    },
-    "48e8e797ca19180ee95a67c9f2db850cb4e6721b03451003e1e847ad9e360a9e": {
-      "check_on": "2036-12-12",
-      "revision": "3f000a3096c2cad0cc8c88a8d32708e5c9d507ffde60ecdf4e1cf30ab3ff33e6",
-      "source": "model card",
-      "terms": [
-        "Long Context",
-        "MoE",
-        "Multimodal"
       ]
     },
     "49b343b28076e3b3eee0012e9ef37ea20714440fcfd246459201b1639935e2ef": {
@@ -2017,6 +2044,14 @@
         "Training Data"
       ]
     },
+    "5df883a8182ef1bc69773fbae42842eec516c0a22a4ba1946dd4d6cdf12919ff": {
+      "check_on": "2036-12-13",
+      "revision": "12eb3ec4667d587173f97b9baa2e968c6a963eebb256465f6adfdc059e9e6248",
+      "source": "model card",
+      "terms": [
+        "Multimodal"
+      ]
+    },
     "5ee9298c73463c68ca7cac8f387320d908bb40ad173652900c9ed2671b69810d": {
       "check_on": "2036-11-13",
       "revision": "138404c57247ca82e989224643577314869fef23efa3cbde3ab259d5a6446af4",
@@ -2299,6 +2334,18 @@
         "Training Data"
       ]
     },
+    "672b99333e3ae92bb18fb244a5cabcddb6eb2ee8559beae6fcfd810317668318": {
+      "check_on": "2036-12-13",
+      "revision": "4de3ce4b93aa9140dd303f57b2116e2cf1ad4d86bf8e6678cb187d2dafc269ba",
+      "source": "model card",
+      "terms": [
+        "Flash Linear Attention",
+        "FlashAttention",
+        "Linear Attention",
+        "Multimodal",
+        "Retrieval"
+      ]
+    },
     "685778d763865fc5d78393a77c532220400bd6205f0bbc39abf7402da6ac404f": {
       "check_on": "2036-11-10",
       "revision": "393c1faad03bea9610fc84b4ce482a8ca0cbdf262372d696e49f6ec6f71a1dc5",
@@ -2551,7 +2598,7 @@
       ]
     },
     "6f11669bb604d6aea0c0dc5c90027dbfa34c4fcb5328b9fc74a34b8d2cc3c521": {
-      "check_on": "2026-12-16",
+      "check_on": "2027-01-15",
       "revision": "a5641cfc854dba8fa80feab5348972c2ba781bf9892ad3c2c712c51e8b3e3cb3",
       "source": "source PDF",
       "terms": [
@@ -3278,21 +3325,6 @@
         "Vision-Language"
       ]
     },
-    "9343f566d44a4f71eb3db1a766f11f1bf9452c6e59cac0b00315c77034ebc74f": {
-      "check_on": "2036-11-24",
-      "revision": "7a7dd507ebaf2df0097bca1a296150e659f68fef152692963aa1328282531ede",
-      "source": "model card",
-      "terms": [
-        "Fine-tuning",
-        "Instruction Alignment",
-        "Multimodal",
-        "Pre-training",
-        "Reasoning",
-        "Reinforcement Learning",
-        "Supervised Fine-tuning",
-        "Training Data"
-      ]
-    },
     "93d7f6276a2a6fd838e53b6806220313b8d22a7532958462172e76fba23ad298": {
       "check_on": "2036-11-10",
       "revision": "cf323439a3446b0815d13d0d89fd872cade8d950e84e29957f1361e1c508b9c6",
@@ -3634,6 +3666,18 @@
         "Vision Position Embedding"
       ]
     },
+    "a6c0dc2cdde22cf4bf153f6b6f4a419c3b67e1bd852fe6baf72d012c9c57e73c": {
+      "check_on": "2036-12-13",
+      "revision": "65de23e0faeeb88632afdffc256c39854615882a159f0ff9ad7d763317f4f34c",
+      "source": "model card",
+      "terms": [
+        "Flash Linear Attention",
+        "FlashAttention",
+        "Linear Attention",
+        "Multimodal",
+        "Retrieval"
+      ]
+    },
     "a7f5cf37e14eb7b9db10ec098f62a8e33377486feafa2b1da0517522465d612c": {
       "check_on": "2036-12-09",
       "revision": "d7db025a48ba6f21477b9a48f311e418e70d36e3f25856a564a36e04a3b39bf1",
@@ -3708,6 +3752,21 @@
         "Query Generation",
         "Reasoning",
         "Speech Recognition",
+        "Supervised Fine-tuning",
+        "Training Data"
+      ]
+    },
+    "ab35556aee42573cce0ad210ff2f12cdf511f22202d6683d99953b7d47248152": {
+      "check_on": "2036-12-13",
+      "revision": "e193c6b9ca41290cb25078dfe68c8c235fb748c6baaef3036522ef0d533eb43c",
+      "source": "model card",
+      "terms": [
+        "Fine-tuning",
+        "Instruction Alignment",
+        "Multimodal",
+        "Pre-training",
+        "Reasoning",
+        "Reinforcement Learning",
         "Supervised Fine-tuning",
         "Training Data"
       ]
@@ -4494,7 +4553,7 @@
       ]
     },
     "bf4a6191e89abf75aadf24118feda9353db1a05989c2527c87c0b196aab00d53": {
-      "check_on": "2026-12-16",
+      "check_on": "2027-01-15",
       "revision": "e1fbf5fdd678c372e96446f640a1965050ce0120fa950ceb27fd9ecd01fb8bb5",
       "source": "source PDF",
       "terms": [

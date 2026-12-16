@@ -160,6 +160,9 @@
 {"first_catalog_date":"2026-07-16","name":"Intern-S2-Preview-397B","publisher":"InternLM","release_unit_id":"ru:internlm/intern-s2-preview-397b","variant_ids":["internlm--intern-s2-preview-397b"]}
 {"first_catalog_date":"2025-01","name":"InternLM3","publisher":"InternLM","release_unit_id":"ru:internlm/internlm3","variant_ids":["2025-01_internlm3"]}
 {"first_catalog_date":"2026-09-01","name":"InternLumina-U2","publisher":"InternLM","release_unit_id":"ru:internlm/internlumina-u2","variant_ids":["internlm--internlumina-u2"]}
+{"first_catalog_date":"2026-12-15","name":"Sage-Decision-1.5-27B","publisher":"InternLM","release_unit_id":"ru:internlm/sage-decision-1-5-27b","variant_ids":["internlm--sage-decision-1-5-27b"]}
+{"first_catalog_date":"2026-12-15","name":"Sage-Decision-1.5-4B","publisher":"InternLM","release_unit_id":"ru:internlm/sage-decision-1-5-4b","variant_ids":["internlm--sage-decision-1-5-4b"]}
+{"first_catalog_date":"2026-12-15","name":"Sage-Decision-1.5-9B","publisher":"InternLM","release_unit_id":"ru:internlm/sage-decision-1-5-9b","variant_ids":["internlm--sage-decision-1-5-9b"]}
 {"first_catalog_date":"2026-12-03","name":"Sage-Evolve-35B","publisher":"InternLM","release_unit_id":"ru:internlm/sage-evolve-35b","variant_ids":["internlm--sage-evolve-35b"]}
 {"first_catalog_date":"2026-11-23","name":"Sage-Interaction","publisher":"InternLM","release_unit_id":"ru:internlm/sage-interaction","variant_ids":["internlm--sage-interaction"]}
 {"first_catalog_date":"2026-11-27","name":"Sage-Med-Preview","publisher":"InternLM","release_unit_id":"ru:internlm/sage-med-preview","variant_ids":["internlm--sage-med-preview"]}
@@ -240,6 +243,7 @@
 {"first_catalog_date":"2026-11-18","name":"NVIDIA-Nemotron-3.5-Bolt-E2B-BF16","publisher":"NVIDIA","release_unit_id":"ru:nvidia/nvidia-nemotron-3-5-bolt-e2b-bf16","variant_ids":["nvidia--nvidia-nemotron-3-5-bolt-e2b-bf16"]}
 {"first_catalog_date":"2026-10-05","name":"NVIDIA-Nemotron-3.5-Bolt-E4B-4GB","publisher":"NVIDIA","release_unit_id":"ru:nvidia/nvidia-nemotron-3-5-bolt-e4b-4gb","variant_ids":["nvidia--nvidia-nemotron-3-5-bolt-e4b-4gb"]}
 {"first_catalog_date":"2026-10-05","name":"NVIDIA-Nemotron-3.5-Bolt-E4B-BF16","publisher":"NVIDIA","release_unit_id":"ru:nvidia/nvidia-nemotron-3-5-bolt-e4b-bf16","variant_ids":["nvidia--nvidia-nemotron-3-5-bolt-e4b-bf16"]}
+{"first_catalog_date":"2026-11-12","name":"NVIDIA-Nemotron-3.5-Decision-8B-NVFP4","publisher":"NVIDIA","release_unit_id":"ru:nvidia/nvidia-nemotron-3-5-decision-8b-nvfp4","variant_ids":["nvidia--nvidia-nemotron-3-5-decision-8b-nvfp4"]}
 {"first_catalog_date":"2026-08-01","name":"NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16","publisher":"NVIDIA","release_unit_id":"ru:nvidia/nvidia-nemotron-3-5-lightning-30b-a3b-bf16","variant_ids":["nvidia--nvidia-nemotron-3-5-lightning-30b-a3b-base-bf16","nvidia--nvidia-nemotron-3-5-lightning-30b-a3b-bf16"]}
 {"first_catalog_date":"2026-10-12","name":"NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16","publisher":"NVIDIA","release_unit_id":"ru:nvidia/nvidia-nemotron-3-5-super-vl-120b-a12b-bf16","variant_ids":["nvidia--nvidia-nemotron-3-5-super-vl-120b-a12b-base-bf16","nvidia--nvidia-nemotron-3-5-super-vl-120b-a12b-bf16","nvidia--nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4"]}
 {"first_catalog_date":"2026-09-04","name":"NVIDIA-Nemotron-Labs-3-Competitive-Coding-550B-A55B-NVFP4","publisher":"NVIDIA","release_unit_id":"ru:nvidia/nvidia-nemotron-labs-3-competitive-coding-550b-a55b-nvfp4","variant_ids":["nvidia--nvidia-nemotron-labs-3-competitive-coding-550b-a55b-nvfp4"]}
