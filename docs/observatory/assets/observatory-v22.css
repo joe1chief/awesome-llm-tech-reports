@@ -1,33 +1,33 @@
-/* Observatory v2.2 · Archival Engraving · application tokens only. */
+/* Observatory layout; colors inherit the shared Almanac tokens. */
 :where(.v22-reading,.v22-nav,#technical-observatory) {
-  --v22-paper:#f8f6f0;
-  --v22-panel:#fbf9f4;
-  --v22-ink:#1e242b;
-  --v22-rule:#d8d1c2;
-  --v22-blue:#1b3b5c;
+  --v22-paper: var(--bg-page);
+  --v22-panel: var(--bg-surface);
+  --v22-ink: var(--ink-primary);
+  --v22-rule: var(--border-hairline);
+  --v22-blue: var(--accent-cobalt);
 }
 body.v22-reading {
   color:var(--v22-ink); background:var(--v22-paper); color-scheme:light;
 }
-.v22-reading h1 { font-family:Newsreader,"Noto Serif SC",Georgia,serif; font-weight:400; letter-spacing:-.02em; }
-.v22-reading .snapshot-notice { width:100%; max-width:100%; box-sizing:border-box; border:1px solid var(--v22-rule); }
+.v22-reading h1 { font-family:var(--font-serif); font-weight:400; letter-spacing:-.02em; }
+.v22-reading .snapshot-notice { width:100%; max-width:100%; min-height:96px; box-sizing:border-box; border:1px solid var(--v22-rule); }
 .v22-return { font-size:.8rem; margin:.4rem 0; }
 .v22-nav {
-  display:flex; flex-wrap:wrap; gap:.3rem 1.1rem; align-items:center; padding:.55rem 0;
-  border-block:1px solid var(--v22-rule); font-size:.92rem; min-width:0;
+  display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; padding:.55rem 0;
+  border-block:1px solid var(--v22-rule); font:500 .75rem/1.45 var(--font-mono); min-width:0;
 }
-.v22-nav a { color:var(--v22-blue); padding:.22rem 0; text-underline-offset:.23em; }
-.v22-nav a[aria-current="page"] { font-weight:650; text-decoration-thickness:2px; }
+.v22-nav a { color:var(--ink-secondary); background:var(--bg-subtle); border:1px solid var(--ink-muted); border-radius:var(--geometry-corner); padding:6px 8px; text-underline-offset:.18em; }
+.v22-nav a[aria-current="page"] { color:var(--bg-page); background:var(--accent-cobalt); border-color:var(--accent-cobalt); }
 .v22-nav :focus-visible,.v22-reading :focus-visible { outline:2px solid var(--v22-blue); outline-offset:3px; }
 .v22-reading :is(section,article,figure,main,details) { min-width:0; max-width:100%; }
 .v22-reading :is(figure,blockquote) { margin-inline:0; }
 .v22-reading :is(p,summary,blockquote) { overflow-wrap:anywhere; }
 .v22-reading :is(input,select,button) { max-width:100%; font:inherit; }
 .v22-reading :is(button,select,input:not([type="range"])) {
-  background:var(--v22-panel); color:var(--v22-ink); border:1px solid var(--v22-rule); border-radius:2px; padding:.38rem .55rem;
+  background:var(--v22-panel); color:var(--v22-ink); border:1px solid var(--ink-muted); border-radius:var(--geometry-corner); padding:.38rem .55rem;
 }
 .v22-reading :is(button,select,summary) { cursor:pointer; }
-.v22-reading button[aria-pressed="true"] { border-color:var(--v22-blue); color:var(--v22-blue); text-decoration:underline; }
+.v22-reading button[aria-pressed="true"] { border-color:var(--v22-blue); color:var(--bg-page); background:var(--v22-blue); text-decoration:underline; }
 .v22-reading :is(.scroll,.atlas-scroll) { max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain; }
 .v22-reading :is(.v22-star-controls,.v22-controls) {
   display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.65rem; align-items:end; margin:1rem 0;
@@ -49,9 +49,11 @@ body.v22-reading {
 .v22-corpus-list > li { border-block-start:1px solid var(--v22-rule); padding:.6rem 0; }
 .v22-corpus-controls { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; }
 .v22-corpus-controls input { box-sizing:border-box; min-width:min(100%,15rem); }
-.v22-corpus-meta { font: .77rem/1.5 var(--font-mono); color:#4e5660; }
+.v22-corpus-meta { font: .77rem/1.5 var(--font-mono); color:var(--ink-muted); }
 #v22-observatory-kpis { grid-column:1/-1; min-width:0; width:100%; }
+@media (min-width:900px) { .v22-nav { flex-wrap:nowrap; overflow-x:auto; } .v22-nav a { flex:none; } }
 @media (max-width:500px) {
+  .v22-reading .snapshot-notice { min-height:140px; }
   .v22-nav { gap:.15rem .7rem; font-size:.85rem; }
   .v22-star-chart { min-height:355px; }
 }

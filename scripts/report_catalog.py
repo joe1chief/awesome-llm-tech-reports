@@ -229,7 +229,30 @@ def update_readme(text, visual_sections, rows):
         f"**{len(models):,} with a source document** · **{len(rows) - len(models):,} awaiting documentation** · "
         f"**{archived:,} archived {'PDF' if archived == 1 else 'PDFs'}**", "",
         f"Latest recorded release event: `{latest_event}`. This date describes catalog coverage, not the last refresh.", "",
-        visual_sections, "",
+    ]
+    if models:
+        sections += [
+            "## Latest Documents by Publisher", "",
+            "One entry per publisher, ordered by document date when available and release date otherwise.", "",
+            "| Date | Publisher | Model | Source |",
+            "| --- | --- | --- | --- |",
+        ]
+        selected = set()
+        for model in sorted(models, key=lambda m: (m["report"].get("published_on") or m["released_on"]), reverse=True):
+            if model["org"] in selected:
+                continue
+            selected.add(model["org"])
+            report = model["report"]
+            doc_date = report.get("published_on") or model["released_on"]
+            url = report["url"].replace("|", "%7C")
+            sections.append(
+                f"| `{doc_date}` | {md_cell(model['org'])} | {md_cell(model['model'])} | "
+                f"[{md_cell(report['kind'].capitalize())}](<{url}>) |"
+            )
+            if len(selected) == 3:
+                break
+    sections += [
+        "", visual_sections, "",
         "## Company Quick Links", "",
         "Browse archived PDFs by organization and year, or open the [flat PDF directory](pdf/). "
         "Publisher-hosted documents are linked in the model index below.", "",
@@ -243,11 +266,11 @@ def update_readme(text, visual_sections, rows):
         "date precision. Highlights are excerpts, not benchmark comparisons.", "",
     ])
     years = sorted({m["released_on"][:4] for m in models}, reverse=True)
-    for index, year in enumerate(years):
+    for year in years:
         year_models = [m for m in models if m["released_on"].startswith(year)]
         sections.extend(
             [
-                "<details open>" if index == 0 else "<details>",
+                "<details>",
                 f"<summary><b>{year} ({len(year_models):,} {'model' if len(year_models) == 1 else 'models'})</b></summary>",
                 "",
                 README_TABLE_HEADER,

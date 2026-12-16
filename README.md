@@ -1,29 +1,34 @@
-<p align="center">
-  <img src="assets/diagrams/banner.svg?v=f8a31fe926bef3c8" alt="Awesome LLM Technical Reports: A living technical almanac" width="100%">
+<a href="https://joe1chief.github.io/awesome-llm-tech-reports/#archive">
+  <img src="assets/diagrams/banner.svg?v=7d6136e3519b5a63" alt="Awesome LLM Technical Reports, a living technical almanac illustrated with Dürer’s northern sky chart" width="100%">
+</a>
+
+<p>
+  <a href="https://joe1chief.github.io/awesome-llm-tech-reports/#archive"><img src="assets/badges/catalog.svg" alt="Search the live catalog"></a>
+  <a href="https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html"><img src="assets/badges/timeline.svg" alt="Browse the release timeline"></a>
+  <a href="pdf/"><img src="assets/badges/pdfs.svg" alt="Open the PDF archive"></a>
+  <a href="REPORT_AUTOMATION.md"><img src="assets/badges/method.svg" alt="Read the collection methodology"></a>
 </p>
 
-<p align="center">
-  <a href="https://joe1chief.github.io/awesome-llm-tech-reports/#archive"><img src="assets/badges/catalog.svg" alt="Live catalog"></a>
-  <a href="https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html"><img src="assets/badges/timeline.svg" alt="Release timeline"></a>
-  <a href="pdf/"><img src="assets/badges/pdfs.svg" alt="PDF archive by organization"></a>
-  <a href="REPORT_AUTOMATION.md"><img src="assets/badges/method.svg" alt="Methodology"></a>
-</p>
+[Explore the Technical Observatory](https://joe1chief.github.io/awesome-llm-tech-reports/observatory/) · [Cite this archive](#citation)
 
-![Fig. 1. How model releases are discovered, verified, and archived](assets/diagrams/fig1_overview.svg)
-
-[Technical Observatory](https://joe1chief.github.io/awesome-llm-tech-reports/observatory/) · [Citation](#citation)
+![Fig. 1. The archive matches each discovered release to its source before indexing it.](assets/diagrams/fig1_overview.svg)
 
 ## Project Scope
 
-An index of language and generative multimodal model releases and their public technical documents. The index includes technical reports, system cards, model cards, and official technical pages. Dated releases without a document remain on the timeline.
+Find public technical reports, system cards, model cards, and official technical pages for language and generative multimodal models. The [release timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) also lists dated releases that do not yet have a source document.
 
-The collector checks configured publisher sources and Hugging Face organizations when scheduled refresh is enabled. See the [scope and source policy](REPORT_AUTOMATION.md) and [workflow history](https://github.com/joe1chief/awesome-llm-tech-reports/actions/workflows/refresh-reports.yml) for actual runs and source coverage.
+<details>
+<summary>How the archive stays current</summary>
 
-## Running the Observatory
+**Fast Track** checks configured publisher feeds and Hugging Face organizations, then rebuilds the catalog, timeline, and README from the same data. It is scheduled every eight hours; [Actions history](https://github.com/joe1chief/awesome-llm-tech-reports/actions/workflows/refresh-reports.yml) shows actual runs and source coverage.
 
-**Fast Track** refreshes the directory, timeline and normalized metadata without LLM calls. **Deep Track** checks a bounded daily set of full reports and system cards and stages verified changes for review; live model access and automatic publication require opt-in.
+**Deep Track** stages a bounded set of full reports and system cards for evidence checks. Live model access and automatic publication require opt-in. Unreviewed extractions and research leads are not confirmed findings.
 
-Run an offline preview with `make phase5-preview`. See [V2 architecture and setup](docs/ARCHITECTURE_V2.md), [review templates](data/eval/golden_set_template.jsonl), and the [backtest coverage report](reports/backtest_baseline.md). An unreviewed extraction or an unverified research lead is not a confirmed finding.
+[Collection policy](REPORT_AUTOMATION.md) · [V2 architecture and setup](docs/ARCHITECTURE_V2.md) · [Review templates](data/eval/golden_set_template.jsonl) · [Backtest coverage](reports/backtest_baseline.md)
+
+Run an offline preview with `make phase5-preview`.
+
+</details>
 
 <!-- REPORT-CATALOG:START -->
 
@@ -32,6 +37,16 @@ Run an offline preview with `make phase5-preview`. See [V2 architecture and setu
 **391 model releases** · **387 with a source document** · **4 awaiting documentation** · **111 archived PDFs**
 
 Latest recorded release event: `2026-12-15`. This date describes catalog coverage, not the last refresh.
+
+## Latest Documents by Publisher
+
+One entry per publisher, ordered by document date when available and release date otherwise.
+
+| Date | Publisher | Model | Source |
+| --- | --- | --- | --- |
+| `2026-12-15` | InternLM | Sage-Decision-1.5-27B | [Model card](<https://huggingface.co/internlm/Sage-Decision-1.5-27B/blob/455842e3e4e728536369920554037de8e3df6936/README.md>) |
+| `2026-12-14` | ByteDance | Seed3 | [Official technical page](<https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control>) |
+| `2026-12-12` | DeepSeek | DeepSeek-V4.1-Flash-1214 | [Model card](<https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/1589ebaad349c28fa53ee02584ff0b48c1728522/README.md>) |
 
 ## Release Timeline
 
@@ -81,7 +96,7 @@ Browse archived PDFs by organization and year, or open the [flat PDF directory](
 
 Models with a source document, grouped by first release year. Month-only dates reflect the available date precision. Highlights are excerpts, not benchmark comparisons.
 
-<details open>
+<details>
 <summary><b>2026 (321 models)</b></summary>
 
 | Release Date | Organization | Model | Highlights | Source | Archived PDF or Document Type |

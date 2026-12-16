@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="observatory/assets/overview.css"/>
 </head>
 <body class="almanac-home" id="top">
+  <a class="skip-link" href="#archive">Skip to catalog search</a>
   <nav class="site-header" aria-label="Site navigation">
     <div class="nav-inner">
       <a class="nav-logo" href="./">
@@ -43,38 +44,21 @@
     <div class="hero">
       <header class="almanac-masthead">
         <div>
-          <p class="almanac-eyebrow">Living Technical Almanac · Scheduled every 8 hours</p>
+          <p class="almanac-eyebrow">Living Technical Almanac</p>
           <h1>Awesome LLM<br/>Technical Reports</h1>
-          <p class="hero-desc">A living record of model releases, technical reports, system cards, and model cards.</p>
+          <p class="hero-desc">Find the source behind a model release, from full technical reports to system cards and model cards.</p>
+          <div class="masthead-actions">
+            <a class="almanac-primary" href="#archive">Search the catalog</a>
+            <a href="timeline.html">Browse the release timeline</a>
+          </div>
         </div>
         <figure class="almanac-sky">
-          <svg viewBox="13 53 673 682" role="img" aria-labelledby="sky-title" xmlns="http://www.w3.org/2000/svg">
-            <title id="sky-title">Engraved constellation chart of the northern sky</title>
-            <defs>
-              <filter id="engraving-ink" color-interpolation-filters="sRGB">
-                <feComponentTransfer in="SourceAlpha" result="midtone-alpha"><feFuncA type="linear" slope="1.42" intercept="-.17"/></feComponentTransfer>
-                <feFlood flood-color="var(--accent-steel-soft)" result="steel"/>
-                <feComposite in="steel" in2="midtone-alpha" operator="in" result="midtones"/>
-                <feComponentTransfer in="SourceAlpha" result="dense-alpha"><feFuncA type="linear" slope="2.2" intercept="-.55"/></feComponentTransfer>
-                <feFlood flood-color="var(--accent-cobalt)" result="cobalt"/>
-                <feComposite in="cobalt" in2="dense-alpha" operator="in" result="deep-ink"/>
-                <feMerge><feMergeNode in="midtones"/><feMergeNode in="deep-ink"/></feMerge>
-              </filter>
-            </defs>
-            <image href="assets/diagrams/durer-northern-sky-web.webp" width="699" height="745" filter="url(#engraving-ink)"/>
-          </svg>
+          <img src="assets/diagrams/durer-northern-sky-web.webp" width="440" height="446"
+               alt="Dürer’s engraved map of the northern sky"/>
           <figcaption>PLATE 01 · <a href="https://www.nga.gov/artworks/43181-northern-celestial-hemisphere">Albrecht Dürer, Northern Celestial Hemisphere, 1515</a></figcaption>
-          </figure>
+        </figure>
       </header>
 
-      <section class="observatory-home" id="technical-observatory" aria-labelledby="technical-observatory-title">
-        <div>
-          <h2 class="hero-section-title" id="technical-observatory-title">Technical Observatory</h2>
-          <p>Explore what model reports disclose about data, algorithms, infrastructure, and evaluation.</p>
-        </div>
-        <nav class="v22-nav" aria-label="Observatory views"><a href="observatory/">Overview &amp; Matrix</a><a href="observatory/landscape.html">Concept Star-Map</a><a href="observatory/radar.html">Research Radar</a><a href="observatory/topics.html">Technical Briefs</a><a href="observatory/corpus.html">Source Corpus</a></nav>
-        <div id="v22-observatory-kpis" data-atlas-url="observatory/atlas/data.json" data-catalog-url="observatory/matrix.json"></div>
-      </section>
       <div class="hero-stats">
         <div class="hero-stat">
           <span class="hero-stat-value" id="summary-documents">—</span>
@@ -95,22 +79,29 @@
       </div>
       <section class="hero-latest-blog" id="featured">
         <div class="hero-section-header">
-          <h2 class="hero-section-title">Recent Model Documents</h2>
-          <a class="see-all-btn" href="#archive">Search the catalog</a>
+          <h2 class="hero-section-title">Latest documents by publisher</h2>
         </div>
 
         <div class="hero-blog-cards" id="latest-documents" aria-live="polite"></div>
         <p id="catalog-status" role="status">Loading model documents…</p>
         <noscript><p><a href="timeline.html">Browse the release timeline</a></p></noscript>
       </section>
+      <section class="observatory-home" id="technical-observatory" aria-labelledby="technical-observatory-title">
+        <div>
+          <h2 class="hero-section-title" id="technical-observatory-title">Technical Observatory</h2>
+          <p>Explore what model reports disclose about data, algorithms, infrastructure, and evaluation.</p>
+        </div>
+        <nav class="v22-nav" aria-label="Observatory views"><a href="observatory/">Overview &amp; Matrix</a><a href="observatory/landscape.html">Concept Star-Map</a><a href="observatory/radar.html">Research Radar</a><a href="observatory/topics.html">Technical Briefs</a><a href="observatory/corpus.html">Source Corpus</a></nav>
+        <div id="v22-observatory-kpis" data-atlas-url="observatory/atlas/data.json" data-catalog-url="observatory/matrix.json"></div>
+      </section>
     </div>
 
     <section class="blog-page" id="archive">
       <div class="blog-header">
-        <h2 class="blog-title">Search Model Documents</h2>
+        <h2 class="blog-title">Search model documents</h2>
         <div class="almanac-search">
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input id="archive-search-input" class="blog-search-input" type="search" aria-label="Search model documents" placeholder="Search names, labs, or highlights"/>
+          <input id="archive-search-input" class="blog-search-input" type="search" aria-label="Search model documents" placeholder="Model, organization, or keyword"/>
         </div>
       </div>
 
@@ -268,7 +259,6 @@
       <li><a href="https://github.com/joe1chief/awesome-llm-tech-reports/blob/main/REPORT_AUTOMATION.md">How the catalog updates</a></li>
       <li><a href="#top">Back to top</a></li>
     </ul>
-    <p class="almanac-colophon"><span>ARCHIVAL EDITION · REV 2026.12 · SET IN NEWSREADER, NOTO SERIF SC &amp; IBM PLEX MONO</span></p>
   </footer>
 
   <!-- Scripts -->

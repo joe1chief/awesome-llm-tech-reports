@@ -12,7 +12,7 @@
 body{max-width:var(--measure-grid);margin:0 auto;padding:clamp(16px,4vw,48px)}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 header a{color:var(--ink-muted)} h1,h2,h3{font-family:var(--font-serif);font-weight:400}
-h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1;margin:.45em 0 .2em}
+h1{font-size:clamp(2.35rem,6vw,4.65rem);line-height:1.12;margin:.25em 0 .18em}
 header{border-block:1px solid var(--border-hairline);padding:22px 0}
 h2{font-size:2rem;margin:.3em 0} h3{margin:0 0 14px}
 .year{margin:42px 0;border-top:1px solid var(--border-hairline);padding-top:16px}
@@ -21,11 +21,11 @@ h2{font-size:2rem;margin:.3em 0} h3{margin:0 0 14px}
 .months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:auto;padding-bottom:14px}
 .month{min-width:0;padding:10px 12px;border-left:1px solid var(--border-hairline)}
 article{border-left:2px solid var(--accent-steel);padding:0 0 0 8px;margin:0 0 15px}
-article a{color:var(--accent-cobalt);font-weight:600;overflow-wrap:anywhere}
-.kicker{display:block;color:var(--accent-cobalt);font:500 .74rem/1.5 var(--font-mono)}
+article a{color:var(--ink-primary);font-weight:500;overflow-wrap:anywhere}
+.kicker{display:block;color:var(--ink-muted);font:500 .74rem/1.5 var(--font-mono)}
 .note{font-size:.83rem;color:var(--ink-muted);margin:4px 0}
-@media(max-width:1050px){.months{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:650px){.months{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}.month{border-top:1px solid var(--border-hairline)}}
+@media(max-width:830px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.months{grid-template-columns:minmax(0,1fr);overflow:visible}.month{border:0;border-top:1px solid var(--border-hairline)}}
 </style>
 <body class="almanac-reading almanac-timeline">
 <header><a class="almanac-mastlink" href="./">← Living Technical Almanac</a> · <a class="almanac-mastlink" href="observatory/">Technical Observatory</a><h1>Model release timeline</h1>

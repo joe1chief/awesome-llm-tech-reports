@@ -1,7 +1,7 @@
 /* Catalog actions and native dialogs. Interaction colors and durations are shared tokens. */
 :is(.almanac-compare,.observatory-home-primary,.observatory-link,.see-all-btn,.blog-tab,.compare-preset) {
-  display: inline-block; border: 1px solid var(--border-hairline); border-radius: var(--geometry-corner);
-  background: var(--bg-surface); color: var(--accent-cobalt); padding: 7px 10px; text-decoration: none;
+  display: inline-block; border: 1px solid var(--ink-muted); border-radius: var(--geometry-corner);
+  background: var(--bg-subtle); color: var(--ink-secondary); padding: 7px 10px; text-decoration: none;
   font: 500 .75rem/1.45 var(--font-mono); transition: transform var(--dur-micro) var(--ease-out);
 }
 :is(.almanac-compare,.observatory-home-primary,.blog-tab.active) { background: var(--accent-cobalt); border-color: var(--accent-cobalt); color: var(--bg-page); }
@@ -10,7 +10,7 @@
   :is(.almanac-compare,.observatory-home-primary) { position: relative; isolation: isolate; }
   :is(.almanac-compare,.observatory-home-primary)::after {
     content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
-    background: var(--accent-cobalt-vivid); opacity: 0; transition: opacity var(--dur-micro) var(--ease-out);
+    background: var(--accent-cobalt); opacity: 0; transition: opacity var(--dur-micro) var(--ease-out);
   }
   :is(.almanac-compare,.observatory-home-primary):hover::after { opacity: 1; }
   :is(.observatory-link,.see-all-btn,.blog-tab,.compare-preset):hover { border-color: var(--accent-cobalt-vivid); }
