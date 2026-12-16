@@ -3,7 +3,7 @@
 The generated GitHub README figures draw the ASCII glyph outlines stored in
 `header-glyphs.json`, plus en dash, middle dot, and a mono Ü for the engraving credit. This avoids relying on GitHub
 SVG image rendering to download live fonts. Other characters use the viewer's
-fallback fonts. Pages configure the matching web families plus Noto Serif SC
+fallback fonts. Pages prefer the matching web families and local Noto Serif SC
 and Noto Sans SC for Chinese.
 
 | Family, weight | Static source | SHA-256 |
@@ -16,3 +16,13 @@ Reproduction only: save the verified files as `Newsreader.ttf`, `Inter.ttf`,
 and `IBMPlexMono.ttf` in a local directory and run
 `uv run --with fonttools==4.69.1 --with pillow scripts/prepare_header_assets.py --font-sources /path/to/fonts`.
 Normal generation and CI use the checked-in outlines and need no font download.
+
+## Pages fonts
+
+The static site serves Latin WOFF2 subsets from `docs/assets/fonts/`. These
+are unchanged files from [Fontsource](https://fontsource.org/) packages
+`@fontsource-variable/newsreader@5.3.1`,
+`@fontsource-variable/inter@5.3.2`, and
+`@fontsource/ibm-plex-mono@5.3.2`. Their SIL Open Font Licenses are bundled
+alongside them. The browser falls back to locally available CJK fonts, without
+making a third-party font request.

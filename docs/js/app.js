@@ -42,6 +42,7 @@ window.App = (function() {
     setupEventListeners();
     if (!await loadData()) return;
     renderOverview();
+    renderLatestDocuments();
     renderTimeline();
     renderCatalog();
     renderArchiveFilterTabs();
@@ -91,10 +92,10 @@ window.App = (function() {
       "model card": "model-card", "official technical page": "technical-page" }[model.report_kind] || "archive";
   }
 
-  function documentTags(model) {
+  function documentTags(model, latest = false) {
     return `<div class="document-tags">
       <span class="document-chip" data-kind="${documentKind(model)}">${documentLabel(model)}</span>
-      ${model.is_milestone ? '<span class="milestone-chip">★ Milestone</span>' : ""}
+      ${latest ? `<span class="latest-chip">Latest${model.is_milestone ? ' · Milestone' : ''}</span>` : model.is_milestone ? '<span class="milestone-chip">Milestone</span>' : ""}
     </div>`;
   }
 
@@ -164,19 +165,32 @@ window.App = (function() {
       const element = document.getElementById(id);
       if (element) element.textContent = value;
     }
+  }
+
+  function renderLatestDocuments() {
     const status = document.getElementById("catalog-status");
-    if (status) status.hidden = true;
     const container = document.getElementById("latest-documents");
     if (container) {
       const documentDate = model => model.document_published_on || model.released_on || model.date;
       const latest = [...dataset.models].sort((left, right) => documentDate(right).localeCompare(documentDate(left)));
-      container.innerHTML = latest.slice(0, 3).map(model => `
+      // One entry per publisher in this preview; the catalog retains every variant.
+      const publishers = new Set();
+      const selected = latest.filter(model => {
+        if (publishers.has(model.org)) return false;
+        publishers.add(model.org);
+        return true;
+      }).slice(0, 3);
+      if (status) {
+        status.hidden = selected.length > 0;
+        if (!status.hidden) status.textContent = "No model documents are available.";
+      }
+      container.innerHTML = selected.map((model, index) => `
         <article class="hero-blog-card">
-          ${documentTags(model)}
+          ${documentTags(model, index === 0)}
           <h3 class="hero-blog-card-title">${escapeHtml(model.model)}</h3>
           <p class="hero-blog-card-excerpt clamp-excerpt">${escapeHtml(excerpt(model))}</p>
           <div class="hero-blog-card-meta"><span>${escapeHtml(model.org)} · ${escapeHtml(documentDate(model))}</span>
-            <button type="button" class="source-chip" onclick="window.App.openDrawer('${model.id}', this)">View Spec →</button>
+            <button type="button" class="source-chip" onclick="window.App.openDrawer('${model.id}', this)">Inspect document</button>
           </div>
         </article>
       `).join("");
@@ -304,7 +318,7 @@ window.App = (function() {
           <h3 class="tl-name">${escapeHtml(m.model)}</h3>
           <p class="tl-desc clamp-excerpt">${escapeHtml(excerpt(m))}</p>
           <div class="tl-meta"><span>${escapeHtml(m.org)} · ${escapeHtml(m.date)}</span>
-            <button type="button" class="source-chip" onclick="window.App.openDrawer('${m.id}', this)">View Spec →</button>
+            <button type="button" class="source-chip" onclick="window.App.openDrawer('${m.id}', this)">Inspect document</button>
           </div>
         </article>
       `;
@@ -367,7 +381,7 @@ window.App = (function() {
           </div>
           <div class="project-card-footer">
             <span class="project-card-model-info">${escapeHtml(m.org)} · ${escapeHtml(m.date)}</span>
-            <button type="button" class="source-chip" onclick="window.App.openDrawer('${m.id}', this)">View Spec →</button>
+            <button type="button" class="source-chip" onclick="window.App.openDrawer('${m.id}', this)">Inspect document</button>
           </div>
         </article>
       `).join("");
@@ -400,8 +414,10 @@ window.App = (function() {
   }
 
   function setArchiveCategory(catId) {
+    const restoreFocus = document.activeElement?.classList.contains("blog-tab");
     state.archiveCategory = catId;
     renderArchiveFilterTabs();
+    if (restoreFocus) document.querySelector("#archive-filter-tabs .blog-tab.active")?.focus();
     renderArchiveList();
   }
 
@@ -435,7 +451,7 @@ window.App = (function() {
         : "";
     }
     if (list.length === 0) {
-      container.innerHTML = `<p class="empty-state">No model documents matched your query.</p>`;
+      container.innerHTML = `<p class="empty-state">No matching documents. Try another keyword or filter.</p>`;
       return;
     }
 

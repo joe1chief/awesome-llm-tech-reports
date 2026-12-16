@@ -12,7 +12,7 @@ def test_metrics_distinguish_release_coverage_and_archived_documents():
         {"released_on": "2026-04-20", "org": "B", "report": None},
     ]
     assert dict(metrics(rows)) == {
-        "MODELS": "2", "ARCHIVED PDFS": "1", "ORGANIZATIONS": "2", "COVERAGE": "2025.01–2026.04"
+        "MODELS": "2", "ARCHIVED PDFS": "1", "ORGANIZATIONS": "2", "COVERAGE": "2025-01–2026-04"
     }
 
 
@@ -53,7 +53,7 @@ def test_overview_counts_unique_configured_sources_and_current_holdings():
     }
 
 
-def test_revision_22_plate_colors_and_badge_meanings():
+def test_revision_26_plate_colors_and_badge_meanings():
     ns = {"svg": "http://www.w3.org/2000/svg"}
     rows = read_catalog()
     assets = build_header_figs(rows)
@@ -67,12 +67,13 @@ def test_revision_22_plate_colors_and_badge_meanings():
         assert outer.get("rx") == "2"
     banner = header["banner.svg"]
     assert len(banner.findall(".//svg:image", ns)) == 1  # Woodcut only; never a seal.
-    assert banner.find("svg:svg", ns).get("viewBox") == "13 53 673 682"
+    assert banner.find("svg:image", ns).get("href").startswith("data:image/png;base64,")
+    assert sum(rect.get("fill") == "#fcecb3" for rect in banner.findall("svg:rect", ns)) == 1
     assert header["method.svg"].find("svg:desc", ns).text == "METHODOLOGY"
     assert header["catalog.svg"].find("svg:desc", ns).text == f"LIVE CATALOG: {len(rows)} RELEASES"
     for badge in ("catalog.svg", "timeline.svg", "pdfs.svg", "method.svg"):
         assert header[badge].get("height") == "26"
-    for color in ("#eaf1f8", "#f1eef4", "#faf0ed", "#2470c4", "#5c4c69", "#b54b3c"):
+    for color in ("#dde8f5", "#e8e2ee", "#e9e6d2", "#1b4d89", "#5c4c69", "#443b1c"):
         assert color in {rect.get("fill") for rect in header["fig1_overview.svg"].findall("svg:rect", ns)}
     readme = (ROOT / "README.md").read_text(encoding="utf-8").split("## Project Scope")[0]
     assert readme.index("banner.svg") < readme.index("assets/badges/") < readme.index("fig1_overview.svg")

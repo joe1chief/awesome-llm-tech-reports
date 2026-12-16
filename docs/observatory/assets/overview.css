@@ -18,9 +18,10 @@
   white-space: normal;
 }
 :is(#v22-overview,#v22-observatory-kpis) .v22-kpis dd {
-  color: var(--v22-blue);
-  font: 1.75rem/1.2 var(--font-mono);
-  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--ink-primary);
+  font: 400 1.95rem/1.16 var(--font-lining);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
   margin: 0 0 .2rem;
 }
 :is(#v22-overview,#v22-observatory-kpis) .v22-method {

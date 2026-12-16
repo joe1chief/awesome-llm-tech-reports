@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
@@ -26,7 +27,7 @@ def test_pages_share_the_almanac_tokens():
     asset = "assets/diagrams/durer-northern-sky-ink.png"
     home = (DOCS / "index.html").read_text(encoding="utf-8")
     web_asset = "assets/diagrams/durer-northern-sky-web.webp"
-    assert f'href="{web_asset}"' in home
+    assert f'src="{web_asset}"' in home
     plate = (DOCS / web_asset).read_bytes()
     assert plate[:4] == b"RIFF" and plate[8:12] == b"WEBP"
     assert len(plate) < len((DOCS / asset).read_bytes()) / 2
@@ -37,7 +38,7 @@ def test_pages_share_the_almanac_tokens():
 
 
 def test_archival_imprint_and_provenance_are_generated_in_the_published_views():
-    for path in ("index.html", "timeline.html", "observatory/index.html", "observatory/landscape.html",
+    for path in ("timeline.html", "observatory/index.html", "observatory/landscape.html",
                  "observatory/corpus.html", "observatory/topics.html"):
         contents = (DOCS / path).read_text(encoding="utf-8")
         assert "ex-libris.svg" not in contents
@@ -67,3 +68,15 @@ def test_midcentury_palette_and_motion_are_shared_by_pages():
         assert f'<dialog id="{dialog}"' in home
     assert home.count("<h1>") == 1
     assert "ex-libris" not in home
+    assert "ARCHIVAL EDITION" not in home
+    assert 'class="almanac-primary" href="#archive"' in home
+    assert home.index("Latest documents") < home.index('id="technical-observatory"')
+
+
+def test_pages_fonts_are_local_woff2_assets():
+    sheet = (DOCS / "css/almanac-fonts.css").read_text(encoding="utf-8")
+    assert "http" not in sheet and "@import" not in sheet
+    paths = re.findall(r'url\("../assets/fonts/([^"]+)"\)', sheet)
+    assert len(paths) == 4
+    for path in paths:
+        assert (DOCS / "assets/fonts" / path).read_bytes().startswith(b"wOF2")

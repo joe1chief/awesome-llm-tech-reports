@@ -8,8 +8,8 @@ from functools import lru_cache
 from pathlib import Path
 
 from report_design import (
-    BORDER, COBALT_VIVID, INK, MUTED, NAVY, PAPER, PLATE, PLUM, PLUM_WASH,
-    SECONDARY, STEEL_MID, TERRACOTTA, TERRACOTTA_WASH, WHITE,
+    BORDER, COBALT_WASH, GOLD_WASH, INK, MUTED, NAVY, OLIVE,
+    OLIVE_WASH, PAPER, PLATE, PLUM, PLUM_WASH, SECONDARY, WHITE,
 )
 from xml.sax.saxutils import escape
 
@@ -30,7 +30,7 @@ def load_fonts(root=ROOT):
 
 
 def metrics(rows):
-    dates = sorted(row["released_on"][:7].replace("-", ".") for row in rows)
+    dates = sorted(row["released_on"][:7] for row in rows)
     documented = [row for row in rows if row.get("report")]
     archived = {row["report"]["file"] for row in documented if row["report"].get("file")}
     return (
@@ -96,39 +96,23 @@ class Plate:
 def cover(fonts, image, rows):
     p = Plate(fonts)
     p.rect(.5, .5, 1199, 325, PAPER, BORDER, rx=2)
-    p.rect(25.5, 21.5, 285, 283, WHITE, BORDER, rx=2)
-    p.rect(40, 34, 256, 241, PLATE)
-    # Source PNG is a grayscale ink mask in alpha. Preserve its bytes; crop
-    # the upper title rule out of the presentation viewport and suppress paper noise.
-    p.add(
-        '<defs><filter id="engraving-ink" color-interpolation-filters="sRGB">'
-        '<feComponentTransfer in="SourceAlpha" result="midtone-alpha">'
-        '<feFuncA type="linear" slope="1.42" intercept="-.17"/></feComponentTransfer>'
-        f'<feFlood flood-color="{STEEL_MID}" result="steel"/>'
-        '<feComposite in="steel" in2="midtone-alpha" operator="in" result="midtones"/>'
-        '<feComponentTransfer in="SourceAlpha" result="dense-alpha">'
-        '<feFuncA type="linear" slope="2.2" intercept="-.55"/></feComponentTransfer>'
-        f'<feFlood flood-color="{NAVY}" result="cobalt"/>'
-        '<feComposite in="cobalt" in2="dense-alpha" operator="in" result="deep-ink"/>'
-        '<feMerge><feMergeNode in="midtones"/><feMergeNode in="deep-ink"/></feMerge>'
-        '</filter></defs>'
-    )
-    p.add('<svg x="52" y="36" width="232" height="237" viewBox="13 53 673 682" overflow="hidden">'
-          f'<image width="699" height="745" filter="url(#engraving-ink)" '
-          f'href="data:image/png;base64,{image}"/></svg>')
-    p.text(40, 293, "PLATE 01 · DÜRER, 1515", 13, fill=MUTED)
-    p.text(344, 52, "LIVING TECHNICAL ALMANAC · RELEASE & DOCUMENT INDEX", 15, fill=MUTED, tracking=.55)
-    p.text(342, 110, "Awesome LLM", 57, role="serif", max_width=820, tracking=-1.14)
-    p.text(342, 169, "Technical Reports", 57, role="serif", max_width=820, tracking=-1.14)
-    p.text(344, 202, "Model releases, system cards, and technical reports in one index.",
-           18, role="sans", fill=SECONDARY, max_width=820)
-    base, widths = 330, (192, 192, 192, 270)
-    p.rect(base + .5, 223.5, sum(widths), 81, WHITE, BORDER, rx=2)
+    p.rect(24.5, 23.5, 250, 279, PLATE, BORDER, rx=2)
+    p.add(f'<image x="35" y="29" width="229" height="232" href="data:image/png;base64,{image}"/>')
+    p.rule(25, 268.5, 274, 268.5)
+    p.text(38, 290, "PLATE 01 · DÜRER, 1515", 13, fill=NAVY)
+    p.text(308, 56, "LIVING TECHNICAL ALMANAC", 15, fill=PLUM, tracking=.55)
+    p.text(304, 147, "Awesome LLM Technical Reports", 62, role="serif", max_width=858, tracking=-1.24)
+    p.text(308, 182, "Model releases and their public technical documents.", 19, role="sans", fill=SECONDARY)
+    base, widths = 308, (186, 186, 186, 306)
+    p.rule(base, 222.5, 1172, 222.5)
+    p.rule(base, 302.5, 1172, 302.5)
     values = metrics(rows)
     x = base
     for i, ((label, value), width) in enumerate(zip(values, widths, strict=True)):
         if i:
-            p.rule(x + .5, 224, x + .5, 304)
+            p.rule(x + .5, 231, x + .5, 294)
+        if label == "COVERAGE" and value != "–":
+            p.rect(x + 12, 261, width - 24, 28, GOLD_WASH, rx=2)
         p.text(x + 14, 250, label, 13, fill=MUTED, tracking=.45)
         # The vendored mono glyphs are intrinsically lining and tabular.
         p.text(x + 13, 285, value, 33, fill=INK, max_width=width - 28)
@@ -159,7 +143,7 @@ def overview_stats(rows, config):
 def overview(fonts, stats):
     p = Plate(fonts)
     p.rect(.5, .5, 1199, 343, PAPER, BORDER, rx=2)
-    p.text(25, 39, "FIG. 1  /  FROM FRAGMENTED RELEASES TO A LIVING ALMANAC", 18, fill=NAVY, tracking=.4)
+    p.text(25, 39, "FIG. 1  /  HOW A RELEASE ENTERS THE ARCHIVE", 18, fill=NAVY, tracking=.4)
     p.rule(24, 55.5, 1176, 55.5)
 
     p.rect(24.5, 76.5, 245, 202, WHITE, BORDER, rx=2)
@@ -173,11 +157,11 @@ def overview(fonts, stats):
 
     stages = (
         ("01  WATCH", ("Track model publishers", "Read official vendor feeds", "Find candidate documents"),
-         PLATE, COBALT_VIVID, NAVY),
+         COBALT_WASH, NAVY, NAVY),
         ("02  RESOLVE & VERIFY", ("Match the exact release", "Verify the document type", "Pin reviewed sources"),
          PLUM_WASH, PLUM, PLUM),
         ("03  ARCHIVE & INDEX", ("Publish the structured catalog", "Store selected local PDFs", "Update timeline and taxonomy"),
-         TERRACOTTA_WASH, TERRACOTTA, TERRACOTTA),
+         OLIVE_WASH, OLIVE, OLIVE),
     )
     counters = (
         (("HUB ORGS", "hub_orgs"), ("OFFICIAL FEEDS", "official_feeds")),
@@ -203,12 +187,7 @@ def overview(fonts, stats):
         p.rule(start, 171, end, 171, NAVY)
         p.add(f'<path d="M{end - 5} 167l5 4-5 4" stroke="{NAVY}" fill="none"/>')
 
-    p.rect(832, 303, 9, 9, COBALT_VIVID)
-    p.rect(845, 303, 9, 9, PLUM)
-    p.text(861, 312, "AUTOMATED", 13, fill=MUTED)
-    p.rect(977, 303, 9, 9, TERRACOTTA)
-    p.text(994, 312, "CURATED / STRUCTURED", 13, fill=MUTED)
-    p.text(25, 312, "Read left to right: discovery, verification, then publication.", 14, role="sans", fill=SECONDARY)
+    p.text(25, 312, "Follow a release from discovery to verification and indexing.", 15, role="sans", fill=SECONDARY)
     summary = "; ".join(f"{caption}: {stats[field]}" for pair in counters for caption, field in pair)
     return p.svg(1200, 344, "Fig. 1. How the technical almanac works",
                  f"Configured sources and current catalog holdings. {summary}.")
@@ -219,12 +198,13 @@ def badge(fonts, label, value=None):
     label_width = 19 + len(label) * 7
     value_width = 18 + len(value) * 7 if value else 0
     width = label_width + value_width
-    p.rect(.5, .5, width - 1, 25, WHITE, BORDER, rx=2)
+    ink, wash = (PLUM, PLUM_WASH) if not value else (NAVY, COBALT_WASH)
+    p.rect(.5, .5, width - 1, 25, ink, BORDER, rx=2)
     if value:
-        p.rect(label_width, 2, value_width - 2, 22, PLATE)
+        p.rect(label_width, 2, value_width - 2, 22, wash)
         p.rule(label_width + .5, 2, label_width + .5, 24, BORDER)
         p.text(label_width + 9, 17, value, 11, fill=INK)
-    p.text(9, 17, label, 11, fill=NAVY, tracking=.25)
+    p.text(9, 17, label, 11, fill=PAPER, tracking=.25)
     return p.svg(width, 26, label, f"{label}: {value}" if value else label)
 
 

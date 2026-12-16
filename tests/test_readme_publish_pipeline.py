@@ -82,6 +82,9 @@ def test_actual_publish_stage_rebuilds_readme_and_site_from_updated_catalog(tmp_
     assert "**3 model releases** · **2 with a source document** · **1 awaiting documentation**" in readme
     assert "Latest recorded release event: `2027-01-13`" in readme
     assert "| New documented model | Sparse attention is documented. |" in readme
+    recent = readme.split("## Latest Documents by Publisher", 1)[1].split("## Release Timeline", 1)[0]
+    assert "| `2027-01-12` | Example | New documented model |" in recent
+    assert "<details open>" not in readme.split("## Model Index", 1)[1]
     assert "New pending model" not in readme and "New pending model" in git("show", ":docs/timeline.html")
     assert readme.split("## Star History")[1] == before.split("## Star History")[1]
     cover = (tmp_path / "assets/diagrams/banner.svg").read_bytes()

@@ -333,9 +333,13 @@
         yAxis: { type: 'log', axisLabel: { formatter: value => compact.format(value) }, splitNumber: 5 },
         series: Array.from(byType, ([name, points]) => ({
           type: 'scatter', name,
-          itemStyle: { color: token()?.domains[({ MoE: 'algorithm', Hybrid: 'infrastructure', Dense: 'data' })[name] || 'not_disclosed'] },
+          itemStyle: { color: token()?.palette[({ MoE: 0, Dense: 1, Hybrid: 2 })[name]] || token()?.ink.muted },
           symbolSize: value => value[2] ? Math.max(10, Math.min(35, Math.sqrt(value[2]) / 14)) : 12,
-          data: points.map(d => ({...d, symbol: d.context ? 'circle' : 'emptyCircle'})),
+          data: points.map(d => ({
+            ...d, symbol: ({ MoE: 'circle', Hybrid: 'triangle', Dense: 'rect' })[name] || 'diamond',
+            ...(d.context ? {} : {itemStyle: {color: token()?.ink.paperElevated,
+              borderColor: token()?.ink.secondary, borderWidth: 1.5}}),
+          })),
         })),
       });
       table(body, 'Read source-checked measurements', ['Release', 'Catalog date', names[metric], 'Context', 'Architecture', 'Verified recipe', 'Scope'],

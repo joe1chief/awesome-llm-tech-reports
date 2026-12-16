@@ -1,4 +1,4 @@
-/* v2.2 Mid-Century Cel; offline SVG counterparts live in scripts/report_design.py. */
+/* Design Guide v2.6.0 · Mid-Century Cel; offline SVG counterparts live in scripts/report_design.py. */
 :root {
   --bg-page: #faf9f5;
   --bg-surface: #ffffff;
@@ -7,6 +7,13 @@
   --bg-plate-terra: #faf0ed;
   --bg-plate-plum: #f1eef4;
   --bg-plate-gold: #fbf5e4;
+  --wash-cobalt: #dde8f5;
+  --wash-coral: #f8e0d8;
+  --wash-plum: #e8e2ee;
+  --wash-gold: #fcecb3;
+  --wash-steel: #dcebf2;
+  --wash-olive: #e9e6d2;
+  --accent-terracotta-deep: #9e3b2e;
   --ink-primary: #181619;
   --ink-secondary: #4a4e54;
   --ink-muted: #626971;
@@ -29,10 +36,10 @@
   --status-active-ink: var(--bg-page);
   --status-muted-bg: var(--bg-subtle);
   --status-muted-ink: var(--ink-secondary);
-  --status-alert-bg: var(--bg-plate-terra);
-  --status-alert-ink: var(--accent-terracotta);
-  --font-serif: "Newsreader", "Source Serif 4", "Noto Serif SC", Georgia, serif;
-  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --status-alert-bg: var(--wash-coral);
+  --status-alert-ink: var(--accent-terracotta-deep);
+  --font-serif: "Newsreader", "Source Serif 4", "Noto Serif SC", Georgia, "Songti SC", serif;
+  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-lining: "Times New Roman", "Liberation Serif", "IBM Plex Mono", serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -64,7 +71,7 @@ button,input,select,textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--accent-cobalt); outline-offset: 3px; }
 a { color: var(--accent-cobalt); text-underline-offset: .15em; }
 h1,h2,h3 { font-family: var(--font-serif); }
-h1,h2 { line-height: 1.15; font-weight: 500; letter-spacing: -.02em; }
+h1,h2 { color: var(--ink-primary); line-height: 1.15; font-weight: 500; letter-spacing: -.02em; }
 :lang(zh) { line-height: 1.8; letter-spacing: normal; font-feature-settings: "chws" 1; text-spacing-trim: trim-start; text-autospace: normal; }
 .almanac-eyebrow,.kicker,.almanac-mastlink { font: 500 .75rem/1.5 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
 .almanac-eyebrow,.almanac-reading :is(.muted,.note,small) { color: var(--ink-muted); }
@@ -86,25 +93,31 @@ h1,h2 { line-height: 1.15; font-weight: 500; letter-spacing: -.02em; }
   margin: 24px 0 0; padding: 12px 0 0; color: var(--ink-muted);
   font: 400 11px/1.5 var(--font-mono); letter-spacing: .06em;
 }
-.source-chip,.document-chip,.table-tag,.milestone-chip,.org-chip {
-  display: inline-block; padding: 3px 7px; border: 1px solid var(--border-hairline); border-radius: var(--geometry-corner);
-  color: var(--accent-cobalt); background: var(--bg-plate);
+.source-chip,.document-chip,.table-tag,.milestone-chip,.org-chip,.latest-chip {
+  display: inline-block; max-inline-size: 100%; padding: 3px 7px;
+  border: 1px solid var(--border-hairline); border-radius: var(--geometry-corner);
+  color: var(--ink-secondary); background: var(--bg-subtle); overflow-wrap: anywhere;
   font: 500 11px/1.45 var(--font-mono); vertical-align: middle;
 }
-.source-chip { text-decoration: none; white-space: nowrap; }
-button.source-chip { cursor: pointer; }
-.document-chip[data-kind="system-card"] { color: var(--accent-plum); background: var(--bg-plate-plum); }
-.document-chip[data-kind="model-card"],.table-tag { color: var(--ink-secondary); background: var(--bg-subtle); }
-.document-chip[data-kind="technical-page"] { color: var(--accent-steel); background: var(--bg-surface); }
+.source-chip { text-decoration: underline; text-underline-offset: .18em; }
+button.source-chip { cursor: pointer; border-color: var(--ink-muted); }
+.document-chip { color: var(--accent-plum); background: var(--wash-plum); }
 .milestone-chip { color: var(--status-alert-ink); background: var(--status-alert-bg); }
-.org-chip { color: var(--accent-plum); background: var(--bg-plate-plum); }
+.org-chip { color: var(--ink-secondary); }
+.latest-chip { color: var(--ink-primary); background: var(--wash-gold); }
+.almanac-primary {
+  display: inline-block; padding: 8px 12px; border: 1px solid var(--accent-cobalt);
+  border-radius: var(--geometry-corner); background: var(--accent-cobalt); color: var(--bg-page);
+  text-decoration: none; font: 500 .8rem/1.5 var(--font-mono);
+}
 .almanac-plot,.almanac-figure { margin: 16px auto; max-width: var(--measure-plate); border: 1px solid var(--border-hairline); border-radius: var(--geometry-corner); background: var(--bg-surface); }
 .almanac-plot { padding: clamp(12px,3vw,28px); }
 .almanac-plot svg,.almanac-figure img { display: block; width: 100%; height: auto; }
 .plot-note,.plot-note summary { font: 400 .76rem/1.5 var(--font-mono); color: var(--ink-secondary); }
 summary,button { cursor: pointer; }
 @media (hover: hover) and (pointer: fine) {
-  .source-chip:hover { border-color: var(--accent-cobalt-vivid); text-decoration: underline; }
+  .source-chip:hover { border-color: var(--accent-cobalt); color: var(--ink-primary); }
+  .almanac-primary:hover { text-decoration: underline; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
@@ -117,7 +130,7 @@ summary,button { cursor: pointer; }
   :is(nav,button,input,select,dialog,#toast-container) { display: none !important; }
   :is(h1,h2,h3,summary,caption) { break-after: avoid; }
   :is(figure,article,tr,.almanac-colophon) { break-inside: avoid; }
-  details::details-content { content-visibility: visible; height: auto; }
+  details::details-content { content-visibility: visible; height: auto; overflow: visible; }
   :is(.scroll,.leaderboard-table-wrapper) { overflow: visible !important; }
   :is(.months,.hero-blog-cards,.observatory-home) { display: block !important; }
   a[href] { text-decoration: underline; }

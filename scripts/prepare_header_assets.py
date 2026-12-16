@@ -17,25 +17,31 @@ FONTS = ROOT / "assets/fonts"
 
 
 def prepare_engraving():
-    with Image.open(SOURCE / "durer-northern-sky.jpg") as plate:
-        # Keep the original composition (including the chart's engraved title).
-        plate = ImageOps.grayscale(plate)
-        alpha = ImageOps.autocontrast(plate, cutoff=(1, 4)).point(lambda value: round((255 - value) * .89))
-        # Indexed PNG: 32 ink densities, over transparent paper.
-        indexed = alpha.point(lambda value: value // 16).convert("P")
-        indexed.putpalette([11, 25, 115] * 256)
-        indexed.save(SOURCE / "durer-northern-sky-ink.png", transparency=bytes(min(i * 16, 255) for i in range(16)),
-                     optimize=True, bits=4)
-
-
-def prepare_web_engraving():
-    # The home plate is displayed at up to 228 CSS px high. Keep the embedded
-    # README artwork unchanged; the browser only needs a 2x, 16-tone alpha mask.
-    with Image.open(SOURCE / "durer-northern-sky-ink.png") as indexed:
-        alpha = indexed.convert("RGBA").getchannel("A").resize((440, 469), Image.Resampling.LANCZOS)
-    plate = Image.new("RGBA", alpha.size, (11, 25, 115, 255))
-    plate.putalpha(alpha.point(lambda px: min(255, round(px / 16) * 16)))
-    plate.save(ROOT / "docs/assets/diagrams/durer-northern-sky-web.webp", "WEBP", lossless=True, method=6)
+    # A fixed crop preserves the chart's circular boundary while removing the scan's title rule.
+    with Image.open(SOURCE / "durer-northern-sky.jpg") as original:
+        rgba = original.convert("RGBA")
+        white = Image.new("RGBA", rgba.size, "#ffffff")
+        gray = ImageOps.grayscale(Image.alpha_composite(white, rgba)).crop((13, 53, 686, 735))
+    hist = gray.histogram()
+    if sum(hist[:89]) > gray.width * gray.height / 2:
+        gray = ImageOps.invert(gray)
+    # A clean scan uses the guide's 220/255 white point. Quantize ink
+    # density, not raw RGB, to keep the checked-in plate small.
+    alpha = gray.point(lambda value: max(0, min(15, round((220 - value) * 15 / 220))))
+    colors = [(234, 241, 248), (62, 108, 132), (27, 77, 137)]
+    palette = []
+    for level in range(16):
+        pos = 2 * level / 15
+        left = min(int(pos), 1)
+        fraction = pos - left
+        palette.extend(round(a + (b - a) * fraction) for a, b in zip(colors[left], colors[left + 1], strict=True))
+    plate = Image.frombytes("P", alpha.size, alpha.tobytes())
+    plate.putpalette(palette + [0] * (768 - len(palette)))
+    plate.save(SOURCE / "durer-northern-sky-ink.png", optimize=True, bits=4)
+    assets = ROOT / "docs/assets/diagrams"
+    plate.save(assets / "durer-northern-sky-ink.png", optimize=True, bits=4)
+    web = plate.convert("RGB").resize((440, 446), Image.Resampling.LANCZOS)
+    web.save(assets / "durer-northern-sky-web.webp", "WEBP", quality=78, method=6)
 
 
 def prepare_glyphs(fonts_dir):
@@ -56,10 +62,13 @@ def prepare_glyphs(fonts_dir):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--font-sources", type=Path, required=True)
+    parser.add_argument("--font-sources", type=Path)
     parser.add_argument("--prepare-engraving", action="store_true")
     args = parser.parse_args()
     if args.prepare_engraving:
         prepare_engraving()
-        prepare_web_engraving()
-    prepare_glyphs(args.font_sources)
+
+    if args.font_sources:
+        prepare_glyphs(args.font_sources)
+    elif not args.prepare_engraving:
+        parser.error("provide --font-sources or --prepare-engraving")

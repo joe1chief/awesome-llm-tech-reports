@@ -1,6 +1,6 @@
 /**
- * Archival Observatory ECharts Theme (v2.2)
- * Palette: Parchment (#F8F6F0), Iron-Gall Ink (#1E242B), Prussian Blue (#1B3B5C)
+ * Archival Observatory ECharts Theme (Design Guide v2.6.0)
+ * UI inks inherit almanac.css; data pigments and ramps follow §7.
  * Typography: Newsreader + Noto Serif SC (editorial), IBM Plex Mono (tabular/axes)
  *
  * Compatible with plain <script> tags (GitHub Pages static sites) and CommonJS/ESM bundlers.
@@ -28,89 +28,45 @@
     mono: "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
   };
 
+  const vars = typeof document !== 'undefined' ? getComputedStyle(document.documentElement) : null;
+  const css = (name, fallback) => vars?.getPropertyValue(name).trim() || fallback;
   const INK = {
-    paper: '#F8F6F0',
-    paperElevated: '#FBF9F4',
-    paperInset: '#F1EDE3',
-    primary: '#1E242B',
-    secondary: '#4E5660',
-    muted: '#7A7F85',
-    rule: '#D8D1C2',
-    ruleFaint: '#E7E1D3',
-    ruleStrong: '#B5AC9A',
+    paper: css('--bg-page', '#faf9f5'),
+    paperElevated: css('--bg-surface', '#ffffff'),
+    paperInset: css('--bg-subtle', '#f2f1ee'),
+    primary: css('--ink-primary', '#181619'),
+    secondary: css('--ink-secondary', '#4a4e54'),
+    muted: css('--ink-muted', '#626971'),
+    rule: css('--border-hairline', '#ddd9d0'),
+    ruleFaint: css('--border-grid', '#ece9e2'),
+    ruleStrong: css('--ink-muted', '#626971'),
   };
-
-  // Core semantic tokens shared across Overview, Star-Map, Radar, and Briefs
+  const cobalt = css('--accent-cobalt', '#1b4d89');
+  const data = [
+    css('--accent-cobalt-vivid', '#2470c4'), css('--accent-coral', '#cf6b5b'),
+    css('--accent-plum', '#5c4c69'), css('--accent-steel-soft', '#6b9bb3'),
+    css('--accent-ochre-vivid', '#a47439'), css('--accent-umber', '#443b1c'),
+  ];
+  const style = (color, fill, lineStyle, label) => ({color, fill, border: color, lineStyle, label});
   const ARCHIVAL_TOKENS = {
     fonts: FONTS,
     ink: INK,
-
-    // 4 primary taxonomy domains
     domains: {
-      algorithm: '#1B3B5C',      // Prussian Blue
-      data: '#9A6B2F',           // Archival Ochre
-      infrastructure: '#245C52', // Verdigris Teal
-      evaluation: '#6E2C3E',     // Madder Burgundy
-      cross_domain: '#4A4E69',   // Slate Indigo
-      not_disclosed: '#A69F93',  // Warm Stone
+      algorithm: data[0], data: data[1], evaluation: data[2], infrastructure: data[3],
+      cross_domain: INK.secondary, not_disclosed: INK.muted,
     },
-
-    // Extended categorical palette (8 print-safe, low-glare engraving inks)
-    palette: [
-      '#1B3B5C', // Prussian Blue
-      '#9A6B2F', // Archival Ochre
-      '#245C52', // Verdigris Teal
-      '#6E2C3E', // Madder Burgundy
-      '#4A6B8A', // Cerulean Slate
-      '#B55239', // Venetian Vermilion
-      '#5C6B47', // Olive Sage
-      '#64597A', // Dusty Aubergine
-    ],
-
-    // 5-way adoption stance styling (for matrices, scatter, ego-networks)
+    palette: data,
     stances: {
-      adopted_production: {
-        color: '#1B3B5C',
-        fill: 'rgba(27, 59, 92, 0.14)',
-        border: '#1B3B5C',
-        lineStyle: 'solid',
-        label: 'Adopted (Production)',
-      },
-      ablated_rejected: {
-        color: '#9B3B2E',
-        fill: 'rgba(155, 59, 46, 0.10)',
-        border: '#9B3B2E',
-        lineStyle: 'dashed',
-        label: 'Ablated / Rejected',
-      },
-      baseline_compared: {
-        color: '#8C6D3F',
-        fill: 'rgba(140, 109, 63, 0.10)',
-        border: '#8C6D3F',
-        lineStyle: 'dotted',
-        label: 'Baseline Compared',
-      },
-      cited_only: {
-        color: '#6E757C',
-        fill: 'rgba(110, 117, 124, 0.08)',
-        border: '#8E949A',
-        lineStyle: 'dotted',
-        label: 'Cited Only',
-      },
-      not_disclosed: {
-        color: '#A69F93',
-        fill: '#EFECE3',
-        border: '#D8D1C2',
-        lineStyle: 'dashed',
-        label: 'Not Disclosed',
-      },
+      adopted_production: style(cobalt, css('--wash-cobalt', '#dde8f5'), 'solid', 'Adopted (Production)'),
+      ablated_rejected: style(css('--accent-terracotta-deep', '#9e3b2e'), css('--wash-coral', '#f8e0d8'), 'dashed', 'Ablated / Rejected'),
+      baseline_compared: style(css('--accent-plum', '#5c4c69'), css('--wash-plum', '#e8e2ee'), 'dotted', 'Baseline Compared'),
+      cited_only: style(INK.secondary, INK.paperInset, 'dotted', 'Cited Only'),
+      not_disclosed: style(INK.muted, INK.paperInset, 'dashed', 'Not Disclosed'),
     },
-
-    // Sequential ramps for disclosure & coverage heatmaps
     ramps: {
-      prussian: ['#F4F1E8', '#D7E0E8', '#98B1C7', '#4D7396', '#1B3B5C'],
-      ochre: ['#F4F1E8', '#E9DEC8', '#D2B484', '#B5894C', '#825621'],
-      diverging: ['#9B3B2E', '#D5A396', '#F4F1E8', '#8AA6BF', '#1B3B5C'],
+      prussian: [INK.paper, '#eaf1f8', '#9ec0d6', data[3], data[0], cobalt, INK.primary],
+      ochre: [INK.paper, '#fbf5e4', '#e8b48a', data[1], '#b54b3c', data[5]],
+      diverging: [cobalt, data[0], data[3], INK.paper, '#e8a598', data[1], '#9e3b2e'],
     },
 
     // Research Radar maturity ring labels (inner -> outer or outer -> inner)
@@ -151,7 +107,7 @@
       lineStyle: {
         color: [INK.ruleFaint],
         width: 1,
-        type: 'dashed',
+        type: 'solid',
       },
     },
     splitArea: {
@@ -186,7 +142,7 @@
       textStyle: {
         fontFamily: FONTS.serif,
         fontSize: 17,
-        fontWeight: 600,
+        fontWeight: 500,
         color: INK.primary,
       },
       subtextStyle: {
@@ -206,7 +162,7 @@
         fontSize: 12.5,
         color: INK.secondary,
       },
-      pageIconColor: '#1B3B5C',
+      pageIconColor: cobalt,
       pageIconInactiveColor: INK.rule,
       pageTextStyle: {
         fontFamily: FONTS.mono,
@@ -237,17 +193,17 @@
       },
       axisPointer: {
         lineStyle: {
-          color: '#1B3B5C',
+          color: cobalt,
           width: 1,
           type: 'dashed',
         },
         crossStyle: {
-          color: '#1B3B5C',
+          color: cobalt,
           width: 1,
           type: 'dashed',
         },
         label: {
-          backgroundColor: '#1B3B5C',
+          backgroundColor: cobalt,
           color: INK.paperElevated,
           fontFamily: FONTS.mono,
           fontSize: 10.5,
@@ -423,10 +379,10 @@
 
     dataZoom: {
       backgroundColor: INK.paperInset,
-      dataBackgroundColor: '#DDD6C7',
-      fillerColor: 'rgba(27, 59, 92, 0.14)',
+      dataBackgroundColor: INK.rule,
+      fillerColor: css('--wash-cobalt', '#dde8f5'),
       borderColor: INK.rule,
-      handleColor: '#1B3B5C',
+      handleColor: cobalt,
       handleSize: '90%',
       textStyle: {
         fontFamily: FONTS.mono,
@@ -442,7 +398,7 @@
       },
       emphasis: {
         iconStyle: {
-          borderColor: '#1B3B5C',
+          borderColor: cobalt,
         },
       },
     },
