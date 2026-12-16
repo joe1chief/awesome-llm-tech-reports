@@ -5156,7 +5156,7 @@
       "release_url": "https://giga.chat/blog/en/posts/gigachat-4",
       "released_on": "2026-11-26",
       "report": {
-        "highlights": "We present GigaChat 4, a hybrid mixture-of-experts language model with 708B total parameters (41B activated) and a native context length of one million tokens. The model combines Gated DeltaNet layers with multi-head latent attention and uses DeepSeek Sparse Attention for long-context processing. We use smaller proxy models to select training settings and stability controls. Our data pipeline combines filtered web text, documents, and code with synthetic tasks for reasoning and tool use. After supervised fine-tuning, we train specialist models with reinf",
+        "highlights": "We present GigaChat 4, a hybrid mixture-of-experts language model with 708B total parameters (41B activated) and a native context length of one million tokens. The model combines Gated DeltaNet layers with multi-head latent attention and uses DeepSeek Sparse Attention for long-context processing. We use smaller proxy models to select training settings and stability controls. Our data pipeline combines filtered web text, documents, and code with synthetic tasks for reasoning and tool use. After supervised fine-tuning, we train specialist models with",
         "id": "https://github.com/salute-developers/gigachat4/document/GigaChat_4.pdf",
         "kind": "technical report",
         "revision": "1ccb13ac2ac7b5562332e2da0c5b1eaf8e082ceae63b364e6b4e11ca8e33222a",
@@ -5194,10 +5194,11 @@
       "release_url": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
       "released_on": "2026-11-17",
       "report": {
-        "highlights": "A roughly 9B vision-language model with repeated shared decoder layers, dual-stream connections, and hybrid attention.",
+        "highlights": "SenseTime has officially released SenseNova Loop-9B. Building on the Preview version’s exploration of parameter efficiency, the model reuses layer parameters through a Loop structure and incorporates manifold-constrained hyper-connections (mHC) to extend computational depth with approximately 9B parameters, supporting complex reasoning, coding, tool use and multimodal tasks. Thanks to its efficient looping architecture, the official 4-bit quantized weights occupy only about 4.9GB, with deployment GPU memory requirements as low as under 10GB. This",
         "id": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
         "kind": "official technical page",
-        "revision": "26b606a35631988e563bf22992489149b6482b581026ac35337f32d432417310",
+        "published_on": "2026-11-17",
+        "revision": "ba1a33d382d0b97570b2d9e97cfc9db8653c42307d9eada43e5204751d4938a4",
         "url": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435"
       },
       "total_parameters": 9000000000
@@ -5412,11 +5413,13 @@
       "release_url": "https://huggingface.co/baidu/Unlimited-SVG",
       "released_on": "2026-11-25",
       "report": {
-        "highlights": "On the decoding side, its mixture-of-experts (MoE) architecture activates only ~0.5B parameters per token. Minimal visual prefix meets sparse active compute: Unlimited SVG sustains real-time generation well past 10,000 tokens—making long-horizon, complex SVG conversion practical on a compact, locally deployable model rather than relying on heavy frontier APIs like GPT-6.2 Astra and Claude Fable 5.2.",
-        "id": "https://huggingface.co/baidu/Unlimited-SVG/README.md",
-        "kind": "model card",
-        "revision": "a27441c54c291c31693184e3dbdfc8eab4e0d46e",
-        "url": "https://huggingface.co/baidu/Unlimited-SVG/blob/a27441c54c291c31693184e3dbdfc8eab4e0d46e/README.md"
+        "highlights": "We introduce Unlimited SVG, a 3B Mixture-of-Experts (MoE) model with 0.5B active parameters that projects complex visual worlds into structured SVG representations. To achieve this, our approach delivers two core capabilities: fine-grained visual perception and explicit visual logic. Through fine-grained visual perception, Unlimited SVG accurately localizes visual elements even in crowded scenes, capturing shapes, colors, text, and fine lines across the canvas. Building on this perception, explicit visual logic organizes visual elements into interpretabl",
+        "id": "arxiv:2612.24780",
+        "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2612.24780v1",
+        "published_on": "2026-12-15",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2612.24780v1"
       },
       "total_parameters": 3336106240
     },
@@ -5498,11 +5501,11 @@
       "release_url": "https://huggingface.co/allenai/molmoweb2_27B_stage1",
       "released_on": "2026-11-26",
       "report": {
-        "highlights": "> **This is an intermediate training checkpoint.** To use MolmoWeb2 as an agent, use the final RL model [allenai/molmoweb2_27B](https://huggingface.co/allenai/molmoweb2_27B).",
+        "highlights": "This is an intermediate training checkpoint. To use MolmoWeb2 as an agent, use the final RL model allenai/molmoweb2_27B.",
         "id": "https://huggingface.co/allenai/molmoweb2_27B_stage1/README.md",
         "kind": "model card",
-        "revision": "184a46abb889d726c723fdb965c3d341ae6a41ab",
-        "url": "https://huggingface.co/allenai/molmoweb2_27B_stage1/blob/184a46abb889d726c723fdb965c3d341ae6a41ab/README.md"
+        "revision": "77332c4fc487b42b0fb62c21c3c61bc0c2dc6918",
+        "url": "https://huggingface.co/allenai/molmoweb2_27B_stage1/blob/77332c4fc487b42b0fb62c21c3c61bc0c2dc6918/README.md"
       },
       "total_parameters": 27356728560
     },
@@ -5515,11 +5518,11 @@
       "release_url": "https://huggingface.co/allenai/molmoweb2_9B_stage2",
       "released_on": "2026-11-30",
       "report": {
-        "highlights": "> **This is an intermediate training checkpoint.** To use MolmoWeb2 as an agent, use the final RL model [allenai/molmoweb2_9B](https://huggingface.co/allenai/molmoweb2_9B).",
+        "highlights": "This is an intermediate training checkpoint. To use MolmoWeb2 as an agent, use the final RL model allenai/molmoweb2_9B.",
         "id": "https://huggingface.co/allenai/molmoweb2_9B_stage2/README.md",
         "kind": "model card",
-        "revision": "38b4c9e5fb287a17d7925417cdc60b98cf57df73",
-        "url": "https://huggingface.co/allenai/molmoweb2_9B_stage2/blob/38b4c9e5fb287a17d7925417cdc60b98cf57df73/README.md"
+        "revision": "f730011383b988be6e822bb97bc0367e2ffefd04",
+        "url": "https://huggingface.co/allenai/molmoweb2_9B_stage2/blob/f730011383b988be6e822bb97bc0367e2ffefd04/README.md"
       },
       "total_parameters": 9409813744
     },
@@ -5532,11 +5535,11 @@
       "release_url": "https://huggingface.co/allenai/molmoweb2_9B_stage1",
       "released_on": "2026-11-30",
       "report": {
-        "highlights": "> **This is an intermediate training checkpoint.** To use MolmoWeb2 as an agent, use the final RL model [allenai/molmoweb2_9B](https://huggingface.co/allenai/molmoweb2_9B).",
+        "highlights": "This is an intermediate training checkpoint. To use MolmoWeb2 as an agent, use the final RL model allenai/molmoweb2_9B.",
         "id": "https://huggingface.co/allenai/molmoweb2_9B_stage1/README.md",
         "kind": "model card",
-        "revision": "72a98a8ddef4ac2e3f4b1a8d9d72c7e475aa12b5",
-        "url": "https://huggingface.co/allenai/molmoweb2_9B_stage1/blob/72a98a8ddef4ac2e3f4b1a8d9d72c7e475aa12b5/README.md"
+        "revision": "964e8837a6678763502781781fb2648671561111",
+        "url": "https://huggingface.co/allenai/molmoweb2_9B_stage1/blob/964e8837a6678763502781781fb2648671561111/README.md"
       },
       "total_parameters": 9409813744
     },
@@ -5552,8 +5555,8 @@
         "highlights": "Ai2 is committed to open science: the models, training data, data-generation pipeline, training code and a technical report are all released.",
         "id": "https://huggingface.co/allenai/molmoweb2_9B/README.md",
         "kind": "model card",
-        "revision": "80c62b3f94bebfc9c20d6141695ea8ee75735d42",
-        "url": "https://huggingface.co/allenai/molmoweb2_9B/blob/80c62b3f94bebfc9c20d6141695ea8ee75735d42/README.md"
+        "revision": "3ac133fbd2e9c3393f4ab51f6cf4d99368609883",
+        "url": "https://huggingface.co/allenai/molmoweb2_9B/blob/3ac133fbd2e9c3393f4ab51f6cf4d99368609883/README.md"
       },
       "total_parameters": 9409813744
     },
@@ -5566,11 +5569,11 @@
       "release_url": "https://huggingface.co/allenai/molmoweb2_4B_stage2",
       "released_on": "2026-11-26",
       "report": {
-        "highlights": "> **This is an intermediate training checkpoint.** To use MolmoWeb2 as an agent, use the final RL model [allenai/molmoweb2_4B](https://huggingface.co/allenai/molmoweb2_4B).",
+        "highlights": "This is an intermediate training checkpoint. To use MolmoWeb2 as an agent, use the final RL model allenai/molmoweb2_4B.",
         "id": "https://huggingface.co/allenai/molmoweb2_4B_stage2/README.md",
         "kind": "model card",
-        "revision": "da292de0e3f339c5b132630ad3db6689560f8722",
-        "url": "https://huggingface.co/allenai/molmoweb2_4B_stage2/blob/da292de0e3f339c5b132630ad3db6689560f8722/README.md"
+        "revision": "abca0b9eab700415150f2b0b972cde7bc2918b15",
+        "url": "https://huggingface.co/allenai/molmoweb2_4B_stage2/blob/abca0b9eab700415150f2b0b972cde7bc2918b15/README.md"
       },
       "total_parameters": 5174964736
     },
@@ -5583,11 +5586,11 @@
       "release_url": "https://huggingface.co/allenai/molmoweb2_4B_stage1",
       "released_on": "2026-11-26",
       "report": {
-        "highlights": "> **This is an intermediate training checkpoint.** To use MolmoWeb2 as an agent, use the final RL model [allenai/molmoweb2_4B](https://huggingface.co/allenai/molmoweb2_4B).",
+        "highlights": "This is an intermediate training checkpoint. To use MolmoWeb2 as an agent, use the final RL model allenai/molmoweb2_4B.",
         "id": "https://huggingface.co/allenai/molmoweb2_4B_stage1/README.md",
         "kind": "model card",
-        "revision": "734667a9932b4b2ed649ef81c605401d0d61b83c",
-        "url": "https://huggingface.co/allenai/molmoweb2_4B_stage1/blob/734667a9932b4b2ed649ef81c605401d0d61b83c/README.md"
+        "revision": "2dc8ccfc8750a10bc8bf6d4185c2cb11349dd016",
+        "url": "https://huggingface.co/allenai/molmoweb2_4B_stage1/blob/2dc8ccfc8750a10bc8bf6d4185c2cb11349dd016/README.md"
       },
       "total_parameters": 5174964736
     },
@@ -5603,8 +5606,8 @@
         "highlights": "Ai2 is committed to open science: the models, training data, data-generation pipeline, training code and a technical report are all released.",
         "id": "https://huggingface.co/allenai/molmoweb2_4B/README.md",
         "kind": "model card",
-        "revision": "9730f89863586b65a102ff180eb04b34bdbe2110",
-        "url": "https://huggingface.co/allenai/molmoweb2_4B/blob/9730f89863586b65a102ff180eb04b34bdbe2110/README.md"
+        "revision": "d2fd3bf1a985ace0d35bfbe87ee5d27f6b5bf96d",
+        "url": "https://huggingface.co/allenai/molmoweb2_4B/blob/d2fd3bf1a985ace0d35bfbe87ee5d27f6b5bf96d/README.md"
       },
       "total_parameters": 4539265536
     },
@@ -5616,10 +5619,11 @@
       "release_url": "https://allenai.org/blog/molmoweb2",
       "released_on": "2026-12-02",
       "report": {
+        "highlights": "Web agents automate complex online workflows by directly operating a web browser. The strongest agents today are built on proprietary models available only through closed APIs, and the few open alternatives do not release the full details of their training procedures, leaving practitioners without a clear picture of what drives performance. To address this gap, we present MolmoWeb2, a family of fully open visual web agents at 2B, 4B, 9B, and 27B parameters that sits on the Pareto frontier of size and performance. MolmoWeb2-27B is competitive with GPT-6.2",
         "id": "https://allenai.org/papers/molmoweb2",
         "kind": "technical report",
         "pdf": "https://allenai.org/papers/molmoweb2",
-        "revision": "2a5137d96ca576f04197206ed9d0c5b0f59d70244a0e287c6f8da1968cfc33a0",
+        "revision": "83754bfb385d8311c5855c5956ea219a79d088614deb98909f5743a096c06e91",
         "url": "https://allenai.org/papers/molmoweb2"
       }
     },
@@ -6281,8 +6285,8 @@
         "highlights": "Sage-Evolve-35B is a 35B-parameter Mixture-of-Experts (MoE) language model evolved through Sage Evolve 1.0, an automated post-training self-evolution framework driven by black-box dynamic capability observation. Given explicit capability objectives, autonomous research agents run a continuous, verifiable loop of diagnosis → planning → data construction → training → outcome validation to iteratively advance model capabilities.",
         "id": "https://huggingface.co/internlm/Sage-Evolve-35B/README.md",
         "kind": "model card",
-        "revision": "c411848dbe0badadb89ba2107dbf560996252d28",
-        "url": "https://huggingface.co/internlm/Sage-Evolve-35B/blob/c411848dbe0badadb89ba2107dbf560996252d28/README.md"
+        "revision": "9a66548ab4c739438c73af8e159c0f06127713db",
+        "url": "https://huggingface.co/internlm/Sage-Evolve-35B/blob/9a66548ab4c739438c73af8e159c0f06127713db/README.md"
       },
       "total_parameters": 35951822704
     },
