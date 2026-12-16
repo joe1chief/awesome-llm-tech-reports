@@ -5,10 +5,10 @@
       "releases": 391,
       "report_kinds": {
         "archive": 111,
-        "model card": 167,
+        "model card": 166,
         "official technical page": 22,
         "system card": 17,
-        "technical report": 70
+        "technical report": 71
       },
       "unique_catalog_document_ids": 361,
       "with_document": 387,
@@ -33,10 +33,10 @@
         "releases": 325,
         "report_kinds": {
           "archive": 46,
-          "model card": 167,
+          "model card": 166,
           "official technical page": 21,
           "system card": 17,
-          "technical report": 70
+          "technical report": 71
         },
         "unique_catalog_document_ids": 297,
         "with_document": 321,
@@ -44,7 +44,7 @@
         "without_document": 4
       }
     },
-    "catalog_sha256": "ec99db2465cee38e7f9d7e52bdc2031ca92ca32766426376d429db44f4be326b",
+    "catalog_sha256": "1285d2ffedce577b65b67eb6f9783b85ba7445b7c4426d22c9602c166045b6e3",
     "interpretation": "Metadata coverage only; no inference about adoption, live URL health, or unobserved models.",
     "unit": "catalog release row; secondary release events excluded",
     "version": 1
