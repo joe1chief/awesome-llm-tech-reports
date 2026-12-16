@@ -5337,7 +5337,7 @@
       "release_url": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
       "released_on": "2026-11-02",
       "report": {
-        "highlights": "Today, we are introducing Hydrogen-1.0, a scientific model built by post-training GLM-5.3 on domain data from chemistry, materials science, and life sciences, together with records and agent trajectories from our own laboratories.",
+        "highlights": "Deep Principle describes a scientific reasoning checkpoint produced by post-training GLM-5.3. The official release describes methodology, evaluations and availability.",
         "id": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
         "kind": "official technical page",
         "revision": "cca8fc0071f8d040144fe6588c729e42efa1b8bedc8d63315ee6a022897511e2",

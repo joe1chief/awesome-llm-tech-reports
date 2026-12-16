@@ -60,9 +60,9 @@
     },
     "tag_breakdown": {
       "Vision & Multimodal": 166,
-      "Agent & Coding": 143,
+      "Agent & Coding": 142,
       "Audio & Speech": 46,
-      "Reasoning / CoT": 141,
+      "Reasoning / CoT": 142,
       "Video": 39,
       "Medical & Science": 61,
       "MoE": 82,
@@ -2380,13 +2380,13 @@
       "month": 11,
       "org": "Deep Principle",
       "model": "Hydrogen-1.0",
-      "highlights": "Today, we are introducing Hydrogen-1.0, a scientific model built by post-training GLM-5.3 on domain data from chemistry, materials science, and life sciences, together with records and agent trajectories from our own laboratories.",
+      "highlights": "Deep Principle describes a scientific reasoning checkpoint produced by post-training GLM-5.3. The official release describes methodology, evaluations and availability.",
       "link": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
-        "Agent & Coding",
+        "Reasoning / CoT",
         "Medical & Science",
         "Open Weights"
       ],
