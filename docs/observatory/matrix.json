@@ -44,7 +44,7 @@
         "without_document": 4
       }
     },
-    "catalog_sha256": "abe680b1fc5939bedc5f52b11b4860048ff5609c64e431646777cb78f7ee4b79",
+    "catalog_sha256": "ec99db2465cee38e7f9d7e52bdc2031ca92ca32766426376d429db44f4be326b",
     "interpretation": "Metadata coverage only; no inference about adoption, live URL health, or unobserved models.",
     "unit": "catalog release row; secondary release events excluded",
     "version": 1
