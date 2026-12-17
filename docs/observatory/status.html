@@ -3,13 +3,13 @@
 <style>body{margin:0;background:var(--bg-plate);color:var(--ink-primary);font:14px/1.25 var(--font-sans);padding:9px 12px;}
 p{margin:.22em 0 0;} a{color:var(--accent-cobalt)}</style>
 <strong id="state">Verified Observatory snapshot</strong><p id="note">Archive outputs match this catalog version. Evidence Atlas and research signals show their own snapshot dates.</p>
-<p>Catalog: <code id="catalog">2802a9a3d248</code> · Shown: <code>2802a9a3d248</code>
+<p>Catalog: <code id="catalog">1ff90fbfb1ef</code> · Shown: <code>1ff90fbfb1ef</code>
  · <a href="status.json" target="_top">JSON</a></p>
 <script>
 if (/^https?:$/.test(location.protocol)) {
   fetch("../data/catalog-version.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(data => {
     const hash = data?.catalog_sha256;
-    const shown = "2802a9a3d248b94394a437debff82ce29a852c4b6b009f753e6db4985920bf3e";
+    const shown = "1ff90fbfb1ef37422316d5cb31f4eae25e41810ff3fca19b97ba7c013bd03cd3";
     if (!/^[a-f0-9]{64}$/.test(hash ?? "")) return;
     document.getElementById("catalog").textContent = hash.slice(0,12);
     if (shown && hash !== shown) {
