@@ -1761,7 +1761,7 @@
       "release_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp",
       "released_on": "2026-08-31",
       "report": {
-        "highlights": "We are excited to introduce **DeepSeek-V4-Flash-Vision-Exp**, our first experimental multimodal model in the DeepSeek-V4 family. It builds on the DeepSeek-V4-Flash architecture by incorporating visual modules and undergoing continued training to unlock visual understanding capabilities.",
+        "highlights": "We are excited to introduce DeepSeek-V4-Flash-Vision-Exp, our first experimental multimodal model in the DeepSeek-V4 family. It builds on the DeepSeek-V4-Flash architecture by incorporating visual modules and undergoing continued training to unlock visual understanding capabilities.",
         "id": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp/README.md",
         "kind": "model card",
         "revision": "6821d6ad3681a4b137b066b76094fa82ebd0a380",
@@ -2395,7 +2395,7 @@
       "release_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
       "released_on": "2026-10-07",
       "report": {
-        "highlights": "[GitHub](https://github.com/openbmb/MiniCPM-V) · [On-device results](#on-device-capability-and-efficiency) · [Evaluation](#evaluation) · [Examples](#examples) · [Usage](#usages) · [Model weights](#model-weights) · [DSpark](https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-DSpark)",
+        "highlights": "MiniCPM-V 4.7 is the latest model in the MiniCPM-V series, available in a 35B-A3B variant, with 35B-A3B being the first MoE model in the MiniCPM-V series. It builds on the family's single-image, multi-image, and video understanding capabilities, combining stronger foundation capabilities with efficient visual encoding and on-device inference. Notable features of MiniCPM-V 4.7 include:",
         "id": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B/README.md",
         "kind": "model card",
         "revision": "98e79ba972b586ac6146d3505771ce1467e199ba",
@@ -2670,7 +2670,7 @@
       "release_url": "https://ernie.baidu.com/release/ernie-5-5-flash-preview/",
       "released_on": "2026-11-11",
       "report": {
-        "highlights": "ERNIE 5.5 Flash Preview is the first post-trained model built on [ERNIE 5.5 Flash Base](https://huggingface.co/baidu/ERNIE-5.5-Flash-Base), which we released earlier. It is a Mixture-of-Experts (MoE) language model with **280B total parameters, 14B of them active per token**, and a **1M-token context window**. It does well at coding, 3D modeling, knowledge work and content creation, scores competitively on major benchmarks, and still decodes quickly.",
+        "highlights": "ERNIE 5.5 Flash Preview is the first post-trained model built on ERNIE 5.5 Flash Base, which we released earlier. It is a Mixture-of-Experts (MoE) language model with 280B total parameters, 14B of them active per token, and a 1M-token context window. It does well at coding, 3D modeling, knowledge work and content creation, scores competitively on major benchmarks, and still decodes quickly.",
         "id": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview/README.md",
         "kind": "model card",
         "revision": "32b76b6af10728554292bfc0f53e5dbb827109b4",
@@ -2980,7 +2980,7 @@
       "release_url": "https://huggingface.co/inclusionAI/Ming-3.0-tts-tiny",
       "released_on": "2026-09-22",
       "report": {
-        "highlights": "This repository contains **Ming-3.0-tts-tiny**, the Ming-3.0-tts mixture-of-experts checkpoint built on Ling V3. Its Ling V3 backbone has 7.9B total parameters and activates about 1.3B parameters per token. The repository includes sharded weights, supporting model code, audio tokenizer, speaker encoder and text tokenizer.",
+        "highlights": "This repository contains Ming-3.0-tts-tiny, the Ming-3.0-tts mixture-of-experts checkpoint built on Ling V3. Its Ling V3 backbone has 7.9B total parameters and activates about 1.3B parameters per token. The repository includes sharded weights, supporting model code, audio tokenizer, speaker encoder and text tokenizer.",
         "id": "https://huggingface.co/inclusionAI/Ming-3.0-tts-tiny/README.md",
         "kind": "model card",
         "revision": "4eda056fd56d6e368514b6f0aac6271f6e486f6c",
@@ -3341,7 +3341,7 @@
       "release_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
       "released_on": "2026-10-16",
       "report": {
-        "highlights": "* The pre-training data has a cutoff date of September 2025. * The post-training data has a cutoff date of May 2026. -->",
+        "highlights": "NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16 is a looped (latent-recurrent) large language model (LLM) trained by NVIDIA. The model employs a normalized-GPT architecture with interleaved hybrid sliding window attention (SWA) and full attention layers. By repeatedly applying a shared block of layers, Dory1.0-4B can spend more compute per token allowing it to scale intelligence. This model is ready for commercial or non-commercial use.",
         "id": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16/README.md",
         "kind": "model card",
         "revision": "ee517dd388a9b348890ae1e00dacc5eb4d0c750d",
@@ -5752,8 +5752,8 @@
       "release_url": "https://www.minimax.io/blog/m4",
       "released_on": "2026-12-04",
       "report": {
-        "highlights": "A natively multimodal MoE model with 2.74 trillion total parameters, 66 billion active parameters per token and a 1-million-token context window. The report covers MSA2 sparse attention, MFlashKV SSD offloading and multi-cluster reinforcement learning.",
-        "id": "https://raw.githubusercontent.com/MiniMax-AI/MiniMax-M4/d9eb072eccf724f68ad96c53d0a57cd887d4843c/docs/MiniMax_M4_Technical_Report.pdf",
+        "highlights": "MiniMax-M4: Scaling Model Intelligence Under Compute Constraints 1. Introduction Recentadvancesinlargelanguagemodels(LLMs)haveusheredinaneraoflong-horizonagents(An- thropic, 2026b; OpenAI, 2026b). Driving this progress, scaling both model size and compute across pre-training, mid-training, and post-training continues to accelerate (OpenAI, 2026c), raising the ceiling of intelligence ever higher. Scaling both model size and reinforcement learning (RL) remains criticalforpushinggeneralizationandpeakperformanceinspecializeddomainstotheirlimits. How- ever,",
+        "id": "https://github.com/MiniMax-AI/MiniMax-M4/document/docs/MiniMax_M4_Technical_Report.pdf",
         "kind": "technical report",
         "published_on": "2026-12-04",
         "revision": "8d14062842a6b46df5cb45d5a0488183210a3e52f0ac52277183ff4cc72a8e3e",
@@ -6109,11 +6109,11 @@
       "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-8B",
       "released_on": "2026-11-09",
       "report": {
-        "highlights": "Nemotron-Labs-Sigma-distill-spec-8B is an 8 billion-parameter continuous diffusion language model trained for **self-speculative decoding**. It was produced by Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 8B teacher bank of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-8B), then further trained with an acceptance objective (X3) that directly optimizes how many drafted tokens the verifier accepts.",
+        "highlights": "Nemotron-Labs-Sigma-distill-spec-8B is an 8 billion-parameter continuous diffusion language model trained for self-speculative decoding. It was produced by Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 8B teacher bank of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-8B), then further trained with an acceptance objective (X3) that directly optimizes how many drafted tokens the verifier accepts.",
         "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-8B/README.md",
         "kind": "model card",
-        "revision": "2127d610bf64316807d120420025f1fdd2db78ae",
-        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-8B/blob/2127d610bf64316807d120420025f1fdd2db78ae/README.md"
+        "revision": "2070dd9aca4639c8b79745afd6491823446e73fe",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-8B/blob/2070dd9aca4639c8b79745afd6491823446e73fe/README.md"
       },
       "total_parameters": 9028915234
     },
@@ -6126,11 +6126,11 @@
       "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-3B",
       "released_on": "2026-11-09",
       "report": {
-        "highlights": "Nemotron-Labs-Sigma-distill-spec-3B is a 3 billion-parameter continuous diffusion language model trained for **self-speculative decoding**. It was produced by Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 3B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-3B), then continued with an LK acceptance objective (\"X25\") so that its one-call diffusion draft is accepted more often by its own AR path.",
+        "highlights": "Nemotron-Labs-Sigma-distill-spec-3B is a 3 billion-parameter continuous diffusion language model trained for self-speculative decoding. It was produced by Phased Distribution Matching Distillation (Phased DMD) from a multiscale SUSReg-regularized 3B teacher of the same Nemotron-Labs-Sigma architecture family (MS-SUSReg-3B), then continued with an LK acceptance objective (\"X25\") so that its one-call diffusion draft is accepted more often by its own AR path.",
         "id": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-3B/README.md",
         "kind": "model card",
-        "revision": "a940bf298d9e3a9674b418a73a14c2447061b5a6",
-        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-3B/blob/a940bf298d9e3a9674b418a73a14c2447061b5a6/README.md"
+        "revision": "7e27d48179b21c6295cba31fb51522f8d2b81795",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Sigma-distill-spec-3B/blob/7e27d48179b21c6295cba31fb51522f8d2b81795/README.md"
       },
       "total_parameters": 4236704802
     },

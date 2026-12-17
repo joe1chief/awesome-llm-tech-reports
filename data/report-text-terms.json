@@ -1162,6 +1162,17 @@
         "Training Data"
       ]
     },
+    "347db34e50a292195880287966b1abeff868e52a31b1be6d6e52cae6a6fa9c92": {
+      "check_on": "2036-12-14",
+      "revision": "51ae9eec294d82d603bb4d6a3efaa52f687801a38ff9faea52b7a7caa36ce342",
+      "source": "model card",
+      "terms": [
+        "Diffusion",
+        "Distillation",
+        "Self Speculative Decoding",
+        "Speculative Decoding"
+      ]
+    },
     "3697b0567278f609c969cd36b3645ee3eee2d5893ed3761209167431922ce7a8": {
       "check_on": "2036-12-04",
       "revision": "6dbe30c10a15d7caa5ea7e89376340d4ceff1e6b6eea3b83e8e6a81618673e49",
@@ -2683,17 +2694,6 @@
         "Safety Evaluation",
         "Supervised Fine-tuning",
         "Training Data"
-      ]
-    },
-    "720751128ae10081cd64ded50fc9ffe38621ff95611305fe77bf2a496b4014ce": {
-      "check_on": "2036-12-04",
-      "revision": "abdf174f1dea9977fae73e7f0445d38c3cb7227ee80e0a7aa2c95a4be8c1d906",
-      "source": "model card",
-      "terms": [
-        "Diffusion",
-        "Distillation",
-        "Self Speculative Decoding",
-        "Speculative Decoding"
       ]
     },
     "7347fbbaadc0e8f49ad403ed861ccb017235928e60534c31423b3c39d7ace15d": {
@@ -4667,6 +4667,17 @@
         "Reinforcement Learning"
       ]
     },
+    "c608f33fd40140f43164eb43522ddc0c417d8e996bee7c457eebfc0d2ab55293": {
+      "check_on": "2036-12-14",
+      "revision": "a5fef7aedbbd93d01751dc24c69ff8bbae26d171ee1c607005510e7d6646be01",
+      "source": "model card",
+      "terms": [
+        "Diffusion",
+        "Distillation",
+        "Self Speculative Decoding",
+        "Speculative Decoding"
+      ]
+    },
     "c78672e3fd138492519a508d48785e455c02545ab704c2aea1f6ca72ccdc7d4b": {
       "check_on": "2036-11-10",
       "revision": "68f8444da02cf52c4ca91610c985d88b7e4765bbe2d9d3299593021372771859",
@@ -5712,17 +5723,6 @@
         "Tool Use",
         "Training Data",
         "Weight Reasoning"
-      ]
-    },
-    "f3761a35f4eb1d6547b1e4608760e14150ab3b75a1f56e8227603df80ba747c7": {
-      "check_on": "2036-12-04",
-      "revision": "4535d961e9b58127d4e6e0e5d8ccc775933f7c54e2e2879ccd088b76586ad20c",
-      "source": "model card",
-      "terms": [
-        "Diffusion",
-        "Distillation",
-        "Self Speculative Decoding",
-        "Speculative Decoding"
       ]
     },
     "f43eec34d3285968e3e8046823cfcab401497f91fce0f714569bcc9f48091c19": {
