@@ -4150,7 +4150,8 @@
         "highlights": "H3 generates synchronized video and stereo audio from multimodal input. Its model card covers the contextual representation, base model and 2K regeneration architecture.",
         "id": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
         "kind": "model card",
-        "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
+        "revision": "12253298adb81e36757eabebb81d2ba1c0cc70cc",
+        "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/12253298adb81e36757eabebb81d2ba1c0cc70cc/README.md"
       },
       "total_parameters": 33122992896
     },
@@ -4440,7 +4441,7 @@
       "release_url": "https://huggingface.co/nvidia/Qwen-Image-Flash",
       "released_on": "2026-07-01",
       "report": {
-        "highlights": "The NVIDIA Qwen-Image-Flash model generates images from text prompts using a four-step, DMD2-distilled version of [Qwen/Qwen-Image](https://huggingface.co/Qwen/Qwen-Image). The distillation used DMD2 from [NVIDIA FastGen](https://github.com/NVlabs/FastGen), [NVIDIA Model Optimizer](https://github.com/NVIDIA/Model-Optimizer), and [NVIDIA AutoModel](https://github.com/NVIDIA-NeMo/Automodel) while retaining the base model architecture. The packaged scheduler is configured for the four-step, shift-3 trajectory.",
+        "highlights": "The NVIDIA Qwen-Image-Flash model generates images from text prompts using a four-step, DMD2-distilled version of Qwen/Qwen-Image. The distillation used DMD2 from NVIDIA FastGen, NVIDIA Model Optimizer, and NVIDIA AutoModel while retaining the base model architecture. The packaged scheduler is configured for the four-step, shift-3 trajectory.",
         "id": "https://huggingface.co/nvidia/Qwen-Image-Flash/README.md",
         "kind": "model card",
         "revision": "eafac15f6140e6dd9c6031217d658ac10bfb604b",

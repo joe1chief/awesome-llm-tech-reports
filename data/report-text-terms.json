@@ -658,25 +658,6 @@
         "Weight Scaling"
       ]
     },
-    "1f0e60fded5cff012ee3c2fad39aeab4b82897d23e634f0be660ea1421726085": {
-      "check_on": "2027-01-03",
-      "revision": "b2f7001f6444a68799056a9e95716fada1a84f51db87b5a7fa1149fdd5eada98",
-      "source": "model card",
-      "terms": [
-        "Distillation",
-        "Embeddings",
-        "Fine-tuning",
-        "Instruction Parsing",
-        "Multimodal",
-        "Multimodal Context",
-        "Native Sparse Attention",
-        "Pre-training",
-        "Reasoning",
-        "Sparse Attention",
-        "Tokenizer",
-        "Video Generation"
-      ]
-    },
     "1f615e61af07b850e3402ff4a68e3eb600495176373be6aa4508508277729400": {
       "check_on": "2027-01-13",
       "revision": "e00d1d07ebdb21693edd43c776f64741a0ded5e7df9bac62c344ded19e7e9d34",
@@ -5487,6 +5468,25 @@
         "Distillation",
         "Parallel Decoding",
         "Text Generation"
+      ]
+    },
+    "e8fb7b0a93b3beb4bd9bcc85452ef40468707068d6e6bf76dae4e915dedcdf55": {
+      "check_on": "2036-12-14",
+      "revision": "cf71e1a603d5300534d349b6832713b25bb934b9356b1a928df07732fdc9b5f3",
+      "source": "model card",
+      "terms": [
+        "Distillation",
+        "Embeddings",
+        "Fine-tuning",
+        "Instruction Parsing",
+        "Multimodal",
+        "Multimodal Context",
+        "Native Sparse Attention",
+        "Pre-training",
+        "Reasoning",
+        "Sparse Attention",
+        "Tokenizer",
+        "Video Generation"
       ]
     },
     "e9375a24534a44aafc8b0e6509335139be8e6651755a0f02fc4b7a528c2be505": {
