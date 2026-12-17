@@ -59,13 +59,13 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Vision & Multimodal": 167,
-      "Agent & Coding": 145,
+      "Vision & Multimodal": 168,
+      "Agent & Coding": 146,
       "Audio & Speech": 46,
-      "Reasoning / CoT": 143,
-      "Video": 40,
-      "Medical & Science": 61,
-      "MoE": 82,
+      "Reasoning / CoT": 142,
+      "Video": 41,
+      "Medical & Science": 62,
+      "MoE": 83,
       "Open Weights": 39
     },
     "monthly_trend": [
@@ -539,18 +539,17 @@
       "month": 12,
       "org": "Google",
       "model": "Gemini 4 Live",
-      "highlights": "We’re introducing Gemini 4 Live and Gemini 4 Live Translate to provide faster, more natural real-time voice interactions and speech translation. These models reduce latency and improve reasoning, helping you communicate and complete tasks more effectively across languages and devices. You can try these updates today in the Gemini app, Google Translate, and Google AI Studio, or look for them in our upcoming intelligent eyewear launching on December 10.",
-      "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "highlights": "Architecture Gemini 4 Audio models are primarily based on Gemini 3 Pro, with extended capabilities from Gemini 4 Hydrogen. For more information about the model architecture, see the Gemini 3 Pro model card and the Gemini 4 Hydrogen model card.",
+      "link": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Audio-Model-Card.pdf",
       "file": "",
       "camp": "Google",
       "is_milestone": false,
       "tags": [
-        "Reasoning / CoT",
-        "Audio & Speech"
+        "Audio & Speech",
+        "Medical & Science"
       ],
       "released_on": "2026-12-02",
-      "report_kind": "official technical page",
-      "document_published_on": "2026-12-02"
+      "report_kind": "model card"
     },
     {
       "id": "inclusionai--singvl-s1-27b",
@@ -1723,7 +1722,7 @@
       "org": "NVIDIA",
       "model": "NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
       "highlights": "NVIDIA Nemotron™ is a family of open models with open weights, training data, and recipes, delivering leading efficiency and accuracy for building specialized AI agents.",
-      "link": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4/blob/ef1a265d1bb1cf78685ef48cf249a9e3e0b28535/README.md",
+      "link": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4/blob/c6b695cf42f0130b159163e580d1af765c9fd804/README.md",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
@@ -1819,13 +1818,17 @@
       "month": 11,
       "org": "Alibaba",
       "model": "Qwen4-Max Preview",
-      "highlights": "Returns a chain-of-thought summary and ciphertext: the summary is for display, and the ciphertext is used to restore historical reasoning in subsequent turns. In multi-turn conversations, the historical ciphertext must be passed back as-is. For how to enable it in each protocol, streaming responses, and complete examples, see Chain-of-thought summary and encryption.",
+      "highlights": "Built on a mixture-of-experts (MoE) architecture, Qwen4-Max is a new-generation flagship multimodal model of Tongyi Qianwen that integrates text generation, image and video understanding, and deep thinking capabilities, and is suitable for programming development, office work, front-end design, and complex agent tasks. The model supports web search, tool calls, and structured output, and is compatible with OpenAI and Anthropic APIs, helping developers build intelligent applications with multimodal understanding and task execution capabilities",
       "link": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max-preview",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
       "tags": [
-        "Reasoning / CoT"
+        "Reasoning / CoT",
+        "Agent & Coding",
+        "Vision & Multimodal",
+        "Video",
+        "MoE"
       ],
       "released_on": "2026-11-11",
       "report_kind": "official technical page"
@@ -2283,7 +2286,7 @@
       "month": 11,
       "org": "Baidu",
       "model": "ERNIE-5.5-Flash-Base",
-      "highlights": "ERNIE 5.5 Flash is an efficient sparse Mixture-of-Experts (MoE) language model with 280B total parameters and 14B activated per token, pre-trained from scratch on 33.5T tokens with a training context of up to 128K; fine-tuning and inference support a 1M-token context. Different domains, reasoning tasks and agentic applications call for different data, training objectives and behavioral policies; by releasing the weights at the end of pre-training, we let developers build on the model's general capabilities and choose for themselves wh",
+      "highlights": "ERNIE 5.5 Flash is an efficient sparse Mixture-of-Experts (MoE) language model with 280B total parameters and 14B activated per token, pre-trained from scratch on 33.5T tokens with a training context of up to 128K; fine-tuning and inference support a 1M-token context. Different domains, reasoning tasks and agentic applications call for different data, training objectives and behavioral policies; by releasing the weights at the end of pre-training, we let developers build on the model's general capabilities and choose for themselves where to take it next.",
       "link": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base/blob/028544b2ffceea189b2d8768ed2b9d09b06f2343/README.md",
       "file": "",
       "camp": "China-based Labs",
@@ -2574,7 +2577,7 @@
       "org": "Moonshot AI",
       "model": "Kimi-K3.1-Pro",
       "highlights": "Architecture Mixture-of-Experts (MoE) Total Parameters 2.8T Activated Parameters 104B Number of Layers 93 Number of Dense Layers 1 Attention-Layer Composition 69 KDA + 24 Gated DSA * Attention Hidden Dimension 7168 Number of Attention Heads 96 DSA Index Head Dimension 128 DSA Index Number of Heads 32 DSA Index Top-K 2048 Latent MoE Dimension 3584 MoE Hidden Dimension (per Expert) 3072 Number of Experts 896 Selected Experts per Token 16 Number of Shared Experts 2 Vocabulary Size 160K Context Length 1048576 Attention Mechanism KDA & Gated DSA Activation",
-      "link": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md",
+      "link": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/c51ef0766d2cef8b78c972f97710245f9866c939/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,

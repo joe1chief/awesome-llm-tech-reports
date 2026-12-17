@@ -1921,7 +1921,7 @@
       "release_url": "https://huggingface.co/allenai/Bolmo-7B-Stage1",
       "released_on": "2026-08-26",
       "report": {
-        "highlights": "Olmo 3 7B retrofitted to operate over bytes instead of tokens via *byteification* through a short additional training procedure. **This checkpoint contains Stage 1 training only - inner model parameters are unchanged.**",
+        "highlights": "Olmo 3 7B retrofitted to operate over bytes instead of tokens via byteification through a short additional training procedure. This checkpoint contains Stage 1 training only - inner model parameters are unchanged.",
         "id": "https://huggingface.co/allenai/Bolmo-7B-Stage1/README.md",
         "kind": "model card",
         "revision": "36da45293c742c597728e2d0f3498ac10667188b",
@@ -2348,8 +2348,8 @@
         "highlights": "Architecture Mixture-of-Experts (MoE) Total Parameters 2.8T Activated Parameters 104B Number of Layers 93 Number of Dense Layers 1 Attention-Layer Composition 69 KDA + 24 Gated DSA * Attention Hidden Dimension 7168 Number of Attention Heads 96 DSA Index Head Dimension 128 DSA Index Number of Heads 32 DSA Index Top-K 2048 Latent MoE Dimension 3584 MoE Hidden Dimension (per Expert) 3072 Number of Experts 896 Selected Experts per Token 16 Number of Shared Experts 2 Vocabulary Size 160K Context Length 1048576 Attention Mechanism KDA & Gated DSA Activation",
         "id": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/README.md",
         "kind": "model card",
-        "revision": "80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
-        "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/80aff651e9b2d2f5b9f70f92a0a7a77054418e16/README.md"
+        "revision": "c51ef0766d2cef8b78c972f97710245f9866c939",
+        "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/c51ef0766d2cef8b78c972f97710245f9866c939/README.md"
       }
     },
     {
@@ -2587,10 +2587,10 @@
       "release_url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max-preview",
       "released_on": "2026-11-11",
       "report": {
-        "highlights": "Returns a chain-of-thought summary and ciphertext: the summary is for display, and the ciphertext is used to restore historical reasoning in subsequent turns. In multi-turn conversations, the historical ciphertext must be passed back as-is. For how to enable it in each protocol, streaming responses, and complete examples, see Chain-of-thought summary and encryption.",
+        "highlights": "Built on a mixture-of-experts (MoE) architecture, Qwen4-Max is a new-generation flagship multimodal model of Tongyi Qianwen that integrates text generation, image and video understanding, and deep thinking capabilities, and is suitable for programming development, office work, front-end design, and complex agent tasks. The model supports web search, tool calls, and structured output, and is compatible with OpenAI and Anthropic APIs, helping developers build intelligent applications with multimodal understanding and task execution capabilities",
         "id": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max-preview",
         "kind": "official technical page",
-        "revision": "cf208d256ac61d9204cba8b7e440347d1f9dd654707066328e8a1e1a108eb52f",
+        "revision": "352ba3ff524601e9ec330339c831feb21747c492e55548a7c8ab465dc8cd42ef",
         "url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max-preview"
       }
     },
@@ -2914,7 +2914,7 @@
       "release_url": "https://ernie.baidu.com/release/ernie-5-5-flash-base/",
       "released_on": "2026-11-05",
       "report": {
-        "highlights": "**ERNIE 5.5 Flash** is an efficient sparse Mixture-of-Experts (MoE) language model with **280B total parameters and 14B activated per token**, pre-trained from scratch on **33.5T tokens** with a training context of up to **128K**; fine-tuning and inference support a **1M-token** context. Different domains, reasoning tasks and agentic applications call for different data, training objectives and behavioral policies; by releasing the weights at the end of pre-training, we let developers build on the model's general capabilities and choose for themselves wh",
+        "highlights": "ERNIE 5.5 Flash is an efficient sparse Mixture-of-Experts (MoE) language model with 280B total parameters and 14B activated per token, pre-trained from scratch on 33.5T tokens with a training context of up to 128K; fine-tuning and inference support a 1M-token context. Different domains, reasoning tasks and agentic applications call for different data, training objectives and behavioral policies; by releasing the weights at the end of pre-training, we let developers build on the model's general capabilities and choose for themselves where to take it next.",
         "id": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base/README.md",
         "kind": "model card",
         "revision": "028544b2ffceea189b2d8768ed2b9d09b06f2343",
@@ -3812,7 +3812,7 @@
       "release_url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-base",
       "released_on": "2026-08-11",
       "report": {
-        "highlights": "We have open-sourced the Ling-3.0 series, our most efficient language foundation model family to date. To support research and community-driven innovation, we are releasing **a collection of checkpoints during the training process** as following:",
+        "highlights": "We have open-sourced the Ling-3.0 series, our most efficient language foundation model family to date. To support research and community-driven innovation, we are releasing a collection of checkpoints during the training process as following:",
         "id": "https://huggingface.co/inclusionAI/Ling-3.0-flash-base/README.md",
         "kind": "model card",
         "revision": "0a96b0a3c68f93e5565d6f2d56c98557bded74fb",
@@ -5635,12 +5635,11 @@
       "release_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
       "released_on": "2026-12-02",
       "report": {
-        "highlights": "We’re introducing Gemini 4 Live and Gemini 4 Live Translate to provide faster, more natural real-time voice interactions and speech translation. These models reduce latency and improve reasoning, helping you communicate and complete tasks more effectively across languages and devices. You can try these updates today in the Gemini app, Google Translate, and Google AI Studio, or look for them in our upcoming intelligent eyewear launching on December 10.",
-        "id": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
-        "kind": "official technical page",
-        "published_on": "2026-12-02",
-        "revision": "1af287d2764987fa3398aa851e7454f5e0f470b5ca0fa49385e0af69be9aa0f4",
-        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+        "highlights": "Architecture Gemini 4 Audio models are primarily based on Gemini 3 Pro, with extended capabilities from Gemini 4 Hydrogen. For more information about the model architecture, see the Gemini 3 Pro model card and the Gemini 4 Hydrogen model card.",
+        "id": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Audio-Model-Card.pdf",
+        "kind": "model card",
+        "revision": "62974d609d4499101453ebda3759e4063db753b842b57dea209587ffd86743f5",
+        "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Audio-Model-Card.pdf"
       }
     },
     {
@@ -6450,8 +6449,8 @@
         "highlights": "NVIDIA Nemotron™ is a family of open models with open weights, training data, and recipes, delivering leading efficiency and accuracy for building specialized AI agents.",
         "id": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4/README.md",
         "kind": "model card",
-        "revision": "ef1a265d1bb1cf78685ef48cf249a9e3e0b28535",
-        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4/blob/ef1a265d1bb1cf78685ef48cf249a9e3e0b28535/README.md"
+        "revision": "c6b695cf42f0130b159163e580d1af765c9fd804",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4/blob/c6b695cf42f0130b159163e580d1af765c9fd804/README.md"
       },
       "total_parameters": 8000000000
     }
