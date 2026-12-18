@@ -1857,7 +1857,7 @@
       "release_url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
       "released_on": "2026-10-09",
       "report": {
-        "highlights": "**Qwen-Image-2.1-Turbo** is an accelerated checkpoint of [Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) for text-to-image generation and image editing with **8 denoising steps**. It uses the same 7B visual generation architecture and loads directly with `QwenImage21Pipeline` in Diffusers.",
+        "highlights": "Qwen-Image-2.1-Turbo is an accelerated checkpoint of Qwen-Image-2.1 for text-to-image generation and image editing with 8 denoising steps. It uses the same 7B visual generation architecture and loads directly with QwenImage21Pipeline in Diffusers.",
         "id": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/README.md",
         "kind": "model card",
         "revision": "fc13ba1986fcb905854dc8de2f52eee395f49b5b",
