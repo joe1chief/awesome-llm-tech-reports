@@ -1873,7 +1873,7 @@
       "release_url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
       "released_on": "2026-09-14",
       "report": {
-        "highlights": "We are excited to open-source **Qwen-Image-2.1**, a unified text-to-image generation and image editing model in the Qwen family. With just **7B parameters in its visual generation component** (32 Single-Stream DiT layers), Qwen-Image-2.1 balances generation quality, inference efficiency, and versatility.",
+        "highlights": "We are excited to open-source Qwen-Image-2.1, a unified text-to-image generation and image editing model in the Qwen family. With just 7B parameters in its visual generation component (32 Single-Stream DiT layers), Qwen-Image-2.1 balances generation quality, inference efficiency, and versatility.",
         "id": "https://huggingface.co/Qwen/Qwen-Image-2.1/README.md",
         "kind": "model card",
         "revision": "d26bb61231c349cf6b7896fa83353113880e1ba3",
@@ -2155,7 +2155,7 @@
       "release_url": "https://huggingface.co/internlm/Intern-S2-397B",
       "released_on": "2026-09-13",
       "report": {
-        "highlights": "We introduce **Intern-S2-397B**, our most capable multimodal foundation model for scientific intelligence and long-horizon agents. Intern-S2-397B scales along three critical dimensions: pre-training, reinforcement-learning task coverage, and interactive agent environments. By combining a new vision-language pre-training paradigm with large-scale multi-task reinforcement learning and long-horizon agent reinforcement learning, Intern-S2-397B delivers a step change in general reasoning, scientific problem solving, and agentic capabilities.",
+        "highlights": "We introduce Intern-S2-397B, our most capable multimodal foundation model for scientific intelligence and long-horizon agents. Intern-S2-397B scales along three critical dimensions: pre-training, reinforcement-learning task coverage, and interactive agent environments. By combining a new vision-language pre-training paradigm with large-scale multi-task reinforcement learning and long-horizon agent reinforcement learning, Intern-S2-397B delivers a step change in general reasoning, scientific problem solving, and agentic capabilities.",
         "id": "https://huggingface.co/internlm/Intern-S2-397B/README.md",
         "kind": "model card",
         "revision": "85c1f58844e68836ec02245183cfa671de20977a",
@@ -2894,7 +2894,7 @@
       "release_url": "https://huggingface.co/allenai/Bwen-8B",
       "released_on": "2026-08-26",
       "report": {
-        "highlights": "Qwen3 8B Base retrofitted to operate over bytes instead of tokens via *byteification* through a short additional training procedure.",
+        "highlights": "Qwen3 8B Base retrofitted to operate over bytes instead of tokens via byteification through a short additional training procedure.",
         "id": "https://huggingface.co/allenai/Bwen-8B/README.md",
         "kind": "model card",
         "revision": "b2644f7827c21c3276d70cb82e6558aa03b9670e",
@@ -3795,7 +3795,7 @@
       "release_url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-base-30T",
       "released_on": "2026-08-11",
       "report": {
-        "highlights": "We have open-sourced the Ling-3.0 series, our most efficient language foundation model family to date. To support research and community-driven innovation, we are releasing **a collection of checkpoints during the training process** as following:",
+        "highlights": "We have open-sourced the Ling-3.0 series, our most efficient language foundation model family to date. To support research and community-driven innovation, we are releasing a collection of checkpoints during the training process as following:",
         "id": "https://huggingface.co/inclusionAI/Ling-3.0-flash-base-30T/README.md",
         "kind": "model card",
         "revision": "4c7a67683c9e7ea9fad199b58e7b54cd835b63c2",
