@@ -3730,6 +3730,10 @@
       "check_on": "2026-12-21",
       "revision": "20bca54eb80ac268006082e95690e14b827d0298e3c3eef2db0e2a84af2e8fe9"
     },
+    "aa10380f648c4f36b933a32605136304d73bb5c568e2f395112158ed3e159017": {
+      "check_on": "2026-12-25",
+      "revision": "3e90476f8b9c3e07c4a7ffa6a6f8799da6d153ff951089bced0c8cf5b67beef6"
+    },
     "aa446eb4aa9e9fadca3e5be11a4a5cef2a5f24238a62b4affd7b58489bb530cc": {
       "check_on": "2036-11-10",
       "revision": "01af2b710bd9bb9d44d03239d78c22932b69476d9d373e6bc12feb7a123ddc33",
@@ -4885,8 +4889,8 @@
       ]
     },
     "ce380b4fb3d278b1256498c5c0dd1af4389cf5830b0caa7c3f10467c17e21ae8": {
-      "check_on": "2027-01-06",
-      "revision": "f06b5848ff6e0315531e26a1ec15bea4be805fd0695e12fc297231e49042a4ae",
+      "check_on": "2027-01-17",
+      "revision": "34957b797e6be2a4980ccaf8d8ccdb4cea6327d14fe0bef0ad5434ed679d04d2",
       "source": "source page",
       "terms": [
         "Agentic Coding",

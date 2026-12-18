@@ -2,7 +2,7 @@
   "year": 2026,
   "coverage": {
     "archive PDF": 46,
-    "catalog excerpt": 6,
+    "catalog excerpt": 7,
     "model card": 152,
     "source PDF": 56,
     "source page": 37
@@ -78,7 +78,7 @@
     "Multimodal": 157,
     "Long Context": 150,
     "Training Data": 146,
-    "Fine-tuning": 124,
+    "Fine-tuning": 125,
     "Pre-training": 113,
     "Reinforcement Learning": 112,
     "Tool Use": 109,
@@ -92,7 +92,7 @@
     "Chain of Thought": 66,
     "Quantization": 62,
     "Safety Evaluation": 61,
-    "Computer Use": 59,
+    "Computer Use": 60,
     "Vision-Language": 55,
     "KV Cache": 47,
     "Synthetic Data": 47,

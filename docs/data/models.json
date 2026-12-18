@@ -59,7 +59,7 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Vision & Multimodal": 168,
+      "Vision & Multimodal": 167,
       "Agent & Coding": 146,
       "Audio & Speech": 46,
       "Reasoning / CoT": 142,
@@ -362,8 +362,8 @@
       "month": 12,
       "org": "Microsoft",
       "model": "Sico-GUI-9B",
-      "highlights": "We introduce Sico-GUI1, a framework for training graphical user interface (GUI) agents through data and model co-evolution.",
-      "link": "https://raw.githubusercontent.com/microsoft/Sico/e473a7e42cd48bac5ae2cf9bed92edc8da9a4121/docs/papers/sico-gui.pdf",
+      "highlights": "We introduce Sico-GUI1, a framework for training graphical user interface (GUI) agents through data and model co-evolution. In each round, the current model helps shape the examples used to fine-tune it and the tasks it will attempt in the next round. We record the pages and transitions observed during task attempts in a graph for each application. We use the same graphs to write questions about the interface and design coverage tasks for newly identified functions. We pair questions the model cannot answer reliably with checked answers for fine-tuning.",
+      "link": "https://raw.githubusercontent.com/microsoft/Sico/10b3805cc757ef19731e23f92840a13665e3ce9e/docs/papers/sico-gui.pdf",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
@@ -1096,19 +1096,19 @@
       "month": 11,
       "org": "Thinking Machines Lab",
       "model": "TML-d24-varloop-research",
-      "highlights": "A 26.4B-total, 3.4B-active multimodal research model with an adjustable number of loop passes at inference, released separately from the fixed-loop Inkling 2 Mini.",
+      "highlights": "Model card for TML-d24-varloop-research, covering intended uses, model properties, distribution, training, evaluations, and safety.",
       "link": "https://thinkingmachines.ai/model-card/tml-d24-varloop-research/",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
         "Reasoning / CoT",
-        "Vision & Multimodal",
         "Open Weights"
       ],
       "released_on": "2026-11-20",
       "report_kind": "model card",
-      "total_parameters": 26400000000
+      "total_parameters": 26400000000,
+      "document_published_on": "2026-11-20"
     },
     {
       "id": "thinking_machines--inkling-2-mini",
@@ -4100,7 +4100,7 @@
       "month": 8,
       "org": "NVIDIA",
       "model": "FastGen-AYF",
-      "highlights": "Install FastGen and run its inference script with a checkpoint from this repository:",
+      "highlights": "Our AI models are designed and/or optimized to run on NVIDIA GPU-accelerated systems A100. By leveraging NVIDIA’s hardware (e.g. GPU cores) and software frameworks (e.g., CUDA libraries), the model achieves faster training and inference times compared to CPU-only solutions.",
       "link": "https://huggingface.co/nvidia/FastGen-AYF/blob/98a11f69056ce73ff5773e6ca46d15e96466d0ac/README.md",
       "file": "",
       "camp": "Other Global",
