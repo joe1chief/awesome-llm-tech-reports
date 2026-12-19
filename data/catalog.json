@@ -3828,7 +3828,7 @@
       "release_url": "https://huggingface.co/inclusionAI/Ling-3.0-tiny-base-30T",
       "released_on": "2026-08-11",
       "report": {
-        "highlights": "We have open-sourced the Ling-3.0 series, our most efficient language foundation model family to date. To support research and community-driven innovation, we are releasing **a collection of checkpoints during the training process** as following:",
+        "highlights": "We have open-sourced the Ling-3.0 series, our most efficient language foundation model family to date. To support research and community-driven innovation, we are releasing a collection of checkpoints during the training process as following:",
         "id": "https://huggingface.co/inclusionAI/Ling-3.0-tiny-base-30T/README.md",
         "kind": "model card",
         "revision": "5ffd60dad2cd5df60fb916ab431682c563290797",
@@ -3997,7 +3997,7 @@
       "release_url": "https://huggingface.co/inclusionAI/Ling-3.0-tiny-base",
       "released_on": "2026-08-11",
       "report": {
-        "highlights": "We have open-sourced the Ling-3.0 series, our most efficient language foundation model family to date. To support research and community-driven innovation, we are releasing **a collection of checkpoints during the training process** as following:",
+        "highlights": "We have open-sourced the Ling-3.0 series, our most efficient language foundation model family to date. To support research and community-driven innovation, we are releasing a collection of checkpoints during the training process as following:",
         "id": "https://huggingface.co/inclusionAI/Ling-3.0-tiny-base/README.md",
         "kind": "model card",
         "revision": "bab7297fa02713af237e378bf21107718b8e0e1a",
@@ -5923,11 +5923,11 @@
       "release_url": "https://huggingface.co/microsoft/Sico-GUI-4B",
       "released_on": "2026-12-04",
       "report": {
-        "highlights": "November 2026 Sico-GUI: Training GUI Agents through Data and Model Co-Evolution Yong Hu*, Runkai Hua*, Dapeng Hu†, Zixin Li, Stephan Ludger Kölker, Junhao Zheng, Kexin Zhang, Shuang Liang, Changlin Zhao, Guohua Tang† Microsoft *Equal contribution. †Corresponding authors. huyong@microsoft.com v-kevinhua@microsoft.com dapenghu@microsoft.com guotan@microsoft.com Abstract We introduce Sico-GUI1, a framework for training graphical user interface (GUI) agents through data and model co-evolution. In each round, the current model helps shape the examples used to",
+        "highlights": "We introduce Sico-GUI1, a framework for training graphical user interface (GUI) agents through data and model co-evolution. In each round, the current model helps shape the examples used to fine-tune it and the tasks it will attempt in the next round. We record the pages and transitions observed during task attempts in a graph for each application. We use the same graphs to write questions about the interface and design coverage tasks for newly identified functions. We pair questions the model cannot answer reliably with checked answers for fine-tuning.",
         "id": "https://github.com/microsoft/Sico/document/docs/papers/sico-gui.pdf",
         "kind": "technical report",
-        "revision": "dcaa588196d145e4b9a7987f9db39a49e0ee431c42b80f7a2cb43119a7bfb19f",
-        "url": "https://raw.githubusercontent.com/microsoft/Sico/e473a7e42cd48bac5ae2cf9bed92edc8da9a4121/docs/papers/sico-gui.pdf"
+        "revision": "92fe1b02905115c89327ad8d3e42317dd1a7c9f7d60b0cae9ea05c386838acf9",
+        "url": "https://raw.githubusercontent.com/microsoft/Sico/10b3805cc757ef19731e23f92840a13665e3ce9e/docs/papers/sico-gui.pdf"
       },
       "total_parameters": 4539265536
     },

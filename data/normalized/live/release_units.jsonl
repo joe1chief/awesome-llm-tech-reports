@@ -196,8 +196,7 @@
 {"first_catalog_date":"2026-07-25","name":"Mage-VL","publisher":"Microsoft","release_unit_id":"ru:microsoft/mage-vl","variant_ids":["microsoft--mage-vl"]}
 {"first_catalog_date":"2026-10-30","name":"Mage-VL-Cowork","publisher":"Microsoft","release_unit_id":"ru:microsoft/mage-vl-cowork","variant_ids":["microsoft--mage-vl-cowork"]}
 {"first_catalog_date":"2026-03","name":"Phi-4-reasoning-vision-15B","publisher":"Microsoft","release_unit_id":"ru:microsoft/phi-4-reasoning-vision-15b","variant_ids":["2026-03_phi_4_reasoning_vision_15b"]}
-{"first_catalog_date":"2026-12-04","name":"Sico-GUI-4B","publisher":"Microsoft","release_unit_id":"ru:microsoft/sico-gui-4b","variant_ids":["microsoft--sico-gui-4b"]}
-{"first_catalog_date":"2026-12-04","name":"Sico-GUI-9B","publisher":"Microsoft","release_unit_id":"ru:microsoft/sico-gui-9b","variant_ids":["microsoft--sico-gui-9b"]}
+{"first_catalog_date":"2026-12-04","name":"sico-gui","publisher":"Microsoft","release_unit_id":"ru:microsoft/sico-gui@87738398d6cdf370","variant_ids":["microsoft--sico-gui-4b","microsoft--sico-gui-9b"]}
 {"first_catalog_date":"2026-07-31","name":"MiniMax-H3","publisher":"MiniMax","release_unit_id":"ru:minimax/minimax-h3","variant_ids":["minimax--minimax-h3"]}
 {"first_catalog_date":"2026-11-11","name":"MiniMax-H3-Image","publisher":"MiniMax","release_unit_id":"ru:minimax/minimax-h3-image","variant_ids":["minimax--minimax-h3-image"]}
 {"first_catalog_date":"2025-10","name":"MiniMax M2","publisher":"MiniMax","release_unit_id":"ru:minimax/minimax-m2","variant_ids":["2025-10_minimax_m2"]}

@@ -2,7 +2,7 @@
   "year": 2026,
   "coverage": {
     "archive PDF": 46,
-    "catalog excerpt": 7,
+    "catalog excerpt": 6,
     "model card": 153,
     "source PDF": 56,
     "source page": 37
@@ -92,7 +92,7 @@
     "Chain of Thought": 66,
     "Quantization": 62,
     "Safety Evaluation": 61,
-    "Computer Use": 60,
+    "Computer Use": 59,
     "Vision-Language": 55,
     "KV Cache": 47,
     "Synthetic Data": 47,
