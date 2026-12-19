@@ -59,8 +59,8 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Agent & Coding": 147,
-      "MoE": 83,
+      "Agent & Coding": 148,
+      "MoE": 84,
       "Vision & Multimodal": 166,
       "Audio & Speech": 46,
       "Reasoning / CoT": 142,
@@ -483,12 +483,15 @@
       "month": 12,
       "org": "Alibaba",
       "model": "Qwen4-A3B",
-      "highlights": "",
+      "highlights": "Meanwhile, we've been pushing hard to unlock the full potential of this next-generation architecture, culminating in Qwen4-Max, the flagship of the Qwen4 series: an ultra-sparse model designed for long-horizon agentic applications, with cost-effectiveness optimized across the board.",
       "link": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/c93e56b88723044caa5fb44d752795e41f7a0cc8/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
-      "tags": [],
+      "tags": [
+        "Agent & Coding",
+        "MoE"
+      ],
       "released_on": "2026-12-03",
       "report_kind": "model card",
       "total_parameters": 35000000000
@@ -4079,7 +4082,7 @@
       "month": 8,
       "org": "NVIDIA",
       "model": "Muse-Glimmer-30B-NVFP4",
-      "highlights": "The NVIDIA Muse-Glimmer-30B NVFP4 model is the quantized version of Meta Superintelligence Lab's Muse-Glimmer-30B model, which is an auto-regressive language model that uses an optimized transformer architecture. Muse Glimmer is a dense causal transformer with a dedicated perception encoder for interleaved text and image input, purpose-built for local agentic tasks including multi-step reasoning, tool use, and multimodal understanding. For more information, please check here. The NVIDIA Muse-Glimmer-",
+      "highlights": "The NVIDIA Muse-Glimmer-30B NVFP4 model is the quantized version of Meta Superintelligence Lab's Muse-Glimmer-30B model, which is an auto-regressive language model that uses an optimized transformer architecture. Muse Glimmer is a dense causal transformer with a dedicated perception encoder for interleaved text and image input, purpose-built for local agentic tasks including multi-step reasoning, tool use, and multimodal understanding. For more information, please check here. The NVIDIA Muse-Glimmer-30B NVFP4 model is quantized with Model Optimizer.",
       "link": "https://huggingface.co/nvidia/Muse-Glimmer-30B-NVFP4/blob/47818374517751c48c55cde2621594926b1888b6/README.md",
       "file": "",
       "camp": "Other Global",
@@ -4555,7 +4558,7 @@
       "month": 8,
       "org": "NVIDIA",
       "model": "Kimi-K3-NVFP4",
-      "highlights": "The NVIDIA Kimi-K3-NVFP4 model is the quantized version of Moonshot AI's Kimi-K3 model, which is an auto-regressive language model that uses an optimized transformer architecture. Kimi-K3 is a flagship, natively multimodal Mixture-of-Experts (MoE) model designed for long-horizon coding, end-to-end knowledge work, game development, deep reasoning, and visual-agent use cases. It has 2.8 trillion total parameters and a native 1,048,576-token context window.For more information, please check here. The NVIDIA Kimi-",
+      "highlights": "The NVIDIA Kimi-K3-NVFP4 model is the quantized version of Moonshot AI's Kimi-K3 model, which is an auto-regressive language model that uses an optimized transformer architecture. Kimi-K3 is a flagship, natively multimodal Mixture-of-Experts (MoE) model designed for long-horizon coding, end-to-end knowledge work, game development, deep reasoning, and visual-agent use cases. It has 2.8 trillion total parameters and a native 1,048,576-token context window.For more information, please check here. The NVIDIA Kimi-K3 NVFP4 model is quantized with Model",
       "link": "https://huggingface.co/nvidia/Kimi-K3-NVFP4/blob/b2428a0b83a8b712ff2e1a8448a103d4175341f1/README.md",
       "file": "",
       "camp": "Other Global",

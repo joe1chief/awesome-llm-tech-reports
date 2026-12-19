@@ -3151,7 +3151,7 @@
       "release_url": "https://huggingface.co/inclusionAI/Ling-3.0-tiny",
       "released_on": "2026-08-10",
       "report": {
-        "highlights": "We are introducing **Ling-3.0-tiny**, a lightweight hybrid reasoning MoE model with **7.9B** total parameters and only **1.3B** activated parameters per token. It is designed to deliver strong reasoning and agentic capabilities at low inference cost, making advanced model capabilities more accessible for local and resource-constrained deployment. BF16, FP8, and INT4 weights are provided for a wide range of hardware and deployment settings.",
+        "highlights": "We are introducing Ling-3.0-tiny, a lightweight hybrid reasoning MoE model with 7.9B total parameters and only 1.3B activated parameters per token. It is designed to deliver strong reasoning and agentic capabilities at low inference cost, making advanced model capabilities more accessible for local and resource-constrained deployment. BF16, FP8, and INT4 weights are provided for a wide range of hardware and deployment settings.",
         "id": "https://huggingface.co/inclusionAI/Ling-3.0-tiny/README.md",
         "kind": "model card",
         "revision": "9a98e35fe1c9ee255f78dd64771c7ae15a799481",
@@ -3528,7 +3528,7 @@
       "release_url": "https://huggingface.co/tencent/HiLS-Attention-7B",
       "released_on": "2026-07-09",
       "report": {
-        "highlights": "**HiLS-Attention** is a chunk-wise sparse attention mechanism that learns chunk selection end-to-end under the language-modeling loss, enabling native sparse training for efficient long-context modeling. This repository hosts the **7B** checkpoint continued-trained on top of an OLMo3-style backbone.",
+        "highlights": "HiLS-Attention is a chunk-wise sparse attention mechanism that learns chunk selection end-to-end under the language-modeling loss, enabling native sparse training for efficient long-context modeling. This repository hosts the 7B checkpoint continued-trained on top of an OLMo3-style backbone.",
         "id": "https://huggingface.co/tencent/HiLS-Attention-7B/README.md",
         "kind": "model card",
         "revision": "837293e2aa5ae551439ebbd05783bddb92401853",
@@ -4084,7 +4084,7 @@
       "release_url": "https://huggingface.co/nvidia/Muse-Glimmer-30B-NVFP4",
       "released_on": "2026-08-27",
       "report": {
-        "highlights": "The NVIDIA Muse-Glimmer-30B NVFP4 model is the quantized version of Meta Superintelligence Lab's Muse-Glimmer-30B model, which is an auto-regressive language model that uses an optimized transformer architecture. Muse Glimmer is a dense causal transformer with a dedicated perception encoder for interleaved text and image input, purpose-built for local agentic tasks including multi-step reasoning, tool use, and multimodal understanding. For more information, please check [here](https://huggingface.co/meta-models/Muse-Glimmer-30B). The NVIDIA Muse-Glimmer-",
+        "highlights": "The NVIDIA Muse-Glimmer-30B NVFP4 model is the quantized version of Meta Superintelligence Lab's Muse-Glimmer-30B model, which is an auto-regressive language model that uses an optimized transformer architecture. Muse Glimmer is a dense causal transformer with a dedicated perception encoder for interleaved text and image input, purpose-built for local agentic tasks including multi-step reasoning, tool use, and multimodal understanding. For more information, please check here. The NVIDIA Muse-Glimmer-30B NVFP4 model is quantized with Model Optimizer.",
         "id": "https://huggingface.co/nvidia/Muse-Glimmer-30B-NVFP4/README.md",
         "kind": "model card",
         "revision": "47818374517751c48c55cde2621594926b1888b6",
@@ -4240,7 +4240,7 @@
       "release_url": "https://huggingface.co/nvidia/Kimi-K3-NVFP4",
       "released_on": "2026-08-13",
       "report": {
-        "highlights": "The NVIDIA Kimi-K3-NVFP4 model is the quantized version of Moonshot AI's Kimi-K3 model, which is an auto-regressive language model that uses an optimized transformer architecture. Kimi-K3 is a flagship, natively multimodal Mixture-of-Experts (MoE) model designed for long-horizon coding, end-to-end knowledge work, game development, deep reasoning, and visual-agent use cases. It has 2.8 trillion total parameters and a native 1,048,576-token context window.For more information, please check [here](https://huggingface.co/moonshotai/Kimi-K3). The NVIDIA Kimi-",
+        "highlights": "The NVIDIA Kimi-K3-NVFP4 model is the quantized version of Moonshot AI's Kimi-K3 model, which is an auto-regressive language model that uses an optimized transformer architecture. Kimi-K3 is a flagship, natively multimodal Mixture-of-Experts (MoE) model designed for long-horizon coding, end-to-end knowledge work, game development, deep reasoning, and visual-agent use cases. It has 2.8 trillion total parameters and a native 1,048,576-token context window.For more information, please check here. The NVIDIA Kimi-K3 NVFP4 model is quantized with Model",
         "id": "https://huggingface.co/nvidia/Kimi-K3-NVFP4/README.md",
         "kind": "model card",
         "revision": "b2428a0b83a8b712ff2e1a8448a103d4175341f1",
@@ -5670,7 +5670,7 @@
       "release_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "released_on": "2026-12-03",
       "report": {
-        "highlights": "Since the release of Qwen3.8-Flash-Next, the community has embraced the Qwen4 architecture with remarkable creativity. Built for efficient inference, the Qwen4 architecture has already found its way into a wide range of new use cases through community-driven work, especially in local, self-hosted deployment.",
+        "highlights": "Meanwhile, we've been pushing hard to unlock the full potential of this next-generation architecture, culminating in Qwen4-Max, the flagship of the Qwen4 series: an ultra-sparse model designed for long-horizon agentic applications, with cost-effectiveness optimized across the board.",
         "id": "https://huggingface.co/Qwen/Qwen4-35B-A3B/README.md",
         "kind": "model card",
         "revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
