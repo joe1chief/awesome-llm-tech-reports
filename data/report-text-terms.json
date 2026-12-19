@@ -2164,6 +2164,20 @@
         "Speculative Decoding"
       ]
     },
+    "64611cde64ba5f06681a99a51753073bd42fc7d495b37bce11c5f6a044652667": {
+      "check_on": "2036-12-16",
+      "revision": "a843042ef32d78dc2911c8220cd529a682d635e548b0017483039737921313c5",
+      "source": "model card",
+      "terms": [
+        "Agentic Coding",
+        "Distillation",
+        "Instruction Tuning",
+        "MoE",
+        "Policy Distillation",
+        "Reasoning",
+        "Tool Use"
+      ]
+    },
     "64c65b76b54138820f1b6c66f60cce5ff24570424121c2ff13c4d2c4eb250049": {
       "check_on": "2036-11-21",
       "revision": "fa1ad2f6788b3872807a47af16c7e19773bc0ad707d7a770625ec17ff22eb0a9",

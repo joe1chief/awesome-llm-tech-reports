@@ -1,5 +1,5 @@
 <a href="https://joe1chief.github.io/awesome-llm-tech-reports/#archive">
-  <img src="assets/diagrams/banner.svg?v=7d6136e3519b5a63" alt="Awesome LLM Technical Reports, a living technical almanac illustrated with Dürer’s northern sky chart" width="100%">
+  <img src="assets/diagrams/banner.svg?v=2be042f6ed09c82c" alt="Awesome LLM Technical Reports, a living technical almanac illustrated with Dürer’s northern sky chart" width="100%">
 </a>
 
 <p>
@@ -34,9 +34,9 @@ Run an offline preview with `make phase5-preview`.
 
 ## Catalog at a Glance
 
-**391 model releases** · **387 with a source document** · **4 awaiting documentation** · **111 archived PDFs**
+**393 model releases** · **388 with a source document** · **5 awaiting documentation** · **111 archived PDFs**
 
-Latest recorded release event: `2026-12-15`. This date describes catalog coverage, not the last refresh.
+Latest recorded release event: `2026-12-18`. This date describes catalog coverage, not the last refresh.
 
 ## Latest Documents by Publisher
 
@@ -44,13 +44,13 @@ One entry per publisher, ordered by document date when available and release dat
 
 | Date | Publisher | Model | Source |
 | --- | --- | --- | --- |
+| `2026-12-18` | NVIDIA | Nemotron-Labs-Cascade-3-30B-A3B | [Model card](<https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/blob/69f8b672dd1512d2c3025183798d2276ef400c52/README.md>) |
 | `2026-12-15` | InternLM | Sage-Decision-1.5-27B | [Model card](<https://huggingface.co/internlm/Sage-Decision-1.5-27B/blob/455842e3e4e728536369920554037de8e3df6936/README.md>) |
 | `2026-12-15` | Baidu | Unlimited-SVG | [Technical report](<https://arxiv.org/abs/2612.24780v1>) |
-| `2026-12-14` | ByteDance | Seed3 | [Official technical page](<https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control>) |
 
 ## Release Timeline
 
-The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 398 events, including follow-up release stages and releases awaiting documentation.
+The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 400 events, including follow-up release stages and releases awaiting documentation.
 
 ![2026 model release overview](assets/diagrams/release-timeline-2026.svg)
 
@@ -58,7 +58,7 @@ The 2026 preview shows up to 10 events per month. [Open the full timeline](https
 
 Terms from documents for models first released in 2026. Each term counts once per distinct document. Frequency of mention does not measure adoption.
 
-**298 distinct documents:** 291 with source text, 7 using a catalog excerpt, and 0 without usable text.
+**299 distinct documents:** 292 with source text, 7 using a catalog excerpt, and 0 without usable text.
 
 ![2026 technical terms sized by document frequency](assets/diagrams/technical-word-cloud-2026.svg)
 
@@ -97,10 +97,11 @@ Browse archived PDFs by organization and year, or open the [flat PDF directory](
 Models with a source document, grouped by first release year. Month-only dates reflect the available date precision. Highlights are excerpts, not benchmark comparisons.
 
 <details>
-<summary><b>2026 (321 models)</b></summary>
+<summary><b>2026 (322 models)</b></summary>
 
 | Release Date | Organization | Model | Highlights | Source | Archived PDF or Document Type |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-18 | NVIDIA | Nemotron-Labs-Cascade-3-30B-A3B | We introduce Nemotron-Labs Cascade-3, an open 30B Mixture-of-Experts (MoE) model with 3B activated parameters that delivers best-in-class agentic coding capabilities. To get there, we massively scaled environments and data for agentic coding, building nearly 1M environments and tasks across software engineering (SWE), terminal use, front-end coding, cybersecurity, and 3D creation. Cascade-3 builds on our earlier Nemotron-Cascade and Cascade-2 work. It is trained with Cascade RL and multi-domain on-policy distillation (MOPD). | https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/blob/69f8b672dd1512d2c3025183798d2276ef400c52/README.md | Model card |
 | 2026-12-15 | InternLM | Sage-Decision-1.5-27B | This API performs structured candidate scoring in one forward pass. It does not call generate() or sample free-form text. A request can contain multiple fields; no gold answers are inserted into the prompt. The inference compiler uses only state, questions, and optional images. | https://huggingface.co/internlm/Sage-Decision-1.5-27B/blob/455842e3e4e728536369920554037de8e3df6936/README.md | Model card |
 | 2026-12-15 | InternLM | Sage-Decision-1.5-9B | This API performs structured candidate scoring in one forward pass. It does not call generate() or sample free-form text. A request can contain multiple fields; no gold answers are inserted into the prompt. The inference compiler uses only state, questions, and optional images. | https://huggingface.co/internlm/Sage-Decision-1.5-9B/blob/0ff9435aca4c1bb4048224085e67606748a417b2/README.md | Model card |
 | 2026-12-15 | InternLM | Sage-Decision-1.5-4B | This API performs structured candidate scoring in one forward pass. It does not call generate() or sample free-form text. A request can contain multiple fields; no gold answers are inserted into the prompt. The inference compiler uses only state, questions, and optional images. | https://huggingface.co/internlm/Sage-Decision-1.5-4B/blob/a430ce69a3fc0147ab24e6bbb17aa3e38e015485/README.md | Model card |
@@ -148,7 +149,7 @@ Models with a source document, grouped by first release year. Month-only dates r
 | 2026-11-23 | InternLM | Sage-Interaction | The model can delegate longer tasks to a backend while continuing the conversation. The frontend handles real-time interaction, and the backend performs longer reasoning or tool-assisted tasks. When the result arrives, the frontend brings it into the ongoing conversation. | https://huggingface.co/internlm/Sage-Interaction/blob/f9c82a44ed3ed773daf2bfe042eac320029649ed/README.md | Model card |
 | 2026-11-23 | Zhipu AI | GLM-5.4 | Z.ai documents its Loop Transformer, including repeated shared layers, gated updates, cross-loop KV reuse, and controlled architecture ablations. | https://z.ai/blog/glm-5.4?lang=en | Official technical page |
 | 2026-11-23 | NVIDIA | Halos-Safety-Reasoner | The NVIDIA Halos SAFE repository contains the code to evaluate completed AlpaSim rollouts with Halos Safety Reasoner. Follow the Halos Safety Reasoner tutorial to run the evaluation on your rollout logs and review the event verdicts and supporting evidence. | https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/1b886dd181da2ee71a91edc1180ae695a620247a/README.md | Model card |
-| 2026-11-20 | Thinking Machines Lab | Inkling 2 Mini | A 26.4B-total looped mixture-of-experts model accepting image and text input. It uses low-precision weights and repeats middle layers during inference. | https://thinkingmachines.ai/model-card/inkling-2-mini/ | Model card |
+| 2026-11-20 | Thinking Machines Lab | Inkling 2 Mini | Model card for Inkling 2 Mini, covering intended uses, model properties, distribution, training, evaluations, and safety. | https://thinkingmachines.ai/model-card/inkling-2-mini/ | Model card |
 | 2026-11-20 | Thinking Machines Lab | TML-d24-varloop-research | Model card for TML-d24-varloop-research, covering intended uses, model properties, distribution, training, evaluations, and safety. | https://thinkingmachines.ai/model-card/tml-d24-varloop-research/ | Model card |
 | 2026-11-19 | InclusionAI (Ant Group) | LingSante-3.1-flash | LingSante-3.1-flash is an open-weight Mixture-of-Experts model that combines complex medical reasoning, professional healthcare communication, evidence-based deep research, and long-horizon medical tasks. Built on Ling-3.1-flash, it has 560 billion total parameters, activates 25 billion parameters per token, and supports a 1-million-token context window. | https://huggingface.co/inclusionAI/LingSante-3.1-flash/blob/7a6274439e29a425e62f0189dee2b4068ced0301/README.md | Model card |
 | 2026-11-19 | InclusionAI (Ant Group) | LingSante-3.1-air-VL | LingSante-3.1-air-VL is a lightweight, natively multimodal mixture-of-experts (MoE) model for real-world healthcare. Built on Ling-3.0-flash-VL, it has 124B parameters and 5.5B active parameters per token. It accepts text and images and supports 256K-token context window. It is the first large multimodal medical model that Ant Group's healthcare team has released as open source. | https://huggingface.co/inclusionAI/LingSante-3.1-air-VL/blob/1f398c937d6069994a156689636832c47d8c09be/README.md | Model card |
@@ -338,7 +339,7 @@ Models with a source document, grouped by first release year. Month-only dates r
 | 2026-08-11 | InclusionAI (Ant Group) | Ling-3.0-tiny-base | We have open-sourced the Ling-3.0 series, our most efficient language foundation model family to date. To support research and community-driven innovation, we are releasing a collection of checkpoints during the training process as following: | https://huggingface.co/inclusionAI/Ling-3.0-tiny-base/blob/bab7297fa02713af237e378bf21107718b8e0e1a/README.md | Model card |
 | 2026-08-10 | InclusionAI (Ant Group) | Ling-3.0-tiny | We are introducing Ling-3.0-tiny, a lightweight hybrid reasoning MoE model with 7.9B total parameters and only 1.3B activated parameters per token. It is designed to deliver strong reasoning and agentic capabilities at low inference cost, making advanced model capabilities more accessible for local and resource-constrained deployment. BF16, FP8, and INT4 weights are provided for a wide range of hardware and deployment settings. | https://huggingface.co/inclusionAI/Ling-3.0-tiny/blob/9a98e35fe1c9ee255f78dd64771c7ae15a799481/README.md | Model card |
 | 2026-08-08 | Alibaba | Qwen3.8-2.4T-A95B | Qwen3.8 features the following enhancements: - Core Capabilities: Comprehensive improvements across coding, professional work, research, and long-horizon agentic tasks. - Agent Execution: Stronger autonomous planning and better handling of environment feedback, leading to more reliable end-to-end task completion. - Downstream Compatibility: Broader support for popular harnesses and development tools, making it easier to integrate into your existing stack. - Flexible Thinking Control: Reasoning depth can be tuned with reasoning\_effort, and reasoning | https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/4f885e51d6bbfee5866446d56d3f96f336c39723/README.md | Model card |
-| 2026-08-05 | Alibaba | Qwen3.8 | See source document. | https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/README.md | Model card |
+| 2026-08-05 | Alibaba | Qwen3.8 | .vl-table th{font-size:15px!important;line-height:1.2;color:inherit!important} .vl-table td:not(.benchmark-cell):not(\[colspan\]){font-size:15px;line-height:1.2;vertical-align:middle;color:inherit!important} .vl-table .benchmark-cell{padding:12px 10px 12px 18px!important;vertical-align:middle} .vl-table .benchmark-capability{font-size:15px;font-weight:600;line-height:1.22;color:inherit!important} .vl-table .benchmark-name{margin-top:4px;font-size:11px;font-weight:400;line-height:1.2;opacity:.6} .vl-table | https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/README.md | Model card |
 | 2026-08-05 | NVIDIA | NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16 | Looking for the post-trained model? See NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16 for the full-precision release, or NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4 for optimized inference. | https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Base-BF16/blob/434456c9a6753f29d24e23c95d622aaf17111b3b/README.md | Model card |
 | 2026-08-03 | Alibaba | Qwen3.8-Max | Alibaba unveils Qwen3.8-Max, its most powerful model with 2.4 trillion parameters, excelling in coding, research, and visual intelligence. | https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen3-8-max | Official technical page |
 | 2026-08-02 | InclusionAI (Ant Group) | Ling-3.0-flash | We're introducing Ling-3.0-flash, our next-generation native hybrid reasoning model. Operating with 124B total and 5.1B active parameters (~12.4% and ~8.1% of our previous 1T-class flagship Ring-2.6-1T), Ling-3.0-flash matches or outperforms its predecessor across key benchmarks. | https://huggingface.co/inclusionAI/Ling-3.0-flash/blob/fcc60a52b34c69c6271d0ac8a8cb0815020b6a43/README.md | Model card |
@@ -361,7 +362,7 @@ Models with a source document, grouped by first release year. Month-only dates r
 | 2026-07-14 | Tencent | Hy-Embodied-RxBrain-1.0 | RxBrain Embodied Cognition Foundation Model with Joint Language–Visual Reasoning and Imagination Tencent Robotics X × Futian Laboratory × Tencent Hy Team | https://huggingface.co/tencent/Hy-Embodied-RxBrain-1.0/blob/4eb95ee980ed708d868bdb577fb839c71445a149/README.md | Model card |
 | 2026-07-14 | Tencent | Hy-Embodied-VLM-1.0 | Building capable embodied agents requires not only multimodal perception and understanding, but also agentic capabilities for reasoning about actions, adapting to evolving situations, and interacting with the physical world. In this report, we introduce Hy-Embodied-VLM-1.0, an efficient and powerful embodied foundation model specifically designed for embodied agents operating in the physical world. To cultivate such capabilities from the pre-training stage onward, we define an action-centric capability taxonomy comprising three progressive dimensions: Ac | https://arxiv.org/abs/2607.12894v1 | Technical report |
 | 2026-07-14 | Thinking Machines Lab | Inkling | Training data includes a broad variety of content types, including text, images, audio, video. Training data for the model was drawn from publicly available sources, acquired from third-parties, or synthetically generated or augmented. Publicly available data includes content from the public internet and publicly accessible repositories. | https://huggingface.co/thinkingmachines/Inkling/blob/828496eeae4c243ff1a22f7f28ff83694f2f7bc9/README.md | Model card |
-| 2026-07-13 | NVIDIA | Ising-Calibration-1.5-31B-BF16 | See source document. | https://huggingface.co/nvidia/Ising-Calibration-1.5-31B-BF16/blob/b9b4f513ce36a3455d8717c74dc99912c8e15290/README.md | Model card |
+| 2026-07-13 | NVIDIA | Ising-Calibration-1.5-31B-BF16 | Architecture Type: Dense multimodal vision-language model Network Architecture: Integrated vision processing for experiment plot images combined with a Gemma 4 31B dense language model for autoregressive text generation. This model was developed based on google/gemma-4-31b. Number of model parameters: Approximately 31B | https://huggingface.co/nvidia/Ising-Calibration-1.5-31B-BF16/blob/b9b4f513ce36a3455d8717c74dc99912c8e15290/README.md | Model card |
 | 2026-07-10 | InclusionAI (Ant Group) | SingGuard-NSFA-9B | SingGuard-NSFA is a dual-mode guardrail framework for securing agentic AI systems against operational threats such as prompt injection, sensitive information extraction, malicious code requests, dangerous tool misuse, and resource exhaustion. It combines SFT-based generative reasoning for interpretable offline auditing with lightweight discriminative classification heads on the frozen backbone, enabling real-time detection at approximately 50 ms. Four model sizes (0.8B, 2B, 4B, 9B) are released, all achieving &gt;94% F1 on purpose-built multilingual benchma | https://huggingface.co/inclusionAI/SingGuard-NSFA-9B/blob/69d1e631e9ff34f4b990855dd2b1e60572d8829c/README.md | Model card |
 | 2026-07-09 | OpenAI | GPT-5.6 | See source document. | https://deploymentsafety.openai.com/gpt-5-6 | System card |
 | 2026-07-09 | Tencent | HiLS-Attention-7B | HiLS-Attention is a chunk-wise sparse attention mechanism that learns chunk selection end-to-end under the language-modeling loss, enabling native sparse training for efficient long-context modeling. This repository hosts the 7B checkpoint continued-trained on top of an OLMo3-style backbone. | https://huggingface.co/tencent/HiLS-Attention-7B/blob/837293e2aa5ae551439ebbd05783bddb92401853/README.md | Model card |

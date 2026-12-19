@@ -6,7 +6,7 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 387,
+    "total_models": 388,
     "total_orgs": 36,
     "milestones_count": 58,
     "date_range": {
@@ -14,13 +14,14 @@
       "end": "2026-12"
     },
     "camp_breakdown": {
+      "Other Global": 119,
       "China-based Labs": 192,
       "OpenAI": 19,
-      "Other Global": 118,
       "Google": 41,
       "Anthropic": 17
     },
     "org_breakdown": {
+      "NVIDIA": 60,
       "InternLM": 17,
       "ByteDance": 9,
       "DeepSeek": 7,
@@ -33,7 +34,6 @@
       "MiniMax": 9,
       "OpenBMB": 11,
       "Alibaba": 21,
-      "NVIDIA": 59,
       "Allen AI": 16,
       "Amazon": 2,
       "Sber / Salute": 2,
@@ -59,13 +59,13 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Vision & Multimodal": 167,
-      "Agent & Coding": 146,
+      "Agent & Coding": 147,
+      "MoE": 83,
+      "Vision & Multimodal": 166,
       "Audio & Speech": 46,
       "Reasoning / CoT": 142,
       "Video": 41,
       "Medical & Science": 62,
-      "MoE": 83,
       "Open Weights": 39
     },
     "monthly_trend": [
@@ -163,11 +163,31 @@
       },
       {
         "month": "2026-12",
-        "count": 22
+        "count": 23
       }
     ]
   },
   "models": [
+    {
+      "id": "nvidia--nemotron-labs-cascade-3-30b-a3b",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "NVIDIA",
+      "model": "Nemotron-Labs-Cascade-3-30B-A3B",
+      "highlights": "We introduce Nemotron-Labs Cascade-3, an open 30B Mixture-of-Experts (MoE) model with 3B activated parameters that delivers best-in-class agentic coding capabilities. To get there, we massively scaled environments and data for agentic coding, building nearly 1M environments and tasks across software engineering (SWE), terminal use, front-end coding, cybersecurity, and 3D creation. Cascade-3 builds on our earlier Nemotron-Cascade and Cascade-2 work. It is trained with Cascade RL and multi-domain on-policy distillation (MOPD).",
+      "link": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/blob/69f8b672dd1512d2c3025183798d2276ef400c52/README.md",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Agent & Coding",
+        "MoE"
+      ],
+      "released_on": "2026-12-18",
+      "report_kind": "model card",
+      "total_parameters": 31577937344
+    },
     {
       "id": "internlm--sage-decision-1-5-9b",
       "date": "2026-12",
@@ -1117,20 +1137,19 @@
       "month": 11,
       "org": "Thinking Machines Lab",
       "model": "Inkling 2 Mini",
-      "highlights": "A 26.4B-total looped mixture-of-experts model accepting image and text input. It uses low-precision weights and repeats middle layers during inference.",
+      "highlights": "Model card for Inkling 2 Mini, covering intended uses, model properties, distribution, training, evaluations, and safety.",
       "link": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
         "Reasoning / CoT",
-        "Vision & Multimodal",
-        "MoE",
         "Open Weights"
       ],
       "released_on": "2026-11-20",
       "report_kind": "model card",
-      "total_parameters": 26400000000
+      "total_parameters": 26400000000,
+      "document_published_on": "2026-11-20"
     },
     {
       "id": "inclusionai--lingsante-3-1-flash",
@@ -4753,7 +4772,7 @@
       "month": 8,
       "org": "Alibaba",
       "model": "Qwen3.8",
-      "highlights": "",
+      "highlights": ".vl-table th{font-size:15px!important;line-height:1.2;color:inherit!important} .vl-table td:not(.benchmark-cell):not([colspan]){font-size:15px;line-height:1.2;vertical-align:middle;color:inherit!important} .vl-table .benchmark-cell{padding:12px 10px 12px 18px!important;vertical-align:middle} .vl-table .benchmark-capability{font-size:15px;font-weight:600;line-height:1.22;color:inherit!important} .vl-table .benchmark-name{margin-top:4px;font-size:11px;font-weight:400;line-height:1.2;opacity:.6} .vl-table",
       "link": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/README.md",
       "file": "",
       "camp": "China-based Labs",
@@ -5213,7 +5232,7 @@
       "month": 7,
       "org": "NVIDIA",
       "model": "Ising-Calibration-1.5-31B-BF16",
-      "highlights": "",
+      "highlights": "Architecture Type: Dense multimodal vision-language model Network Architecture: Integrated vision processing for experiment plot images combined with a Gemma 4 31B dense language model for autoregressive text generation. This model was developed based on google/gemma-4-31b. Number of model parameters: Approximately 31B",
       "link": "https://huggingface.co/nvidia/Ising-Calibration-1.5-31B-BF16/blob/b9b4f513ce36a3455d8717c74dc99912c8e15290/README.md",
       "file": "",
       "camp": "Other Global",

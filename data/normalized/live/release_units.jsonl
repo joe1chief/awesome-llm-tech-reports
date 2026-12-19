@@ -26,6 +26,7 @@
 {"first_catalog_date":"2026-11-24","name":"molmo3","publisher":"Allen AI","release_unit_id":"ru:allenai/molmo3@43628d4d9f2c1cdd","variant_ids":["allenai--molmo3-4b","allenai--molmo3-8b"]}
 {"first_catalog_date":"2026-11-26","name":"MolmoWeb 2","publisher":"Allen AI","release_unit_id":"ru:allenai/molmoweb-2","variant_ids":["allenai--molmoweb-2","allenai--molmoweb2-27b-stage1","allenai--molmoweb2-4b","allenai--molmoweb2-4b-stage1","allenai--molmoweb2-4b-stage2","allenai--molmoweb2-9b","allenai--molmoweb2-9b-stage1","allenai--molmoweb2-9b-stage2"]}
 {"first_catalog_date":"2025-12","name":"OLMo 3","publisher":"Allen AI","release_unit_id":"ru:allenai/olmo-3","variant_ids":["2025-12_olmo_3"]}
+{"first_catalog_date":"2026-12-15","name":"Olmo-Research-Preview-72B-A4B-Base","publisher":"Allen AI","release_unit_id":"ru:allenai/olmo-research-preview-72b-a4b-base","variant_ids":["allenai--olmo-research-preview-72b-a4b-base"]}
 {"first_catalog_date":"2026-12-01","name":"Amazon Ergo","publisher":"Amazon","release_unit_id":"ru:amazon/amazon-ergo","variant_ids":["amazon--amazon-ergo"]}
 {"first_catalog_date":"2026-10-05","name":"Amazon Nova 2.5 Sonic","publisher":"Amazon","release_unit_id":"ru:amazon/amazon-nova-2-5-sonic","variant_ids":["amazon--amazon-nova-2-5-sonic"]}
 {"first_catalog_date":"2026-09-15","name":"Claude Fable 5.1 / Mythos 5.1","publisher":"Anthropic","release_unit_id":"ru:anthropic/claude-fable-5-1-mythos-5-1","variant_ids":["anthropic--claude-fable-5-1-mythos-5-1"]}
@@ -228,6 +229,7 @@
 {"first_catalog_date":"2025-11","name":"Nemotron 3 Nano 4B","publisher":"NVIDIA","release_unit_id":"ru:nvidia/nemotron-3-nano-4b","variant_ids":["2025-11_nemotron_3_nano_4b"]}
 {"first_catalog_date":"2026-03","name":"Nemotron 3 Super","publisher":"NVIDIA","release_unit_id":"ru:nvidia/nemotron-3-super","variant_ids":["2026-03_nemotron_3_super"]}
 {"first_catalog_date":"2026-07-06","name":"Nemotron-Labs-Audex-30B-A3B","publisher":"NVIDIA","release_unit_id":"ru:nvidia/nemotron-labs-audex-30b-a3b","variant_ids":["nvidia--nemotron-labs-audex-30b-a3b"]}
+{"first_catalog_date":"2026-12-18","name":"Nemotron-Labs-Cascade-3-30B-A3B","publisher":"NVIDIA","release_unit_id":"ru:nvidia/nemotron-labs-cascade-3-30b-a3b","variant_ids":["nvidia--nemotron-labs-cascade-3-30b-a3b"]}
 {"first_catalog_date":"2026-09-24","name":"Nemotron-Labs-Image-30B-A3B","publisher":"NVIDIA","release_unit_id":"ru:nvidia/nemotron-labs-image-30b-a3b","variant_ids":["nvidia--nemotron-labs-image-30b-a3b"]}
 {"first_catalog_date":"2026-10-05","name":"Nemotron-Labs-Sigma-3B","publisher":"NVIDIA","release_unit_id":"ru:nvidia/nemotron-labs-sigma-3b","variant_ids":["nvidia--nemotron-labs-sigma-3b"]}
 {"first_catalog_date":"2026-10-05","name":"Nemotron-Labs-Sigma-3B-instruct","publisher":"NVIDIA","release_unit_id":"ru:nvidia/nemotron-labs-sigma-3b-instruct","variant_ids":["nvidia--nemotron-labs-sigma-3b-instruct"]}

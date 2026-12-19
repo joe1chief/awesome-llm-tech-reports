@@ -1841,7 +1841,7 @@
       "release_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
       "released_on": "2026-08-05",
       "report": {
-        "highlights": "> [!Tip] > For users seeking managed, scalable inference without infrastructure maintenance, the official Qwen API service is provided by [Qwen Cloud](https://www.qwencloud.com). > In particular, **Qwen3.8-27B** will be available as a hosted version with more production features, e.g., 1M context length by default, official built-in tools. For more information, please refer to the [Qwen3.8-27B Overview](https://www.qwencloud.com/models/qwen3.8-27b). The service is coming soon. Stay tuned for updates.",
+        "highlights": ".vl-table th{font-size:15px!important;line-height:1.2;color:inherit!important} .vl-table td:not(.benchmark-cell):not([colspan]){font-size:15px;line-height:1.2;vertical-align:middle;color:inherit!important} .vl-table .benchmark-cell{padding:12px 10px 12px 18px!important;vertical-align:middle} .vl-table .benchmark-capability{font-size:15px;font-weight:600;line-height:1.22;color:inherit!important} .vl-table .benchmark-name{margin-top:4px;font-size:11px;font-weight:400;line-height:1.2;opacity:.6} .vl-table",
         "id": "https://huggingface.co/Qwen/Qwen3.8-27B/README.md",
         "kind": "model card",
         "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
@@ -3049,7 +3049,7 @@
       "release_url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-Sante",
       "released_on": "2026-10-19",
       "report": {
-        "highlights": "With **124B total parameters** and **5.1B active parameters per token**, Sante is designed for **medical reasoning, healthcare research, deep research, and tool-assisted workflows** while retaining the general capabilities of Ling-3.0-flash. Model weights are available on [Hugging Face](https://huggingface.co/inclusionAI/Ling-3.0-flash-Sante) and [ModelScope](https://www.modelscope.cn/models/inclusionAI/Ling-3.0-flash-Sante).",
+        "highlights": "With 124B total parameters and 5.1B active parameters per token, Sante is designed for medical reasoning, healthcare research, deep research, and tool-assisted workflows while retaining the general capabilities of Ling-3.0-flash. Model weights are available on Hugging Face and ModelScope.",
         "id": "https://huggingface.co/inclusionAI/Ling-3.0-flash-Sante/README.md",
         "kind": "model card",
         "revision": "f74bd27bd26ffc71a50dd847805f8f7666ff0b43",
@@ -3168,7 +3168,7 @@
       "release_url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin",
       "released_on": "2026-09-03",
       "report": {
-        "highlights": "Ling-3.0-flash-Fin is the first finance-enhanced model in the Ant Ling family. Developed by Ant Group with leading financial institutions and domain experts, it extends [Ling-3.0-flash](https://huggingface.co/inclusionAI/Ling-3.0-flash) through continued training on high-quality financial data.",
+        "highlights": "Ling-3.0-flash-Fin is the first finance-enhanced model in the Ant Ling family. Developed by Ant Group with leading financial institutions and domain experts, it extends Ling-3.0-flash through continued training on high-quality financial data.",
         "id": "https://huggingface.co/inclusionAI/Ling-3.0-flash-Fin/README.md",
         "kind": "model card",
         "revision": "a5b4afb48f526175991724472c179e5a065604de",
@@ -4272,7 +4272,7 @@
       "release_url": "https://huggingface.co/nvidia/Ising-Calibration-1.5-31B-BF16",
       "released_on": "2026-07-13",
       "report": {
-        "highlights": "[Gemma](https://ai.google.dev/gemma) [QCalEval Benchmark](https://huggingface.co/datasets/nvidia/QCalEval) [QCalEval: Benchmarking Vision-Language Models for Quantum Calibration Plot Understanding](https://arxiv.org/abs/2604.25884)",
+        "highlights": "Architecture Type: Dense multimodal vision-language model Network Architecture: Integrated vision processing for experiment plot images combined with a Gemma 4 31B dense language model for autoregressive text generation. This model was developed based on google/gemma-4-31b. Number of model parameters: Approximately 31B",
         "id": "https://huggingface.co/nvidia/Ising-Calibration-1.5-31B-BF16/README.md",
         "kind": "model card",
         "revision": "b9b4f513ce36a3455d8717c74dc99912c8e15290",
@@ -5263,9 +5263,10 @@
       "release_url": "https://thinkingmachines.ai/news/inkling-2-mini/",
       "released_on": "2026-11-20",
       "report": {
-        "highlights": "A 26.4B-total looped mixture-of-experts model accepting image and text input. It uses low-precision weights and repeats middle layers during inference.",
+        "highlights": "Model card for Inkling 2 Mini, covering intended uses, model properties, distribution, training, evaluations, and safety.",
         "id": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
         "kind": "model card",
+        "published_on": "2026-11-20",
         "revision": "a4360fad5ba3ce3be673e845d84019c9c44272080b180500b514e267635e3f55",
         "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/"
       },
@@ -6456,6 +6457,38 @@
         "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4/blob/c6b695cf42f0130b159163e580d1af765c9fd804/README.md"
       },
       "total_parameters": 8000000000
+    },
+    {
+      "forms": [
+        "Gated",
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "allenai--olmo-research-preview-72b-a4b-base",
+      "key": "allenai/olmo-research-preview-72b-a4b-base",
+      "model": "Olmo-Research-Preview-72B-A4B-Base",
+      "org": "Allen AI",
+      "release_url": "https://huggingface.co/allenai/Olmo-Research-Preview-72B-A4B-Base",
+      "released_on": "2026-12-15",
+      "report": null,
+      "total_parameters": 72580476736
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nemotron-labs-cascade-3-30b-a3b",
+      "key": "nvidia/nemotron-labs-cascade-3-30b-a3b",
+      "model": "Nemotron-Labs-Cascade-3-30B-A3B",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "released_on": "2026-12-18",
+      "report": {
+        "highlights": "We introduce Nemotron-Labs Cascade-3, an open 30B Mixture-of-Experts (MoE) model with 3B activated parameters that delivers best-in-class agentic coding capabilities. To get there, we massively scaled environments and data for agentic coding, building nearly 1M environments and tasks across software engineering (SWE), terminal use, front-end coding, cybersecurity, and 3D creation. Cascade-3 builds on our earlier Nemotron-Cascade and Cascade-2 work. It is trained with Cascade RL and multi-domain on-policy distillation (MOPD).",
+        "id": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/README.md",
+        "kind": "model card",
+        "revision": "69f8b672dd1512d2c3025183798d2276ef400c52",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/blob/69f8b672dd1512d2c3025183798d2276ef400c52/README.md"
+      },
+      "total_parameters": 31577937344
     }
   ],
   "version": 1
