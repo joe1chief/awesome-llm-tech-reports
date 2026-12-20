@@ -1,8 +1,8 @@
 {
-  "catalog_sha256_current": "9fafb6af1ba6617b67a70c9d67d8a027408e1670e367e75bd6ef6fdd4976fdc0",
+  "catalog_sha256_current": "bb40130edc0fbf82b591fefe39cb99a47936798938b73eee6b04635d5dd1a6af",
   "failure_stage": null,
   "pdf_parser": "pypdf 7.3.0",
-  "published_catalog_sha256": "9fafb6af1ba6617b67a70c9d67d8a027408e1670e367e75bd6ef6fdd4976fdc0",
+  "published_catalog_sha256": "bb40130edc0fbf82b591fefe39cb99a47936798938b73eee6b04635d5dd1a6af",
   "state": "current",
   "version": 1
 }
