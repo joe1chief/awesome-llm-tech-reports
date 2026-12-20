@@ -2004,7 +2004,7 @@
       "release_url": "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019",
       "released_on": "2026-10-27",
       "report": {
-        "highlights": "We introduce **Ling-3.1-flash-1019**, an upgraded version of [Ling-3.1-flash](https://huggingface.co/inclusionAI/Ling-3.1-flash), with **560B** total parameters, **25B** active parameters per token, and a **1M-token context window**. With further post-training optimizations, **Ling-3.1-flash-1019** demonstrates significant improvements in scientific and real-world agentic capabilities. Its **AA-Briefcase** score rises from 1397 to **1524**, while performance on **AutomationBench-AA** increases from 62% to **68%**. The model also makes gains on scientific",
+        "highlights": "We introduce Ling-3.1-flash-1019, an upgraded version of Ling-3.1-flash, with 560B total parameters, 25B active parameters per token, and a 1M-token context window. With further post-training optimizations, Ling-3.1-flash-1019 demonstrates significant improvements in scientific and real-world agentic capabilities. Its AA-Briefcase score rises from 1397 to 1524, while performance on AutomationBench-AA increases from 62% to 68%. The model also makes gains on scientific benchmarks, including CritPt (18% → 26%) and SciCode (54% → 57%). Overall, it scores 44",
         "id": "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019/README.md",
         "kind": "model card",
         "revision": "2109a6863fb14361eecc346ef98b3db88b8cdaee",
@@ -2439,7 +2439,7 @@
       "release_url": "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-Interleave",
       "released_on": "2026-10-22",
       "report": {
-        "highlights": "In our **RealSI long-form audio evaluation**, Hy-SimulMT achieved a **StreamLAAL of approximately 3 seconds**, the lowest among the systems shown in the comparison. Its GEMBA score exceeded those of the compared open-source models and four of the five commercial APIs.",
+        "highlights": "In our RealSI long-form audio evaluation, Hy-SimulMT achieved a StreamLAAL of approximately 3 seconds, the lowest among the systems shown in the comparison. Its GEMBA score exceeded those of the compared open-source models and four of the five commercial APIs.",
         "id": "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-Interleave/README.md",
         "kind": "model card",
         "revision": "e988e52e19ec4002e2763ec46fdff997c68fe859",
@@ -2455,7 +2455,7 @@
       "release_url": "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B",
       "released_on": "2026-10-22",
       "report": {
-        "highlights": "In our **RealSI long-form audio evaluation**, Hy-SimulMT achieved a **StreamLAAL of approximately 3 seconds**, the lowest among the systems shown in the comparison. Its GEMBA score exceeded those of the compared open-source models and four of the five commercial APIs.",
+        "highlights": "In our RealSI long-form audio evaluation, Hy-SimulMT achieved a StreamLAAL of approximately 3 seconds, the lowest among the systems shown in the comparison. Its GEMBA score exceeded those of the compared open-source models and four of the five commercial APIs.",
         "id": "https://huggingface.co/tencent/Hy-SimulMT-30B-A3B/README.md",
         "kind": "model card",
         "revision": "56c233df75bf09e386aa6282b01730b461afc83f",
@@ -3032,7 +3032,7 @@
       "release_url": "https://huggingface.co/inclusionAI/Ling-3.1-flash-base",
       "released_on": "2026-10-25",
       "report": {
-        "highlights": "We introduce **Ling-3.1-flash-base**, the base checkpoint of [Ling-3.1-flash](https://huggingface.co/inclusionAI/Ling-3.1-flash), released to support research and community-driven innovation. With **560B total parameters** and **25B active parameters per token**, the model provides a foundation for continued pretraining, domain adaptation, and post-training research.",
+        "highlights": "We introduce Ling-3.1-flash-base, the base checkpoint of Ling-3.1-flash, released to support research and community-driven innovation. With 560B total parameters and 25B active parameters per token, the model provides a foundation for continued pretraining, domain adaptation, and post-training research.",
         "id": "https://huggingface.co/inclusionAI/Ling-3.1-flash-base/README.md",
         "kind": "model card",
         "revision": "c2cad79e46fcb7b46d96f9cf876ce1f2418b6e64",
@@ -3307,7 +3307,7 @@
       "release_url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-AI-for-Media-Sports-Basketball",
       "released_on": "2026-09-17",
       "report": {
-        "highlights": "This model is fine-tuned from Nemotron 3 Nano Omni on Q&A pairs generated from the public [BARD dataset](https://huggingface.co/datasets/GabrieleGiudici/BARD) (Basketball Action Recognition Dataset, CC BY 4.0) of basketball play video clips using the [NVIDIA Sports Intelligence playbooks](https://github.com/NVIDIA/sports-intelligence-playbooks). For base model details, see the [base model card](https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16).",
+        "highlights": "This model is designed for basketball-specific multimodal understanding over play-level video. Expected users include: - Basketball broadcast and media workflows — play-level Q&A, player action and shot-outcome understanding over broadcast footage - Coaching and performance analysis — structured and open-ended questions about actions, shots, rebounds, and play structure on play clips - Sports analytics and production — player identification (jersey number and team colour) and play-structure reasoning aligned with play-level annotations - Enterprise",
         "id": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-AI-for-Media-Sports-Basketball/README.md",
         "kind": "model card",
         "revision": "632ddf0d709b0d3d550e2567a5745c067d8ee08f",
@@ -3324,7 +3324,7 @@
       "release_url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-AI-for-Media-Sports-Tennis",
       "released_on": "2026-09-01",
       "report": {
-        "highlights": "This model is fine-tuned from Nemotron 3 Nano Omni on an in-house NVIDIA tennis dataset of tennis point video clips using the [NVIDIA Sports Intelligence playbooks](https://github.com/NVIDIA/sports-intelligence-playbooks). For base model details, see the [base model card](https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16).",
+        "highlights": "This model is designed for tennis-specific multimodal understanding over point-level video. Expected users include: - Tennis broadcast and media workflows — point-level Q&A, shot and outcome understanding, and audio cue interpretation over match footage - Coaching and performance analysis — structured and open-ended questions about shots, positioning, movement, and rally structure on point clips - Sports analytics and production — match-fact and score-state reasoning aligned with point-level annotations - Enterprise tennis applications — searchable",
         "id": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-AI-for-Media-Sports-Tennis/README.md",
         "kind": "model card",
         "revision": "45f95d0da098aeefe5e16603714ccfe24c334488",
@@ -3460,7 +3460,7 @@
       "release_url": "https://huggingface.co/tencent/Hy4-preview",
       "released_on": "2026-08-27",
       "report": {
-        "highlights": "**Hy4 preview** is a new-generation Mixture-of-Experts (MoE) flagship model developed by the Tencent Hy Team. The model comprises 770B total parameters, of which 49B are activated per token. The backbone consists of 78 layers, where the first layer uses a standard dense FFN and the remaining 77 layers replace it with MoE, each containing 256 routed experts and 1 shared expert; every token activates the top-8 routed experts along with the shared expert. In addition to the backbone, 1 native MTP layer (10B total parameters, 0.7B activated) is built in for ",
+        "highlights": "Hy4 preview is a new-generation Mixture-of-Experts (MoE) flagship model developed by the Tencent Hy Team. The model comprises 770B total parameters, of which 49B are activated per token. The backbone consists of 78 layers, where the first layer uses a standard dense FFN and the remaining 77 layers replace it with MoE, each containing 256 routed experts and 1 shared expert; every token activates the top-8 routed experts along with the shared expert. In addition to the backbone, 1 native MTP layer (10B total parameters, 0.7B activated) is built in for",
         "id": "https://huggingface.co/tencent/Hy4-preview/README.md",
         "kind": "model card",
         "revision": "705d81ee51566a186d645b74c974d642ef2828fe",
@@ -3545,7 +3545,7 @@
       "release_url": "https://huggingface.co/tencent/Hy3",
       "released_on": "2026-07-02",
       "report": {
-        "highlights": "**Hy3** is a 295B-parameter Mixture-of-Experts (MoE) model with 21B active parameters and 3.8B MTP layer parameters, developed by the Tencent Hy Team. Following the Hy3 Preview launch in late April, we gathered feedback from 50+ products and scaled up post-training with higher quality data. Today, we introduce Hy3, which outperforms similar-size models and rivals flagship open-source models with 2-5x parameters. It also shows significant gains in utility across various products and productivity tasks.",
+        "highlights": "Hy3 is a 295B-parameter Mixture-of-Experts (MoE) model with 21B active parameters and 3.8B MTP layer parameters, developed by the Tencent Hy Team. Following the Hy3 Preview launch in late April, we gathered feedback from 50+ products and scaled up post-training with higher quality data. Today, we introduce Hy3, which outperforms similar-size models and rivals flagship open-source models with 2-5x parameters. It also shows significant gains in utility across various products and productivity tasks.",
         "id": "https://huggingface.co/tencent/Hy3/README.md",
         "kind": "model card",
         "revision": "a960ebc3da325ba167f069f76c41eb62c9280d22",
@@ -3844,7 +3844,7 @@
       "release_url": "https://huggingface.co/inclusionAI/Ling-3.0-tiny-base-midtrain",
       "released_on": "2026-08-11",
       "report": {
-        "highlights": "We have open-sourced the Ling-3.0 series, our most efficient language foundation model family to date. To support research and community-driven innovation, we are releasing **a collection of checkpoints during the training process** as following:",
+        "highlights": "We have open-sourced the Ling-3.0 series, our most efficient language foundation model family to date. To support research and community-driven innovation, we are releasing a collection of checkpoints during the training process as following:",
         "id": "https://huggingface.co/inclusionAI/Ling-3.0-tiny-base-midtrain/README.md",
         "kind": "model card",
         "revision": "2c07d29ee370592bd804a0a865db5503d8a4bfa2",

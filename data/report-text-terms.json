@@ -5071,16 +5071,19 @@
       ]
     },
     "d522c7a52cee1fb6e86db63f2d1e9c8f55edcbcb9590f799c29bb54fd29f73c8": {
-      "check_on": "2026-12-20",
+      "check_on": "2027-01-19",
       "revision": "fa5720cb8456b8f0583b571acb723d0b347b0caead4c311ec5bd353f7262314d",
       "source": "source PDF",
       "terms": [
+        "Agentic Alignment",
         "Agentic Coding",
         "Chain of Thought",
         "Computer Use",
         "Distillation",
+        "Dynamic Context",
         "Fine-tuning",
         "Long Context",
+        "Model Fine Tuning",
         "Multimodal",
         "Post-training",
         "Pre-training",
