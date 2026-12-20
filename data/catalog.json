@@ -2877,7 +2877,7 @@
       "release_url": "https://adp.tencent.com/zh/blog/tencent-cloud-adp-hunyuan-hy4-release",
       "released_on": "2026-11-04",
       "report": {
-        "highlights": "**Hy4** is a new-generation Mixture-of-Experts (MoE) flagship model developed by the Tencent Hy Team, supporting text and image understanding. The language backbone comprises 770B total parameters, of which 49B are activated per token. It consists of 78 layers, with a standard dense FFN in the first layer and MoE FFNs in the remaining 77 layers. Each MoE layer contains 256 routed experts and 1 shared expert; every token activates the top-8 routed experts along with the shared expert. In addition to the backbone, a 5-layer DFly2 drafter (3.3B parameters) ",
+        "highlights": "Hy4 is a new-generation Mixture-of-Experts (MoE) flagship model developed by the Tencent Hy Team, supporting text and image understanding. The language backbone comprises 770B total parameters, of which 49B are activated per token. It consists of 78 layers, with a standard dense FFN in the first layer and MoE FFNs in the remaining 77 layers. Each MoE layer contains 256 routed experts and 1 shared expert; every token activates the top-8 routed experts along with the shared expert. In addition to the backbone, a 5-layer DFly2 drafter (3.3B parameters) is",
         "id": "https://huggingface.co/tencent/Hy4/README.md",
         "kind": "model card",
         "revision": "d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d",
@@ -3066,7 +3066,7 @@
       "release_url": "https://huggingface.co/inclusionAI/LLaDA2.2-flash",
       "released_on": "2026-07-16",
       "report": {
-        "highlights": "The following tables compare **LLaDA2.2-flash** and **Ling-2.6-flash** in terms of agentic benchmark scores and throughput (TPS).",
+        "highlights": "The following tables compare LLaDA2.2-flash and Ling-2.6-flash in terms of agentic benchmark scores and throughput (TPS).",
         "id": "https://huggingface.co/inclusionAI/LLaDA2.2-flash/README.md",
         "kind": "model card",
         "revision": "9b78da3f9149f1e239fb6d15f20a326fde574b9f",
@@ -3083,7 +3083,7 @@
       "release_url": "https://huggingface.co/inclusionAI/LLaDA2.2-mini",
       "released_on": "2026-09-05",
       "report": {
-        "highlights": "**LLaDA2.2-mini** is the lightweight variant of the agentic diffusion language model in the LLaDA2 series. Built upon the LLaDA2.0-mini architecture, it inherits the core innovations of the LLaDA2.2 series — **Levenshtein Editing** (introducing `DELETE` and `INSERT` control tokens) — enabling long-context tool calling, multi-turn interaction, and robust error correction, while maintaining a smaller parameter footprint and lower inference cost. For more details, please refer to our [technical report](https://github.com/inclusionAI/LLaDA2.X/blob/main/LLaDA",
+        "highlights": "LLaDA2.2-mini is the lightweight variant of the agentic diffusion language model in the LLaDA2 series. Built upon the LLaDA2.0-mini architecture, it inherits the core innovations of the LLaDA2.2 series — Levenshtein Editing (introducing DELETE and INSERT control tokens) — enabling long-context tool calling, multi-turn interaction, and robust error correction, while maintaining a smaller parameter footprint and lower inference cost. For more details, please refer to our technical report.",
         "id": "https://huggingface.co/inclusionAI/LLaDA2.2-mini/README.md",
         "kind": "model card",
         "revision": "e4f77d25ab5ca86f2223c6cdc6a72b887e20c8a5",
@@ -3100,7 +3100,7 @@
       "release_url": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
       "released_on": "2026-09-17",
       "report": {
-        "highlights": "Use the companion [Ming-Image repository](https://github.com/inclusionAI/Ming-Image) for installation and inference:",
+        "highlights": "The public inference code maps text-to-image resolution requests to the supported 1024 or 2048 bucket.",
         "id": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design/README.md",
         "kind": "model card",
         "revision": "c57c49689d12ef7d4e24a170014f1dc43d3ce258",
@@ -3946,7 +3946,7 @@
       "release_url": "https://huggingface.co/nvidia/PixelUMM",
       "released_on": "2026-10-01",
       "report": {
-        "highlights": "The PixelUMM model checkpoint is a separate artifact licensed under the [NVIDIA One-Way Noncommercial License](https://developer.download.nvidia.com/licenses/NVIDIA-OneWay-Noncommercial-License-22Mar2022.pdf). Its use is limited to non-commercial research or evaluation purposes.",
+        "highlights": "The PixelUMM model checkpoint is a separate artifact licensed under the NVIDIA One-Way Noncommercial License. Its use is limited to non-commercial research or evaluation purposes.",
         "id": "https://huggingface.co/nvidia/PixelUMM/README.md",
         "kind": "model card",
         "revision": "4bb3ce9a112e7e1c7d375b1c5bd64f54d259ecc8",
@@ -4050,7 +4050,7 @@
       "release_url": "https://huggingface.co/nvidia/Qwen3.8-27B-NVFP4",
       "released_on": "2026-09-04",
       "report": {
-        "highlights": "The NVIDIA Qwen3.8-27B NVFP4 model is a quantized version of Alibaba's Qwen3.8-27B model, which is an auto-regressive language model that uses an optimized transformer architecture. For more information on the model, please check [here](https://huggingface.co/Qwen/Qwen3.8-27B). The model is quantized with [Model Optimizer](https://github.com/NVIDIA/Model-Optimizer).",
+        "highlights": "The NVIDIA Qwen3.8-27B NVFP4 model is a quantized version of Alibaba's Qwen3.8-27B model, which is an auto-regressive language model that uses an optimized transformer architecture. For more information on the model, please check here. The model is quantized with Model Optimizer.",
         "id": "https://huggingface.co/nvidia/Qwen3.8-27B-NVFP4/README.md",
         "kind": "model card",
         "revision": "482ca0f3832238542f8f5295dde86b5f22711d80",
@@ -5653,7 +5653,7 @@
       "release_url": "https://huggingface.co/nvidia/asenavln-4b",
       "released_on": "2026-12-02",
       "report": {
-        "highlights": "Part of [ASENA: Self-evolving Agents for Embodied Navigation](https://research.nvidia.com/labs/gear/asena/) ([arXiv](https://arxiv.org/abs/2609.39207)). The inference code is the `asena_vln/` folder of the ASENA code release.",
+        "highlights": "Part of ASENA: Self-evolving Agents for Embodied Navigation (arXiv). The inference code is the asena_vln/ folder of the ASENA code release.",
         "id": "https://huggingface.co/nvidia/asenavln-4b/README.md",
         "kind": "model card",
         "revision": "99061da317e612db070ce3eeef3e3fade5bc2bc4",
