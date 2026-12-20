@@ -3742,7 +3742,7 @@
       "release_url": "https://huggingface.co/inclusionAI/UI-Venus-2-9B",
       "released_on": "2026-08-26",
       "report": {
-        "highlights": "**UI-Venus-2** is a general-purpose foundation GUI agent designed to operate across **mobile applications, web platforms, and desktop operating systems** through a unified closed-loop reasoning–action framework: the agent observes the current interface, reasons about the task state, executes an action, and incorporates environmental feedback into its next decision.",
+        "highlights": "UI-Venus-2 is a general-purpose foundation GUI agent designed to operate across mobile applications, web platforms, and desktop operating systems through a unified closed-loop reasoning–action framework: the agent observes the current interface, reasons about the task state, executes an action, and incorporates environmental feedback into its next decision.",
         "id": "https://huggingface.co/inclusionAI/UI-Venus-2-9B/README.md",
         "kind": "model card",
         "revision": "90d6dfe13ece735f82793635b69bcc10c710e2ab",
@@ -4014,7 +4014,7 @@
       "release_url": "https://huggingface.co/inclusionAI/SingGuard-NSFA-9B",
       "released_on": "2026-07-10",
       "report": {
-        "highlights": "SingGuard-NSFA is a dual-mode guardrail framework for securing agentic AI systems against operational threats such as prompt injection, sensitive information extraction, malicious code requests, dangerous tool misuse, and resource exhaustion. It combines SFT-based generative reasoning for interpretable offline auditing with lightweight discriminative classification heads on the frozen backbone, enabling real-time detection at approximately 50 ms. Four model sizes (0.8B, 2B, 4B, 9B) are released, all achieving >94% F1 on purpose-built multilingual benchma",
+        "highlights": "SingGuard-NSFA is a dual-mode guardrail framework for securing agentic AI systems against operational threats such as prompt injection, sensitive information extraction, malicious code requests, dangerous tool misuse, and resource exhaustion. It combines SFT-based generative reasoning for interpretable offline auditing with lightweight discriminative classification heads on the frozen backbone, enabling real-time detection at approximately 50 ms. Four model sizes (0.8B, 2B, 4B, 9B) are released, all achieving >94% F1 on purpose-built multilingual",
         "id": "https://huggingface.co/inclusionAI/SingGuard-NSFA-9B/README.md",
         "kind": "model card",
         "revision": "69d1e631e9ff34f4b990855dd2b1e60572d8829c",
@@ -4913,7 +4913,7 @@
       "release_url": "https://huggingface.co/nvidia/MiMo-V2.6-Flash-RL-NVFP4",
       "released_on": "2026-11-17",
       "report": {
-        "highlights": "The NVIDIA MiMo-V2.6-Flash-RL-NVFP4 model is the quantized version of Xiaomi MiMo's MiMo-V2.6-Flash-RL model, which is an auto-regressive language model that uses an optimized transformer architecture. MiMo-V2.6-Flash-RL is a sparse Mixture-of-Experts model with 309B total parameters, 15B activated parameters, a 1,048,576-token context window, and text, image, video, and audio input. For more information, please check [here](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL). The NVIDIA MiMo-V2.6-Flash-RL-NVFP4 model is quantized with [Model Optimizer",
+        "highlights": "The NVIDIA MiMo-V2.6-Flash-RL-NVFP4 model is the quantized version of Xiaomi MiMo's MiMo-V2.6-Flash-RL model, which is an auto-regressive language model that uses an optimized transformer architecture. MiMo-V2.6-Flash-RL is a sparse Mixture-of-Experts model with 309B total parameters, 15B activated parameters, a 1,048,576-token context window, and text, image, video, and audio input. For more information, please check here. The NVIDIA MiMo-V2.6-Flash-RL-NVFP4 model is quantized with Model Optimizer.",
         "id": "https://huggingface.co/nvidia/MiMo-V2.6-Flash-RL-NVFP4/README.md",
         "kind": "model card",
         "revision": "a8e51405a16b441ff0a08ef272ec6256d6ac822a",
