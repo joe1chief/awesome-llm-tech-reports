@@ -55,7 +55,7 @@ from report_sources import (
 from report_store import Store
 
 SOURCES = ROOT / "configs/report-sources.json"
-ALIASES = ROOT / ".cursor/skills/quarterly-llm-repo-refresh/runtime/model_aliases.json"
+ALIASES = ROOT / "configs/model-aliases.json"
 BASELINE = "2026-07-01"
 OVERLAP_DAYS = 3
 REPORT_RETRY_DAYS = 90
