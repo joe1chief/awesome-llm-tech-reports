@@ -218,14 +218,6 @@
         "Token Embedding"
       ]
     },
-    "0a0a79ce14b72253dd9af66f7f3f302937d5867d5d6131b97ab1fdc27276e6ee": {
-      "check_on": "2026-12-31",
-      "revision": "4016f76ac603e783ca27b947c57e94fa3fd858dba0e6f4274f9d33a012d6f575",
-      "source": "model card",
-      "terms": [
-        "Multimodal"
-      ]
-    },
     "0a8d69ae034f989ee7d61449616d7fe3ee432c41d8dd222654917d531624517e": {
       "check_on": "2036-11-10",
       "revision": "c09295286d6f4c9f44fb81383857303f685b9b938dc62d0991c6a9fb990bab07",
@@ -798,6 +790,14 @@
         "Tensor Parallelism",
         "Tool Use",
         "Training Data"
+      ]
+    },
+    "2775ceb7a8f87dd0d35cfc1c6d79ac6a9f0e2c436a0c51424f2a3773f0f7338e": {
+      "check_on": "2036-12-18",
+      "revision": "bb54bddc69eefacb85cbc98aafbcd99a3ddec110480c15a1ce3f3f056738ded9",
+      "source": "model card",
+      "terms": [
+        "Multimodal"
       ]
     },
     "295e12c792211d89e96df5c6d785e25ffe248d54ebbcf1924f61144414474443": {
@@ -2870,6 +2870,14 @@
         "Vision-Language"
       ]
     },
+    "7ce034c98ebfeba52f896e987788fef63327712be869c5c9a3f02c5c9387207e": {
+      "check_on": "2036-12-18",
+      "revision": "cbde6a18c39f4dc734a19edc146facff7c4063aed03aaaf873c264432ec1260e",
+      "source": "model card",
+      "terms": [
+        "Multimodal"
+      ]
+    },
     "7e3ecb21004d893b0ace34f0d3e3edae4d9eadbaa88d811f733ff39c78a3e0cf": {
       "check_on": "2027-01-16",
       "revision": "e9c7b29a98ebb94aafbe221fb2e965df548796107893e28299d1fc00a2d10869",
@@ -3229,7 +3237,7 @@
       ]
     },
     "8f6af8c44a4a1bfb5de31585ff7d049da9f0b0c7303ae5eb79fd652e216c50e9": {
-      "check_on": "2026-12-21",
+      "check_on": "2027-01-20",
       "revision": "72c38d9d279371f5bffe4a4ad92a08b0536d287f2aace8e6aca45642030a32ca",
       "source": "source page",
       "terms": [
@@ -3737,7 +3745,7 @@
       ]
     },
     "a986d1e3c1c13926b58c32fbdfcff18892cd18546fab989b3829dcf0fa9f9bdc": {
-      "check_on": "2026-12-21",
+      "check_on": "2026-12-28",
       "revision": "20bca54eb80ac268006082e95690e14b827d0298e3c3eef2db0e2a84af2e8fe9"
     },
     "aa10380f648c4f36b933a32605136304d73bb5c568e2f395112158ed3e159017": {
@@ -4284,14 +4292,6 @@
         "Training Data",
         "Video Inference",
         "Video Training"
-      ]
-    },
-    "b90d582dbed0a2f757fbad5de406953112b6e425fd81d150cf939e36902f1927": {
-      "check_on": "2026-12-31",
-      "revision": "182f1806d65f4403b36d2cf8466bf41919fcaa1e3c2aa42fb7fba02e67ac556f",
-      "source": "model card",
-      "terms": [
-        "Multimodal"
       ]
     },
     "b93467bf2dd4ffea71a431e094eccda65d57cecf6d22c8943eb6f490a1c9cbf0": {

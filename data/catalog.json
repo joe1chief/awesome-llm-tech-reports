@@ -4670,7 +4670,8 @@
         "highlights": "A separate, complete causal checkpoint with improved audio-visual generation, initialized from MiniMax H3. The weights use the MiniMax H3 Community License, not the repository code license.",
         "id": "https://huggingface.co/inclusionAI/Duo-1.2-causal-base",
         "kind": "model card",
-        "url": "https://huggingface.co/inclusionAI/Duo-1.2-causal-base"
+        "revision": "d65767bcbbf699ae7782fb71931112001db0a15b",
+        "url": "https://huggingface.co/inclusionAI/Duo-1.2-causal-base/blob/d65767bcbbf699ae7782fb71931112001db0a15b/README.md"
       }
     },
     {
@@ -4698,7 +4699,8 @@
         "highlights": "The full Duo 1.0 causal-base bundle provides shared components for real-time, full-duplex audio-visual interaction. The distilled Realization weights are separate overlays, not standalone models.",
         "id": "https://huggingface.co/inclusionAI/Duo-1.0-causal-base",
         "kind": "model card",
-        "url": "https://huggingface.co/inclusionAI/Duo-1.0-causal-base"
+        "revision": "345945e90f7a4645b0b8234f38d786ff7a7ca8f6",
+        "url": "https://huggingface.co/inclusionAI/Duo-1.0-causal-base/blob/345945e90f7a4645b0b8234f38d786ff7a7ca8f6/README.md"
       }
     },
     {
@@ -4811,7 +4813,7 @@
       "release_url": "https://huggingface.co/inclusionAI/LingSante-3.1-air-VL",
       "released_on": "2026-11-19",
       "report": {
-        "highlights": "**LingSante-3.1-air-VL** is a lightweight, natively multimodal mixture-of-experts (MoE) model for real-world healthcare. Built on [Ling-3.0-flash-VL](https://huggingface.co/inclusionAI/Ling-3.0-flash-VL), it has **124B parameters** and **5.5B active parameters per token**. It accepts text and images and supports **256K-token context window**. It is the first large multimodal medical model that Ant Group's healthcare team has released as open source.",
+        "highlights": "LingSante-3.1-air-VL is a lightweight, natively multimodal mixture-of-experts (MoE) model for real-world healthcare. Built on Ling-3.0-flash-VL, it has 124B parameters and 5.5B active parameters per token. It accepts text and images and supports 256K-token context window. It is the first large multimodal medical model that Ant Group's healthcare team has released as open source.",
         "id": "https://huggingface.co/inclusionAI/LingSante-3.1-air-VL/README.md",
         "kind": "model card",
         "revision": "1f398c937d6069994a156689636832c47d8c09be",
