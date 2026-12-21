@@ -117,6 +117,9 @@
 {"first_catalog_date":"2026-11-12","name":"Duo-1.0-causal-base","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/duo-1-0-causal-base","variant_ids":["inclusionai--duo-1-0-causal-base"]}
 {"first_catalog_date":"2026-11-12","name":"Duo-1.0-distill","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/duo-1-0-distill","variant_ids":["inclusionai--duo-1-0-distill","inclusionai--duo-1-0-distill-quant"]}
 {"first_catalog_date":"2026-11-12","name":"Duo-1.2-causal-base","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/duo-1-2-causal-base","variant_ids":["inclusionai--duo-1-2-causal-base"]}
+{"first_catalog_date":"2026-12-17","name":"finerich_27B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/finerich-27b","variant_ids":["inclusionai--finerich-27b"]}
+{"first_catalog_date":"2026-12-17","name":"finerich_4B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/finerich-4b","variant_ids":["inclusionai--finerich-4b"]}
+{"first_catalog_date":"2026-12-17","name":"finerich_8B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/finerich-8b","variant_ids":["inclusionai--finerich-8b"]}
 {"first_catalog_date":"2026-11-18","name":"Invoker-Render 1.0","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/invoker-render-1-0","variant_ids":["inclusionai--invoker-render-1-0"]}
 {"first_catalog_date":"2026-10-26","name":"LBS-27B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/lbs-27b","variant_ids":["inclusionai--lbs-27b"]}
 {"first_catalog_date":"2026-02","name":"Ling 2.5","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/ling-2-5","variant_ids":["2026-02_ling_2_5"]}

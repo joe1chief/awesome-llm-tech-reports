@@ -4577,7 +4577,7 @@
       "release_url": "https://huggingface.co/inclusionAI/SingVL_S1_4B",
       "released_on": "2026-11-11",
       "report": {
-        "highlights": "The breakdown below belongs to the historical **73.94** run. The submitted 1.6 MP-capped run scores **73.7495**; its per-benchmark values are in the [pinned vision-scores.json](https://huggingface.co/datasets/echoxvf/SingVL_S1_4B-DI-results/blob/90ec7e159da6fa21d762f1f75876ea79049d0f4a/runs/singvl-s1-4b-vision/vision-scores.json).",
+        "highlights": "The breakdown below belongs to the historical 73.94 run. The submitted 1.6 MP-capped run scores 73.7495; its per-benchmark values are in the pinned vision-scores.json.",
         "id": "https://huggingface.co/inclusionAI/SingVL_S1_4B/README.md",
         "kind": "model card",
         "revision": "c0846efa6a53bd21537f0f78e262dadcdabf39f7",
@@ -5342,7 +5342,7 @@
       "release_url": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
       "released_on": "2026-11-02",
       "report": {
-        "highlights": "Deep Principle describes a scientific reasoning checkpoint produced by post-training GLM-5.3. The official release describes methodology, evaluations and availability.",
+        "highlights": "Today, we are introducing Hydrogen-1.0, a scientific model built by post-training GLM-5.3 on domain data from chemistry, materials science, and life sciences, together with records and agent trajectories from our own laboratories.",
         "id": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
         "kind": "official technical page",
         "revision": "cca8fc0071f8d040144fe6588c729e42efa1b8bedc8d63315ee6a022897511e2",
@@ -6491,6 +6491,57 @@
         "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/blob/69f8b672dd1512d2c3025183798d2276ef400c52/README.md"
       },
       "total_parameters": 31577937344
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "inclusionai--finerich-8b",
+      "key": "inclusionai/finerich-8b",
+      "model": "finerich_8B",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/finerich_8B",
+      "released_on": "2026-12-17",
+      "report": {
+        "highlights": "FineRich uses HTML to make small visual details traceable. The synthesis pipeline identifies the elements that support an answer, edits their content, and renders the page again. This lets the training data pair a question with both an answer and its location.",
+        "id": "https://huggingface.co/inclusionAI/finerich_8B/README.md",
+        "kind": "model card",
+        "revision": "ee0971d4932f17284582c1344064e80615fde97f",
+        "url": "https://huggingface.co/inclusionAI/finerich_8B/blob/ee0971d4932f17284582c1344064e80615fde97f/README.md"
+      },
+      "total_parameters": 8767123696
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "inclusionai--finerich-4b",
+      "key": "inclusionai/finerich-4b",
+      "model": "finerich_4B",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/finerich_4B",
+      "released_on": "2026-12-17",
+      "report": {
+        "highlights": "FineRich uses HTML to make small visual details traceable. The synthesis pipeline identifies the elements that support an answer, edits their content, and renders the page again. This lets the training data pair a question with both an answer and its location.",
+        "id": "https://huggingface.co/inclusionAI/finerich_4B/README.md",
+        "kind": "model card",
+        "revision": "5e2a41b8a98e63b5c06a9314942c691e9c0a0aef",
+        "url": "https://huggingface.co/inclusionAI/finerich_4B/blob/5e2a41b8a98e63b5c06a9314942c691e9c0a0aef/README.md"
+      },
+      "total_parameters": 4437815808
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "inclusionai--finerich-27b",
+      "key": "inclusionai/finerich-27b",
+      "model": "finerich_27B",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/finerich_27B",
+      "released_on": "2026-12-17",
+      "report": {
+        "highlights": "FineRich uses HTML to make small visual details traceable. The synthesis pipeline identifies the elements that support an answer, edits their content, and renders the page again. This lets the training data pair a question with both an answer and its location.",
+        "id": "https://huggingface.co/inclusionAI/finerich_27B/README.md",
+        "kind": "model card",
+        "revision": "3935e863b1bd0f4c3822a194c966e5cbe5d6b1f3",
+        "url": "https://huggingface.co/inclusionAI/finerich_27B/blob/3935e863b1bd0f4c3822a194c966e5cbe5d6b1f3/README.md"
+      },
+      "total_parameters": 27356728560
     }
   ],
   "version": 1

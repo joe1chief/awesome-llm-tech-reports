@@ -6,7 +6,7 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 388,
+    "total_models": 391,
     "total_orgs": 36,
     "milestones_count": 58,
     "date_range": {
@@ -15,13 +15,14 @@
     },
     "camp_breakdown": {
       "Other Global": 119,
-      "China-based Labs": 192,
+      "China-based Labs": 195,
       "OpenAI": 19,
       "Google": 41,
       "Anthropic": 17
     },
     "org_breakdown": {
       "NVIDIA": 60,
+      "InclusionAI (Ant Group)": 48,
       "InternLM": 17,
       "ByteDance": 9,
       "DeepSeek": 7,
@@ -29,7 +30,6 @@
       "Meituan": 16,
       "Thinking Machines Lab": 6,
       "Google": 41,
-      "InclusionAI (Ant Group)": 45,
       "Microsoft": 10,
       "MiniMax": 9,
       "OpenBMB": 11,
@@ -59,11 +59,11 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Agent & Coding": 148,
+      "Agent & Coding": 149,
       "MoE": 84,
-      "Vision & Multimodal": 166,
+      "Vision & Multimodal": 169,
       "Audio & Speech": 47,
-      "Reasoning / CoT": 142,
+      "Reasoning / CoT": 141,
       "Video": 41,
       "Medical & Science": 62,
       "Open Weights": 39
@@ -163,7 +163,7 @@
       },
       {
         "month": "2026-12",
-        "count": 23
+        "count": 26
       }
     ]
   },
@@ -187,6 +187,63 @@
       "released_on": "2026-12-18",
       "report_kind": "model card",
       "total_parameters": 31577937344
+    },
+    {
+      "id": "inclusionai--finerich-8b",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "InclusionAI (Ant Group)",
+      "model": "finerich_8B",
+      "highlights": "FineRich uses HTML to make small visual details traceable. The synthesis pipeline identifies the elements that support an answer, edits their content, and renders the page again. This lets the training data pair a question with both an answer and its location.",
+      "link": "https://huggingface.co/inclusionAI/finerich_8B/blob/ee0971d4932f17284582c1344064e80615fde97f/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Vision & Multimodal"
+      ],
+      "released_on": "2026-12-17",
+      "report_kind": "model card",
+      "total_parameters": 8767123696
+    },
+    {
+      "id": "inclusionai--finerich-4b",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "InclusionAI (Ant Group)",
+      "model": "finerich_4B",
+      "highlights": "FineRich uses HTML to make small visual details traceable. The synthesis pipeline identifies the elements that support an answer, edits their content, and renders the page again. This lets the training data pair a question with both an answer and its location.",
+      "link": "https://huggingface.co/inclusionAI/finerich_4B/blob/5e2a41b8a98e63b5c06a9314942c691e9c0a0aef/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Vision & Multimodal"
+      ],
+      "released_on": "2026-12-17",
+      "report_kind": "model card",
+      "total_parameters": 4437815808
+    },
+    {
+      "id": "inclusionai--finerich-27b",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "InclusionAI (Ant Group)",
+      "model": "finerich_27B",
+      "highlights": "FineRich uses HTML to make small visual details traceable. The synthesis pipeline identifies the elements that support an answer, edits their content, and renders the page again. This lets the training data pair a question with both an answer and its location.",
+      "link": "https://huggingface.co/inclusionAI/finerich_27B/blob/3935e863b1bd0f4c3822a194c966e5cbe5d6b1f3/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Vision & Multimodal"
+      ],
+      "released_on": "2026-12-17",
+      "report_kind": "model card",
+      "total_parameters": 27356728560
     },
     {
       "id": "internlm--sage-decision-1-5-9b",
@@ -2411,13 +2468,13 @@
       "month": 11,
       "org": "Deep Principle",
       "model": "Hydrogen-1.0",
-      "highlights": "Deep Principle describes a scientific reasoning checkpoint produced by post-training GLM-5.3. The official release describes methodology, evaluations and availability.",
+      "highlights": "Today, we are introducing Hydrogen-1.0, a scientific model built by post-training GLM-5.3 on domain data from chemistry, materials science, and life sciences, together with records and agent trajectories from our own laboratories.",
       "link": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
-        "Reasoning / CoT",
+        "Agent & Coding",
         "Medical & Science",
         "Open Weights"
       ],

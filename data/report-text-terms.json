@@ -518,6 +518,19 @@
         "Training Data"
       ]
     },
+    "1befdb60ea2f9ec201617babf6171c62932322d88dd77a15f2b9e03c6dc86163": {
+      "check_on": "2036-12-18",
+      "revision": "f0186d6ebd539bdbd649caa6451ca30a16202b8e3718bff04985866a99a52caa",
+      "source": "model card",
+      "terms": [
+        "Distillation",
+        "GRPO",
+        "Image Self Distillation",
+        "Self Distillation",
+        "Training Data",
+        "Vision-Language"
+      ]
+    },
     "1d00314f0e05012012d3d673151ba5d58b58198b67d30206f24b73300acc4152": {
       "check_on": "2027-01-07",
       "revision": "caee887bbe3859ddea33beac9b9b07c2e866ce5440a12bd2ec40523d6497aa18",
@@ -1008,6 +1021,19 @@
         "Text Cross Attention",
         "Training Data",
         "Video Generation"
+      ]
+    },
+    "3118a5e951a430dd06c9ef7c4276e7e944a19f64d12350b65dc491e5ff0b0a5a": {
+      "check_on": "2036-12-18",
+      "revision": "5e16b5c9057a2206160204a4d046c16b3afa53ddec27a16da774697e1fc83208",
+      "source": "model card",
+      "terms": [
+        "Distillation",
+        "GRPO",
+        "Image Self Distillation",
+        "Self Distillation",
+        "Training Data",
+        "Vision-Language"
       ]
     },
     "3194a27de6063be4e5acf03d151ca1583f889e94b1753fe4cd2bbc687741ebc2": {
@@ -4340,6 +4366,19 @@
         "Safety Evaluation",
         "Synthetic Data",
         "Training Data"
+      ]
+    },
+    "ba466ef6abf902e43c1b2306ba5c4a3b6406025bce5f911de43024e9151e8b19": {
+      "check_on": "2036-12-18",
+      "revision": "db192cda3f7febf0832b000c2bc13c68476a2c3ff9a0ba34d7fd64828fd06b73",
+      "source": "model card",
+      "terms": [
+        "Distillation",
+        "GRPO",
+        "Image Self Distillation",
+        "Self Distillation",
+        "Training Data",
+        "Vision-Language"
       ]
     },
     "ba74a3df9b9bcad0319a88e8eb1532b13f4b100e593f133d42a57e2ed41bfe3e": {

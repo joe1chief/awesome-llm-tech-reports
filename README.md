@@ -1,5 +1,5 @@
 <a href="https://joe1chief.github.io/awesome-llm-tech-reports/#archive">
-  <img src="assets/diagrams/banner.svg?v=2be042f6ed09c82c" alt="Awesome LLM Technical Reports, a living technical almanac illustrated with Dürer’s northern sky chart" width="100%">
+  <img src="assets/diagrams/banner.svg?v=5cece7d519f53d72" alt="Awesome LLM Technical Reports, a living technical almanac illustrated with Dürer’s northern sky chart" width="100%">
 </a>
 
 <p>
@@ -34,7 +34,7 @@ Run an offline preview with `make phase5-preview`.
 
 ## Catalog at a Glance
 
-**393 model releases** · **388 with a source document** · **5 awaiting documentation** · **111 archived PDFs**
+**396 model releases** · **391 with a source document** · **5 awaiting documentation** · **111 archived PDFs**
 
 Latest recorded release event: `2026-12-18`. This date describes catalog coverage, not the last refresh.
 
@@ -45,12 +45,12 @@ One entry per publisher, ordered by document date when available and release dat
 | Date | Publisher | Model | Source |
 | --- | --- | --- | --- |
 | `2026-12-18` | NVIDIA | Nemotron-Labs-Cascade-3-30B-A3B | [Model card](<https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/blob/69f8b672dd1512d2c3025183798d2276ef400c52/README.md>) |
+| `2026-12-17` | InclusionAI (Ant Group) | finerich\_8B | [Model card](<https://huggingface.co/inclusionAI/finerich_8B/blob/ee0971d4932f17284582c1344064e80615fde97f/README.md>) |
 | `2026-12-15` | InternLM | Sage-Decision-1.5-27B | [Model card](<https://huggingface.co/internlm/Sage-Decision-1.5-27B/blob/455842e3e4e728536369920554037de8e3df6936/README.md>) |
-| `2026-12-15` | Baidu | Unlimited-SVG | [Technical report](<https://arxiv.org/abs/2612.24780v1>) |
 
 ## Release Timeline
 
-The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 400 events, including follow-up release stages and releases awaiting documentation.
+The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 403 events, including follow-up release stages and releases awaiting documentation.
 
 ![2026 model release overview](assets/diagrams/release-timeline-2026.svg)
 
@@ -58,7 +58,7 @@ The 2026 preview shows up to 10 events per month. [Open the full timeline](https
 
 Terms from documents for models first released in 2026. Each term counts once per distinct document. Frequency of mention does not measure adoption.
 
-**298 distinct documents:** 292 with source text, 6 using a catalog excerpt, and 0 without usable text.
+**301 distinct documents:** 295 with source text, 6 using a catalog excerpt, and 0 without usable text.
 
 ![2026 technical terms sized by document frequency](assets/diagrams/technical-word-cloud-2026.svg)
 
@@ -97,11 +97,14 @@ Browse archived PDFs by organization and year, or open the [flat PDF directory](
 Models with a source document, grouped by first release year. Month-only dates reflect the available date precision. Highlights are excerpts, not benchmark comparisons.
 
 <details>
-<summary><b>2026 (322 models)</b></summary>
+<summary><b>2026 (325 models)</b></summary>
 
 | Release Date | Organization | Model | Highlights | Source | Archived PDF or Document Type |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-18 | NVIDIA | Nemotron-Labs-Cascade-3-30B-A3B | We introduce Nemotron-Labs Cascade-3, an open 30B Mixture-of-Experts (MoE) model with 3B activated parameters that delivers best-in-class agentic coding capabilities. To get there, we massively scaled environments and data for agentic coding, building nearly 1M environments and tasks across software engineering (SWE), terminal use, front-end coding, cybersecurity, and 3D creation. Cascade-3 builds on our earlier Nemotron-Cascade and Cascade-2 work. It is trained with Cascade RL and multi-domain on-policy distillation (MOPD). | https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/blob/69f8b672dd1512d2c3025183798d2276ef400c52/README.md | Model card |
+| 2026-12-17 | InclusionAI (Ant Group) | finerich\_8B | FineRich uses HTML to make small visual details traceable. The synthesis pipeline identifies the elements that support an answer, edits their content, and renders the page again. This lets the training data pair a question with both an answer and its location. | https://huggingface.co/inclusionAI/finerich_8B/blob/ee0971d4932f17284582c1344064e80615fde97f/README.md | Model card |
+| 2026-12-17 | InclusionAI (Ant Group) | finerich\_4B | FineRich uses HTML to make small visual details traceable. The synthesis pipeline identifies the elements that support an answer, edits their content, and renders the page again. This lets the training data pair a question with both an answer and its location. | https://huggingface.co/inclusionAI/finerich_4B/blob/5e2a41b8a98e63b5c06a9314942c691e9c0a0aef/README.md | Model card |
+| 2026-12-17 | InclusionAI (Ant Group) | finerich\_27B | FineRich uses HTML to make small visual details traceable. The synthesis pipeline identifies the elements that support an answer, edits their content, and renders the page again. This lets the training data pair a question with both an answer and its location. | https://huggingface.co/inclusionAI/finerich_27B/blob/3935e863b1bd0f4c3822a194c966e5cbe5d6b1f3/README.md | Model card |
 | 2026-12-15 | InternLM | Sage-Decision-1.5-27B | This API performs structured candidate scoring in one forward pass. It does not call generate() or sample free-form text. A request can contain multiple fields; no gold answers are inserted into the prompt. The inference compiler uses only state, questions, and optional images. | https://huggingface.co/internlm/Sage-Decision-1.5-27B/blob/455842e3e4e728536369920554037de8e3df6936/README.md | Model card |
 | 2026-12-15 | InternLM | Sage-Decision-1.5-9B | This API performs structured candidate scoring in one forward pass. It does not call generate() or sample free-form text. A request can contain multiple fields; no gold answers are inserted into the prompt. The inference compiler uses only state, questions, and optional images. | https://huggingface.co/internlm/Sage-Decision-1.5-9B/blob/0ff9435aca4c1bb4048224085e67606748a417b2/README.md | Model card |
 | 2026-12-15 | InternLM | Sage-Decision-1.5-4B | This API performs structured candidate scoring in one forward pass. It does not call generate() or sample free-form text. A request can contain multiple fields; no gold answers are inserted into the prompt. The inference compiler uses only state, questions, and optional images. | https://huggingface.co/internlm/Sage-Decision-1.5-4B/blob/a430ce69a3fc0147ab24e6bbb17aa3e38e015485/README.md | Model card |
@@ -215,7 +218,7 @@ Models with a source document, grouped by first release year. Month-only dates r
 | 2026-11-04 | Tencent | Hunyuan Hy4 | Hy4 is a new-generation Mixture-of-Experts (MoE) flagship model developed by the Tencent Hy Team, supporting text and image understanding. The language backbone comprises 770B total parameters, of which 49B are activated per token. It consists of 78 layers, with a standard dense FFN in the first layer and MoE FFNs in the remaining 77 layers. Each MoE layer contains 256 routed experts and 1 shared expert; every token activates the top-8 routed experts along with the shared expert. In addition to the backbone, a 5-layer DFly2 drafter (3.3B parameters) is | https://huggingface.co/tencent/Hy4/blob/d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d/README.md | Model card |
 | 2026-11-04 | Ricursive Intelligence | Ripple-65B Preview | A 65B dense language model with a 1M-token context. The publisher discusses a thin-and-deep architecture and post-training for long coding tasks. | https://www.ricursive.com/ripple | Official technical page |
 | 2026-11-03 | Beipo | NorthCUA-Pro | Beipo documents staged GUI grounding, long-horizon supervised training, and joint desktop and web reinforcement learning. The public Pro checkpoint is a 397B-A17B MoE; reported research results are not a validation of the downloaded checkpoint. | https://arxiv.org/abs/2611.02102v3 | Technical report |
-| 2026-11-02 | Deep Principle | Hydrogen-1.0 | Deep Principle describes a scientific reasoning checkpoint produced by post-training GLM-5.3. The official release describes methodology, evaluations and availability. | https://blog.deepprinciple.com/introducing-hydrogen-1.0/ | Official technical page |
+| 2026-11-02 | Deep Principle | Hydrogen-1.0 | Today, we are introducing Hydrogen-1.0, a scientific model built by post-training GLM-5.3 on domain data from chemistry, materials science, and life sciences, together with records and agent trajectories from our own laboratories. | https://blog.deepprinciple.com/introducing-hydrogen-1.0/ | Official technical page |
 | 2026-10-30 | Microsoft | Mage-VL-Cowork | Microsoft’s Mage-VL-Cowork paper describes training a hybrid computer-use model using evolved agent harnesses. | https://arxiv.org/abs/2610.40747v1 | Technical report |
 | 2026-10-29 | ByteDance | GenFirst | Latent generative models typically follow a two-stage pipeline, training a variational autoencoder for reconstruction and then a generative model on the frozen latent space. Since reconstruction-optimized latents are not necessarily generation-friendly, jointly training both models is an appealing alternative. However, direct end-to-end training remains challenging, as it is prone to latent collapse and faces a generation-reconstruction conflict. We revisit this problem by analyzing how different objectives shape the latent space and identify two key ins | https://arxiv.org/abs/2608.29335v1 | Technical report |
 | 2026-10-29 | OpenAI | GPT-6 Luna | See source document. | https://deploymentsafety.openai.com/gpt-6-luna-october-28-2026-addendum/gpt-6-luna-october-28-2026-addendum.pdf | Technical report |
