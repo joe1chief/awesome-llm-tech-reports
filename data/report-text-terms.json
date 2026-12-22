@@ -463,6 +463,30 @@
         "Image Generation"
       ]
     },
+    "19c4d759992a31c928601bed580510cff67354d23ba863eea38644c6cf099856": {
+      "check_on": "2036-12-19",
+      "revision": "79ab8e77a01357b62786b7999d7e9bc00272e9b341b7b928bdec04958d337b1d",
+      "source": "model card",
+      "terms": [
+        "Diffusion",
+        "Distillation",
+        "Dynamic Batching",
+        "Embeddings",
+        "Fine-tuning",
+        "FP4 Inference",
+        "FP8",
+        "Long Context",
+        "Native FP4 Inference",
+        "Post-training",
+        "Pre-training",
+        "Quantization",
+        "Reasoning",
+        "Retrieval",
+        "Text Training",
+        "Tool Use",
+        "Training Data"
+      ]
+    },
     "1a6818704daa8209af4f60745ffccbe7dd5adab3c887d3d036ac8cc2b86e5ab2": {
       "check_on": "2027-01-11",
       "revision": "8d3070e6da70f6e61887fc5745e386f5119b98ef2ec56022a1454f4e8565c5cf",
@@ -863,6 +887,20 @@
         "Supervised Fine-tuning",
         "Tool Use",
         "Training Data"
+      ]
+    },
+    "2bfa99501673b0ac1e341c12c5a5415a9e59ac59a02e2cf68a24f48e9eab3ddf": {
+      "check_on": "2036-12-19",
+      "revision": "c66887bda5c1ec9cbebd99b7569c99587d914b7bcfde3507c39d721d03aa11e3",
+      "source": "model card",
+      "terms": [
+        "Agentic Coding",
+        "Distillation",
+        "Instruction Tuning",
+        "MoE",
+        "Policy Distillation",
+        "Reasoning",
+        "Tool Use"
       ]
     },
     "2c32588ad33e3d1e075d85e3dd94c4d7619b341ba40c327b638868bf54ac74cb": {
@@ -2199,20 +2237,6 @@
         "Speculative Decoding"
       ]
     },
-    "64611cde64ba5f06681a99a51753073bd42fc7d495b37bce11c5f6a044652667": {
-      "check_on": "2036-12-16",
-      "revision": "a843042ef32d78dc2911c8220cd529a682d635e548b0017483039737921313c5",
-      "source": "model card",
-      "terms": [
-        "Agentic Coding",
-        "Distillation",
-        "Instruction Tuning",
-        "MoE",
-        "Policy Distillation",
-        "Reasoning",
-        "Tool Use"
-      ]
-    },
     "64c65b76b54138820f1b6c66f60cce5ff24570424121c2ff13c4d2c4eb250049": {
       "check_on": "2036-11-21",
       "revision": "fa1ad2f6788b3872807a47af16c7e19773bc0ad707d7a770625ec17ff22eb0a9",
@@ -3042,30 +3066,6 @@
         "Tool Use",
         "Training Data",
         "Vision-Language"
-      ]
-    },
-    "82b42552c43f0e2c3b546c53b822d311cb1dd42ae58ca6479c6ea82ad3b3c358": {
-      "check_on": "2036-12-14",
-      "revision": "6da660b91ec6665d9729220f57c64bca0226e112c6688d8ea72ac7751931bf1a",
-      "source": "model card",
-      "terms": [
-        "Diffusion",
-        "Distillation",
-        "Dynamic Batching",
-        "Embeddings",
-        "Fine-tuning",
-        "FP4 Inference",
-        "FP8",
-        "Long Context",
-        "Native FP4 Inference",
-        "Post-training",
-        "Pre-training",
-        "Quantization",
-        "Reasoning",
-        "Retrieval",
-        "Text Training",
-        "Tool Use",
-        "Training Data"
       ]
     },
     "837d7cc54c3493c462aa025c9847993f63a068ec167c00f9b02d8596ce6718a8": {
@@ -5980,12 +5980,11 @@
       ]
     },
     "fc0732c473f514bb1bd92d5705724808f598824f69292ef097545613425df100": {
-      "check_on": "2036-11-11",
-      "revision": "ba2c87649233d7523693f227a3e49e38c17e63bf69a9c7983f03cbfa15a68757",
+      "check_on": "2036-12-19",
+      "revision": "f6308aba856e3f4e6f17e8046a045627bf5a71dbd6c0a91d8d95e7905baf4f91",
       "source": "source PDF",
       "terms": [
         "Chain of Thought",
-        "Context Fusion",
         "Distillation",
         "GRPO",
         "Multimodal",
@@ -5994,8 +5993,9 @@
         "Reasoning",
         "Reinforcement Learning",
         "Self Distillation",
-        "Text Context",
-        "Text Context Fusion",
+        "Supervised Fine-tuning",
+        "Synthetic Data",
+        "Test-time Scaling",
         "Text Prediction",
         "Training Data"
       ]
