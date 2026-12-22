@@ -42,6 +42,7 @@
 {"first_catalog_date":"2026-05-28","name":"Claude Opus 4.8","publisher":"Anthropic","release_unit_id":"ru:anthropic/claude-opus-4-8","variant_ids":["2026-05_claude_opus_4_8"]}
 {"first_catalog_date":"2026-07-24","name":"Claude Opus 5","publisher":"Anthropic","release_unit_id":"ru:anthropic/claude-opus-5","variant_ids":["anthropic--claude-opus-5"]}
 {"first_catalog_date":"2026-09-22","name":"Claude Opus 5.5","publisher":"Anthropic","release_unit_id":"ru:anthropic/claude-opus-5-5","variant_ids":["anthropic--claude-opus-5-5"]}
+{"first_catalog_date":"2026-12-21","name":"Claude Opus 5.6","publisher":"Anthropic","release_unit_id":"ru:anthropic/claude-opus-5-6","variant_ids":["anthropic--claude-opus-5-6"]}
 {"first_catalog_date":"2025-11","name":"Claude Sonnet 4.5","publisher":"Anthropic","release_unit_id":"ru:anthropic/claude-sonnet-4-5","variant_ids":["2025-11_claude_sonnet_4_5"]}
 {"first_catalog_date":"2026-02-17","name":"Claude Sonnet 4.6","publisher":"Anthropic","release_unit_id":"ru:anthropic/claude-sonnet-4-6","variant_ids":["2026-02_claude_sonnet_4_6"]}
 {"first_catalog_date":"2026-06-30","name":"Claude Sonnet 5","publisher":"Anthropic","release_unit_id":"ru:anthropic/claude-sonnet-5","variant_ids":["2026-06_claude_sonnet_5"]}
@@ -212,6 +213,7 @@
 {"first_catalog_date":"2026-01","name":"Kimi K2.5","publisher":"Moonshot AI","release_unit_id":"ru:moonshot/kimi-k2-5","variant_ids":["2026-01_kimi_k2_5"]}
 {"first_catalog_date":"2025-07","name":"Kimi K2: Open Agentic Intelligence","publisher":"Moonshot AI","release_unit_id":"ru:moonshot/kimi-k2-open-agentic-intelligence","variant_ids":["2025-07_kimi_k2__open_agentic_intelligence"]}
 {"first_catalog_date":"2026-10-23","name":"Kimi-K3.1-Pro","publisher":"Moonshot AI","release_unit_id":"ru:moonshot/kimi-k3-1-pro","variant_ids":["moonshot--kimi-k3-1-pro"]}
+{"first_catalog_date":"2026-12-22","name":"Kimi K3.2 Flash","publisher":"Moonshot AI","release_unit_id":"ru:moonshot/kimi-k3-2-flash","variant_ids":["moonshot--kimi-k3-2-flash"]}
 {"first_catalog_date":"2026-11-11","name":"Nex-N2.6","publisher":"Nex-AGI","release_unit_id":"ru:nex_agi/nex-n2-6","variant_ids":["nex_agi--nex-n2-6"]}
 {"first_catalog_date":"2026-11-06","name":"Arete-27B","publisher":"Nous Research","release_unit_id":"ru:nous/arete-27b","variant_ids":["nous--arete-27b"]}
 {"first_catalog_date":"2026-12-02","name":"asenavln-4b","publisher":"NVIDIA","release_unit_id":"ru:nvidia/asenavln-4b","variant_ids":["nvidia--asenavln-4b"]}
@@ -270,6 +272,7 @@
 {"first_catalog_date":"2026-10-26","name":"GPT-6.1 Terra","publisher":"OpenAI","release_unit_id":"ru:openai/gpt-6-1-terra","variant_ids":["openai--gpt-6-1-terra"]}
 {"first_catalog_date":"2026-11-17","name":"GPT-6.2","publisher":"OpenAI","release_unit_id":"ru:openai/gpt-6-2","variant_ids":["openai--gpt-6-2"]}
 {"first_catalog_date":"2026-11-17","name":"GPT-6.2 Astra","publisher":"OpenAI","release_unit_id":"ru:openai/gpt-6-2-astra","variant_ids":["openai--gpt-6-2-astra"]}
+{"first_catalog_date":"2026-12-21","name":"GPT-6.2 Cyber","publisher":"OpenAI","release_unit_id":"ru:openai/gpt-6-2-cyber","variant_ids":["openai--gpt-6-2-cyber"]}
 {"first_catalog_date":"2026-12-11","name":"GPT-6.3 Astra","publisher":"OpenAI","release_unit_id":"ru:openai/gpt-6-3-astra","variant_ids":["openai--gpt-6-3-astra"]}
 {"first_catalog_date":"2026-09-03","name":"GPT-6 Astra","publisher":"OpenAI","release_unit_id":"ru:openai/gpt-6-astra","variant_ids":["openai--gpt-6-astra"]}
 {"first_catalog_date":"2026-11-05","name":"GPT-6 Cyber","publisher":"OpenAI","release_unit_id":"ru:openai/gpt-6-cyber","variant_ids":["openai--gpt-6-cyber"]}

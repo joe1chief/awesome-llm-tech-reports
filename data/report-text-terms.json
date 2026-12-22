@@ -351,6 +351,19 @@
         "Vision-Language"
       ]
     },
+    "0f7bbf802387fe042458867876a07fab7e5a901dc8920c0cd1a94cbceb4161f7": {
+      "check_on": "2027-01-21",
+      "revision": "05938751e2c25cc56118ab87e8653e3f3c9ccc889d8e0759307809df231b566c",
+      "source": "source page",
+      "terms": [
+        "Agentic Coding",
+        "Long Context",
+        "Multimodal",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Test-time Scaling"
+      ]
+    },
     "0f8cc5328c2082d41901cbc2774b39d74c710ec22eec2e6c638e030e9182bd1d": {
       "check_on": "2036-12-13",
       "revision": "ee3a96a9099704721c99e69570e222b2b05d530f58c2e9cb53bd35ea1a7c3d8e",
@@ -2018,7 +2031,7 @@
       ]
     },
     "5dc391693b860e7324d27680c6bb843c1239e5e1ad4900de1c715652fde0e154": {
-      "check_on": "2026-12-22",
+      "check_on": "2026-12-29",
       "revision": "795281430fba32dcfac0e3a20d9c15ddf350d006d62d50d9e3a408edd1510d61"
     },
     "5dd6d7a7c42fde1e28de0f7312920b712c407e9c1863d95715d4884f3f7fdb0d": {
@@ -3387,6 +3400,33 @@
         "Vision-Language"
       ]
     },
+    "94d252c179ad6de597118313dc7d47f10d3a741d17c7b739ec70641615828d87": {
+      "check_on": "2027-01-21",
+      "revision": "9b8f18fe5bf0990906f86d9c5b39729bab5247ac83cdbd0fe0565d74c5852473",
+      "source": "source PDF",
+      "terms": [
+        "Agentic Coding",
+        "Chain of Thought",
+        "Code Generation",
+        "Computer Use",
+        "Distillation",
+        "Fine-tuning",
+        "Iterative Prompt Optimization",
+        "Key Reasoning",
+        "Long Context",
+        "Multimodal",
+        "Post-training",
+        "Pre-training",
+        "Prompt Optimization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Safety Evaluation",
+        "Synthetic Data",
+        "Token Scaling",
+        "Tool Use",
+        "Training Data"
+      ]
+    },
     "94e86984331806bb0d5a00b19f57f032526d18413c1d3fe4e72136a91324c326": {
       "check_on": "2036-11-10",
       "revision": "8747485d2a3c99549a7eb586a56ef500f4442b391194a8d8d084cae6f40e4bc8",
@@ -4401,6 +4441,19 @@
         "Sparse Training",
         "Token Prediction",
         "Training Data"
+      ]
+    },
+    "baf9101de96412892b673e3b20576125f26bd2384ffe1127e5e8b1db20b6d431": {
+      "check_on": "2027-01-21",
+      "revision": "590f514690f2d26ac038614233bffa021a10871eead85fb6fac53e374b80cf5e",
+      "source": "source PDF",
+      "terms": [
+        "Distillation",
+        "Post-training",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Safety Evaluation",
+        "Tool Evaluation"
       ]
     },
     "bb9b65d565b8903bafd5da4cf7a11432263c2392bffadfb6b4e177a4c9c44ec5": {
@@ -5677,7 +5730,7 @@
       ]
     },
     "ecae1272c5e682f7b9dc55fa62233eaf0979ea0cca95858325d3b20976909be0": {
-      "check_on": "2026-12-22",
+      "check_on": "2026-12-29",
       "revision": "36bb0c45f3864e790415899c5480418e1509e2c489ec06b876438f91d4468a74"
     },
     "ed9360912d3a94a35b3550362c9c140d98f6afb32a714afad87a3e9104df2f1c": {

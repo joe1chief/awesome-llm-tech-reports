@@ -6,7 +6,7 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 391,
+    "total_models": 394,
     "total_orgs": 36,
     "milestones_count": 58,
     "date_range": {
@@ -14,19 +14,21 @@
       "end": "2026-12"
     },
     "camp_breakdown": {
+      "China-based Labs": 196,
+      "OpenAI": 20,
+      "Anthropic": 18,
       "Other Global": 119,
-      "China-based Labs": 195,
-      "OpenAI": 19,
-      "Google": 41,
-      "Anthropic": 17
+      "Google": 41
     },
     "org_breakdown": {
+      "Moonshot AI": 4,
+      "OpenAI": 20,
+      "Anthropic": 18,
       "NVIDIA": 60,
       "InclusionAI (Ant Group)": 48,
       "InternLM": 17,
       "ByteDance": 9,
       "DeepSeek": 7,
-      "OpenAI": 19,
       "Meituan": 16,
       "Thinking Machines Lab": 6,
       "Google": 41,
@@ -45,13 +47,11 @@
       "Cloudflare": 2,
       "Nex-AGI": 1,
       "Meta": 4,
-      "Anthropic": 17,
       "Nous Research": 1,
       "Preferred Networks": 2,
       "Ricursive Intelligence": 1,
       "Beipo": 1,
       "Deep Principle": 1,
-      "Moonshot AI": 3,
       "xAI": 5,
       "StepFun": 3,
       "Snowflake": 1,
@@ -59,12 +59,12 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Agent & Coding": 149,
+      "Reasoning / CoT": 142,
+      "Agent & Coding": 150,
+      "Vision & Multimodal": 171,
+      "Video": 42,
       "MoE": 84,
-      "Vision & Multimodal": 169,
-      "Audio & Speech": 47,
-      "Reasoning / CoT": 141,
-      "Video": 41,
+      "Audio & Speech": 48,
       "Medical & Science": 62,
       "Open Weights": 39
     },
@@ -163,11 +163,66 @@
       },
       {
         "month": "2026-12",
-        "count": 26
+        "count": 29
       }
     ]
   },
   "models": [
+    {
+      "id": "moonshot--kimi-k3-2-flash",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "Moonshot AI",
+      "model": "Kimi K3.2 Flash",
+      "highlights": "Meet Kimi K3.2 Flash, our first Flash model for everyday work. 1M context, native image and video input support. Excels at coding, reasoning, and agentic tasks.",
+      "link": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Reasoning / CoT",
+        "Agent & Coding",
+        "Vision & Multimodal",
+        "Video"
+      ],
+      "released_on": "2026-12-22",
+      "report_kind": "official technical page",
+      "document_published_on": "2026-12-22"
+    },
+    {
+      "id": "openai--gpt-6-2-cyber",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "OpenAI",
+      "model": "GPT-6.2 Cyber",
+      "highlights": "1 Introduction GPT-6.2 Cyber is a cyber-specialized variant of GPT-6.2 Astra designed for authorized security work, including tasks such as vulnerability discovery, exploit development, and web pentesting. The model has specialized post-training that aims to improve cybersecurity capabilities and reduce cyber refusals. The goal is to expand the security work the model can perform while keeping it within the user’s authorized scope and preserving refusals outside cybersecurity. In our evaluations, GPT-6.2 Cyber demonstrates substantially stronger",
+      "link": "https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf",
+      "file": "",
+      "camp": "OpenAI",
+      "is_milestone": false,
+      "tags": [],
+      "released_on": "2026-12-21",
+      "report_kind": "system card"
+    },
+    {
+      "id": "anthropic--claude-opus-5-6",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "Anthropic",
+      "model": "Claude Opus 5.6",
+      "highlights": "",
+      "link": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+      "file": "",
+      "camp": "Anthropic",
+      "is_milestone": false,
+      "tags": [],
+      "pdf_url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+      "released_on": "2026-12-21",
+      "report_kind": "system card"
+    },
     {
       "id": "nvidia--nemotron-labs-cascade-3-30b-a3b",
       "date": "2026-12",
@@ -1782,12 +1837,14 @@
       "month": 11,
       "org": "Meituan",
       "model": "LongCat-Video-Avatar-1.6",
-      "highlights": "",
+      "highlights": "Recent advances in audio-driven avatar video generation have enabled increasingly realistic synthesis, yet achieving precise lip–audio synchronization, natural, human-like motion, and visual consistency over long sequences remains challenging. We present LongCat-Video-Avatar 1.6, which builds on LongCat-Video-Avatar 1.5 to improve expressive naturalness and reduce error accumulation during extended generation, e.g., exaggerated lip movements and overly red, temporally unstable lip coloration, enhance the naturalness of facial expressions and coordinated",
       "link": "https://raw.githubusercontent.com/meituan-longcat/LongCat-Video/58eb336edc5c8c63389838727e40b8c18434e54e/assets/LongCat-Video-Avatar-1.6-Tech-Report.pdf",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
       "tags": [
+        "Vision & Multimodal",
+        "Audio & Speech",
         "Video"
       ],
       "released_on": "2026-11-13",

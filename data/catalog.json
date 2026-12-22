@@ -2020,7 +2020,7 @@
       "release_url": "https://huggingface.co/inclusionAI/Ling-3.1-flash",
       "released_on": "2026-10-13",
       "report": {
-        "highlights": "We're introducing **Ling-3.1-flash**, an upgraded native hybrid reasoning model designed for complex, real-world tasks. With **560B** total parameters, **25B** active parameters per token, and a **1M-token context window**, Ling-3.1-flash builds upon Ling-3.0-flash with improvements in architecture and performance on real-world tasks.",
+        "highlights": "We're introducing Ling-3.1-flash, an upgraded native hybrid reasoning model designed for complex, real-world tasks. With 560B total parameters, 25B active parameters per token, and a 1M-token context window, Ling-3.1-flash builds upon Ling-3.0-flash with improvements in architecture and performance on real-world tasks.",
         "id": "https://huggingface.co/inclusionAI/Ling-3.1-flash/README.md",
         "kind": "model card",
         "revision": "c252f7838ab7192c982ec503f3a32b32bad0bd1f",
@@ -4306,7 +4306,7 @@
       "release_url": "https://huggingface.co/nvidia/cmd",
       "released_on": "2026-08-13",
       "report": {
-        "highlights": "In the configuration names, `t` denotes frame duration and `l` denotes local attention. Checkpoint names do not include dataset names or training iteration information.",
+        "highlights": "In the configuration names, t denotes frame duration and l denotes local attention. Checkpoint names do not include dataset names or training iteration information.",
         "id": "https://huggingface.co/nvidia/cmd/README.md",
         "kind": "model card",
         "revision": "0fc41b5636e76591760542f19b857f77629012bd",
@@ -4475,7 +4475,7 @@
       "release_url": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6",
       "released_on": "2026-11-13",
       "report": {
-        "highlights": "LongCat-Video-Avatar 1.6 Technical Report Contents 1 Introduction 3 2 Method 4 2.1 Post-training Pipeline . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 2.2 Reinforcement Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4 2.3 Distillation Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6 2.3.1 Few-step Distillation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6 2.3.2 Rollout for Long Video Gene",
+        "highlights": "Recent advances in audio-driven avatar video generation have enabled increasingly realistic synthesis, yet achieving precise lip–audio synchronization, natural, human-like motion, and visual consistency over long sequences remains challenging. We present LongCat-Video-Avatar 1.6, which builds on LongCat-Video-Avatar 1.5 to improve expressive naturalness and reduce error accumulation during extended generation, e.g., exaggerated lip movements and overly red, temporally unstable lip coloration, enhance the naturalness of facial expressions and coordinated",
         "id": "https://github.com/meituan-longcat/LongCat-Video/document/assets/LongCat-Video-Avatar-1.6-Tech-Report.pdf",
         "kind": "technical report",
         "revision": "3eb115c18f1147683977d2a0664442794e4137ac1ea2810b57f8f68bfd061c44",
@@ -6542,6 +6542,52 @@
         "url": "https://huggingface.co/inclusionAI/finerich_27B/blob/3935e863b1bd0f4c3822a194c966e5cbe5d6b1f3/README.md"
       },
       "total_parameters": 27356728560
+    },
+    {
+      "id": "anthropic--claude-opus-5-6",
+      "key": "anthropic/claude-opus-5-6",
+      "model": "Claude Opus 5.6",
+      "org": "Anthropic",
+      "release_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "released_on": "2026-12-21",
+      "report": {
+        "id": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+        "kind": "system card",
+        "pdf": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+        "revision": "50da45ba20630f31cea1fb4860826e09deb7573fe7503f0b6537f0a16b38ec49",
+        "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card"
+      }
+    },
+    {
+      "id": "moonshot--kimi-k3-2-flash",
+      "key": "moonshot/kimi-k3-2-flash",
+      "model": "Kimi K3.2 Flash",
+      "org": "Moonshot AI",
+      "release_url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "Meet Kimi K3.2 Flash, our first Flash model for everyday work. 1M context, native image and video input support. Excels at coding, reasoning, and agentic tasks.",
+        "id": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+        "kind": "official technical page",
+        "published_on": "2026-12-22",
+        "revision": "ffe02478b9c3292f37e753383270be0d01031bad11bec121682af3025e6c31bb",
+        "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+      }
+    },
+    {
+      "id": "openai--gpt-6-2-cyber",
+      "key": "openai/gpt-6-2-cyber",
+      "model": "GPT-6.2 Cyber",
+      "org": "OpenAI",
+      "release_url": "https://deploymentsafety.openai.com/gpt-6-2-cyber",
+      "released_on": "2026-12-21",
+      "report": {
+        "highlights": "1 Introduction GPT-6.2 Cyber is a cyber-specialized variant of GPT-6.2 Astra designed for authorized security work, including tasks such as vulnerability discovery, exploit development, and web pentesting. The model has specialized post-training that aims to improve cybersecurity capabilities and reduce cyber refusals. The goal is to expand the security work the model can perform while keeping it within the user’s authorized scope and preserving refusals outside cybersecurity. In our evaluations, GPT-6.2 Cyber demonstrates substantially stronger",
+        "id": "https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf",
+        "kind": "system card",
+        "revision": "c9c00d0103ef95960ef6d7416dabb952156718bfa42f6a15edf784d38fa279a8",
+        "url": "https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf"
+      }
     }
   ],
   "version": 1

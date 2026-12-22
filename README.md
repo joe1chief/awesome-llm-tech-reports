@@ -1,5 +1,5 @@
 <a href="https://joe1chief.github.io/awesome-llm-tech-reports/#archive">
-  <img src="assets/diagrams/banner.svg?v=5cece7d519f53d72" alt="Awesome LLM Technical Reports, a living technical almanac illustrated with Dürer’s northern sky chart" width="100%">
+  <img src="assets/diagrams/banner.svg?v=2571e4c9276861a8" alt="Awesome LLM Technical Reports, a living technical almanac illustrated with Dürer’s northern sky chart" width="100%">
 </a>
 
 <p>
@@ -34,9 +34,9 @@ Run an offline preview with `make phase5-preview`.
 
 ## Catalog at a Glance
 
-**396 model releases** · **391 with a source document** · **5 awaiting documentation** · **111 archived PDFs**
+**399 model releases** · **394 with a source document** · **5 awaiting documentation** · **111 archived PDFs**
 
-Latest recorded release event: `2026-12-18`. This date describes catalog coverage, not the last refresh.
+Latest recorded release event: `2026-12-22`. This date describes catalog coverage, not the last refresh.
 
 ## Latest Documents by Publisher
 
@@ -44,13 +44,13 @@ One entry per publisher, ordered by document date when available and release dat
 
 | Date | Publisher | Model | Source |
 | --- | --- | --- | --- |
-| `2026-12-18` | NVIDIA | Nemotron-Labs-Cascade-3-30B-A3B | [Model card](<https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/blob/69f8b672dd1512d2c3025183798d2276ef400c52/README.md>) |
-| `2026-12-17` | InclusionAI (Ant Group) | finerich\_8B | [Model card](<https://huggingface.co/inclusionAI/finerich_8B/blob/ee0971d4932f17284582c1344064e80615fde97f/README.md>) |
-| `2026-12-15` | InternLM | Sage-Decision-1.5-27B | [Model card](<https://huggingface.co/internlm/Sage-Decision-1.5-27B/blob/455842e3e4e728536369920554037de8e3df6936/README.md>) |
+| `2026-12-22` | Moonshot AI | Kimi K3.2 Flash | [Official technical page](<https://www.kimi.com/en/blog/kimi-k3-2-flash>) |
+| `2026-12-21` | Anthropic | Claude Opus 5.6 | [System card](<https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card>) |
+| `2026-12-21` | OpenAI | GPT-6.2 Cyber | [System card](<https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf>) |
 
 ## Release Timeline
 
-The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 403 events, including follow-up release stages and releases awaiting documentation.
+The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 406 events, including follow-up release stages and releases awaiting documentation.
 
 ![2026 model release overview](assets/diagrams/release-timeline-2026.svg)
 
@@ -58,7 +58,7 @@ The 2026 preview shows up to 10 events per month. [Open the full timeline](https
 
 Terms from documents for models first released in 2026. Each term counts once per distinct document. Frequency of mention does not measure adoption.
 
-**301 distinct documents:** 295 with source text, 6 using a catalog excerpt, and 0 without usable text.
+**304 distinct documents:** 298 with source text, 6 using a catalog excerpt, and 0 without usable text.
 
 ![2026 technical terms sized by document frequency](assets/diagrams/technical-word-cloud-2026.svg)
 
@@ -97,10 +97,13 @@ Browse archived PDFs by organization and year, or open the [flat PDF directory](
 Models with a source document, grouped by first release year. Month-only dates reflect the available date precision. Highlights are excerpts, not benchmark comparisons.
 
 <details>
-<summary><b>2026 (325 models)</b></summary>
+<summary><b>2026 (328 models)</b></summary>
 
 | Release Date | Organization | Model | Highlights | Source | Archived PDF or Document Type |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-22 | Moonshot AI | Kimi K3.2 Flash | Meet Kimi K3.2 Flash, our first Flash model for everyday work. 1M context, native image and video input support. Excels at coding, reasoning, and agentic tasks. | https://www.kimi.com/en/blog/kimi-k3-2-flash | Official technical page |
+| 2026-12-21 | Anthropic | Claude Opus 5.6 | See source document. | https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card | System card |
+| 2026-12-21 | OpenAI | GPT-6.2 Cyber | 1 Introduction GPT-6.2 Cyber is a cyber-specialized variant of GPT-6.2 Astra designed for authorized security work, including tasks such as vulnerability discovery, exploit development, and web pentesting. The model has specialized post-training that aims to improve cybersecurity capabilities and reduce cyber refusals. The goal is to expand the security work the model can perform while keeping it within the user’s authorized scope and preserving refusals outside cybersecurity. In our evaluations, GPT-6.2 Cyber demonstrates substantially stronger | https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf | System card |
 | 2026-12-18 | NVIDIA | Nemotron-Labs-Cascade-3-30B-A3B | We introduce Nemotron-Labs Cascade-3, an open 30B Mixture-of-Experts (MoE) model with 3B activated parameters that delivers best-in-class agentic coding capabilities. To get there, we massively scaled environments and data for agentic coding, building nearly 1M environments and tasks across software engineering (SWE), terminal use, front-end coding, cybersecurity, and 3D creation. Cascade-3 builds on our earlier Nemotron-Cascade and Cascade-2 work. It is trained with Cascade RL and multi-domain on-policy distillation (MOPD). | https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/blob/69f8b672dd1512d2c3025183798d2276ef400c52/README.md | Model card |
 | 2026-12-17 | InclusionAI (Ant Group) | finerich\_8B | FineRich uses HTML to make small visual details traceable. The synthesis pipeline identifies the elements that support an answer, edits their content, and renders the page again. This lets the training data pair a question with both an answer and its location. | https://huggingface.co/inclusionAI/finerich_8B/blob/ee0971d4932f17284582c1344064e80615fde97f/README.md | Model card |
 | 2026-12-17 | InclusionAI (Ant Group) | finerich\_4B | FineRich uses HTML to make small visual details traceable. The synthesis pipeline identifies the elements that support an answer, edits their content, and renders the page again. This lets the training data pair a question with both an answer and its location. | https://huggingface.co/inclusionAI/finerich_4B/blob/5e2a41b8a98e63b5c06a9314942c691e9c0a0aef/README.md | Model card |
@@ -182,7 +185,7 @@ Models with a source document, grouped by first release year. Month-only dates r
 | 2026-11-17 | Tencent | Hy-MT3-30B-A3B | The third-generation Hunyuan translation report covers the 7B dense and 30B-A3B MoE models, with evaluations of multilingual translation quality and practical robustness. | https://arxiv.org/abs/2611.27673v1 | Technical report |
 | 2026-11-17 | SenseTime | SenseNova-Loop-9B | SenseTime has officially released SenseNova Loop-9B. Building on the Preview version’s exploration of parameter efficiency, the model reuses layer parameters through a Loop structure and incorporates manifold-constrained hyper-connections (mHC) to extend computational depth with approximately 9B parameters, supporting complex reasoning, coding, tool use and multimodal tasks. Thanks to its efficient looping architecture, the official 4-bit quantized weights occupy only about 4.9GB, with deployment GPU memory requirements as low as under 10GB. This | https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435 | Official technical page |
 | 2026-11-16 | InternLM | Sage-S2.1-Flash | The authors describe a scientific multimodal model and evaluate its reasoning, tool use, and research workflows. | https://arxiv.org/abs/2611.21072v2 | Technical report |
-| 2026-11-13 | Meituan | LongCat-Video-Avatar-1.6 | See source document. | https://raw.githubusercontent.com/meituan-longcat/LongCat-Video/58eb336edc5c8c63389838727e40b8c18434e54e/assets/LongCat-Video-Avatar-1.6-Tech-Report.pdf | Technical report |
+| 2026-11-13 | Meituan | LongCat-Video-Avatar-1.6 | Recent advances in audio-driven avatar video generation have enabled increasingly realistic synthesis, yet achieving precise lip–audio synchronization, natural, human-like motion, and visual consistency over long sequences remains challenging. We present LongCat-Video-Avatar 1.6, which builds on LongCat-Video-Avatar 1.5 to improve expressive naturalness and reduce error accumulation during extended generation, e.g., exaggerated lip movements and overly red, temporally unstable lip coloration, enhance the naturalness of facial expressions and coordinated | https://raw.githubusercontent.com/meituan-longcat/LongCat-Video/58eb336edc5c8c63389838727e40b8c18434e54e/assets/LongCat-Video-Avatar-1.6-Tech-Report.pdf | Technical report |
 | 2026-11-12 | Google | Gemini 4 Hydrogen | See source document. | https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_safety_report.pdf | Technical report |
 | 2026-11-12 | InclusionAI (Ant Group) | Duo-1.2-causal-base | A separate, complete causal checkpoint with improved audio-visual generation, initialized from MiniMax H3. The weights use the MiniMax H3 Community License, not the repository code license. | https://huggingface.co/inclusionAI/Duo-1.2-causal-base/blob/d65767bcbbf699ae7782fb71931112001db0a15b/README.md | Model card |
 | 2026-11-12 | InclusionAI (Ant Group) | Duo-1.0-causal-base | The full Duo 1.0 causal-base bundle provides shared components for real-time, full-duplex audio-visual interaction. The distilled Realization weights are separate overlays, not standalone models. | https://huggingface.co/inclusionAI/Duo-1.0-causal-base/blob/345945e90f7a4645b0b8234f38d786ff7a7ca8f6/README.md | Model card |
