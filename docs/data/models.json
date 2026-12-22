@@ -6,7 +6,7 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 394,
+    "total_models": 396,
     "total_orgs": 36,
     "milestones_count": 58,
     "date_range": {
@@ -17,14 +17,14 @@
       "China-based Labs": 196,
       "OpenAI": 20,
       "Anthropic": 18,
-      "Other Global": 119,
+      "Other Global": 121,
       "Google": 41
     },
     "org_breakdown": {
       "Moonshot AI": 4,
       "OpenAI": 20,
       "Anthropic": 18,
-      "NVIDIA": 60,
+      "NVIDIA": 62,
       "InclusionAI (Ant Group)": 48,
       "InternLM": 17,
       "ByteDance": 9,
@@ -59,7 +59,7 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Reasoning / CoT": 142,
+      "Reasoning / CoT": 143,
       "Agent & Coding": 150,
       "Vision & Multimodal": 171,
       "Video": 42,
@@ -163,7 +163,7 @@
       },
       {
         "month": "2026-12",
-        "count": 29
+        "count": 31
       }
     ]
   },
@@ -222,6 +222,25 @@
       "pdf_url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
       "released_on": "2026-12-21",
       "report_kind": "system card"
+    },
+    {
+      "id": "nvidia--nvidia-nemotron-labs-dory2-0-4b-bf16",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "NVIDIA",
+      "model": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "highlights": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 is a 4B-parameter looped language model developed by NVIDIA. Built on a hybrid Gated DeltaProduct (GDP) and attention architecture and trained with Elastic Latent Recurrence, Dory2.0 scales inference compute by repeatedly applying a shared block of layers, increasing computation per token without adding parameters. The loop count can be adjusted during inference, allowing a single checkpoint to serve different compute budgets. In our evaluations, additional loops improve reasoning accuracy while reducing the number of",
+      "link": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/blob/d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be/README.md",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [
+        "Reasoning / CoT"
+      ],
+      "released_on": "2026-12-20",
+      "report_kind": "model card",
+      "total_parameters": 4000000000
     },
     {
       "id": "nvidia--nemotron-labs-cascade-3-30b-a3b",
@@ -408,6 +427,22 @@
       "tags": [],
       "released_on": "2026-12-11",
       "report_kind": "system card"
+    },
+    {
+      "id": "nvidia--amazon-fmr-ergo-nvfp4",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "NVIDIA",
+      "model": "Amazon-FMR-Ergo-NVFP4",
+      "highlights": "The NVIDIA Amazon-Ergo NVFP4 model is the quantized version of Amazon's Ergo model, which is an auto-regressive language model that uses an optimized transformer architecture. For more information, please check here. The NVIDIA Amazon-Ergo NVFP4 model is quantized with Model Optimizer.",
+      "link": "https://huggingface.co/nvidia/Amazon-FMR-Ergo-NVFP4/blob/8ad79815973eeef1b1d82682a48c0b9f54c0eeaa/README.md",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [],
+      "released_on": "2026-12-11",
+      "report_kind": "model card"
     },
     {
       "id": "meituan--longcat-audiodit2-nar",

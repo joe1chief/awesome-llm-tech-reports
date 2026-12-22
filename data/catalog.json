@@ -6588,6 +6588,40 @@
         "revision": "c9c00d0103ef95960ef6d7416dabb952156718bfa42f6a15edf784d38fa279a8",
         "url": "https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf"
       }
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nvidia--nvidia-nemotron-labs-dory2-0-4b-bf16",
+      "key": "nvidia/nvidia-nemotron-labs-dory2-0-4b-bf16",
+      "model": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "released_on": "2026-12-20",
+      "report": {
+        "highlights": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 is a 4B-parameter looped language model developed by NVIDIA. Built on a hybrid Gated DeltaProduct (GDP) and attention architecture and trained with Elastic Latent Recurrence, Dory2.0 scales inference compute by repeatedly applying a shared block of layers, increasing computation per token without adding parameters. The loop count can be adjusted during inference, allowing a single checkpoint to serve different compute budgets. In our evaluations, additional loops improve reasoning accuracy while reducing the number of",
+        "id": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/README.md",
+        "kind": "model card",
+        "revision": "d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/blob/d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be/README.md"
+      },
+      "total_parameters": 4000000000
+    },
+    {
+      "base_model": "amazon-fmr/ergo-bf16",
+      "hub_task": "text-generation",
+      "id": "nvidia--amazon-fmr-ergo-nvfp4",
+      "key": "nvidia/amazon-fmr-ergo-nvfp4",
+      "model": "Amazon-FMR-Ergo-NVFP4",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/Amazon-FMR-Ergo-NVFP4",
+      "released_on": "2026-12-11",
+      "report": {
+        "highlights": "The NVIDIA Amazon-Ergo NVFP4 model is the quantized version of Amazon's Ergo model, which is an auto-regressive language model that uses an optimized transformer architecture. For more information, please check here. The NVIDIA Amazon-Ergo NVFP4 model is quantized with Model Optimizer.",
+        "id": "https://huggingface.co/nvidia/Amazon-FMR-Ergo-NVFP4/README.md",
+        "kind": "model card",
+        "revision": "8ad79815973eeef1b1d82682a48c0b9f54c0eeaa",
+        "url": "https://huggingface.co/nvidia/Amazon-FMR-Ergo-NVFP4/blob/8ad79815973eeef1b1d82682a48c0b9f54c0eeaa/README.md"
+      }
     }
   ],
   "version": 1

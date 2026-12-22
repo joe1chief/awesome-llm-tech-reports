@@ -1,5 +1,5 @@
 <a href="https://joe1chief.github.io/awesome-llm-tech-reports/#archive">
-  <img src="assets/diagrams/banner.svg?v=2571e4c9276861a8" alt="Awesome LLM Technical Reports, a living technical almanac illustrated with Dürer’s northern sky chart" width="100%">
+  <img src="assets/diagrams/banner.svg?v=df18fe2ac4133e02" alt="Awesome LLM Technical Reports, a living technical almanac illustrated with Dürer’s northern sky chart" width="100%">
 </a>
 
 <p>
@@ -34,7 +34,7 @@ Run an offline preview with `make phase5-preview`.
 
 ## Catalog at a Glance
 
-**399 model releases** · **394 with a source document** · **5 awaiting documentation** · **111 archived PDFs**
+**401 model releases** · **396 with a source document** · **5 awaiting documentation** · **111 archived PDFs**
 
 Latest recorded release event: `2026-12-22`. This date describes catalog coverage, not the last refresh.
 
@@ -50,7 +50,7 @@ One entry per publisher, ordered by document date when available and release dat
 
 ## Release Timeline
 
-The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 406 events, including follow-up release stages and releases awaiting documentation.
+The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 408 events, including follow-up release stages and releases awaiting documentation.
 
 ![2026 model release overview](assets/diagrams/release-timeline-2026.svg)
 
@@ -58,7 +58,7 @@ The 2026 preview shows up to 10 events per month. [Open the full timeline](https
 
 Terms from documents for models first released in 2026. Each term counts once per distinct document. Frequency of mention does not measure adoption.
 
-**304 distinct documents:** 298 with source text, 6 using a catalog excerpt, and 0 without usable text.
+**306 distinct documents:** 300 with source text, 6 using a catalog excerpt, and 0 without usable text.
 
 ![2026 technical terms sized by document frequency](assets/diagrams/technical-word-cloud-2026.svg)
 
@@ -97,13 +97,14 @@ Browse archived PDFs by organization and year, or open the [flat PDF directory](
 Models with a source document, grouped by first release year. Month-only dates reflect the available date precision. Highlights are excerpts, not benchmark comparisons.
 
 <details>
-<summary><b>2026 (328 models)</b></summary>
+<summary><b>2026 (330 models)</b></summary>
 
 | Release Date | Organization | Model | Highlights | Source | Archived PDF or Document Type |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-22 | Moonshot AI | Kimi K3.2 Flash | Meet Kimi K3.2 Flash, our first Flash model for everyday work. 1M context, native image and video input support. Excels at coding, reasoning, and agentic tasks. | https://www.kimi.com/en/blog/kimi-k3-2-flash | Official technical page |
 | 2026-12-21 | Anthropic | Claude Opus 5.6 | See source document. | https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card | System card |
 | 2026-12-21 | OpenAI | GPT-6.2 Cyber | 1 Introduction GPT-6.2 Cyber is a cyber-specialized variant of GPT-6.2 Astra designed for authorized security work, including tasks such as vulnerability discovery, exploit development, and web pentesting. The model has specialized post-training that aims to improve cybersecurity capabilities and reduce cyber refusals. The goal is to expand the security work the model can perform while keeping it within the user’s authorized scope and preserving refusals outside cybersecurity. In our evaluations, GPT-6.2 Cyber demonstrates substantially stronger | https://deploymentsafety.openai.com/gpt-6-2-cyber/gpt-6-2-cyber.pdf | System card |
+| 2026-12-20 | NVIDIA | NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 | NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 is a 4B-parameter looped language model developed by NVIDIA. Built on a hybrid Gated DeltaProduct (GDP) and attention architecture and trained with Elastic Latent Recurrence, Dory2.0 scales inference compute by repeatedly applying a shared block of layers, increasing computation per token without adding parameters. The loop count can be adjusted during inference, allowing a single checkpoint to serve different compute budgets. In our evaluations, additional loops improve reasoning accuracy while reducing the number of | https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/blob/d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be/README.md | Model card |
 | 2026-12-18 | NVIDIA | Nemotron-Labs-Cascade-3-30B-A3B | We introduce Nemotron-Labs Cascade-3, an open 30B Mixture-of-Experts (MoE) model with 3B activated parameters that delivers best-in-class agentic coding capabilities. To get there, we massively scaled environments and data for agentic coding, building nearly 1M environments and tasks across software engineering (SWE), terminal use, front-end coding, cybersecurity, and 3D creation. Cascade-3 builds on our earlier Nemotron-Cascade and Cascade-2 work. It is trained with Cascade RL and multi-domain on-policy distillation (MOPD). | https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/blob/23c98627bbd8895ab66fa8fc4d489e54a0999ffa/README.md | Model card |
 | 2026-12-17 | InclusionAI (Ant Group) | finerich\_8B | FineRich uses HTML to make small visual details traceable. The synthesis pipeline identifies the elements that support an answer, edits their content, and renders the page again. This lets the training data pair a question with both an answer and its location. | https://huggingface.co/inclusionAI/finerich_8B/blob/ee0971d4932f17284582c1344064e80615fde97f/README.md | Model card |
 | 2026-12-17 | InclusionAI (Ant Group) | finerich\_4B | FineRich uses HTML to make small visual details traceable. The synthesis pipeline identifies the elements that support an answer, edits their content, and renders the page again. This lets the training data pair a question with both an answer and its location. | https://huggingface.co/inclusionAI/finerich_4B/blob/5e2a41b8a98e63b5c06a9314942c691e9c0a0aef/README.md | Model card |
@@ -114,6 +115,7 @@ Models with a source document, grouped by first release year. Month-only dates r
 | 2026-12-14 | ByteDance | Seed3 | On component integrity, the model now performs semantic component planning on the reference image: based on its understanding of how the object is put together, it decides which parts should become separate components, then cuts the input model's 3D structure accordingly, making splitting more controllable and more stable. Optimized training strategies and data construction also improve geometric completion in occluded areas, so every split-out piece is completed into a closed, hole-free model on its own. | https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control | Official technical page |
 | 2026-12-12 | DeepSeek | DeepSeek-V4.1-Flash-1214 | Coding-agent benchmarks for DeepSeek-V4.1-Flash-1214 are evaluated using the Claude Code harness. On OSWorld V2.1, scores marked with \* are evaluated on the official offline subset (82 tasks without internet access) to prevent models from retrieving answers online; unmarked scores are cited from their respective official reports. THU-ResearchMath is a private benchmark from Tsinghua University comprising 65 research-level mathematics problems. | https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/1589ebaad349c28fa53ee02584ff0b48c1728522/README.md | Model card |
 | 2026-12-11 | OpenAI | GPT-6.3 Astra | See source document. | https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf | System card |
+| 2026-12-11 | NVIDIA | Amazon-FMR-Ergo-NVFP4 | The NVIDIA Amazon-Ergo NVFP4 model is the quantized version of Amazon's Ergo model, which is an auto-regressive language model that uses an optimized transformer architecture. For more information, please check here. The NVIDIA Amazon-Ergo NVFP4 model is quantized with Model Optimizer. | https://huggingface.co/nvidia/Amazon-FMR-Ergo-NVFP4/blob/8ad79815973eeef1b1d82682a48c0b9f54c0eeaa/README.md | Model card |
 | 2026-12-09 | Meituan | LongCat-AudioDiT2-NAR | LongCat-AudioDiT2 builds on LongCat-AudioDiT by introducing a block-autoregressive variant and a unified post-training framework for both autoregressive (AR) and non-autoregressive (NAR) diffusion TTS. The framework combines few-step distillation with reinforcement learning. | https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B/blob/ee73b9399a2c3ee4dca55de1b3c9006a3e8ec375/README.md | Model card |
 | 2026-12-09 | Thinking Machines Lab | Inkling-2-Mini-Base | Inkling 2 Mini Base is a pretrained multimodal base model (text and image inputs, text outputs) released prior to post-training. It is intended as a research and fine-tuning checkpoint—for example, for character and non-assistant persona training, controlled experiments on midtraining and post-training methods, interpretability research, and direct base-model exploration. It is not intended for direct end-user or production deployment as a chatbot or assistant; for production use, we recommend Inkling 2 Mini. | https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base/blob/b733a3f3232b24bf3f8015d80ca16705d972d40a/README.md | Model card |
 | 2026-12-07 | InclusionAI (Ant Group) | Ling-3.2-flash | We introduce Ling-3.2-flash, a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token. It supports text, image, and video inputs in a 1M-token context window. On DeepSWE, Ling-3.2-flash solves 72.1% of multi-step engineering tasks in existing codebases, up from 59.7% for Ling-3.1-flash-1019. It also completes 19.1% of the terminal-based scientific workflows on Terminal-Bench-Science 0.1, more than four times the earlier model’s 4.3% pass rate. Its overall Artificial Analysis Intelligence Index v5.0.2 score rises | https://huggingface.co/inclusionAI/Ling-3.2-flash/blob/e3042e5f03c61d012b1574a0956bb03b16f464fc/README.md | Model card |

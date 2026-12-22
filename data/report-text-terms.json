@@ -1306,6 +1306,37 @@
         "Weight Quantization"
       ]
     },
+    "3d4f1e74224bef493b8f77995fa5f74e4da99bbdfde4564143cf818e6bea788c": {
+      "check_on": "2036-12-19",
+      "revision": "a021b9c503273b30698f4866cb4cdf95bfdbef18539ded2d78f8e1de8cb119e6",
+      "source": "model card",
+      "terms": [
+        "Agentic Coding",
+        "Chain of Thought",
+        "Elastic Inference",
+        "Fine-tuning",
+        "Function Calling",
+        "GRPO",
+        "Instruction Tuning",
+        "KV Cache",
+        "Long Context",
+        "Policy Optimization",
+        "Post-training",
+        "Pre-training",
+        "Prefix Caching",
+        "Reasoning",
+        "Recurrent Attention",
+        "Reinforcement Learning",
+        "Retrieval",
+        "RLHF",
+        "Self Speculative Decoding",
+        "Speculative Decoding",
+        "Supervised Fine-tuning",
+        "Synthetic Data",
+        "Tool Use",
+        "Training Data"
+      ]
+    },
     "3e701eed2887d31237c500ee3ca669545886f537520c4d0d301b2bef2ef65d7d": {
       "check_on": "2036-11-10",
       "revision": "8659ad16b11767f9b0b35889145c05ac32a377c66bd91d8c6d3c50f2e35779ec",
@@ -5876,6 +5907,15 @@
         "Vision-Language",
         "Window Context",
         "Window Reasoning"
+      ]
+    },
+    "f7c8842531594928af13245d604fadc5d1ae3c2d9c11c51e647ef5263a87408f": {
+      "check_on": "2036-12-19",
+      "revision": "3953b8a0094df36363a68a6b76795b1f152aac136c3afdf08cb8793aa931b357",
+      "source": "model card",
+      "terms": [
+        "Quantization",
+        "Retrieval"
       ]
     },
     "fa36527dbed672d422cfdc7addf489a85977ce0343a376a96038e222a0ca6253": {
