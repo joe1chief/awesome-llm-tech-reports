@@ -84,3 +84,22 @@ historical comparison is reported as **N/A**, not as zero or a confirmed win.
 - A changed seed does not authorize bulk LLM replay. Deep Track reports the new
   scope in dry-run; live publication fails closed until the verified cohort has
   been explicitly migrated.
+
+The v1.0 registry currently contains **55** rows in five categories (the count is
+of registry entities, not distinct legal employers; some rows are grouped).
+OpenAlex ID wins over exact provider display name, then regexes match only
+`authorships[].raw_affiliation_strings`. Exclusions apply to that affiliation
+text, not paper abstracts. The cache stores exact results per search name,
+with bounded lookup work in each job; reruns resume unqueried names. A
+`--institution` filter is optional and uses canonical OpenAlex institution IDs,
+without dropping other authors' affiliations from matching papers.
+GitHub owners can associate a code link or framework release with one or more
+entities; those links are not paper affiliations. Fresh enrichment receipts
+pin the registry hash; old affiliations with no current registry receipt do not
+count in the new flagship-share denominator. The 6-month institution count
+itself remains a union of observed IDs.
+
+Both Atlas matrices read the generated `institution-display.json` join from the
+same registry as the Phase 1 `--institution-map` export. The display join
+leaves source publisher strings, sealed evidence, and historical signal
+snapshots intact. Unknown publisher labels keep their original spelling.

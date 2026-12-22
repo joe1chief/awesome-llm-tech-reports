@@ -183,8 +183,29 @@ function citedList(items, ctx, open) {
   return list;
 }
 
-function disclosure(parent, statistics) {
-  const source = records(statistics?.disclosure_matrix);
+async function institutionDisplay() {
+  try {
+    const response = await fetch(new URL('./institution-display.json', import.meta.url));
+    if (response.ok) return new Map(Object.entries((await response.json()).publishers ?? {}));
+  } catch { /* keep the factual publisher spelling when the display registry is unavailable */ }
+  return new Map();
+}
+
+export function combineDisclosure(rows, labels) {
+  const cells = new Map();
+  for (const source of records(rows)) {
+    const entry = labels.get(source.organization);
+    const organization = entry?.publisher ?? source.organization;
+    const id = JSON.stringify([entry?.institution_id ?? organization, source.disclosure_tier, source.domain]);
+    if (!cells.has(id)) cells.set(id, {...source, organization, N: 0, observed: 0, unknown: 0, not_applicable: 0});
+    const cell = cells.get(id);
+    for (const key of ['N', 'observed', 'unknown', 'not_applicable']) cell[key] += source[key];
+  }
+  return [...cells.values()];
+}
+
+function disclosure(parent, statistics, labels) {
+  const source = combineDisclosure(statistics?.disclosure_matrix, labels);
   parent.append(el('h3', 'Disclosure completeness'));
   const explanation = el('p', 'Cells show source-checked concept coverage, not adoption. “Not Disclosed in this snapshot” also includes unprocessed or unverified sources. Only an explicit ablation can show rejection.', 'atlas-note');
   parent.append(explanation);
@@ -235,7 +256,8 @@ function disclosure(parent, statistics) {
   render();
 }
 
-function design(parent, data, ctx, open) {
+function design(parent, data, ctx, open, labels) {
+  const institution = (unit) => labels.get(unit.publisher)?.publisher ?? unit.publisher;
   parent.append(el('h3', 'Design space'));
   parent.append(el('p', 'Compare documented technical choices for the same problem. Multiple techniques can coexist in one recipe; no evidence is not a negative result and observed concentration is not an industry standard.', 'atlas-note'));
   const relevant = ctx.edges.filter((r) =>
@@ -251,7 +273,7 @@ function design(parent, data, ctx, open) {
     const selected = selectGroup.value;
     const cohort = relevant.filter((r) => groupOf(r) === selected);
     const initiatives = [...new Set(cohort.map((r) => r.release_unit_id))].map((id) => ctx.units.get(id))
-      .sort((a, b) => byText(a.publisher, b.publisher) || byText(a.name, b.name));
+      .sort((a, b) => byText(institution(a), institution(b)) || byText(a.name, b.name));
     body.replaceChildren();
     if (!cohort.length) {
       body.append(el('p', `${notDisclosed} for this problem group.`, 'atlas-note'));
@@ -272,7 +294,7 @@ function design(parent, data, ctx, open) {
       ['Institution / ReleaseUnit', 'Documented adoption', 'Rejected in ablation']);
     for (const unit of initiatives) {
       const unitRows = cohort.filter((r) => r.release_unit_id === unit.release_unit_id);
-      const tr = row(tbody, `${unit.publisher} · ${unit.name}`);
+      const tr = row(tbody, `${institution(unit)} · ${unit.name}`);
       for (const relation of ['adopts', 'rejects_in_ablation']) {
         const td = el('td');
         td.append(citedList(unitRows.filter((r) => r.relation === relation), ctx, open));
@@ -284,7 +306,8 @@ function design(parent, data, ctx, open) {
   render();
 }
 
-export function matrix(root, data) {
+export async function matrix(root, data) {
+  const labels = await institutionDisplay();
   const ctx = catalog(data);
   const controls = el('div', null, 'atlas-controls');
   const view = select(controls, 'Matrix view', [['disclosure', 'Disclosure completeness'], ['design', 'Design space']]);
@@ -293,8 +316,8 @@ export function matrix(root, data) {
   const open = evidencePanel(root, ctx);
   function render() {
     current.replaceChildren();
-    if (view.value === 'design') design(current, data, ctx, open);
-    else disclosure(current, data.statistics);
+    if (view.value === 'design') design(current, data, ctx, open, labels);
+    else disclosure(current, data.statistics, labels);
   }
   view.addEventListener('change', render);
   render();

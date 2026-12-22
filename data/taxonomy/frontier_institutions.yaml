@@ -1,99 +1,890 @@
-# An explicit research cohort, not a definition of all frontier labs.
-# Unresolved IDs stay absent; aliases match exact normalized institution names only.
-version: 2
+version: "1.0.0"
+schema_version: "2.0"
+updated_at: "2026-12-08"
+
+# 匹配优先级约定（供 analytics/signals/ingest_openalex.py 实现）：
+# 1. openalex_ids（精确匹配，支持运行时自动水合缓存）
+# 2. openalex_display_names（大小写不敏感精确匹配 OpenAlex institutions[].display_name）
+# 3. raw_affiliation_patterns（正则匹配 authorships[].raw_affiliation_strings，命中 exclude_patterns 时丢弃）
+# 4. github_orgs（用于关联代码仓库链接与 ingest_infra_releases.py 框架落地信号）
+
+categories:
+  - frontier_foundation_lab       # 主力前沿基模实验室
+  - bigtech_ai_research           # 科技大厂 AI 研究院/基模部门
+  - infra_hardware_and_framework  # 算力芯片与开源训练/推理框架核心团队
+  - open_research_institute       # 非营利/开放科学研究机构
+  - top_academic_ai_group         # 顶尖高校 AI 算法与系统研究组
+
+signal_tiers:
+  tier_1_flagship:
+    weight: 1.0
+    description: "Direct flagship model publishers and core hardware/serving stack owners."
+  tier_2_ecosystem_and_academic:
+    weight: 0.7
+    description: "Leading open institutes, framework maintainers, and top academic AI/systems labs."
+
 institutions:
+  # ============================================================================
+  # 1. GLOBAL FRONTIER LABS & BIGTECH AI (US / EU / JP / AE)
+  # ============================================================================
   - institution_id: openai
-    label: OpenAI
-    tier: tier_1_flagship
-    openalex_display_names: [OpenAI]
-    model_families: [GPT, o-series]
-    openalex_ids: [I4210161460]
-    aliases: [OpenAI, OpenAI (United States)]
+    canonical_name: "OpenAI"
+    category: frontier_foundation_lab
+    signal_tier: tier_1_flagship
+    region: US
+    model_families: ["GPT", "o1", "o3", "o4", "gpt-oss"]
+    github_orgs: ["openai"]
+    openalex_ids: []
+    openalex_display_names: ["OpenAI", "OpenAI (United States)"]
+    raw_affiliation_patterns:
+      - "\\bOpenAI\\b"
+    exclude_patterns: []
+
   - institution_id: anthropic
-    label: Anthropic
-    tier: tier_1_flagship
-    openalex_display_names: [Anthropic]
-    model_families: [Claude]
-    openalex_ids: [I4387930290]
-    aliases: [Anthropic, Anthropic (United States)]
+    canonical_name: "Anthropic"
+    category: frontier_foundation_lab
+    signal_tier: tier_1_flagship
+    region: US
+    model_families: ["Claude"]
+    github_orgs: ["anthropics"]
+    openalex_ids: []
+    openalex_display_names: ["Anthropic", "Anthropic (United States)"]
+    raw_affiliation_patterns:
+      - "\\bAnthropic\\b"
+    exclude_patterns:
+      - "anthropic principle"
+      - "anthropogenic"
+
   - institution_id: google_deepmind
-    label: Google DeepMind
-    tier: tier_1_flagship
-    openalex_display_names: [Google DeepMind, DeepMind]
-    model_families: [Gemini, Gemma]
+    canonical_name: "Google DeepMind"
+    category: bigtech_ai_research
+    signal_tier: tier_1_flagship
+    region: US
+    model_families: ["Gemini", "Gemma"]
+    github_orgs: ["google-deepmind", "google-research", "google"]
     openalex_ids: []
-    aliases: [Google DeepMind, DeepMind, Google DeepMind (United Kingdom)]
-  - institution_id: meta
-    label: Meta
-    tier: tier_1_flagship
-    openalex_display_names: [Meta Platforms, Meta Platforms (United States)]
-    model_families: [Llama]
+    openalex_display_names:
+      - "Google DeepMind"
+      - "DeepMind (United Kingdom)"
+      - "Google (United States)"
+      - "Google Research"
+    raw_affiliation_patterns:
+      - "\\bGoogle DeepMind\\b"
+      - "\\bDeepMind\\b"
+      - "\\bGoogle Research\\b"
+      - "\\bGoogle Brain\\b"
+      - "\\bGoogle Cloud AI\\b"
+    exclude_patterns: []
+
+  - institution_id: meta_ai
+    canonical_name: "Meta AI"
+    category: bigtech_ai_research
+    signal_tier: tier_1_flagship
+    region: US
+    model_families: ["Llama"]
+    github_orgs: ["meta-llama", "facebookresearch", "pytorch"]
     openalex_ids: []
-    aliases: [Meta Platforms, Meta Platforms (United States), Meta AI, Facebook AI Research]
-  - institution_id: nvidia
-    label: NVIDIA
-    tier: tier_1_flagship
-    openalex_display_names: [NVIDIA, NVIDIA (United States)]
-    model_families: [Nemotron]
+    openalex_display_names:
+      - "Meta (United States)"
+      - "Meta (Israel)"
+      - "Facebook (United States)"
+      - "Meta AI"
+    raw_affiliation_patterns:
+      - "\\bMeta AI\\b"
+      - "\\bMeta GenAI\\b"
+      - "\\bMeta Superintelligence\\b"
+      - "\\bFAIR,? Meta\\b"
+      - "\\bMeta Platforms\\b"
+      - "\\bFacebook AI Research\\b"
+    exclude_patterns:
+      - "metamaterial"
+      - "metadata"
+      - "meta-analysis"
+      - "metabolism"
+
+  - institution_id: xai
+    canonical_name: "xAI"
+    category: frontier_foundation_lab
+    signal_tier: tier_1_flagship
+    region: US
+    model_families: ["Grok"]
+    github_orgs: ["xai-org"]
     openalex_ids: []
-    aliases: [NVIDIA, NVIDIA (United States), NVIDIA Research]
-  - institution_id: microsoft
-    label: Microsoft
-    tier: tier_1_flagship
-    openalex_display_names: [Microsoft, Microsoft (United States)]
-    model_families: [Phi]
+    openalex_display_names: ["xAI", "xAI (United States)"]
+    raw_affiliation_patterns:
+      - "(?<![A-Za-z])xAI\\b"
+      - "\\bx\\.ai\\b"
+    exclude_patterns:
+      - "explainable AI"
+      - "XAI method"
+      - "XAI framework"
+      - "(?-i:\\bXAI\\b)"
+
+  - institution_id: mistral_ai
+    canonical_name: "Mistral AI"
+    category: frontier_foundation_lab
+    signal_tier: tier_1_flagship
+    region: EU
+    model_families: ["Mistral", "Mixtral", "Codestral", "Pixtral", "Magistral"]
+    github_orgs: ["mistralai"]
     openalex_ids: []
-    aliases: [Microsoft, Microsoft (United States), Microsoft Research, Microsoft Research Asia]
+    openalex_display_names: ["Mistral AI", "Mistral AI (France)"]
+    raw_affiliation_patterns:
+      - "\\bMistral AI\\b"
+    exclude_patterns:
+      - "mistral wind"
+
+  - institution_id: microsoft_research
+    canonical_name: "Microsoft Research"
+    category: bigtech_ai_research
+    signal_tier: tier_1_flagship
+    region: US
+    model_families: ["Phi", "MAI"]
+    github_orgs: ["microsoft", "deepspeedai"]
+    openalex_ids: []
+    openalex_display_names:
+      - "Microsoft Research (United Kingdom)"
+      - "Microsoft Research Asia (China)"
+      - "Microsoft (United States)"
+      - "Microsoft Research"
+    raw_affiliation_patterns:
+      - "\\bMicrosoft Research\\b"
+      - "\\bMicrosoft AI\\b"
+      - "\\bMicrosoft Corporation\\b"
+    exclude_patterns: []
+
+  - institution_id: apple_mlr
+    canonical_name: "Apple"
+    category: bigtech_ai_research
+    signal_tier: tier_1_flagship
+    region: US
+    model_families: ["Apple Foundation Models", "AFM", "OpenELM"]
+    github_orgs: ["apple", "ml-explore"]
+    openalex_ids: []
+    openalex_display_names: ["Apple (United States)", "Apple Inc."]
+    raw_affiliation_patterns:
+      - "\\bApple Inc\\b"
+      - "\\bApple Machine Learning\\b"
+      - "\\bApple AI/ML\\b"
+      - "(^|,\\s*)Apple(,|$)"
+    exclude_patterns:
+      - "apple orchard"
+      - "apple tree"
+      - "malus"
+
+  - institution_id: amazon_ai
+    canonical_name: "Amazon / AWS AI"
+    category: bigtech_ai_research
+    signal_tier: tier_1_flagship
+    region: US
+    model_families: ["Nova", "Titan"]
+    github_orgs: ["aws", "awslabs", "amazon-science"]
+    openalex_ids: []
+    openalex_display_names:
+      - "Amazon (United States)"
+      - "Amazon Web Services"
+      - "AWS AI Labs"
+    raw_affiliation_patterns:
+      - "\\bAmazon AGI\\b"
+      - "\\bAmazon Science\\b"
+      - "\\bAWS AI\\b"
+      - "\\bAmazon Web Services\\b"
+    exclude_patterns:
+      - "amazon basin"
+      - "amazon rainforest"
+      - "amazon river"
+      - "amazon science.{0,30}rainforest"
+
+  - institution_id: cohere
+    canonical_name: "Cohere"
+    category: frontier_foundation_lab
+    signal_tier: tier_1_flagship
+    region: CA
+    model_families: ["Command", "Aya"]
+    github_orgs: ["cohere-ai"]
+    openalex_ids: []
+    openalex_display_names: ["Cohere", "Cohere For AI", "Cohere Labs"]
+    raw_affiliation_patterns:
+      - "\\bCohere\\b"
+      - "\\bCohere For AI\\b"
+      - "\\bCohere Labs\\b"
+    exclude_patterns:
+      - "coherence"
+
+  - institution_id: ibm_research
+    canonical_name: "IBM Research"
+    category: bigtech_ai_research
+    signal_tier: tier_2_ecosystem_and_academic
+    region: US
+    model_families: ["Granite"]
+    github_orgs: ["ibm-granite", "IBM"]
+    openalex_ids: []
+    openalex_display_names: ["IBM Research", "IBM (United States)"]
+    raw_affiliation_patterns:
+      - "\\bIBM Research\\b"
+      - "\\bIBM AI\\b"
+    exclude_patterns: []
+
+  - institution_id: sakana_ai
+    canonical_name: "Sakana AI"
+    category: frontier_foundation_lab
+    signal_tier: tier_2_ecosystem_and_academic
+    region: JP
+    model_families: ["EvoLLM", "AI Scientist"]
+    github_orgs: ["SakanaAI"]
+    openalex_ids: []
+    openalex_display_names: ["Sakana AI"]
+    raw_affiliation_patterns:
+      - "\\bSakana AI\\b"
+    exclude_patterns: []
+
+  - institution_id: mbzuai_tii
+    canonical_name: "MBZUAI & TII (UAE)"
+    category: open_research_institute
+    signal_tier: tier_2_ecosystem_and_academic
+    region: AE
+    model_families: ["Falcon", "K2", "Jais"]
+    github_orgs: ["tiiuae", "LLM360"]
+    openalex_ids: []
+    openalex_display_names:
+      - "Mohamed bin Zayed University of Artificial Intelligence"
+      - "Technology Innovation Institute"
+    raw_affiliation_patterns:
+      - "\\bMBZUAI\\b"
+      - "\\bMohamed bin Zayed University\\b"
+      - "\\bTechnology Innovation Institute\\b"
+    exclude_patterns: []
+
+  # ============================================================================
+  # 2. CHINA FRONTIER LABS & BIGTECH AI
+  # ============================================================================
   - institution_id: deepseek
-    label: DeepSeek
-    tier: tier_1_flagship
-    openalex_display_names: [DeepSeek, DeepSeek (China)]
-    model_families: [DeepSeek]
+    canonical_name: "DeepSeek"
+    category: frontier_foundation_lab
+    signal_tier: tier_1_flagship
+    region: CN
+    model_families: ["DeepSeek", "DeepSeek-V2", "DeepSeek-V3", "DeepSeek-R1"]
+    github_orgs: ["deepseek-ai"]
     openalex_ids: []
-    aliases: [DeepSeek, DeepSeek AI, DeepSeek (China)]
-  - institution_id: alibaba
-    label: Alibaba
-    tier: tier_1_flagship
-    openalex_display_names: [Alibaba Group, Alibaba (China)]
-    model_families: [Qwen]
+    openalex_display_names: ["DeepSeek", "DeepSeek-AI", "High-Flyer"]
+    raw_affiliation_patterns:
+      - "\\bDeepSeek\\b"
+      - "\\bDeepSeek-AI\\b"
+      - "\\bHigh-Flyer AI\\b"
+    exclude_patterns: []
+
+  - institution_id: alibaba_qwen
+    canonical_name: "Alibaba (Qwen / Tongyi)"
+    category: bigtech_ai_research
+    signal_tier: tier_1_flagship
+    region: CN
+    model_families: ["Qwen", "QwQ", "QVQ", "Wan"]
+    github_orgs: ["QwenLM", "alibaba", "modelscope"]
     openalex_ids: []
-    aliases: [Alibaba Group, Alibaba (China), Alibaba Group (China), Alibaba Cloud, Alibaba DAMO Academy, Qwen Team]
-  - institution_id: bytedance
-    label: ByteDance
-    tier: tier_1_flagship
-    openalex_display_names: [ByteDance, ByteDance (China)]
-    model_families: [Seed]
+    openalex_display_names:
+      - "Alibaba Group (China)"
+      - "Alibaba Cloud"
+      - "DAMO Academy"
+    raw_affiliation_patterns:
+      - "\\bQwen Team\\b"
+      - "\\bTongyi Lab\\b"
+      - "\\bAlibaba Group\\b"
+      - "\\bAlibaba Cloud\\b"
+      - "\\bDAMO Academy\\b"
+    exclude_patterns: []
+
+  - institution_id: bytedance_seed
+    canonical_name: "ByteDance Seed"
+    category: bigtech_ai_research
+    signal_tier: tier_1_flagship
+    region: CN
+    model_families: ["Doubao", "Seed", "UI-TARS"]
+    github_orgs: ["ByteDance-Seed", "bytedance", "volcengine"]
     openalex_ids: []
-    aliases: [ByteDance, ByteDance (China), ByteDance Seed]
-  - institution_id: tencent
-    label: Tencent
-    tier: tier_1_flagship
-    openalex_display_names: [Tencent, Tencent (China)]
-    model_families: [Hunyuan]
+    openalex_display_names:
+      - "ByteDance (China)"
+      - "ByteDance (United States)"
+      - "ByteDance Seed"
+    raw_affiliation_patterns:
+      - "\\bByteDance\\b"
+      - "\\bByteDance Seed\\b"
+      - "\\bDoubao Team\\b"
+      - "\\bVolcengine\\b"
+    exclude_patterns: ["plant seed", "seed germination", "seed dormancy"]
+
+  - institution_id: tencent_hunyuan
+    canonical_name: "Tencent (Hunyuan / AI Lab)"
+    category: bigtech_ai_research
+    signal_tier: tier_1_flagship
+    region: CN
+    model_families: ["Hunyuan"]
+    github_orgs: ["Tencent", "Tencent-Hunyuan"]
     openalex_ids: []
-    aliases: [Tencent, Tencent (China), Tencent AI Lab, Tencent Hunyuan]
-  - institution_id: zhipu
-    label: Zhipu AI
-    tier: tier_1_flagship
-    aliases: [Zhipu, Zhipu AI, Z.ai]
+    openalex_display_names:
+      - "Tencent (China)"
+      - "Tencent AI Lab"
+    raw_affiliation_patterns:
+      - "\\bTencent\\b"
+      - "\\bHunyuan\\b"
+      - "\\bTencent AI Lab\\b"
+    exclude_patterns: []
+
+  - institution_id: ant_group_inclusion
+    canonical_name: "Ant Group (InclusionAI)"
+    category: bigtech_ai_research
+    signal_tier: tier_1_flagship
+    region: CN
+    model_families: ["Ling", "Ring", "Ming", "Bailing"]
+    github_orgs: ["inclusionAI", "antgroup"]
     openalex_ids: []
-    openalex_display_names: [Zhipu AI]
-    model_families: [GLM]
-  - institution_id: tsinghua
-    label: Tsinghua University
-    tier: tier_2_university
-    aliases: [Tsinghua University, 清华大学]
+    openalex_display_names:
+      - "Ant Group (China)"
+      - "Ant Financial"
+      - "InclusionAI"
+    raw_affiliation_patterns:
+      - "\\bAnt Group\\b"
+      - "\\bInclusionAI\\b"
+      - "\\bAnt Research\\b"
+    exclude_patterns:
+      - "ant colony"
+      - "antlion"
+
+  - institution_id: moonshot_ai
+    canonical_name: "Moonshot AI (Kimi)"
+    category: frontier_foundation_lab
+    signal_tier: tier_1_flagship
+    region: CN
+    model_families: ["Kimi"]
+    github_orgs: ["MoonshotAI", "kvcache-ai"]
     openalex_ids: []
-    openalex_display_names: [Tsinghua University]
+    openalex_display_names: ["Moonshot AI", "Moonshot AI (China)"]
+    raw_affiliation_patterns:
+      - "\\bMoonshot AI\\b"
+      - "\\bKimi Team\\b"
+    exclude_patterns: []
+
+  - institution_id: zhipu_ai
+    canonical_name: "Zhipu AI (Z.ai / GLM)"
+    category: frontier_foundation_lab
+    signal_tier: tier_1_flagship
+    region: CN
+    model_families: ["GLM", "ChatGLM", "AutoGLM"]
+    github_orgs: ["zai-org", "THUDM"]
+    openalex_ids: []
+    openalex_display_names: ["Zhipu AI", "Z.ai"]
+    raw_affiliation_patterns:
+      - "\\bZhipu AI\\b"
+      - "\\bZ\\.ai\\b"
+      - "\\bGLM Team\\b"
+    exclude_patterns: []
+
+  - institution_id: minimax
+    canonical_name: "MiniMax"
+    category: frontier_foundation_lab
+    signal_tier: tier_1_flagship
+    region: CN
+    model_families: ["MiniMax"]
+    github_orgs: ["MiniMax-AI"]
+    openalex_ids: []
+    openalex_display_names: ["MiniMax", "MiniMax (China)"]
+    raw_affiliation_patterns:
+      - "\\bMiniMax\\b"
+    exclude_patterns:
+      - "minimax optimization"
+      - "minimax regret"
+      - "minimax theorem"
+      - "minimax estimator"
+      - "minimax game theory"
+
+  - institution_id: stepfun
+    canonical_name: "StepFun"
+    category: frontier_foundation_lab
+    signal_tier: tier_1_flagship
+    region: CN
+    model_families: ["Step"]
+    github_orgs: ["stepfun-ai"]
+    openalex_ids: []
+    openalex_display_names: ["StepFun", "StepFun (China)"]
+    raw_affiliation_patterns:
+      - "\\bStepFun\\b"
+    exclude_patterns: []
+
+  - institution_id: baidu
+    canonical_name: "Baidu"
+    category: bigtech_ai_research
+    signal_tier: tier_1_flagship
+    region: CN
+    model_families: ["ERNIE"]
+    github_orgs: ["PaddlePaddle", "baidu"]
+    openalex_ids: []
+    openalex_display_names: ["Baidu (China)", "Baidu Research"]
+    raw_affiliation_patterns:
+      - "\\bBaidu\\b"
+      - "\\bBaidu Research\\b"
+    exclude_patterns: []
+
+  - institution_id: huawei_noah
+    canonical_name: "Huawei (Noah's Ark / Ascend)"
+    category: bigtech_ai_research
+    signal_tier: tier_1_flagship
+    region: CN
+    model_families: ["Pangu", "openPangu"]
+    github_orgs: ["huawei-noah", "Ascend"]
+    openalex_ids: []
+    openalex_display_names:
+      - "Huawei Technologies (China)"
+      - "Huawei Noah's Ark Lab"
+    raw_affiliation_patterns:
+      - "\\bHuawei\\b"
+      - "\\bNoah'?s Ark Lab\\b"
+    exclude_patterns: []
+
+  - institution_id: meituan_longcat
+    canonical_name: "Meituan (LongCat)"
+    category: bigtech_ai_research
+    signal_tier: tier_2_ecosystem_and_academic
+    region: CN
+    model_families: ["LongCat"]
+    github_orgs: ["meituan-longcat", "meituan"]
+    openalex_ids: []
+    openalex_display_names: ["Meituan (China)"]
+    raw_affiliation_patterns:
+      - "\\bMeituan\\b"
+      - "\\bLongCat Team\\b"
+    exclude_patterns: []
+
+  - institution_id: modelbest_openbmb
+    canonical_name: "ModelBest / OpenBMB"
+    category: frontier_foundation_lab
+    signal_tier: tier_2_ecosystem_and_academic
+    region: CN
+    model_families: ["MiniCPM"]
+    github_orgs: ["OpenBMB"]
+    openalex_ids: []
+    openalex_display_names: ["ModelBest", "OpenBMB"]
+    raw_affiliation_patterns:
+      - "\\bModelBest\\b"
+      - "\\bOpenBMB\\b"
+    exclude_patterns: []
+
+  - institution_id: xiaomi_mimo
+    canonical_name: "Xiaomi (MiMo)"
+    category: bigtech_ai_research
+    signal_tier: tier_2_ecosystem_and_academic
+    region: CN
+    model_families: ["MiMo"]
+    github_orgs: ["XiaomiMiMo"]
+    openalex_ids: []
+    openalex_display_names: ["Xiaomi (China)"]
+    raw_affiliation_patterns:
+      - "\\bXiaomi\\b"
+      - "\\bXiaomi MiMo\\b"
+    exclude_patterns: []
+
+  - institution_id: shanghai_ai_lab
+    canonical_name: "Shanghai AI Laboratory"
+    category: open_research_institute
+    signal_tier: tier_2_ecosystem_and_academic
+    region: CN
+    model_families: ["InternLM", "InternVL"]
+    github_orgs: ["InternLM", "open-compass", "OpenGVLab"]
+    openalex_ids: []
+    openalex_display_names: ["Shanghai Artificial Intelligence Laboratory"]
+    raw_affiliation_patterns:
+      - "\\bShanghai AI Lab(oratory)?\\b"
+      - "\\bShanghai Artificial Intelligence Laboratory\\b"
+    exclude_patterns: []
+
+  - institution_id: baai
+    canonical_name: "BAAI (Beijing Academy of AI)"
+    category: open_research_institute
+    signal_tier: tier_2_ecosystem_and_academic
+    region: CN
+    model_families: ["Aquila", "BGE", "Emu"]
+    github_orgs: ["FlagOpen"]
+    openalex_ids: []
+    openalex_display_names: ["Beijing Academy of Artificial Intelligence"]
+    raw_affiliation_patterns:
+      - "\\bBAAI\\b"
+      - "\\bBeijing Academy of Artificial Intelligence\\b"
+    exclude_patterns: []
+
+  # ============================================================================
+  # 3. HARDWARE, CORE OPEN-SOURCE INFRA & OPEN RESEARCH INSTITUTES
+  # ============================================================================
+  - institution_id: nvidia
+    canonical_name: "NVIDIA"
+    category: infra_hardware_and_framework
+    signal_tier: tier_1_flagship
+    region: US
+    model_families: ["Nemotron", "Cosmos"]
+    github_orgs: ["NVIDIA", "ai-dynamo", "NVIDIA-NeMo"]
+    openalex_ids: []
+    openalex_display_names: ["Nvidia (United States)", "NVIDIA Research"]
+    raw_affiliation_patterns:
+      - "\\bNVIDIA\\b"
+      - "\\bNvidia Research\\b"
+    exclude_patterns: []
+
+  - institution_id: amd
+    canonical_name: "AMD"
+    category: infra_hardware_and_framework
+    signal_tier: tier_2_ecosystem_and_academic
+    region: US
+    model_families: ["Instella"]
+    github_orgs: ["ROCm", "AMDResearch"]
+    openalex_ids: []
+    openalex_display_names: ["Advanced Micro Devices (United States)"]
+    raw_affiliation_patterns:
+      - "\\bAMD Research\\b"
+      - "\\bAdvanced Micro Devices\\b"
+    exclude_patterns:
+      - "age-related macular degeneration"
+
+  - institution_id: vllm_project
+    canonical_name: "vLLM Project"
+    category: infra_hardware_and_framework
+    signal_tier: tier_1_flagship
+    region: Global
+    model_families: []
+    github_orgs: ["vllm-project"]
+    openalex_ids: []
+    openalex_display_names: []
+    raw_affiliation_patterns:
+      - "\\bvLLM Project\\b"
+      - "\\bvLLM Team\\b"
+    exclude_patterns: []
+
+  - institution_id: sglang_lmsys
+    canonical_name: "LMSYS / SGLang"
+    category: infra_hardware_and_framework
+    signal_tier: tier_1_flagship
+    region: Global
+    model_families: []
+    github_orgs: ["sgl-project", "lm-sys", "flashinfer-ai"]
+    openalex_ids: []
+    openalex_display_names: ["LMSYS Org"]
+    raw_affiliation_patterns:
+      - "\\bLMSYS\\b"
+      - "\\bSGLang\\b"
+    exclude_patterns: []
+
+  - institution_id: llmd_redhat
+    canonical_name: "llm-d / Red Hat AI"
+    category: infra_hardware_and_framework
+    signal_tier: tier_2_ecosystem_and_academic
+    region: US
+    model_families: []
+    github_orgs: ["llm-d", "kserve", "neuralmagic"]
+    openalex_ids: []
+    openalex_display_names: ["Red Hat (United States)", "Neural Magic"]
+    raw_affiliation_patterns:
+      - "\\bRed Hat\\b"
+      - "\\bNeural Magic\\b"
+      - "\\bllm-d\\b"
+    exclude_patterns: []
+
+  - institution_id: lmcache_team
+    canonical_name: "LMCache / Tensormesh"
+    category: infra_hardware_and_framework
+    signal_tier: tier_2_ecosystem_and_academic
+    region: US
+    model_families: []
+    github_orgs: ["LMCache"]
+    openalex_ids: []
+    openalex_display_names: []
+    raw_affiliation_patterns:
+      - "\\bLMCache\\b"
+      - "\\bTensormesh\\b"
+    exclude_patterns: []
+
+  - institution_id: huggingface
+    canonical_name: "Hugging Face"
+    category: open_research_institute
+    signal_tier: tier_1_flagship
+    region: Global
+    model_families: ["SmolLM", "StarCoder", "Zephyr"]
+    github_orgs: ["huggingface"]
+    openalex_ids: []
+    openalex_display_names: ["Hugging Face", "Hugging Face (United States)"]
+    raw_affiliation_patterns:
+      - "\\bHugging ?Face\\b"
+    exclude_patterns: []
+
+  - institution_id: ai2
+    canonical_name: "Allen Institute for AI (AI2)"
+    category: open_research_institute
+    signal_tier: tier_1_flagship
+    region: US
+    model_families: ["OLMo", "Molmo", "Tulu"]
+    github_orgs: ["allenai"]
+    openalex_ids: []
+    openalex_display_names: ["Allen Institute for Artificial Intelligence"]
+    raw_affiliation_patterns:
+      - "\\bAllen Institute for AI\\b"
+      - "\\bAllen Institute for Artificial Intelligence\\b"
+      - "\\bAI2\\b"
+    exclude_patterns: []
+
+  - institution_id: together_ai
+    canonical_name: "Together AI"
+    category: infra_hardware_and_framework
+    signal_tier: tier_2_ecosystem_and_academic
+    region: US
+    model_families: ["RedPajama"]
+    github_orgs: ["togethercomputer"]
+    openalex_ids: []
+    openalex_display_names: ["Together AI", "Together Computer"]
+    raw_affiliation_patterns:
+      - "\\bTogether AI\\b"
+      - "\\bTogether Computer\\b"
+    exclude_patterns: []
+
+  - institution_id: databricks_mosaic
+    canonical_name: "Databricks / MosaicML"
+    category: infra_hardware_and_framework
+    signal_tier: tier_2_ecosystem_and_academic
+    region: US
+    model_families: ["DBRX", "MPT"]
+    github_orgs: ["databricks", "mosaicml"]
+    openalex_ids: []
+    openalex_display_names: ["Databricks (United States)", "MosaicML"]
+    raw_affiliation_patterns:
+      - "\\bDatabricks\\b"
+      - "\\bMosaicML\\b"
+    exclude_patterns: []
+
+  - institution_id: eleutherai
+    canonical_name: "EleutherAI"
+    category: open_research_institute
+    signal_tier: tier_2_ecosystem_and_academic
+    region: Global
+    model_families: ["Pythia", "GPT-NeoX"]
+    github_orgs: ["EleutherAI"]
+    openalex_ids: []
+    openalex_display_names: ["EleutherAI"]
+    raw_affiliation_patterns:
+      - "\\bEleutherAI\\b"
+    exclude_patterns: []
+
+  # ============================================================================
+  # 4. TOP ACADEMIC AI & SYSTEMS RESEARCH GROUPS
+  # ============================================================================
+  - institution_id: stanford
+    canonical_name: "Stanford University"
+    category: top_academic_ai_group
+    signal_tier: tier_2_ecosystem_and_academic
+    region: US
+    model_families: []
+    github_orgs: ["stanford-crfm", "HazyResearch", "ScalingIntelligence"]
+    openalex_ids: []
+    openalex_display_names: ["Stanford University"]
+    raw_affiliation_patterns:
+      - "\\bStanford University\\b"
+      - "\\bStanford CRFM\\b"
+    exclude_patterns: []
+
   - institution_id: uc_berkeley
-    label: UC Berkeley
-    tier: tier_2_university
-    aliases: [UC Berkeley, University of California Berkeley, "University of California, Berkeley"]
+    canonical_name: "UC Berkeley (BAIR / Sky Lab)"
+    category: top_academic_ai_group
+    signal_tier: tier_2_ecosystem_and_academic
+    region: US
+    model_families: []
+    github_orgs: ["SkyComputing", "Berkeley-Function-Calling-Leaderboard"]
     openalex_ids: []
     openalex_display_names: ["University of California, Berkeley"]
-  - institution_id: vllm_project
-    label: vLLM Project
-    tier: tier_3_community
-    aliases: [vLLM Project]
+    raw_affiliation_patterns:
+      - "\\bUC Berkeley\\b"
+      - "\\bUniversity of California,? Berkeley\\b"
+      - "\\bSky Computing Lab\\b"
+    exclude_patterns: []
+
+  - institution_id: mit
+    canonical_name: "MIT (CSAIL)"
+    category: top_academic_ai_group
+    signal_tier: tier_2_ecosystem_and_academic
+    region: US
+    model_families: []
+    github_orgs: ["mit-han-lab"]
     openalex_ids: []
-    openalex_display_names: [vLLM Project]
+    openalex_display_names: ["Massachusetts Institute of Technology"]
+    raw_affiliation_patterns:
+      - "\\bMassachusetts Institute of Technology\\b"
+      - "\\bMIT CSAIL\\b"
+    exclude_patterns:
+      - "mitochondri"
+
+  - institution_id: cmu
+    canonical_name: "Carnegie Mellon University"
+    category: top_academic_ai_group
+    signal_tier: tier_2_ecosystem_and_academic
+    region: US
+    model_families: []
+    github_orgs: ["cmu-catalyst", "All-Hands-AI"]
+    openalex_ids: []
+    openalex_display_names: ["Carnegie Mellon University"]
+    raw_affiliation_patterns:
+      - "\\bCarnegie Mellon University\\b"
+      - "\\bCMU LTI\\b"
+    exclude_patterns: []
+
+  - institution_id: princeton
+    canonical_name: "Princeton University"
+    category: top_academic_ai_group
+    signal_tier: tier_2_ecosystem_and_academic
+    region: US
+    model_families: []
+    github_orgs: ["princeton-nlp", "SWE-bench", "Dao-AILab"]
+    openalex_ids: []
+    openalex_display_names: ["Princeton University"]
+    raw_affiliation_patterns:
+      - "\\bPrinceton University\\b"
+      - "\\bPrinceton NLP\\b"
+    exclude_patterns: []
+
+  - institution_id: tsinghua
+    canonical_name: "Tsinghua University"
+    category: top_academic_ai_group
+    signal_tier: tier_2_ecosystem_and_academic
+    region: CN
+    model_families: []
+    github_orgs: ["thunlp", "THUDM", "madsys-dev"]
+    openalex_ids: []
+    openalex_display_names: ["Tsinghua University"]
+    raw_affiliation_patterns:
+      - "\\bTsinghua University\\b"
+    exclude_patterns: []
+
+  - institution_id: pku
+    canonical_name: "Peking University"
+    category: top_academic_ai_group
+    signal_tier: tier_2_ecosystem_and_academic
+    region: CN
+    model_families: []
+    github_orgs: ["PKU-Alignment"]
+    openalex_ids: []
+    openalex_display_names: ["Peking University"]
+    raw_affiliation_patterns:
+      - "\\bPeking University\\b"
+    exclude_patterns: []
+
+  - institution_id: eth_zurich
+    canonical_name: "ETH Zurich"
+    category: top_academic_ai_group
+    signal_tier: tier_2_ecosystem_and_academic
+    region: EU
+    model_families: ["Apertus"]
+    github_orgs: ["spcl"]
+    openalex_ids: []
+    openalex_display_names: ["ETH Zurich"]
+    raw_affiliation_patterns:
+      - "\\bETH Zurich\\b"
+      - "\\bETH Z[uü]rich\\b"
+    exclude_patterns: []
+
+  - institution_id: uw
+    canonical_name: "University of Washington"
+    category: top_academic_ai_group
+    signal_tier: tier_2_ecosystem_and_academic
+    region: US
+    model_families: []
+    github_orgs: ["mlc-ai"]
+    openalex_ids: []
+    openalex_display_names: ["University of Washington"]
+    raw_affiliation_patterns:
+      - "\\bUniversity of Washington\\b"
+    exclude_patterns:
+      - "Washington University in St"
+      - "George Washington University"
+
+  - institution_id: ucsd
+    canonical_name: "UC San Diego"
+    category: top_academic_ai_group
+    signal_tier: tier_2_ecosystem_and_academic
+    region: US
+    model_families: []
+    github_orgs: ["hao-ai-lab"]
+    openalex_ids: []
+    openalex_display_names: ["University of California, San Diego"]
+    raw_affiliation_patterns:
+      - "\\bUC San Diego\\b"
+      - "\\bUCSD\\b"
+      - "\\bUniversity of California,? San Diego\\b"
+    exclude_patterns: []
+
+  - institution_id: uchicago
+    canonical_name: "University of Chicago"
+    category: top_academic_ai_group
+    signal_tier: tier_2_ecosystem_and_academic
+    region: US
+    model_families: []
+    github_orgs: []
+    openalex_ids: []
+    openalex_display_names: ["University of Chicago"]
+    raw_affiliation_patterns:
+      - "\\bUniversity of Chicago\\b"
+    exclude_patterns: []
+
+  - institution_id: mila_toronto
+    canonical_name: "Mila / University of Toronto"
+    category: top_academic_ai_group
+    signal_tier: tier_2_ecosystem_and_academic
+    region: CA
+    model_families: []
+    github_orgs: ["mila-iqia"]
+    openalex_ids: []
+    openalex_display_names:
+      - "Mila - Quebec AI Institute"
+      - "University of Toronto"
+      - "Vector Institute"
+    raw_affiliation_patterns:
+      - "\\bMila\\b.*Quebec"
+      - "\\bUniversity of Toronto\\b"
+      - "\\bVector Institute\\b"
+    exclude_patterns: []
+
+  - institution_id: oxford
+    canonical_name: "University of Oxford"
+    category: top_academic_ai_group
+    signal_tier: tier_2_ecosystem_and_academic
+    region: UK
+    model_families: []
+    github_orgs: []
+    openalex_ids: []
+    openalex_display_names: ["University of Oxford"]
+    raw_affiliation_patterns:
+      - "\\bUniversity of Oxford\\b"
+    exclude_patterns: []
+
+  - institution_id: nyu_cornell
+    canonical_name: "NYU / Cornell University"
+    category: top_academic_ai_group
+    signal_tier: tier_2_ecosystem_and_academic
+    region: US
+    model_families: []
+    github_orgs: []
+    openalex_ids: []
+    openalex_display_names:
+      - "New York University"
+      - "Cornell University"
+    raw_affiliation_patterns:
+      - "\\bNew York University\\b"
+      - "\\bCornell University\\b"
+    exclude_patterns: []
+
+  - institution_id: nus_hkust
+    canonical_name: "NUS / HKUST"
+    category: top_academic_ai_group
+    signal_tier: tier_2_ecosystem_and_academic
+    region: SG
+    model_families: []
+    github_orgs: ["hpcaitech"]
+    openalex_ids: []
+    openalex_display_names:
+      - "National University of Singapore"
+      - "Hong Kong University of Science and Technology"
+    raw_affiliation_patterns:
+      - "\\bNational University of Singapore\\b"
+      - "\\bHong Kong University of Science and Technology\\b"
+      - "\\bHKUST\\b"
+    exclude_patterns: []

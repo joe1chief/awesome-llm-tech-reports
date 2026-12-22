@@ -5,15 +5,15 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 from datetime import date, datetime, time, timedelta, timezone
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
 from statistics import fmean, pstdev
 import unicodedata
 
-import yaml
-
 from analytics.extraction.taxonomy import ID, load_taxonomy, short_term
+from analytics.normalization.institutions import FLAGSHIP, load_institutions
 
 UTC = timezone.utc
 ARXIV = re.compile(r"(?:[0-9]{4}\.[0-9]{4,5}|[a-z-]+(?:\.[A-Z]{2})?/[0-9]{7})", re.I)
@@ -276,7 +276,7 @@ def _echo_index(events):
 
 
 def aggregate_features(concepts, papers, openalex=(), core_echoes=(), frontier_ids=(), *, as_of, since=None,
-                       mode="pit"):
+                       mode="pit", flagship_slugs=None, institution_registry_sha256=None):
     """Return concept/month features.
 
     `pit` limits each row to versions actually observed within its timestamp.
@@ -309,13 +309,16 @@ def aggregate_features(concepts, papers, openalex=(), core_echoes=(), frontier_i
         paper_rows.append({**p, "_month": _month(first), "_concepts": sorted(mapper.match(p.get("title"), p.get("abstract")))})
     histories, metadata = _normal_meta(paper_rows), _normal_meta(openalex)
     echo_index = _echo_index(core_echoes)
+    def current_affiliation(meta):
+        return institution_registry_sha256 is None or meta.get("institution_registry_sha256") == institution_registry_sha256
+
     rows = []
     for month in range(start, close + 1):
         cutoff = min(as_of, _utc_end(month))
         visible_at = as_of if mode == "descriptive" else cutoff
         by_concept = defaultdict(list)
         affiliation = dict(_known(metadata, visible_at))
-        canonical_ids = _known_id_links(affiliation.values())
+        canonical_ids = _known_id_links(m for m in affiliation.values() if current_affiliation(m))
         canon_frontier = {canonical_ids.get(code, code) for code in heads}
         known_papers = 0
         latest_known_paper = None
@@ -335,12 +338,19 @@ def aggregate_features(concepts, papers, openalex=(), core_echoes=(), frontier_i
             complete_month = cutoff == _utc_end(month)
             trend = windows[-12:] if complete_month else windows[:-1]
             recent = [r for r in group if r[1]["_month"] >= month-5]
-            supplied = [(m.get("institutions") or (), _affiliation_ids(m, canonical_ids)) for _, _, m in recent]
+            supplied = [(m.get("institutions") or (),
+                         _affiliation_ids(m if current_affiliation(m) else {"institutions": m.get("institutions")},
+                                          canonical_ids)) for _, _, m in recent]
             known_aff = [(raw, ids) for raw, ids in supplied if ids]
             all_aff = set().union(*(ids for _, ids in known_aff))
             explicit_labels = any("frontier" in i for raw, _ in known_aff for i in raw if isinstance(i, dict))
-            frontier_papers = sum(bool(ids & canon_frontier) or any(isinstance(i, dict) and i.get("frontier") is True
-                                                         for i in raw) for raw, ids in known_aff)
+            frontier_cohort = [ids for m in (row[2] for row in recent)
+                               if current_affiliation(m) and (ids := _affiliation_ids(m, canonical_ids))]
+            if flagship_slugs is None:
+                frontier_papers = sum(bool(ids & canon_frontier) or any(isinstance(i, dict) and i.get("frontier") is True
+                                                             for i in raw) for raw, ids in known_aff)
+            else:
+                frontier_papers = sum(bool(ids & (flagship_slugs | canon_frontier)) for ids in frontier_cohort)
             cites = [q for _, _, m in group if (q := _citation_window(m, cutoff)) is not None]
             bridge = sum(any(other != cid and (domains[other] & {"infrastructure", "data", "evaluation"})
                              for other in p["_concepts"]) for _, p, _ in recent) if "algorithm" in domains[cid] else 0
@@ -370,12 +380,15 @@ def aggregate_features(concepts, papers, openalex=(), core_echoes=(), frontier_i
                 "paper_growth_6m": _growth(trend, 6),
                 "burst_zscore": (trend[-1]-mu)/sigma if sigma else None,
                 "unique_institutions_6m": len(all_aff) if known_aff else None,
-                "frontier_lab_paper_share_6m": frontier_papers/len(known_aff) if known_aff and (heads or explicit_labels) else None,
+                "frontier_lab_paper_share_6m": (
+                    frontier_papers / len(frontier_cohort)
+                    if frontier_cohort and (heads or explicit_labels or flagship_slugs is not None) else None
+                ),
                 "citation_velocity_pit": round(sum(value for value, _ in cites), 8) if cites else None,
                 "code_release_rate_6m": sum(_code_link(m, p) for _, p, m in recent)/len(recent) if recent else None,
                 "cross_domain_bridge_6m": bridge,
                 "core_layer_early_echo": len(dated_echoes),
-                "coverage": {"affiliation_papers_6m": len(known_aff), "citation_papers": len(cites), "papers_6m": len(recent)},
+                "coverage": {"affiliation_papers_6m": len(known_aff), "frontier_affiliation_papers_6m": len(frontier_cohort), "citation_papers": len(cites), "papers_6m": len(recent)},
                 "representative_papers": [
                     {"arxiv_id": key, "title": (p.get("title") or "")[:220], "published_v1_date": p["published_v1_date"],
                      "url": "https://arxiv.org/abs/" + key} for key,p,_ in selected
@@ -402,12 +415,15 @@ def main(argv=None):
     args = p.parse_args(argv)
     if not args.output.resolve().is_relative_to(Path(".cache/signal_layer").resolve()):
         p.error("Raw features only belong under .cache/signal_layer")
-    config = yaml.safe_load(args.frontier.read_text()) if args.frontier.is_file() else {}
-    frontier = config.get("institutions", []) if isinstance(config, dict) else []
+    registry = load_institutions(args.frontier)
+    frontiers = [row for row in registry if row.tier == FLAGSHIP]
+    frontier = {provider for row in frontiers for provider in row.openalex_ids}
+    flagship_slugs = {row.institution_id for row in frontiers}
     rows = aggregate_features(load_taxonomy(args.taxonomy), read_jsonl(args.papers),
                               read_jsonl(args.openalex) if args.openalex.is_file() else (),
                               read_jsonl(args.core_echoes) if args.core_echoes else (), frontier,
-                              as_of=args.as_of, since=args.since, mode=args.mode)
+                              as_of=args.as_of, since=args.since, mode=args.mode, flagship_slugs=flagship_slugs,
+                              institution_registry_sha256=sha256(args.frontier.read_bytes()).hexdigest())
     from analytics.operations.state import install
     install(Path.cwd(), args.output, "".join(json.dumps(row, ensure_ascii=False, allow_nan=False, sort_keys=True)+"\n"
                                              for row in rows).encode())
