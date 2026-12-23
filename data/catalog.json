@@ -4625,8 +4625,8 @@
         "highlights": "Hy4 flash is our most cost-effective Hy model to date, featuring 220B total parameters (including 64B Engram parameters) with just 12B active parameters per token. It natively accepts text and image inputs, generates text, and supports a context window of up to 1M tokens.",
         "id": "https://huggingface.co/tencent/Hy4-flash/README.md",
         "kind": "model card",
-        "revision": "1e3e4005da28b6ef7f53c1298b09c8e00bfc659e",
-        "url": "https://huggingface.co/tencent/Hy4-flash/blob/1e3e4005da28b6ef7f53c1298b09c8e00bfc659e/README.md"
+        "revision": "2c4299ecfbd53930f020d0ce4068d6682bf6e41d",
+        "url": "https://huggingface.co/tencent/Hy4-flash/blob/2c4299ecfbd53930f020d0ce4068d6682bf6e41d/README.md"
       }
     },
     {
@@ -4641,8 +4641,8 @@
         "highlights": "Hy4 flash is our most cost-effective Hy model to date, featuring 220B total parameters (including 64B Engram parameters) with just 12B active parameters per token. It natively accepts text and image inputs, generates text, and supports a context window of up to 1M tokens.",
         "id": "https://huggingface.co/tencent/Hy4-flash-base/README.md",
         "kind": "model card",
-        "revision": "03e6bd9b999947851848f0b6ee9657919c7f88d3",
-        "url": "https://huggingface.co/tencent/Hy4-flash-base/blob/03e6bd9b999947851848f0b6ee9657919c7f88d3/README.md"
+        "revision": "82051a683eeb3e8e528b69c58fa6440b687898b6",
+        "url": "https://huggingface.co/tencent/Hy4-flash-base/blob/82051a683eeb3e8e528b69c58fa6440b687898b6/README.md"
       }
     },
     {
@@ -4849,8 +4849,8 @@
         "highlights": "We introduce Ling-3.2-air, an open-weight model that shares the same native multimodal architecture as Ling-3.0-flash-VL. Compared with its predecessor, Ling-3.2-air shows stronger performance in workflow automation and reasoning over professional documents. Its AutomationBench-AA score rises from 15.7% to 61%, while its GDP.pdf all-pass rate increases from 8.4% to 16%. On AA-Briefcase v1.1, its Elo rating rises from 987 to 1340, a gain of 353 points. On Terminal-Bench 4.0, its pass rate on terminal-based tasks rises from 0% to 27%. Overall, Ling-3.2-air",
         "id": "https://huggingface.co/inclusionAI/Ling-3.2-air/README.md",
         "kind": "model card",
-        "revision": "d2c0f18ceafe47b3f7e5a894cc26ddc975f6668b",
-        "url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/d2c0f18ceafe47b3f7e5a894cc26ddc975f6668b/README.md"
+        "revision": "3916830cb103f417b20d31ee4bec501627ea5385",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/3916830cb103f417b20d31ee4bec501627ea5385/README.md"
       },
       "total_parameters": 127920654544
     },
@@ -5053,15 +5053,18 @@
       "release_url": "https://huggingface.co/internlm/Sage-S2.1-Flash/commits/main",
       "released_on": "2026-11-16",
       "report": {
-        "highlights": "The authors describe a scientific multimodal model and evaluate its reasoning, tool use, and research workflows.",
+        "highlights": "We introduce Sage S2.1 Flash, a 320-billion-parameter general-purpose mixture-of-experts model designed to reason over scientific evidence and act in interactive environments. Sage Sci-Perception uses dedicated encoders for molecular graphs and biological sequences and represents spectra as ordered patches of measurements. Modality-specific projectors map these representations into the input space of a shared backbone, which processes them alongside text and images. To develop the model's agent capabilities, we construct verifiable environments for tool ",
         "id": "arxiv:2611.21072",
         "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2611.21072v4",
         "published_on": "2026-11-16",
-        "revision": "2",
-        "url": "https://arxiv.org/abs/2611.21072v2"
-      }
+        "revision": "4",
+        "url": "https://arxiv.org/abs/2611.21072v4"
+      },
+      "total_parameters": 321323031390
     },
     {
+      "hub_task": "text-generation",
       "id": "zhipu--glm-5-4",
       "key": "zhipu/glm-5-4",
       "model": "GLM-5.4",
@@ -5069,11 +5072,13 @@
       "release_url": "https://zcode.z.ai/en/changelog",
       "released_on": "2026-11-23",
       "report": {
-        "highlights": "Z.ai documents its Loop Transformer, including repeated shared layers, gated updates, cross-loop KV reuse, and controlled architecture ablations.",
-        "id": "https://z.ai/blog/glm-5.4?lang=en",
-        "kind": "official technical page",
-        "url": "https://z.ai/blog/glm-5.4?lang=en"
-      }
+        "highlights": "GLM-5.4 is our first flagship model built on the Loop Transformer architecture, reaching intelligence levels comparable to 2T-3T parameter models.",
+        "id": "https://huggingface.co/zai-org/GLM-5.4/README.md",
+        "kind": "model card",
+        "revision": "e123c583d8cea643b7fec941d9b4b925a4ca4c2b",
+        "url": "https://huggingface.co/zai-org/GLM-5.4/blob/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/README.md"
+      },
+      "total_parameters": 753985860610
     },
     {
       "forms": [
@@ -6205,8 +6210,8 @@
         "highlights": "We introduce Ling-3.2-flash, a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token. It supports text, image, and video inputs in a 1M-token context window. On DeepSWE, Ling-3.2-flash solves 72.1% of multi-step engineering tasks in existing codebases, up from 59.7% for Ling-3.1-flash-1019. It also completes 19.1% of the terminal-based scientific workflows on Terminal-Bench-Science 0.1, more than four times the earlier model’s 4.3% pass rate. Its overall Artificial Analysis Intelligence Index v5.0.2 score rises",
         "id": "https://huggingface.co/inclusionAI/Ling-3.2-flash/README.md",
         "kind": "model card",
-        "revision": "e3042e5f03c61d012b1574a0956bb03b16f464fc",
-        "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/blob/e3042e5f03c61d012b1574a0956bb03b16f464fc/README.md"
+        "revision": "67f7b57f0e4b83cd4b73c895a00ff46dab21280c",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/blob/67f7b57f0e4b83cd4b73c895a00ff46dab21280c/README.md"
       },
       "total_parameters": 572572234288
     },
@@ -6621,6 +6626,106 @@
         "kind": "model card",
         "revision": "8ad79815973eeef1b1d82682a48c0b9f54c0eeaa",
         "url": "https://huggingface.co/nvidia/Amazon-FMR-Ergo-NVFP4/blob/8ad79815973eeef1b1d82682a48c0b9f54c0eeaa/README.md"
+      }
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "inclusionai--uni-merge-qwen3-5-4b-general-10in1",
+      "key": "inclusionai/uni-merge-qwen3-5-4b-general-10in1",
+      "model": "Uni-Merge-Qwen3.5-4B-General-10in1",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "Uni-Merge-Qwen3.5-4B-General-10in1 merges 10 vetted open-source general-domain specialists (5 LLM + 5 MLLM) built on Qwen/Qwen3.5-4B into a single bfloat16 checkpoint using training-free CADS-Flow. It achieves 113.73% Common-8 general retention (+6.74 pp), 95.47% overall specialist absorption (94.92% LLM / 96.03% MLLM), and +10.56 pp on 16K thinking reasoning over Base (46.50 → 57.06).",
+        "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/README.md",
+        "kind": "model card",
+        "revision": "851549521ddad6bed39ba53c4b2db0b5139112c5",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/blob/851549521ddad6bed39ba53c4b2db0b5139112c5/README.md"
+      },
+      "total_parameters": 4659865088
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "inclusionai--uni-merge-qwen3-5-9b-general-10in1",
+      "key": "inclusionai/uni-merge-qwen3-5-9b-general-10in1",
+      "model": "Uni-Merge-Qwen3.5-9B-General-10in1",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "Uni-Merge-Qwen3.5-9B-General-10in1 merges 10 vetted open-source general-domain specialists (5 LLM + 5 MLLM) built on Qwen/Qwen3.5-9B into a single bfloat16 checkpoint using training-free CADS-Flow. It achieves 101.62% Common-8 general retention (+1.11 pp), 102.71% overall specialist absorption (108.81% LLM / 98.64% MLLM), and +23.68 pp on 16K thinking reasoning over Base (46.05 → 69.73).",
+        "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1/README.md",
+        "kind": "model card",
+        "revision": "334aaf3b5d916b08c975b7cb8792aa9715b724d5",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1/blob/334aaf3b5d916b08c975b7cb8792aa9715b724d5/README.md"
+      },
+      "total_parameters": 9653104368
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "inclusionai--uni-merge-qwen3-5-4b-domainmix-16in1",
+      "key": "inclusionai/uni-merge-qwen3-5-4b-domainmix-16in1",
+      "model": "Uni-Merge-Qwen3.5-4B-DomainMix-16in1",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1",
+      "released_on": "2026-12-23",
+      "report": {
+        "highlights": "Uni-Merge-Qwen3.5-4B-DomainMix-16in1 merges 16 open-source specialists (5 General LLM + 5 General MLLM + 3 Vertical LLM + 3 Vertical MLLM) built on Qwen/Qwen3.5-4B into a single bfloat16 checkpoint using CADS-Flow. Across all four capability quadrants, it achieves 110.62% Common-8 general retention (+5.14 pp), 98.35% overall specialist absorption (94.11% LLM General · 106.71% LLM Vertical · 94.77% MLLM General · 105.66% MLLM Vertical), and +7.79 pp on 16K thinking reasoning over Base (46.50 → 54.30).",
+        "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/README.md",
+        "kind": "model card",
+        "revision": "e24165c95b3347c16bf63743bb72bd6e1a4eee40",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/blob/e24165c95b3347c16bf63743bb72bd6e1a4eee40/README.md"
+      },
+      "total_parameters": 4659865088
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "inclusionai--uni-merge-qwen3-5-9b-domainmix-16in1",
+      "key": "inclusionai/uni-merge-qwen3-5-9b-domainmix-16in1",
+      "model": "Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
+      "released_on": "2026-12-23",
+      "report": {
+        "highlights": "Uni-Merge-Qwen3.5-9B-DomainMix-16in1 merges 16 open-source specialists (5 General LLM + 5 General MLLM + 3 Vertical LLM + 3 Vertical MLLM) built on Qwen/Qwen3.5-9B into a single bfloat16 checkpoint using CalibFlow (λ_gen=1.0, 2-Pass). Across all four capability quadrants, it achieves 101.15% Common-8 general retention (+0.64 pp), 99.33% overall specialist absorption (99.73% LLM General · 100.19% LLM Vertical · 98.76% MLLM General · 98.92% MLLM Vertical), and +13.58 pp on 16K thinking reasoning over Base (46.05 → 59.63).",
+        "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1/README.md",
+        "kind": "model card",
+        "revision": "b60667cfb38744b29d26aa1cb9ae0e505cb9bfad",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1/blob/b60667cfb38744b29d26aa1cb9ae0e505cb9bfad/README.md"
+      },
+      "total_parameters": 9653104368
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "inclusionai--agent-venus-125ba6b",
+      "key": "inclusionai/agent-venus-125ba6b",
+      "model": "Agent-Venus-125BA6B",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "The opening figure shows eight of the 20 benchmarks below. All scores are percentages (↑). Each benchmark has equal weight in the mean. Workspace-Bench-Lite uses the English split only.",
+        "id": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/README.md",
+        "kind": "model card",
+        "revision": "bd86ac0f7238102bee291d7cc6e6057868b6cf92",
+        "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/blob/bd86ac0f7238102bee291d7cc6e6057868b6cf92/README.md"
+      }
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "inclusionai--agent-venus-35ba3b",
+      "key": "inclusionai/agent-venus-35ba3b",
+      "model": "Agent-Venus-35BA3B",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "The opening figure shows eight of the 20 benchmarks below. All scores are percentages (↑). Each benchmark has equal weight in the mean. Workspace-Bench-Lite uses the English split only.",
+        "id": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/README.md",
+        "kind": "model card",
+        "revision": "f24ab44072b4ab86b52c4c4ea2d2571aaf64b403",
+        "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/blob/f24ab44072b4ab86b52c4c4ea2d2571aaf64b403/README.md"
       }
     }
   ],

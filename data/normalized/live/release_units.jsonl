@@ -114,6 +114,8 @@
 {"first_catalog_date":"2026-01","name":"MedGemma 1.5","publisher":"Google","release_unit_id":"ru:google/medgemma-1-5","variant_ids":["2026-01_medgemma_1_5"]}
 {"first_catalog_date":"2026-12-01","name":"medgemma-2-A4B-it","publisher":"Google","release_unit_id":"ru:google/medgemma-2-a4b-it","variant_ids":["google--medgemma-2-a4b-it","google--medgemma-2-e4b-it"]}
 {"first_catalog_date":"2025-10","name":"SmolLM3","publisher":"Hugging Face","release_unit_id":"ru:huggingface/smollm3","variant_ids":["2025-10_smollm3"]}
+{"first_catalog_date":"2026-12-22","name":"Agent-Venus-125BA6B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/agent-venus-125ba6b","variant_ids":["inclusionai--agent-venus-125ba6b"]}
+{"first_catalog_date":"2026-12-22","name":"Agent-Venus-35BA3B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/agent-venus-35ba3b","variant_ids":["inclusionai--agent-venus-35ba3b"]}
 {"first_catalog_date":"2026-08-20","name":"ArmorOCR","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/armorocr","variant_ids":["inclusionai--armorocr"]}
 {"first_catalog_date":"2026-11-12","name":"Duo-1.0-causal-base","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/duo-1-0-causal-base","variant_ids":["inclusionai--duo-1-0-causal-base"]}
 {"first_catalog_date":"2026-11-12","name":"Duo-1.0-distill","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/duo-1-0-distill","variant_ids":["inclusionai--duo-1-0-distill","inclusionai--duo-1-0-distill-quant"]}
@@ -152,6 +154,10 @@
 {"first_catalog_date":"2026-12-01","name":"SingVL_S1_27B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/singvl-s1-27b","variant_ids":["inclusionai--singvl-s1-27b"]}
 {"first_catalog_date":"2026-11-11","name":"SingVL_S1_4B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/singvl-s1-4b","variant_ids":["inclusionai--singvl-s1-4b"]}
 {"first_catalog_date":"2026-08-26","name":"UI-Venus-2-9B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/ui-venus-2-9b","variant_ids":["inclusionai--ui-venus-2-9b"]}
+{"first_catalog_date":"2026-12-23","name":"Uni-Merge-Qwen3.5-4B-DomainMix-16in1","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/uni-merge-qwen3-5-4b-domainmix-16in1","variant_ids":["inclusionai--uni-merge-qwen3-5-4b-domainmix-16in1"]}
+{"first_catalog_date":"2026-12-22","name":"Uni-Merge-Qwen3.5-4B-General-10in1","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/uni-merge-qwen3-5-4b-general-10in1","variant_ids":["inclusionai--uni-merge-qwen3-5-4b-general-10in1"]}
+{"first_catalog_date":"2026-12-23","name":"Uni-Merge-Qwen3.5-9B-DomainMix-16in1","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/uni-merge-qwen3-5-9b-domainmix-16in1","variant_ids":["inclusionai--uni-merge-qwen3-5-9b-domainmix-16in1"]}
+{"first_catalog_date":"2026-12-22","name":"Uni-Merge-Qwen3.5-9B-General-10in1","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/uni-merge-qwen3-5-9b-general-10in1","variant_ids":["inclusionai--uni-merge-qwen3-5-9b-general-10in1"]}
 {"first_catalog_date":"2026-11-10","name":"zoomgain","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/zoomgain@9413ac40f47c7145","variant_ids":["inclusionai--zoomgain-4b","inclusionai--zoomgain-9b"]}
 {"first_catalog_date":"2026-11-30","name":"ZwZ2-27B-Qwen3.8","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/zwz2-27b-qwen3-8","variant_ids":["inclusionai--zwz2-27b-qwen3-8"]}
 {"first_catalog_date":"2026-10-15","name":"zwz2","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/zwz2@8e1c46bed9a0b967","variant_ids":["inclusionai--zwz2-27b","inclusionai--zwz2-4b","inclusionai--zwz2-9b"]}
