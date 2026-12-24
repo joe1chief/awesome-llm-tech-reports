@@ -5630,9 +5630,9 @@
       "report": {
         "highlights": "Web agents automate complex online workflows by directly operating a web browser. The strongest agents today are built on proprietary models available only through closed APIs, and the few open alternatives do not release the full details of their training procedures, leaving practitioners without a clear picture of what drives performance. To address this gap, we present MolmoWeb2, a family of fully open visual web agents at 2B, 4B, 9B, and 27B parameters that sits on the Pareto frontier of size and performance. MolmoWeb2-27B is competitive with GPT-6.2",
         "id": "https://allenai.org/papers/molmoweb2",
-        "kind": "technical report",
-        "pdf": "https://allenai.org/papers/molmoweb2",
-        "revision": "83754bfb385d8311c5855c5956ea219a79d088614deb98909f5743a096c06e91",
+        "kind": "official technical page",
+        "published_on": "2026-12-16",
+        "revision": "208cddec96be4d9394beb37236aae269a8ee10fc38aa3e2cad1fb2e15e902726",
         "url": "https://allenai.org/papers/molmoweb2"
       }
     },
@@ -6637,11 +6637,11 @@
       "release_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1",
       "released_on": "2026-12-22",
       "report": {
-        "highlights": "Uni-Merge-Qwen3.5-4B-General-10in1 merges 10 vetted open-source general-domain specialists (5 LLM + 5 MLLM) built on Qwen/Qwen3.5-4B into a single bfloat16 checkpoint using training-free CADS-Flow. It achieves 113.73% Common-8 general retention (+6.74 pp), 95.47% overall specialist absorption (94.92% LLM / 96.03% MLLM), and +10.56 pp on 16K thinking reasoning over Base (46.50 → 57.06).",
+        "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-4B-General-10in1 fuses 10 open-source general specialists (5 LLM + 5 MLLM) built on Qwen/Qwen3.5-4B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 50.4 → 80.4 (+30.0), MMLU 57.0 → 80.3 (+23.4), MMMU 40.4 → 60.7 (+20.2), GSM8K 75.4 → 94.2 (+18.9).",
         "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/README.md",
         "kind": "model card",
-        "revision": "851549521ddad6bed39ba53c4b2db0b5139112c5",
-        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/blob/851549521ddad6bed39ba53c4b2db0b5139112c5/README.md"
+        "revision": "d48c0ed866cfcefd2c4dbce4ec35f17d4764fe75",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/blob/d48c0ed866cfcefd2c4dbce4ec35f17d4764fe75/README.md"
       },
       "total_parameters": 4659865088
     },
@@ -6654,11 +6654,11 @@
       "release_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1",
       "released_on": "2026-12-22",
       "report": {
-        "highlights": "Uni-Merge-Qwen3.5-9B-General-10in1 merges 10 vetted open-source general-domain specialists (5 LLM + 5 MLLM) built on Qwen/Qwen3.5-9B into a single bfloat16 checkpoint using training-free CADS-Flow. It achieves 101.62% Common-8 general retention (+1.11 pp), 102.71% overall specialist absorption (108.81% LLM / 98.64% MLLM), and +23.68 pp on 16K thinking reasoning over Base (46.05 → 69.73).",
+        "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-9B-General-10in1 fuses 10 open-source general specialists (5 LLM + 5 MLLM) built on Qwen/Qwen3.5-9B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 51.2 → 87.4 (+36.2), GSM8K 69.8 → 96.1 (+26.3), LiveCodeBench 26.9 → 48.6 (+21.7), MMLU 67.2 → 86.5 (+19.3).",
         "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1/README.md",
         "kind": "model card",
-        "revision": "334aaf3b5d916b08c975b7cb8792aa9715b724d5",
-        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1/blob/334aaf3b5d916b08c975b7cb8792aa9715b724d5/README.md"
+        "revision": "84ead1db4aef4de610d28b672efc064045816c63",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1/blob/84ead1db4aef4de610d28b672efc064045816c63/README.md"
       },
       "total_parameters": 9653104368
     },
@@ -6671,11 +6671,11 @@
       "release_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1",
       "released_on": "2026-12-23",
       "report": {
-        "highlights": "Uni-Merge-Qwen3.5-4B-DomainMix-16in1 merges 16 open-source specialists (5 General LLM + 5 General MLLM + 3 Vertical LLM + 3 Vertical MLLM) built on Qwen/Qwen3.5-4B into a single bfloat16 checkpoint using CADS-Flow. Across all four capability quadrants, it achieves 110.62% Common-8 general retention (+5.14 pp), 98.35% overall specialist absorption (94.11% LLM General · 106.71% LLM Vertical · 94.77% MLLM General · 105.66% MLLM Vertical), and +7.79 pp on 16K thinking reasoning over Base (46.50 → 54.30).",
+        "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-4B-DomainMix-16in1 fuses 16 open-source specialists (10 General + 6 Vertical) built on Qwen/Qwen3.5-4B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 50.4 → 79.0 (+28.6), MMLU 57.0 → 83.0 (+26.0), GSM8K 75.4 → 94.0 (+18.7), MMMU 40.4 → 56.3 (+15.9).",
         "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/README.md",
         "kind": "model card",
-        "revision": "e24165c95b3347c16bf63743bb72bd6e1a4eee40",
-        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/blob/e24165c95b3347c16bf63743bb72bd6e1a4eee40/README.md"
+        "revision": "45f77f30e51456f25da519457e5c5901152d005d",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/blob/45f77f30e51456f25da519457e5c5901152d005d/README.md"
       },
       "total_parameters": 4659865088
     },
@@ -6688,11 +6688,11 @@
       "release_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
       "released_on": "2026-12-23",
       "report": {
-        "highlights": "Uni-Merge-Qwen3.5-9B-DomainMix-16in1 merges 16 open-source specialists (5 General LLM + 5 General MLLM + 3 Vertical LLM + 3 Vertical MLLM) built on Qwen/Qwen3.5-9B into a single bfloat16 checkpoint using CalibFlow (λ_gen=1.0, 2-Pass). Across all four capability quadrants, it achieves 101.15% Common-8 general retention (+0.64 pp), 99.33% overall specialist absorption (99.73% LLM General · 100.19% LLM Vertical · 98.76% MLLM General · 98.92% MLLM Vertical), and +13.58 pp on 16K thinking reasoning over Base (46.05 → 59.63).",
+        "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-9B-DomainMix-16in1 fuses 16 open-source specialists (10 General + 6 Vertical) built on Qwen/Qwen3.5-9B into a single bfloat16 model via CalibFlow (λ_gen=1.0, 2-Pass) — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 51.2 → 81.0 (+29.8), GSM8K 69.8 → 95.4 (+25.6), MMLU 67.2 → 84.6 (+17.4), LiveCodeBench 26.9 → 38.3 (+11.4).",
         "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1/README.md",
         "kind": "model card",
-        "revision": "b60667cfb38744b29d26aa1cb9ae0e505cb9bfad",
-        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1/blob/b60667cfb38744b29d26aa1cb9ae0e505cb9bfad/README.md"
+        "revision": "9b4cfc9300e6dcd041c8df115844c5bfe88f806a",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1/blob/9b4cfc9300e6dcd041c8df115844c5bfe88f806a/README.md"
       },
       "total_parameters": 9653104368
     },
@@ -6823,8 +6823,8 @@
         "highlights": "The training loss combines cross-entropy for next-token prediction, mean squared error for next-concept prediction, and a vector quantization loss.",
         "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step596047/README.md",
         "kind": "model card",
-        "revision": "de15924e12264f0986158d4fe4b57a1960392a78",
-        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step596047/blob/de15924e12264f0986158d4fe4b57a1960392a78/README.md"
+        "revision": "b09c5604d46ba3167c18af640d7bab8308d4da8d",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step596047/blob/b09c5604d46ba3167c18af640d7bab8308d4da8d/README.md"
       },
       "total_parameters": 8896598298
     },
@@ -6843,8 +6843,8 @@
         "highlights": "The training loss combines cross-entropy for next-token prediction, mean squared error for next-concept prediction, and a vector quantization loss.",
         "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step536000/README.md",
         "kind": "model card",
-        "revision": "1b7331494f77476f2082f55b4db296c029af53ac",
-        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step536000/blob/1b7331494f77476f2082f55b4db296c029af53ac/README.md"
+        "revision": "8263401b5e1e2ebdab0563a668476a3692e22272",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step536000/blob/8263401b5e1e2ebdab0563a668476a3692e22272/README.md"
       },
       "total_parameters": 8896598298
     },
@@ -6863,8 +6863,8 @@
         "highlights": "The training loss combines cross-entropy for next-token prediction, mean squared error for next-concept prediction, and a vector quantization loss.",
         "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step477000/README.md",
         "kind": "model card",
-        "revision": "f22db5ad7b3e2229e7417d543d26ef845774c867",
-        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step477000/blob/f22db5ad7b3e2229e7417d543d26ef845774c867/README.md"
+        "revision": "e6e6138ef80861b50c8a4cb6b91f547a2bb89a7f",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step477000/blob/e6e6138ef80861b50c8a4cb6b91f547a2bb89a7f/README.md"
       },
       "total_parameters": 8896598298
     },
@@ -6883,8 +6883,8 @@
         "highlights": "The training loss combines cross-entropy for next-token prediction, mean squared error for next-concept prediction, and a vector quantization loss.",
         "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step417000/README.md",
         "kind": "model card",
-        "revision": "7e2bcd69790ee731c1bc9d9f0c9bee00180d20f3",
-        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step417000/blob/7e2bcd69790ee731c1bc9d9f0c9bee00180d20f3/README.md"
+        "revision": "67ae942bb61af4a0ce447b056b05b1b756f88d29",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step417000/blob/67ae942bb61af4a0ce447b056b05b1b756f88d29/README.md"
       },
       "total_parameters": 8896598298
     },
@@ -6903,8 +6903,8 @@
         "highlights": "The training loss combines cross-entropy for next-token prediction, mean squared error for next-concept prediction, and a vector quantization loss.",
         "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step358000/README.md",
         "kind": "model card",
-        "revision": "9d886872f71643a9435e133381c313fe3ae1e59a",
-        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step358000/blob/9d886872f71643a9435e133381c313fe3ae1e59a/README.md"
+        "revision": "a821a9f99c136c66e2f68ee66e5c50f45835e60d",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step358000/blob/a821a9f99c136c66e2f68ee66e5c50f45835e60d/README.md"
       },
       "total_parameters": 8896598298
     },
@@ -6923,8 +6923,8 @@
         "highlights": "The training loss combines cross-entropy for next-token prediction, mean squared error for next-concept prediction, and a vector quantization loss.",
         "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step298000/README.md",
         "kind": "model card",
-        "revision": "f5290af621932e512cc605cff8e31ad9587776ee",
-        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step298000/blob/f5290af621932e512cc605cff8e31ad9587776ee/README.md"
+        "revision": "eea79a7d25f38dc6b481fced231354b2c8c7609b",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step298000/blob/eea79a7d25f38dc6b481fced231354b2c8c7609b/README.md"
       },
       "total_parameters": 8896598298
     },
@@ -6993,9 +6993,129 @@
         "highlights": "Hy4.1 flash is our most cost-effective Hy model to date, featuring 220B total parameters (including 64B Engram parameters) with just 12B active parameters per token. It natively accepts text and image inputs, generates text, and supports a context window of up to 1M tokens.",
         "id": "https://huggingface.co/tencent/Hy4.1-flash/README.md",
         "kind": "model card",
-        "revision": "0db369642c550cab91645d0c4a6bc1739da2ac0c",
-        "url": "https://huggingface.co/tencent/Hy4.1-flash/blob/0db369642c550cab91645d0c4a6bc1739da2ac0c/README.md"
+        "revision": "e08355106a4203e212bc512c809912a28d2509ff",
+        "url": "https://huggingface.co/tencent/Hy4.1-flash/blob/e08355106a4203e212bc512c809912a28d2509ff/README.md"
       }
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "internlm--sage-ncp-preview-9b-pretrain-step060000",
+      "key": "internlm/sage-ncp-preview-9b-pretrain-step060000",
+      "model": "Sage-NCP-Preview-9B-Pretrain-step060000",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step060000",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "The training loss combines cross-entropy for next-token prediction, mean squared error for next-concept prediction, and a vector quantization loss.",
+        "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step060000/README.md",
+        "kind": "model card",
+        "revision": "fe9ddd70b3960a38deaaf8a4c91e07fe42aef237",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step060000/blob/fe9ddd70b3960a38deaaf8a4c91e07fe42aef237/README.md"
+      },
+      "total_parameters": 8896598298
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "internlm--sage-ncp-preview-9b-pretrain-step119000",
+      "key": "internlm/sage-ncp-preview-9b-pretrain-step119000",
+      "model": "Sage-NCP-Preview-9B-Pretrain-step119000",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step119000",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "The training loss combines cross-entropy for next-token prediction, mean squared error for next-concept prediction, and a vector quantization loss.",
+        "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step119000/README.md",
+        "kind": "model card",
+        "revision": "c6c6343e8a39bc4819dafdaca0d267e91d39565f",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step119000/blob/c6c6343e8a39bc4819dafdaca0d267e91d39565f/README.md"
+      },
+      "total_parameters": 8896598298
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "internlm--sage-ncp-preview-9b-midtrain",
+      "key": "internlm/sage-ncp-preview-9b-midtrain",
+      "model": "Sage-NCP-Preview-9B-Midtrain",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Midtrain",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "Sage-NCP-Preview-9B-Midtrain is the checkpoint at step 96,000 of mid-training. We produced Base by averaging three earlier checkpoints from the same training run, at steps 68,000, 76,000, and 92,000.",
+        "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Midtrain/README.md",
+        "kind": "model card",
+        "revision": "aaab611e0f627663259dd5a0a824a7e478ca3271",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Midtrain/blob/aaab611e0f627663259dd5a0a824a7e478ca3271/README.md"
+      },
+      "total_parameters": 8896598298
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "internlm--sage-ncp-preview-9b-pretrainmerge",
+      "key": "internlm/sage-ncp-preview-9b-pretrainmerge",
+      "model": "Sage-NCP-Preview-9B-PretrainMerge",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-PretrainMerge",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "Sage-NCP-Preview-9B-PretrainMerge is the starting point for mid-training. We averaged four checkpoints from the end of pretraining on 20 trillion tokens. Each checkpoint contributed 25% of the final weights.",
+        "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-PretrainMerge/README.md",
+        "kind": "model card",
+        "revision": "f8cfa655c60a37b498e7694261db8e13ff2835de",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-PretrainMerge/blob/f8cfa655c60a37b498e7694261db8e13ff2835de/README.md"
+      },
+      "total_parameters": 8896598298
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "internlm--sage-ncp-preview-9b-base-agentic",
+      "key": "internlm/sage-ncp-preview-9b-base-agentic",
+      "model": "Sage-NCP-Preview-9B-Base-Agentic",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base-Agentic",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "After pretraining on 20 trillion tokens, we continued training with a higher proportion of code, mathematics, and scientific question-answering data. We averaged three mid-training checkpoints to produce Base, then used YaRN to extend the context window during long-context training.",
+        "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base-Agentic/README.md",
+        "kind": "model card",
+        "revision": "59986092b128167d22291594bff996b5b79b7db3",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base-Agentic/blob/59986092b128167d22291594bff996b5b79b7db3/README.md"
+      },
+      "total_parameters": 8896602394
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "internlm--sage-ncp-preview-9b-base-long",
+      "key": "internlm/sage-ncp-preview-9b-base-long",
+      "model": "Sage-NCP-Preview-9B-Base-Long",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base-Long",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "Sage-NCP-Preview-9B-Base-Long extends the context window of Base from 8,192 to 262,144 tokens. We continued training Base on long sequences for 3,000 steps using YaRN.",
+        "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base-Long/README.md",
+        "kind": "model card",
+        "revision": "02db117601149b8f00a953cdaf37c6e6d83fc561",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base-Long/blob/02db117601149b8f00a953cdaf37c6e6d83fc561/README.md"
+      },
+      "total_parameters": 8896602394
     }
   ],
   "version": 1
