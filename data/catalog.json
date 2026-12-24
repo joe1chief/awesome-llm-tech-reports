@@ -6227,8 +6227,8 @@
         "highlights": "The NVIDIA Halos SAFE repository contains the code to evaluate completed AlpaSim rollouts with Halos Safety Reasoner. Follow the Halos Safety Reasoner tutorial to run the evaluation on your rollout logs and review the event verdicts and supporting evidence.",
         "id": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/README.md",
         "kind": "model card",
-        "revision": "1b886dd181da2ee71a91edc1180ae695a620247a",
-        "url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/1b886dd181da2ee71a91edc1180ae695a620247a/README.md"
+        "revision": "f9a87f890a6d7c557cd7d19c74cc06705feab9e5",
+        "url": "https://huggingface.co/nvidia/Halos-Safety-Reasoner/blob/f9a87f890a6d7c557cd7d19c74cc06705feab9e5/README.md"
       },
       "total_parameters": 9409813744
     },
@@ -6492,8 +6492,8 @@
         "highlights": "We introduce Nemotron-Labs Cascade-3, an open 30B Mixture-of-Experts (MoE) model with 3B activated parameters that delivers best-in-class agentic coding capabilities. To get there, we massively scaled environments and data for agentic coding, building nearly 1M environments and tasks across software engineering (SWE), terminal use, front-end coding, cybersecurity, and 3D creation. Cascade-3 builds on our earlier Nemotron-Cascade and Cascade-2 work. It is trained with Cascade RL and multi-domain on-policy distillation (MOPD).",
         "id": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/README.md",
         "kind": "model card",
-        "revision": "23c98627bbd8895ab66fa8fc4d489e54a0999ffa",
-        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/blob/23c98627bbd8895ab66fa8fc4d489e54a0999ffa/README.md"
+        "revision": "382ac0c782af4bf77e1648df08cbfd219b99dcf1",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/blob/382ac0c782af4bf77e1648df08cbfd219b99dcf1/README.md"
       },
       "total_parameters": 31577937344
     },
@@ -6726,6 +6726,275 @@
         "kind": "model card",
         "revision": "f24ab44072b4ab86b52c4c4ea2d2571aaf64b403",
         "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/blob/f24ab44072b4ab86b52c4c4ea2d2571aaf64b403/README.md"
+      }
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "internlm--sage-ncp-preview-9b-instruct",
+      "key": "internlm/sage-ncp-preview-9b-instruct",
+      "model": "Sage-NCP-Preview-9B-Instruct",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct",
+      "released_on": "2026-12-23",
+      "report": {
+        "highlights": "Sage-NCP-Preview-9B-Instruct follows instructions, answers questions, writes code, and can request tool calls. Its chat template defaults to direct answers. We recommend enabling thinking mode with enable_thinking=True, especially for mathematics, coding, and complex reasoning tasks.",
+        "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct/README.md",
+        "kind": "model card",
+        "revision": "28560daaf18c47f84fb208a7c666be41c7437a53",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct/blob/28560daaf18c47f84fb208a7c666be41c7437a53/README.md"
+      },
+      "total_parameters": 8896602394
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "internlm--sage-ncp-preview-9b-base",
+      "key": "internlm/sage-ncp-preview-9b-base",
+      "model": "Sage-NCP-Preview-9B-Base",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "Sage-NCP-Preview-9B-Base is designed for text completion and further training. Pass a plain-text prompt directly to the tokenizer, as in the quick start.",
+        "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base/README.md",
+        "kind": "model card",
+        "revision": "6cdec2033859e495b4312d4d1133f19e2417d244",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base/blob/6cdec2033859e495b4312d4d1133f19e2417d244/README.md"
+      },
+      "total_parameters": 8896598298
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "internlm--sage-ncp-preview-9b-blender",
+      "key": "internlm/sage-ncp-preview-9b-blender",
+      "model": "Sage-NCP-Preview-9B-Blender",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Blender",
+      "released_on": "2026-12-23",
+      "report": {
+        "highlights": "In the original 3DCodeBench evaluation with vLLM Ascend, scripts ran successfully on 173 of 212 tasks (81.60%). Of those, 172 produced valid geometry. See sampling and retries for the evaluation conditions.",
+        "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Blender/README.md",
+        "kind": "model card",
+        "revision": "4782818f0870d3fc6f8ac35493556ee801c33f08",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Blender/blob/4782818f0870d3fc6f8ac35493556ee801c33f08/README.md"
+      },
+      "total_parameters": 8896602394
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "internlm--sage-ncp-preview-9b-agent",
+      "key": "internlm/sage-ncp-preview-9b-agent",
+      "model": "Sage-NCP-Preview-9B-Agent",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Agent",
+      "released_on": "2026-12-23",
+      "report": {
+        "highlights": "Starting from Base-Agentic, we used supervised fine-tuning (SFT) on examples of reasoning and multi-step tool use, without reinforcement learning (RL). The local API example shows how to request and handle a tool call.",
+        "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Agent/README.md",
+        "kind": "model card",
+        "revision": "dc280b99027dca062b42e3c77f5258e76f6d1068",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Agent/blob/dc280b99027dca062b42e3c77f5258e76f6d1068/README.md"
+      },
+      "total_parameters": 8896602394
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "internlm--sage-ncp-preview-9b-pretrain-step596047",
+      "key": "internlm/sage-ncp-preview-9b-pretrain-step596047",
+      "model": "Sage-NCP-Preview-9B-Pretrain-step596047",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step596047",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "The training loss combines cross-entropy for next-token prediction, mean squared error for next-concept prediction, and a vector quantization loss.",
+        "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step596047/README.md",
+        "kind": "model card",
+        "revision": "de15924e12264f0986158d4fe4b57a1960392a78",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step596047/blob/de15924e12264f0986158d4fe4b57a1960392a78/README.md"
+      },
+      "total_parameters": 8896598298
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "internlm--sage-ncp-preview-9b-pretrain-step536000",
+      "key": "internlm/sage-ncp-preview-9b-pretrain-step536000",
+      "model": "Sage-NCP-Preview-9B-Pretrain-step536000",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step536000",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "The training loss combines cross-entropy for next-token prediction, mean squared error for next-concept prediction, and a vector quantization loss.",
+        "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step536000/README.md",
+        "kind": "model card",
+        "revision": "1b7331494f77476f2082f55b4db296c029af53ac",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step536000/blob/1b7331494f77476f2082f55b4db296c029af53ac/README.md"
+      },
+      "total_parameters": 8896598298
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "internlm--sage-ncp-preview-9b-pretrain-step477000",
+      "key": "internlm/sage-ncp-preview-9b-pretrain-step477000",
+      "model": "Sage-NCP-Preview-9B-Pretrain-step477000",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step477000",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "The training loss combines cross-entropy for next-token prediction, mean squared error for next-concept prediction, and a vector quantization loss.",
+        "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step477000/README.md",
+        "kind": "model card",
+        "revision": "f22db5ad7b3e2229e7417d543d26ef845774c867",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step477000/blob/f22db5ad7b3e2229e7417d543d26ef845774c867/README.md"
+      },
+      "total_parameters": 8896598298
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "internlm--sage-ncp-preview-9b-pretrain-step417000",
+      "key": "internlm/sage-ncp-preview-9b-pretrain-step417000",
+      "model": "Sage-NCP-Preview-9B-Pretrain-step417000",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step417000",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "The training loss combines cross-entropy for next-token prediction, mean squared error for next-concept prediction, and a vector quantization loss.",
+        "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step417000/README.md",
+        "kind": "model card",
+        "revision": "7e2bcd69790ee731c1bc9d9f0c9bee00180d20f3",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step417000/blob/7e2bcd69790ee731c1bc9d9f0c9bee00180d20f3/README.md"
+      },
+      "total_parameters": 8896598298
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "internlm--sage-ncp-preview-9b-pretrain-step358000",
+      "key": "internlm/sage-ncp-preview-9b-pretrain-step358000",
+      "model": "Sage-NCP-Preview-9B-Pretrain-step358000",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step358000",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "The training loss combines cross-entropy for next-token prediction, mean squared error for next-concept prediction, and a vector quantization loss.",
+        "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step358000/README.md",
+        "kind": "model card",
+        "revision": "9d886872f71643a9435e133381c313fe3ae1e59a",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step358000/blob/9d886872f71643a9435e133381c313fe3ae1e59a/README.md"
+      },
+      "total_parameters": 8896598298
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "internlm--sage-ncp-preview-9b-pretrain-step298000",
+      "key": "internlm/sage-ncp-preview-9b-pretrain-step298000",
+      "model": "Sage-NCP-Preview-9B-Pretrain-step298000",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step298000",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "The training loss combines cross-entropy for next-token prediction, mean squared error for next-concept prediction, and a vector quantization loss.",
+        "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step298000/README.md",
+        "kind": "model card",
+        "revision": "f5290af621932e512cc605cff8e31ad9587776ee",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step298000/blob/f5290af621932e512cc605cff8e31ad9587776ee/README.md"
+      },
+      "total_parameters": 8896598298
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "internlm--sage-ncp-preview-9b-pretrain-step238000",
+      "key": "internlm/sage-ncp-preview-9b-pretrain-step238000",
+      "model": "Sage-NCP-Preview-9B-Pretrain-step238000",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step238000",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "The training loss combines cross-entropy for next-token prediction, mean squared error for next-concept prediction, and a vector quantization loss.",
+        "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step238000/README.md",
+        "kind": "model card",
+        "revision": "aa3b8a058245b063f08110a76e6a8a73fe044057",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step238000/blob/aa3b8a058245b063f08110a76e6a8a73fe044057/README.md"
+      },
+      "total_parameters": 8896598298
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "internlm--sage-ncp-preview-9b-pretrain-step179000",
+      "key": "internlm/sage-ncp-preview-9b-pretrain-step179000",
+      "model": "Sage-NCP-Preview-9B-Pretrain-step179000",
+      "org": "InternLM",
+      "release_url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step179000",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "The training loss combines cross-entropy for next-token prediction, mean squared error for next-concept prediction, and a vector quantization loss.",
+        "id": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step179000/README.md",
+        "kind": "model card",
+        "revision": "7fccc44fb103d2bf3cc6256985eda51b338fdf56",
+        "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Pretrain-step179000/blob/7fccc44fb103d2bf3cc6256985eda51b338fdf56/README.md"
+      },
+      "total_parameters": 8896598298
+    },
+    {
+      "forms": [
+        "Gated"
+      ],
+      "hub_task": "image-text-to-text",
+      "id": "thinking_machines--tml-d24-reward-seeker-research",
+      "key": "thinking_machines/tml-d24-reward-seeker-research",
+      "model": "TML-d24-reward-seeker-research",
+      "org": "Thinking Machines Lab",
+      "release_url": "https://huggingface.co/thinkingmachines/TML-d24-reward-seeker-research",
+      "released_on": "2026-12-21",
+      "report": null
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "tencent--hy4-1-flash",
+      "key": "tencent/hy4-1-flash",
+      "model": "Hy4.1-flash",
+      "org": "Tencent",
+      "release_url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "released_on": "2026-12-22",
+      "report": {
+        "highlights": "Hy4.1 flash is our most cost-effective Hy model to date, featuring 220B total parameters (including 64B Engram parameters) with just 12B active parameters per token. It natively accepts text and image inputs, generates text, and supports a context window of up to 1M tokens.",
+        "id": "https://huggingface.co/tencent/Hy4.1-flash/README.md",
+        "kind": "model card",
+        "revision": "0db369642c550cab91645d0c4a6bc1739da2ac0c",
+        "url": "https://huggingface.co/tencent/Hy4.1-flash/blob/0db369642c550cab91645d0c4a6bc1739da2ac0c/README.md"
       }
     }
   ],

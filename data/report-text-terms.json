@@ -694,6 +694,25 @@
         "Weight Scaling"
       ]
     },
+    "1f1ef85a77f0a514f35b54e72efd774833b0be2ecc6d9c082181014f835eb4a0": {
+      "check_on": "2036-12-21",
+      "revision": "027a3d6e78b1a04e1ed0707bcdd0c1073b399358c431e8f2f58e10f8e47302c2",
+      "source": "model card",
+      "terms": [
+        "Embeddings",
+        "Fine-tuning",
+        "Latent Attention",
+        "Long Context",
+        "MLA",
+        "Position Encoding",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Supervised Fine-tuning",
+        "Token Embedding",
+        "Tokenizer",
+        "Tool Use"
+      ]
+    },
     "1f615e61af07b850e3402ff4a68e3eb600495176373be6aa4508508277729400": {
       "check_on": "2027-01-13",
       "revision": "e00d1d07ebdb21693edd43c776f64741a0ded5e7df9bac62c344ded19e7e9d34",
@@ -860,20 +879,6 @@
         "Supervised Fine-tuning",
         "Tool Use",
         "Training Data"
-      ]
-    },
-    "2bfa99501673b0ac1e341c12c5a5415a9e59ac59a02e2cf68a24f48e9eab3ddf": {
-      "check_on": "2036-12-19",
-      "revision": "c66887bda5c1ec9cbebd99b7569c99587d914b7bcfde3507c39d721d03aa11e3",
-      "source": "model card",
-      "terms": [
-        "Agentic Coding",
-        "Distillation",
-        "Instruction Tuning",
-        "MoE",
-        "Policy Distillation",
-        "Reasoning",
-        "Tool Use"
       ]
     },
     "2c32588ad33e3d1e075d85e3dd94c4d7619b341ba40c327b638868bf54ac74cb": {
@@ -1112,6 +1117,23 @@
         "Retrieval",
         "Speculative Decoding",
         "Tool Use"
+      ]
+    },
+    "327e19bd79e2cc7d9b19a73423183f6c2d9c246bc05762a5cf1978fca33cd300": {
+      "check_on": "2036-12-21",
+      "revision": "ad3e2914cf9c76cdd621b665955970c55363f5742e14b9d1a018be59819a7dcc",
+      "source": "model card",
+      "terms": [
+        "Embeddings",
+        "Latent Attention",
+        "Long Context",
+        "MLA",
+        "Position Encoding",
+        "Pre-training",
+        "Quantization",
+        "Token Embedding",
+        "Token Prediction",
+        "Tokenizer"
       ]
     },
     "330eb0a2f1cfe7e36ffdcbc20cb8fdeb0009ab4871af5cc98901cbb94795ada7": {
@@ -1399,6 +1421,37 @@
         "Training Data"
       ]
     },
+    "4140673cf11bcb6797447b086e0403949079f08df13e32fd73a96d3a421bb41d": {
+      "check_on": "2036-12-21",
+      "revision": "8e39504661fe327fbf60bef96ece2a5d92e891b42d00cce79c569131be2b2e9f",
+      "source": "model card",
+      "terms": [
+        "Computer Use",
+        "Context Speculative Decoding",
+        "Fine-tuning",
+        "Hybrid Attention",
+        "KV Cache",
+        "Latent Attention",
+        "Long Context",
+        "LoRA",
+        "MLA",
+        "MoE",
+        "Multimodal",
+        "Multimodal Position Encoding",
+        "Position Embedding",
+        "Position Encoding",
+        "Post-training",
+        "Quantization",
+        "Reasoning",
+        "Sliding Window Attention",
+        "Sparse Attention",
+        "Sparse Context",
+        "Speculative Decoding",
+        "Training Data",
+        "Vision Position Embedding",
+        "Window Attention"
+      ]
+    },
     "424ee14e7ab5f62f64b57701cb8f5a22e9d38454a643f57a0c13eb75404b4ebe": {
       "check_on": "2036-11-10",
       "revision": "e24dfc6a7e0fa75d0bbc47449d0d974d19ae9a7fb4dcbcb7413e5c8d0c3d1490",
@@ -1411,6 +1464,23 @@
         "Reasoning",
         "Speculative Decoding",
         "Supervised Fine-tuning",
+        "Token Prediction",
+        "Tokenizer"
+      ]
+    },
+    "4260129b7bb637fab985c5a684ed18334a725d601fa2cc603d99cab420087db9": {
+      "check_on": "2036-12-21",
+      "revision": "11668103322d8d6aff63cfd0c722ecf8577399ba1fbe12afb150bc6b85adbf71",
+      "source": "model card",
+      "terms": [
+        "Embeddings",
+        "Latent Attention",
+        "Long Context",
+        "MLA",
+        "Position Encoding",
+        "Pre-training",
+        "Quantization",
+        "Token Embedding",
         "Token Prediction",
         "Tokenizer"
       ]
@@ -1753,6 +1823,23 @@
         "Training Data"
       ]
     },
+    "510933da47888327da7575264248c92e3a9f665ce130b40012c161eb9a1c4da6": {
+      "check_on": "2036-12-21",
+      "revision": "9d147414b9309843725d2ce63eec153086d9edca024d4dba3c8f1b5808ab8f04",
+      "source": "model card",
+      "terms": [
+        "Embeddings",
+        "Latent Attention",
+        "Long Context",
+        "MLA",
+        "Position Encoding",
+        "Pre-training",
+        "Quantization",
+        "Token Embedding",
+        "Token Prediction",
+        "Tokenizer"
+      ]
+    },
     "513a1ea67ff1f83ba8195a3e5198dff206b644ed0b332cc0aff4547e4b7bdfa8": {
       "check_on": "2027-01-07",
       "revision": "92874b283fcb674fd9ad94e6c0b248d5288eb63617b47d9dce0b8f2ecc01ed93",
@@ -2066,6 +2153,23 @@
         "Video Training"
       ]
     },
+    "5d868e0a7ce1f1515f0e4804a85b9011888131ee82d0d7be9cd3b1aeb1c2e89a": {
+      "check_on": "2036-12-21",
+      "revision": "33d36b1f9aab5d120329c991ec8e637929f8c3b13762acde2d1b86a8a56c3a1f",
+      "source": "model card",
+      "terms": [
+        "Embeddings",
+        "Latent Attention",
+        "Long Context",
+        "MLA",
+        "Position Encoding",
+        "Pre-training",
+        "Quantization",
+        "Token Embedding",
+        "Token Prediction",
+        "Tokenizer"
+      ]
+    },
     "5d9edd8c24fec954ee075a98e0285c4a5454e41d460a66c83381faa98e81790a": {
       "check_on": "2036-11-10",
       "revision": "68ff5060817b2cff75d6f7a8037aa0c9c2a703c046c998ea0bde2a77dfc45ff7",
@@ -2083,6 +2187,24 @@
         "Preference Optimization",
         "Reasoning",
         "Supervised Fine-tuning"
+      ]
+    },
+    "5db3af118a87a0bff91236e35d0bef88668e1e787ab3de644aa14da0baa29f98": {
+      "check_on": "2036-12-21",
+      "revision": "67fc762e24acda7686d232125e5b1bec08c7c406b95cbb6adf168f7c12238b62",
+      "source": "model card",
+      "terms": [
+        "AdamW",
+        "Fine-tuning",
+        "Flash Linear Attention",
+        "FlashAttention",
+        "Image Training",
+        "Linear Attention",
+        "Text Training",
+        "Tokenizer",
+        "Training Data",
+        "Vision Attention",
+        "Vision-Language"
       ]
     },
     "5dd6d7a7c42fde1e28de0f7312920b712c407e9c1863d95715d4884f3f7fdb0d": {
@@ -2444,6 +2566,20 @@
         "Tokenizer",
         "Tool Use",
         "Training Data"
+      ]
+    },
+    "692a21b3a0bac69538075a183c7b25dbbaa6fb2bec8af2e7b19112a4254aadf8": {
+      "check_on": "2036-12-21",
+      "revision": "cd521e3b1214133f80ebcfcaa05d16bcf4f5b8dd1e699a4eed46c93db0e1fa6e",
+      "source": "model card",
+      "terms": [
+        "Agentic Coding",
+        "Distillation",
+        "Instruction Tuning",
+        "MoE",
+        "Policy Distillation",
+        "Reasoning",
+        "Tool Use"
       ]
     },
     "69cdb5634f5ed98cec38acd9f74ca81b5516e8ff4594ef573fccb0a19555913c": {
@@ -3156,6 +3292,23 @@
         "Sparse Attention"
       ]
     },
+    "8aecfda4e22f70c44126c289beb6265d64fff8ebf58ff8e72cf9c14e6edc9cba": {
+      "check_on": "2036-12-21",
+      "revision": "83c14b00e5158153ee791108b5bbddfaa3f92c6d7bbe791cb9fff7a453bfc377",
+      "source": "model card",
+      "terms": [
+        "Embeddings",
+        "Latent Attention",
+        "Long Context",
+        "MLA",
+        "Position Encoding",
+        "Pre-training",
+        "Quantization",
+        "Token Embedding",
+        "Token Prediction",
+        "Tokenizer"
+      ]
+    },
     "8cf74c7ad9bf83f53897bc848ca298d049ede2f0aa0a466c3a5e4995e65374fa": {
       "check_on": "2036-11-10",
       "revision": "f6124407db5fb2b97ea43d9b62a9517df986af41f41595cee31953c78a4b6d1f",
@@ -3496,24 +3649,6 @@
         "Multimodal",
         "Quantization",
         "Tool Use"
-      ]
-    },
-    "9883019aef4359e9d5f24d9b448445cc3a1f9f13e523ab5b51287ff686548f61": {
-      "check_on": "2036-12-12",
-      "revision": "b43f43520e89113d4f2a394b520d5a121a03fdbee7e7260d0999f0b9aa0c4f41",
-      "source": "model card",
-      "terms": [
-        "AdamW",
-        "Fine-tuning",
-        "Flash Linear Attention",
-        "FlashAttention",
-        "Image Training",
-        "Linear Attention",
-        "Text Training",
-        "Tokenizer",
-        "Training Data",
-        "Vision Attention",
-        "Vision-Language"
       ]
     },
     "98fa5ac065c6dd76b45c811ae35e1ee033189a89ef0d6bb4b4d24d75a883dbc3": {
@@ -4025,6 +4160,23 @@
         "Vision-Language"
       ]
     },
+    "b0dac587e4122596e67d7523dc216cd83096388f251c9f53625da4340a8ca71e": {
+      "check_on": "2036-12-21",
+      "revision": "cc23e88538224a9694fe93205bc7514e0b94c3c944241b298d70da4b872be7ef",
+      "source": "model card",
+      "terms": [
+        "Embeddings",
+        "Latent Attention",
+        "Long Context",
+        "MLA",
+        "Position Encoding",
+        "Pre-training",
+        "Quantization",
+        "Token Embedding",
+        "Token Prediction",
+        "Tokenizer"
+      ]
+    },
     "b1ec4a0e7519b05ae05935ed2142aabed436866be6e1fe67a714d8cb5f51372e": {
       "check_on": "2036-12-04",
       "revision": "d8cf1236d263011161250c0b99d945d390c55e80367548091a01784f2627ee91",
@@ -4373,6 +4525,23 @@
         "Training Data"
       ]
     },
+    "b805de543d4eae04f7738a8ec842d5f83629f21d6279d27f0e093be7f18ff875": {
+      "check_on": "2036-12-21",
+      "revision": "222c0e2dc4eb56ed5701b2cccc7f1dc8fdc58dfa884d256760e4237513837739",
+      "source": "model card",
+      "terms": [
+        "Embeddings",
+        "Latent Attention",
+        "Long Context",
+        "MLA",
+        "Position Encoding",
+        "Pre-training",
+        "Quantization",
+        "Token Embedding",
+        "Token Prediction",
+        "Tokenizer"
+      ]
+    },
     "b84bb8e455a7d3f5be5d0d82a2d17536556f59a4fca8e8fa8da969eade4dc784": {
       "check_on": "2036-12-05",
       "revision": "e01bcebbe2383723e9fba34b8db4f05018c6e902db58ba2ddbe4879077a8eb9e",
@@ -4458,6 +4627,25 @@
         "Safety Evaluation",
         "Synthetic Data",
         "Training Data"
+      ]
+    },
+    "ba16bacbc9784f5faab50d2677645f1c1c3421cf668079f40d03215ee9466c3c": {
+      "check_on": "2036-12-21",
+      "revision": "e06609986354555cb7f8711f3760e1c5ebef473dfe94ac09de861f6d1993f9cc",
+      "source": "model card",
+      "terms": [
+        "Embeddings",
+        "Latent Attention",
+        "Long Context",
+        "MLA",
+        "Position Encoding",
+        "Pre-training",
+        "Prefix Caching",
+        "Quantization",
+        "Token Embedding",
+        "Token Prediction",
+        "Tokenizer",
+        "Tool Use"
       ]
     },
     "ba466ef6abf902e43c1b2306ba5c4a3b6406025bce5f911de43024e9151e8b19": {
@@ -4725,6 +4913,27 @@
         "Reasoning",
         "Reinforcement Learning",
         "Tool Evaluation"
+      ]
+    },
+    "c2f206b423047d3705113e0a8b04ff600bd31c94a70ff81018eadcd2cd9ed2f5": {
+      "check_on": "2036-12-21",
+      "revision": "cddb03d6839ea65d52547c03e195ccb814b69c1950e2de2ec7b487ab5a7b22c1",
+      "source": "model card",
+      "terms": [
+        "Code Generation",
+        "Embeddings",
+        "Fine-tuning",
+        "Instruction Tuning",
+        "Latent Attention",
+        "Long Context",
+        "MLA",
+        "Position Encoding",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Supervised Fine-tuning",
+        "Token Embedding",
+        "Tokenizer",
+        "Tool Use"
       ]
     },
     "c4ab50e9b65f4b30807c084266369a49257522767d737e6a423be4741c863beb": {
@@ -5187,6 +5396,23 @@
         "Token Embedding"
       ]
     },
+    "d279d834d877d54afbcbcaabf770b386e2e38368f3d3bd9d543ef8b7592ae8c7": {
+      "check_on": "2036-12-21",
+      "revision": "820b0100211ab61a01875bc89885d83d6d0e6d7f40bcb17dc1cbc09b53a6f9f1",
+      "source": "model card",
+      "terms": [
+        "Embeddings",
+        "Latent Attention",
+        "Long Context",
+        "MLA",
+        "Position Encoding",
+        "Pre-training",
+        "Quantization",
+        "Token Embedding",
+        "Token Prediction",
+        "Tokenizer"
+      ]
+    },
     "d2f263ea81c7001a9eede808709117c70c671e7823941a71f64543926ca95e6a": {
       "check_on": "2027-01-06",
       "revision": "c703b2d99bbc1a1abe61c1b355bb58962d77b7590ac3e23f9ffd739bd368e934",
@@ -5325,6 +5551,27 @@
         "Text Training",
         "Training Data",
         "Vision-Language"
+      ]
+    },
+    "d937061964e869dd7099e0617353dd00d35c4b61218edea0e8a0e909c34bcea1": {
+      "check_on": "2036-12-21",
+      "revision": "2b35b94bc95f0178aed6a71045cb3b52a057ae553ab482a657ecabf1bb695d5d",
+      "source": "model card",
+      "terms": [
+        "Flash Linear Attention",
+        "FlashAttention",
+        "Inference Training",
+        "KV Cache",
+        "Latent Attention",
+        "Linear Attention",
+        "Long Context",
+        "MLA",
+        "Position Encoding",
+        "Text Alignment",
+        "Token Embedding",
+        "Tokenizer",
+        "Tool Use",
+        "Training Data"
       ]
     },
     "d99b34e16c5474d7a639cb6bd716d53cc639cb430d07a4daf29be93a762a64ad": {

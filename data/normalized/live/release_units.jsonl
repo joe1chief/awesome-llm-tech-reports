@@ -177,6 +177,18 @@
 {"first_catalog_date":"2026-12-03","name":"Sage-Evolve-35B","publisher":"InternLM","release_unit_id":"ru:internlm/sage-evolve-35b","variant_ids":["internlm--sage-evolve-35b"]}
 {"first_catalog_date":"2026-11-23","name":"Sage-Interaction","publisher":"InternLM","release_unit_id":"ru:internlm/sage-interaction","variant_ids":["internlm--sage-interaction"]}
 {"first_catalog_date":"2026-11-27","name":"Sage-Med-Preview","publisher":"InternLM","release_unit_id":"ru:internlm/sage-med-preview","variant_ids":["internlm--sage-med-preview"]}
+{"first_catalog_date":"2026-12-23","name":"Sage-NCP-Preview-9B-Agent","publisher":"InternLM","release_unit_id":"ru:internlm/sage-ncp-preview-9b-agent","variant_ids":["internlm--sage-ncp-preview-9b-agent"]}
+{"first_catalog_date":"2026-12-22","name":"Sage-NCP-Preview-9B-Base","publisher":"InternLM","release_unit_id":"ru:internlm/sage-ncp-preview-9b-base","variant_ids":["internlm--sage-ncp-preview-9b-base"]}
+{"first_catalog_date":"2026-12-23","name":"Sage-NCP-Preview-9B-Blender","publisher":"InternLM","release_unit_id":"ru:internlm/sage-ncp-preview-9b-blender","variant_ids":["internlm--sage-ncp-preview-9b-blender"]}
+{"first_catalog_date":"2026-12-23","name":"Sage-NCP-Preview-9B-Instruct","publisher":"InternLM","release_unit_id":"ru:internlm/sage-ncp-preview-9b-instruct","variant_ids":["internlm--sage-ncp-preview-9b-instruct"]}
+{"first_catalog_date":"2026-12-22","name":"Sage-NCP-Preview-9B-Pretrain-step179000","publisher":"InternLM","release_unit_id":"ru:internlm/sage-ncp-preview-9b-pretrain-step179000","variant_ids":["internlm--sage-ncp-preview-9b-pretrain-step179000"]}
+{"first_catalog_date":"2026-12-22","name":"Sage-NCP-Preview-9B-Pretrain-step238000","publisher":"InternLM","release_unit_id":"ru:internlm/sage-ncp-preview-9b-pretrain-step238000","variant_ids":["internlm--sage-ncp-preview-9b-pretrain-step238000"]}
+{"first_catalog_date":"2026-12-22","name":"Sage-NCP-Preview-9B-Pretrain-step298000","publisher":"InternLM","release_unit_id":"ru:internlm/sage-ncp-preview-9b-pretrain-step298000","variant_ids":["internlm--sage-ncp-preview-9b-pretrain-step298000"]}
+{"first_catalog_date":"2026-12-22","name":"Sage-NCP-Preview-9B-Pretrain-step358000","publisher":"InternLM","release_unit_id":"ru:internlm/sage-ncp-preview-9b-pretrain-step358000","variant_ids":["internlm--sage-ncp-preview-9b-pretrain-step358000"]}
+{"first_catalog_date":"2026-12-22","name":"Sage-NCP-Preview-9B-Pretrain-step417000","publisher":"InternLM","release_unit_id":"ru:internlm/sage-ncp-preview-9b-pretrain-step417000","variant_ids":["internlm--sage-ncp-preview-9b-pretrain-step417000"]}
+{"first_catalog_date":"2026-12-22","name":"Sage-NCP-Preview-9B-Pretrain-step477000","publisher":"InternLM","release_unit_id":"ru:internlm/sage-ncp-preview-9b-pretrain-step477000","variant_ids":["internlm--sage-ncp-preview-9b-pretrain-step477000"]}
+{"first_catalog_date":"2026-12-22","name":"Sage-NCP-Preview-9B-Pretrain-step536000","publisher":"InternLM","release_unit_id":"ru:internlm/sage-ncp-preview-9b-pretrain-step536000","variant_ids":["internlm--sage-ncp-preview-9b-pretrain-step536000"]}
+{"first_catalog_date":"2026-12-22","name":"Sage-NCP-Preview-9B-Pretrain-step596047","publisher":"InternLM","release_unit_id":"ru:internlm/sage-ncp-preview-9b-pretrain-step596047","variant_ids":["internlm--sage-ncp-preview-9b-pretrain-step596047"]}
 {"first_catalog_date":"2026-11-16","name":"Sage-S2.1-Flash","publisher":"InternLM","release_unit_id":"ru:internlm/sage-s2-1-flash","variant_ids":["internlm--sage-s2-1-flash"]}
 {"first_catalog_date":"2026-11-25","name":"Raon-1 mini","publisher":"KRAFTON","release_unit_id":"ru:krafton/raon-1-mini","variant_ids":["krafton--raon-1-mini"]}
 {"first_catalog_date":"2026-07","name":"LongCat-2.0","publisher":"Meituan","release_unit_id":"ru:meituan/longcat-2-0","variant_ids":["2026-07_longcat_2_0"]}
@@ -318,6 +330,7 @@
 {"first_catalog_date":"2026-10-22","name":"Hy-SimulMT-30B-A3B-Interleave","publisher":"Tencent","release_unit_id":"ru:tencent/hy-simulmt-30b-a3b-interleave","variant_ids":["tencent--hy-simulmt-30b-a3b-interleave"]}
 {"first_catalog_date":"2026-07-02","name":"Hy3","publisher":"Tencent","release_unit_id":"ru:tencent/hy3","variant_ids":["tencent--hy3"]}
 {"first_catalog_date":"2026-04","name":"Hy3-preview","publisher":"Tencent","release_unit_id":"ru:tencent/hy3-preview","variant_ids":["2026-04_hy3_preview"]}
+{"first_catalog_date":"2026-12-22","name":"Hy4.1-flash","publisher":"Tencent","release_unit_id":"ru:tencent/hy4-1-flash","variant_ids":["tencent--hy4-1-flash"]}
 {"first_catalog_date":"2026-11-17","name":"Hy4-flash","publisher":"Tencent","release_unit_id":"ru:tencent/hy4-flash","variant_ids":["tencent--hy4-flash","tencent--hy4-flash-base"]}
 {"first_catalog_date":"2026-08-27","name":"Hy4-preview","publisher":"Tencent","release_unit_id":"ru:tencent/hy4-preview","variant_ids":["tencent--hy4-preview"]}
 {"first_catalog_date":"2026-08-14","name":"UI-Mate-27B","publisher":"Tencent","release_unit_id":"ru:tencent/ui-mate-27b","variant_ids":["tencent--ui-mate-27b"]}
@@ -330,6 +343,7 @@
 {"first_catalog_date":"2026-11-20","name":"Inkling 2 Mini","publisher":"Thinking Machines Lab","release_unit_id":"ru:thinking_machines/inkling-2-mini","variant_ids":["thinking_machines--inkling-2-mini","thinking_machines--inkling-2-mini-base"]}
 {"first_catalog_date":"2026-11-05","name":"Inkling 2 Small","publisher":"Thinking Machines Lab","release_unit_id":"ru:thinking_machines/inkling-2-small","variant_ids":["thinking_machines--inkling-2-small"]}
 {"first_catalog_date":"2026-07-30","name":"Inkling-Small","publisher":"Thinking Machines Lab","release_unit_id":"ru:thinking_machines/inkling-small","variant_ids":["thinking_machines--inkling-small"]}
+{"first_catalog_date":"2026-12-21","name":"TML-d24-reward-seeker-research","publisher":"Thinking Machines Lab","release_unit_id":"ru:thinking_machines/tml-d24-reward-seeker-research","variant_ids":["thinking_machines--tml-d24-reward-seeker-research"]}
 {"first_catalog_date":"2026-11-20","name":"TML-d24-varloop-research","publisher":"Thinking Machines Lab","release_unit_id":"ru:thinking_machines/tml-d24-varloop-research","variant_ids":["thinking_machines--tml-d24-varloop-research"]}
 {"first_catalog_date":"2025-07","name":"Grok 4","publisher":"xAI","release_unit_id":"ru:xai/grok-4","variant_ids":["2025-07_grok_4"]}
 {"first_catalog_date":"2025-11","name":"Grok 4.1 Fast","publisher":"xAI","release_unit_id":"ru:xai/grok-4-1-fast","variant_ids":["2025-11_grok_4_1_fast"]}
