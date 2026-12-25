@@ -6708,8 +6708,8 @@
         "highlights": "The opening figure shows eight of the 20 benchmarks below. All scores are percentages (↑). Each benchmark has equal weight in the mean. Workspace-Bench-Lite uses the English split only.",
         "id": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/README.md",
         "kind": "model card",
-        "revision": "bd86ac0f7238102bee291d7cc6e6057868b6cf92",
-        "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/blob/bd86ac0f7238102bee291d7cc6e6057868b6cf92/README.md"
+        "revision": "9a2d2b8b7ced6bb795341d32ec644393eb913ff1",
+        "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/blob/9a2d2b8b7ced6bb795341d32ec644393eb913ff1/README.md"
       }
     },
     {
@@ -6724,8 +6724,8 @@
         "highlights": "The opening figure shows eight of the 20 benchmarks below. All scores are percentages (↑). Each benchmark has equal weight in the mean. Workspace-Bench-Lite uses the English split only.",
         "id": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/README.md",
         "kind": "model card",
-        "revision": "f24ab44072b4ab86b52c4c4ea2d2571aaf64b403",
-        "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/blob/f24ab44072b4ab86b52c4c4ea2d2571aaf64b403/README.md"
+        "revision": "b462b7c093d38d35e2fb877cf90a160667fc4a34",
+        "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/blob/b462b7c093d38d35e2fb877cf90a160667fc4a34/README.md"
       }
     },
     {
@@ -7129,8 +7129,8 @@
         "highlights": "We introduce Ling-3.3-flash, a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token. It supports text, image, and video inputs in a 1M-token context window. At the same parameter scale as Ling-3.2-flash, Ling-3.3-flash scores 41 on the Artificial Analysis Intelligence Index v5.1.1, up 11 points from 30.",
         "id": "https://huggingface.co/inclusionAI/Ling-3.3-flash/README.md",
         "kind": "model card",
-        "revision": "aaf81e013d1c797266449f1968fc11ba182a7f31",
-        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/aaf81e013d1c797266449f1968fc11ba182a7f31/README.md"
+        "revision": "dc830a57e4d00d675978946b7a48f33115a6af6c",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/dc830a57e4d00d675978946b7a48f33115a6af6c/README.md"
       },
       "total_parameters": 564465283888
     }

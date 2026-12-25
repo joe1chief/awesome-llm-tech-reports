@@ -1443,19 +1443,6 @@
         "Tokenizer"
       ]
     },
-    "4314dac612bf1cc9d4b2f57148e94ebd2d3074797181096c5ac889d650b36aa5": {
-      "check_on": "2036-12-20",
-      "revision": "ad07f51c0695846f4ec14d8ed38a04fb5fe531ec79fdb4e808130b0262e94a8b",
-      "source": "model card",
-      "terms": [
-        "Computer Use",
-        "Long Context",
-        "MoE",
-        "Multimodal",
-        "Speech Recognition",
-        "Tool Use"
-      ]
-    },
     "432e12e884c9a9917f04b30342c58b6e9cf356a17d10d3df47b24d81d109e0db": {
       "check_on": "2036-11-10",
       "revision": "7600878a1a5e9be9627b8dbbea17b3bbaec8b6dde7b0a99ecfe5d13be79293f2",
@@ -1753,19 +1740,6 @@
         "Agentic Coding",
         "Reasoning",
         "Speculative Decoding"
-      ]
-    },
-    "4f95f85d475708063a7393e79020866412e12b5bd4e76016633b08f8251cee47": {
-      "check_on": "2036-12-20",
-      "revision": "9f37d8bd3e6c4cc4b35d3723a592995aae2991261aa7cc4239698b8d8d08070c",
-      "source": "model card",
-      "terms": [
-        "Computer Use",
-        "Long Context",
-        "MoE",
-        "Multimodal",
-        "Speech Recognition",
-        "Tool Use"
       ]
     },
     "4fb6d87930ee37e7e8e94c595a38a3d72c23301605fe75b65bafce52017c06b9": {
@@ -2331,6 +2305,10 @@
         "Token Embedding",
         "Token Prediction"
       ]
+    },
+    "61ce42d68f213254b7c72b11ce35e71d5b56ded162b3e63f984aa174a140e601": {
+      "check_on": "2027-01-01",
+      "revision": "5c9c2728f0d1e5390ae31bc42f1279163d02b74a71f44c2e108f63d7f792281b"
     },
     "626d80751270922e12647b43ede520a69b20ce3f1de87539ce2adb8a71134124": {
       "check_on": "2036-11-10",
@@ -3100,6 +3078,35 @@
         "Reasoning",
         "Safety Evaluation",
         "Training Data"
+      ]
+    },
+    "7a6340abe9c222125532dbc7b9603f8e2137389beb5d61c0242c7b0f9f7ec825": {
+      "check_on": "2036-12-22",
+      "revision": "edb406f19d0ca8ec03e8fa8dfecd438a6ca181e07e610788af16fa64cd8cbf04",
+      "source": "model card",
+      "terms": [
+        "Context Compression",
+        "Long Context",
+        "MoE",
+        "Multimodal",
+        "Online Retrieval",
+        "Reasoning",
+        "Retrieval",
+        "Speculative Decoding"
+      ]
+    },
+    "7b57e4c72285dfbf63117a01a201f01390cd97fca7625ffe995ee50872f5f1c1": {
+      "check_on": "2036-12-22",
+      "revision": "c59eb46ed93d43964b531ba469a079a0106fae11a36c348a749b7dc8e5d72c12",
+      "source": "model card",
+      "terms": [
+        "Computer Use",
+        "Long Context",
+        "MoE",
+        "Multimodal",
+        "Reasoning",
+        "Speech Recognition",
+        "Tool Use"
       ]
     },
     "7bb0d2e7f443c7230f87c615579f9647d1d5ad98197d496b8cef27a830f561c8": {
@@ -3898,21 +3905,6 @@
         "Safety Evaluation",
         "Synthetic Data",
         "Training Data"
-      ]
-    },
-    "a2758a20ba544edea287a7fc168f776a994a1bea093917a37467e184decb57e6": {
-      "check_on": "2036-12-22",
-      "revision": "4f2bd292b681214a647dbd13dc4ff5ea1d5f1df425d64adedfec7a27963fa43b",
-      "source": "model card",
-      "terms": [
-        "Context Compression",
-        "Long Context",
-        "MoE",
-        "Multimodal",
-        "Online Retrieval",
-        "Reasoning",
-        "Retrieval",
-        "Speculative Decoding"
       ]
     },
     "a34f0eb394495ff7e8a91c716579aa7db36b1c7936a865a41db806d113908a82": {
