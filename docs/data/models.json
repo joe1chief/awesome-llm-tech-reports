@@ -6,7 +6,7 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 421,
+    "total_models": 422,
     "total_orgs": 36,
     "milestones_count": 62,
     "date_range": {
@@ -14,14 +14,14 @@
       "end": "2026-12"
     },
     "camp_breakdown": {
-      "China-based Labs": 221,
+      "China-based Labs": 222,
       "OpenAI": 20,
       "Anthropic": 18,
       "Other Global": 121,
       "Google": 41
     },
     "org_breakdown": {
-      "InclusionAI (Ant Group)": 54,
+      "InclusionAI (Ant Group)": 55,
       "InternLM": 35,
       "Moonshot AI": 4,
       "Tencent": 33,
@@ -59,12 +59,12 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
+      "Vision & Multimodal": 173,
+      "Video": 43,
+      "MoE": 87,
       "Reasoning / CoT": 148,
       "Agent & Coding": 155,
       "Medical & Science": 63,
-      "Vision & Multimodal": 172,
-      "Video": 42,
-      "MoE": 86,
       "Audio & Speech": 48,
       "Open Weights": 39
     },
@@ -163,11 +163,32 @@
       },
       {
         "month": "2026-12",
-        "count": 56
+        "count": 57
       }
     ]
   },
   "models": [
+    {
+      "id": "inclusionai--ling-3-3-flash",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "InclusionAI (Ant Group)",
+      "model": "Ling-3.3-flash",
+      "highlights": "We introduce Ling-3.3-flash, a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token. It supports text, image, and video inputs in a 1M-token context window. At the same parameter scale as Ling-3.2-flash, Ling-3.3-flash scores 41 on the Artificial Analysis Intelligence Index v5.1.1, up 11 points from 30.",
+      "link": "https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/aaf81e013d1c797266449f1968fc11ba182a7f31/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Vision & Multimodal",
+        "Video",
+        "MoE"
+      ],
+      "released_on": "2026-12-24",
+      "report_kind": "model card",
+      "total_parameters": 564465283888
+    },
     {
       "id": "inclusionai--uni-merge-qwen3-5-9b-domainmix-16in1",
       "date": "2026-12",

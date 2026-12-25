@@ -7116,6 +7116,23 @@
         "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base-Long/blob/e5b4614a6f6386f7f9112ac8244a3f3689ee0a51/README.md"
       },
       "total_parameters": 8896602394
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "inclusionai--ling-3-3-flash",
+      "key": "inclusionai/ling-3-3-flash",
+      "model": "Ling-3.3-flash",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "released_on": "2026-12-24",
+      "report": {
+        "highlights": "We introduce Ling-3.3-flash, a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token. It supports text, image, and video inputs in a 1M-token context window. At the same parameter scale as Ling-3.2-flash, Ling-3.3-flash scores 41 on the Artificial Analysis Intelligence Index v5.1.1, up 11 points from 30.",
+        "id": "https://huggingface.co/inclusionAI/Ling-3.3-flash/README.md",
+        "kind": "model card",
+        "revision": "aaf81e013d1c797266449f1968fc11ba182a7f31",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/aaf81e013d1c797266449f1968fc11ba182a7f31/README.md"
+      },
+      "total_parameters": 564465283888
     }
   ],
   "version": 1

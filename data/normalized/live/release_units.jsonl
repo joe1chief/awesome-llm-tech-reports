@@ -137,6 +137,7 @@
 {"first_catalog_date":"2026-10-27","name":"Ling-3.1-flash-1019","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/ling-3-1-flash-1019","variant_ids":["inclusionai--ling-3-1-flash-1019"]}
 {"first_catalog_date":"2026-11-23","name":"Ling-3.2-air","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/ling-3-2-air","variant_ids":["inclusionai--ling-3-2-air"]}
 {"first_catalog_date":"2026-12-07","name":"Ling-3.2-flash","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/ling-3-2-flash","variant_ids":["inclusionai--ling-3-2-flash"]}
+{"first_catalog_date":"2026-12-24","name":"Ling-3.3-flash","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/ling-3-3-flash","variant_ids":["inclusionai--ling-3-3-flash"]}
 {"first_catalog_date":"2026-11-19","name":"LingSante-3.1-air-VL","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/lingsante-3-1-air-vl","variant_ids":["inclusionai--lingsante-3-1-air-vl"]}
 {"first_catalog_date":"2026-11-19","name":"LingSante-3.1-flash","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/lingsante-3-1-flash","variant_ids":["inclusionai--lingsante-3-1-flash"]}
 {"first_catalog_date":"2026-08-28","name":"LLaDA-Image","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/llada-image","variant_ids":["inclusionai--llada-image"]}

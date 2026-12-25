@@ -3900,6 +3900,21 @@
         "Training Data"
       ]
     },
+    "a2758a20ba544edea287a7fc168f776a994a1bea093917a37467e184decb57e6": {
+      "check_on": "2036-12-22",
+      "revision": "4f2bd292b681214a647dbd13dc4ff5ea1d5f1df425d64adedfec7a27963fa43b",
+      "source": "model card",
+      "terms": [
+        "Context Compression",
+        "Long Context",
+        "MoE",
+        "Multimodal",
+        "Online Retrieval",
+        "Reasoning",
+        "Retrieval",
+        "Speculative Decoding"
+      ]
+    },
     "a34f0eb394495ff7e8a91c716579aa7db36b1c7936a865a41db806d113908a82": {
       "check_on": "2027-01-03",
       "revision": "a8b2445dbafb11e2269a93cf78a75ef4fb60dad88c5fe33e58937a34640e495e",

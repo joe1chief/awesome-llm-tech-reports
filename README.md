@@ -1,5 +1,5 @@
 <a href="https://joe1chief.github.io/awesome-llm-tech-reports/#archive">
-  <img src="assets/diagrams/banner.svg?v=34e502fc7675eacf" alt="Awesome LLM Technical Reports, a living technical almanac illustrated with Dürer’s northern sky chart" width="100%">
+  <img src="assets/diagrams/banner.svg?v=877f911fb4b6cd75" alt="Awesome LLM Technical Reports, a living technical almanac illustrated with Dürer’s northern sky chart" width="100%">
 </a>
 
 <p>
@@ -34,9 +34,9 @@ Run an offline preview with `make phase5-preview`.
 
 ## Catalog at a Glance
 
-**427 model releases** · **421 with a source document** · **6 awaiting documentation** · **111 archived PDFs**
+**428 model releases** · **422 with a source document** · **6 awaiting documentation** · **111 archived PDFs**
 
-Latest recorded release event: `2026-12-23`. This date describes catalog coverage, not the last refresh.
+Latest recorded release event: `2026-12-24`. This date describes catalog coverage, not the last refresh.
 
 ## Latest Documents by Publisher
 
@@ -44,13 +44,13 @@ One entry per publisher, ordered by document date when available and release dat
 
 | Date | Publisher | Model | Source |
 | --- | --- | --- | --- |
-| `2026-12-23` | InclusionAI (Ant Group) | Uni-Merge-Qwen3.5-4B-DomainMix-16in1 | [Model card](<https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/blob/d53fea4c685308c459007f3f4c2764968a87ce8a/README.md>) |
+| `2026-12-24` | InclusionAI (Ant Group) | Ling-3.3-flash | [Model card](<https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/aaf81e013d1c797266449f1968fc11ba182a7f31/README.md>) |
 | `2026-12-23` | InternLM | Sage-NCP-Preview-9B-Instruct | [Model card](<https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct/blob/f0e1098a4e23dda6a0d7ad326cb4bd994b79cf5a/README.md>) |
 | `2026-12-22` | Moonshot AI | Kimi K3.2 Flash | [Official technical page](<https://www.kimi.com/en/blog/kimi-k3-2-flash>) |
 
 ## Release Timeline
 
-The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 434 events, including follow-up release stages and releases awaiting documentation.
+The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 435 events, including follow-up release stages and releases awaiting documentation.
 
 ![2026 model release overview](assets/diagrams/release-timeline-2026.svg)
 
@@ -58,7 +58,7 @@ The 2026 preview shows up to 10 events per month. [Open the full timeline](https
 
 Terms from documents for models first released in 2026. Each term counts once per distinct document. Frequency of mention does not measure adoption.
 
-**331 distinct documents:** 326 with source text, 5 using a catalog excerpt, and 0 without usable text.
+**332 distinct documents:** 327 with source text, 5 using a catalog excerpt, and 0 without usable text.
 
 ![2026 technical terms sized by document frequency](assets/diagrams/technical-word-cloud-2026.svg)
 
@@ -97,10 +97,11 @@ Browse archived PDFs by organization and year, or open the [flat PDF directory](
 Models with a source document, grouped by first release year. Month-only dates reflect the available date precision. Highlights are excerpts, not benchmark comparisons.
 
 <details>
-<summary><b>2026 (355 models)</b></summary>
+<summary><b>2026 (356 models)</b></summary>
 
 | Release Date | Organization | Model | Highlights | Source | Archived PDF or Document Type |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-24 | InclusionAI (Ant Group) | Ling-3.3-flash | We introduce Ling-3.3-flash, a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token. It supports text, image, and video inputs in a 1M-token context window. At the same parameter scale as Ling-3.2-flash, Ling-3.3-flash scores 41 on the Artificial Analysis Intelligence Index v5.1.1, up 11 points from 30. | https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/aaf81e013d1c797266449f1968fc11ba182a7f31/README.md | Model card |
 | 2026-12-23 | InclusionAI (Ant Group) | Uni-Merge-Qwen3.5-4B-DomainMix-16in1 | Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-4B-DomainMix-16in1 fuses 16 open-source specialists (10 General + 6 Vertical) built on Qwen/Qwen3.5-4B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 50.4 → 79.0 (+28.6), MMLU 57.0 → 83.0 (+26.0), GSM8K 75.4 → 94.0 (+18.7), MMMU 40.4 → 56.3 (+15.9). | https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/blob/d53fea4c685308c459007f3f4c2764968a87ce8a/README.md | Model card |
 | 2026-12-23 | InclusionAI (Ant Group) | Uni-Merge-Qwen3.5-9B-DomainMix-16in1 | Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-9B-DomainMix-16in1 fuses 16 open-source specialists (10 General + 6 Vertical) built on Qwen/Qwen3.5-9B into a single bfloat16 model via CalibFlow (λ\_gen=1.0, 2-Pass) — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 51.2 → 81.0 (+29.8), GSM8K 69.8 → 95.4 (+25.6), MMLU 67.2 → 84.6 (+17.4), LiveCodeBench 26.9 → 38.3 (+11.4). | https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1/blob/6c0c31ddae55f740830950fbd1ec57f3d6f0252c/README.md | Model card |
 | 2026-12-23 | InternLM | Sage-NCP-Preview-9B-Instruct | Sage-NCP-Preview-9B-Instruct follows instructions, answers questions, writes code, and can request tool calls. Its chat template defaults to direct answers. We recommend enabling thinking mode with enable\_thinking=True, especially for mathematics, coding, and complex reasoning tasks. | https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct/blob/f0e1098a4e23dda6a0d7ad326cb4bd994b79cf5a/README.md | Model card |
