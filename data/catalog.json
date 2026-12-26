@@ -5269,9 +5269,10 @@
       "release_url": "https://thinkingmachines.ai/news/inkling-2-mini/",
       "released_on": "2026-11-20",
       "report": {
-        "highlights": "A 26.4B-total looped mixture-of-experts model accepting image and text input. It uses low-precision weights and repeats middle layers during inference.",
+        "highlights": "Model card for Inkling 2 Mini, covering intended uses, model properties, distribution, training, evaluations, and safety.",
         "id": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
         "kind": "model card",
+        "published_on": "2026-11-20",
         "revision": "a4360fad5ba3ce3be673e845d84019c9c44272080b180500b514e267635e3f55",
         "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/"
       },
