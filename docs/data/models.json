@@ -59,11 +59,11 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Vision & Multimodal": 173,
+      "Vision & Multimodal": 175,
       "Video": 43,
-      "MoE": 87,
+      "MoE": 88,
       "Reasoning / CoT": 148,
-      "Agent & Coding": 155,
+      "Agent & Coding": 153,
       "Medical & Science": 63,
       "Audio & Speech": 48,
       "Open Weights": 39
@@ -1734,19 +1734,19 @@
       "month": 11,
       "org": "Thinking Machines Lab",
       "model": "TML-d24-varloop-research",
-      "highlights": "Model card for TML-d24-varloop-research, covering intended uses, model properties, distribution, training, evaluations, and safety.",
+      "highlights": "A 26.4B-total, 3.4B-active multimodal research model with an adjustable number of loop passes at inference, released separately from the fixed-loop Inkling 2 Mini.",
       "link": "https://thinkingmachines.ai/model-card/tml-d24-varloop-research/",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
         "Reasoning / CoT",
+        "Vision & Multimodal",
         "Open Weights"
       ],
       "released_on": "2026-11-20",
       "report_kind": "model card",
-      "total_parameters": 26400000000,
-      "document_published_on": "2026-11-20"
+      "total_parameters": 26400000000
     },
     {
       "id": "thinking_machines--inkling-2-mini",
@@ -1755,19 +1755,20 @@
       "month": 11,
       "org": "Thinking Machines Lab",
       "model": "Inkling 2 Mini",
-      "highlights": "Model card for Inkling 2 Mini, covering intended uses, model properties, distribution, training, evaluations, and safety.",
+      "highlights": "A 26.4B-total looped mixture-of-experts model accepting image and text input. It uses low-precision weights and repeats middle layers during inference.",
       "link": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
         "Reasoning / CoT",
+        "Vision & Multimodal",
+        "MoE",
         "Open Weights"
       ],
       "released_on": "2026-11-20",
       "report_kind": "model card",
-      "total_parameters": 26400000000,
-      "document_published_on": "2026-11-20"
+      "total_parameters": 26400000000
     },
     {
       "id": "inclusionai--lingsante-3-1-flash",
@@ -2165,21 +2166,18 @@
       "month": 11,
       "org": "SenseTime",
       "model": "SenseNova-Loop-9B",
-      "highlights": "SenseTime has officially released SenseNova Loop-9B. Building on the Preview version’s exploration of parameter efficiency, the model reuses layer parameters through a Loop structure and incorporates manifold-constrained hyper-connections (mHC) to extend computational depth with approximately 9B parameters, supporting complex reasoning, coding, tool use and multimodal tasks. Thanks to its efficient looping architecture, the official 4-bit quantized weights occupy only about 4.9GB, with deployment GPU memory requirements as low as under 10GB. This",
+      "highlights": "A roughly 9B vision-language model with repeated shared decoder layers, dual-stream connections, and hybrid attention.",
       "link": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
-        "Reasoning / CoT",
-        "Agent & Coding",
         "Vision & Multimodal",
         "Open Weights"
       ],
       "released_on": "2026-11-17",
       "report_kind": "official technical page",
-      "total_parameters": 9000000000,
-      "document_published_on": "2026-11-17"
+      "total_parameters": 9000000000
     },
     {
       "id": "nvidia--mimo-v2-6-flash-rl-nvfp4",
@@ -3030,13 +3028,13 @@
       "month": 11,
       "org": "Deep Principle",
       "model": "Hydrogen-1.0",
-      "highlights": "Today, we are introducing Hydrogen-1.0, a scientific model built by post-training GLM-5.3 on domain data from chemistry, materials science, and life sciences, together with records and agent trajectories from our own laboratories.",
+      "highlights": "Deep Principle describes a scientific reasoning checkpoint produced by post-training GLM-5.3. The official release describes methodology, evaluations and availability.",
       "link": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
-        "Agent & Coding",
+        "Reasoning / CoT",
         "Medical & Science",
         "Open Weights"
       ],
