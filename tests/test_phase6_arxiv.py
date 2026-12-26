@@ -89,7 +89,7 @@ def test_minimum_rate_and_retry_after_are_observed_across_calls(tmp_path):
         requester.page("query", 1, 1)
 
 
-def test_page_resume_and_cross_batch_dedup(tmp_path, monkeypatch):
+def test_incomplete_root_restarts_without_mixing_mutable_pages(tmp_path, monkeypatch):
     f = FakeTime()
     p = tmp_path / arxiv.TAXONOMY
     p.parent.mkdir(parents=True)
@@ -112,9 +112,9 @@ def test_page_resume_and_cross_batch_dedup(tmp_path, monkeypatch):
     latest = arxiv.collect(tmp_path, output, LO, HI, max_requests=4, page_size=1,
                            fetch=fetch, clock=lambda: ON, wall=f.now, sleep=f.sleep)
     assert latest["status"] == "complete"
-    assert latest["cached_pages_reused"] == 1
+    assert latest["cached_pages_reused"] == 0
     assert latest["total_cached_papers"] == 2
-    assert called == [("data", 0, 1), ("algorithms", 0, 1), ("data", 1, 1)]
+    assert called == [("data", 0, 1), ("data", 0, 1), ("algorithms", 0, 1), ("data", 1, 1)]
     assert [json.loads(x)["arxiv_id"] for x in output.read_text().splitlines()] == [
         "2401.01234", "2401.01235",
     ]
@@ -129,3 +129,105 @@ def test_arxiv_raw_output_cannot_escape_cold_cache(tmp_path):
 def test_default_calendar_window_fits_backfill_limit():
     assert arxiv._months_before(date(2026, 12, 9), 36) == date(2023, 12, 9)
     assert arxiv._months_before(date(2024, 2, 29), 36) == date(2021, 2, 28)
+
+
+def test_closed_scope_reused_after_429_and_exact_window_is_frozen(tmp_path, monkeypatch):
+    f = FakeTime()
+    p = tmp_path / arxiv.TAXONOMY
+    p.parent.mkdir(parents=True)
+    p.write_text("fake taxonomy")
+    monkeypatch.setattr(arxiv, "load_taxonomy", lambda _: {})
+    monkeypatch.setattr(arxiv, "query_batches",
+                        lambda _: [("data", "ti:data"), ("algorithm", "ti:algorithms")])
+    output = tmp_path / arxiv.CACHE / "arxiv.jsonl"
+    attempted = []
+
+    def first_fetch(q, offset, size):
+        attempted.append(q)
+        if "ti:algorithms" in q:
+            raise HTTPError(arxiv.API, 429, "limited", {}, None)
+        return feed([entry()], 1)
+
+    first = arxiv.collect(tmp_path, output, LO, HI, max_requests=5, resume_key="36m",
+                          fetch=first_fetch, clock=lambda: ON, wall=f.now, sleep=f.sleep)
+    assert first["status"] == "partial" and first["error"] == "arXiv HTTP 429"
+    assert first["completed_queries"] == first["pending_queries"] == 1
+    assert len(first["completed_root_batches"]) == 1
+    from datetime import timedelta
+    new_lo, new_hi = LO + timedelta(days=7), HI + timedelta(days=7)
+    assert arxiv.resumed_window(tmp_path, output, new_lo, new_hi, arxiv.PAGE_SIZE, "36m") == (LO, HI)
+    assert arxiv.resumed_window(tmp_path, output, new_lo, new_hi, arxiv.PAGE_SIZE, "14d") == (new_lo, new_hi)
+
+    called = []
+    def next_fetch(q, offset, size):
+        called.append(q)
+        return feed([entry("2401.01235v1")], 1)
+
+    latest = arxiv.collect(tmp_path, output, LO, HI, max_requests=1, resume_key="36m",
+                           fetch=next_fetch, clock=lambda: ON, wall=f.now, sleep=f.sleep)
+    assert latest["status"] == "complete" and latest["completed_queries"] == 2
+    assert latest["pending_queries"] == 0 and latest["cached_pages_reused"] == 1
+    assert len(called) == 1 and "ti:algorithms" in called[0]
+    assert arxiv.resumed_window(tmp_path, output, new_lo, new_hi, arxiv.PAGE_SIZE, "36m") == (new_lo, new_hi)
+
+    # A corrupt closed page cannot turn the remaining request into a falsely complete run.
+    (output.parent / "arxiv-pages" / (arxiv._query_token(
+        arxiv.search_expression("ti:data", LO, HI), 0, arxiv.PAGE_SIZE) + ".json")).write_text("{}")
+    called.clear()
+    repair = arxiv.collect(tmp_path, output, LO, HI, max_requests=1, resume_key="36m",
+                           fetch=next_fetch, clock=lambda: ON, wall=f.now, sleep=f.sleep)
+    assert repair["status"] == "complete" and repair["cached_pages_reused"] == 1
+    assert len(called) == 1 and "ti:data" in called[0]
+
+
+def test_split_leaves_do_not_count_as_completed_roots(tmp_path, monkeypatch):
+    f = FakeTime()
+    p = tmp_path / arxiv.TAXONOMY
+    p.parent.mkdir(parents=True)
+    p.write_text("fake")
+    monkeypatch.setattr(arxiv, "load_taxonomy", lambda _: {})
+    monkeypatch.setattr(arxiv, "query_batches", lambda _: [("data", "ti:data")])
+    monkeypatch.setattr(arxiv, "SPLIT_AT", 1)
+    lo, hi = date(2024, 1, 1), date(2024, 1, 2)
+
+    def fetch(q, offset, size):
+        full = arxiv.search_expression("ti:data", lo, hi)
+        return feed([entry()], 2 if q == full else 1, offset)
+
+    output = tmp_path / arxiv.CACHE / "arxiv.jsonl"
+    first = arxiv.collect(tmp_path, output, lo, hi, max_requests=2, page_size=1,
+                          fetch=fetch, clock=lambda: ON, wall=f.now, sleep=f.sleep)
+    assert first["status"] == "partial"
+    assert first["completed_leaf_queries"] == 1
+    assert first["completed_queries"] == 0 and first["pending_queries"] == 1
+    assert not first["completed_root_batches"]
+    latest = arxiv.collect(tmp_path, output, lo, hi, max_requests=3, page_size=1,
+                           fetch=fetch, clock=lambda: ON, wall=f.now, sleep=f.sleep)
+    assert latest["status"] == "complete" and latest["completed_queries"] == 1
+    assert latest["completed_leaf_queries"] == 2 and latest["cached_pages_reused"] == 0
+
+
+def test_weekly_workflow_persists_partial_after_failure_and_requires_complete():
+    path = arxiv.ROOT / ".github/workflows/signal_weekly.yml"
+    workflow = path.read_text()
+    assert "actions/cache/restore@v4" in workflow
+    assert "actions/cache/save@v4" in workflow
+    assert "steps.collect.outcome == 'failure'" in workflow
+    assert '--resume-key "$LOOKBACK" --require-complete' in workflow
+    assert workflow.index('actions/cache/save@v4') > workflow.index('id: build')
+    assert "steps.build.outcome == 'success'" in workflow
+    assert 'data["completed_queries"] != data["phrase_batches"]' in workflow
+    assert "needs.collect.outputs.collected == 'true'" in workflow
+
+
+def test_cli_require_complete_rejects_clean_request_cap(tmp_path, monkeypatch, capsys):
+    p = tmp_path / arxiv.TAXONOMY
+    p.parent.mkdir(parents=True)
+    p.write_text("fake")
+    monkeypatch.setattr(arxiv, "collect", lambda *a, **kw: {"status": "partial", "error": None})
+    monkeypatch.setattr("sys.argv", ["ingest_arxiv", "--catalog-root", str(tmp_path),
+                                    "--require-complete"])
+    with pytest.raises(SystemExit) as result:
+        arxiv.main()
+    assert result.value.code == 2
+    assert json.loads(capsys.readouterr().out)["status"] == "partial"
