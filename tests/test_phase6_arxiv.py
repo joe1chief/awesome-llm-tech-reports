@@ -231,3 +231,76 @@ def test_cli_require_complete_rejects_clean_request_cap(tmp_path, monkeypatch, c
         arxiv.main()
     assert result.value.code == 2
     assert json.loads(capsys.readouterr().out)["status"] == "partial"
+
+
+def test_later_closed_root_survives_repeated_early_failure(tmp_path, monkeypatch):
+    f = FakeTime()
+    p = tmp_path / arxiv.TAXONOMY
+    p.parent.mkdir(parents=True)
+    p.write_text("fake")
+    monkeypatch.setattr(arxiv, "load_taxonomy", lambda _: {})
+    monkeypatch.setattr(arxiv, "query_batches",
+                        lambda _: [("data", "ti:data"), ("algorithm", "ti:algorithms")])
+    output = tmp_path / arxiv.CACHE / "arxiv.jsonl"
+    first = arxiv.collect(tmp_path, output, LO, HI, max_requests=2, page_size=1,
+                          fetch=lambda q, o, z: feed([entry()], 2 if "ti:data" in q else 1, o),
+                          clock=lambda: ON, wall=f.now, sleep=f.sleep)
+    assert set(first["completed_root_batches"]) == {"1"}
+
+    def fail(q, offset, size):
+        assert "ti:data" in q
+        raise HTTPError(arxiv.API, 429, "limited", {}, None)
+
+    latest = arxiv.collect(tmp_path, output, LO, HI, max_requests=4, page_size=1,
+                           fetch=fail, clock=lambda: ON, wall=f.now, sleep=f.sleep)
+    assert latest["status"] == "partial" and latest["error"] == "arXiv HTTP 429"
+    assert latest["completed_root_batches"] == first["completed_root_batches"]
+    assert latest["cached_pages_reused"] == 1
+
+
+def test_closed_multi_page_inventory_reused_only_for_matching_scope(tmp_path, monkeypatch):
+    from datetime import timedelta
+    f = FakeTime()
+    p = tmp_path / arxiv.TAXONOMY
+    p.parent.mkdir(parents=True)
+    p.write_text("fake")
+    monkeypatch.setattr(arxiv, "load_taxonomy", lambda _: {})
+    monkeypatch.setattr(arxiv, "query_batches", lambda _: [("data", "ti:data")])
+    output = tmp_path / arxiv.CACHE / "arxiv.jsonl"
+    called = []
+    def fetch(q, offset, size):
+        called.append((q, offset))
+        return feed([entry("2401.01235v1" if offset else "2401.01234v1")], 2, offset)
+
+    def run(lo, hi, requests=2):
+        return arxiv.collect(tmp_path, output, lo, hi, max_requests=requests, page_size=1,
+                             resume_key="36m", fetch=fetch, clock=lambda: ON, wall=f.now, sleep=f.sleep)
+
+    first = run(LO, HI)
+    assert first["results_received"] == first["total_cached_papers"] == 2
+    assert first["completed_queries"] == 1 and len(first["completed_root_batches"]) == 1
+    called.clear()
+    cached = run(LO, HI, requests=1)
+    assert cached["status"] == "complete" and cached["cached_pages_reused"] == 2
+    assert cached["requests"] == 0 and not called
+    assert cached["completed_queries"] == 1 and cached["results_received"] == 2
+    assert cached["total_cached_papers"] == first["total_cached_papers"]
+
+    lo = LO - timedelta(days=1)
+    different = run(lo, HI)
+    assert different["status"] == "complete" and different["cached_pages_reused"] == 0
+    assert different["requests"] == 2 and len(called) == 2
+    assert all(arxiv.search_expression("ti:data", lo, HI) == q for q, _ in called)
+
+    # A page from a different execution cannot complete this root even if its
+    # query, offset and observed result count happen to agree.
+    query = arxiv.search_expression("ti:data", lo, HI)
+    path = output.parent / "arxiv-pages" / (arxiv._query_token(query, 1, 1) + ".json")
+    page = json.loads(path.read_text())
+    page["collection_id"] = "0" * 32
+    path.write_text(json.dumps(page))
+    called.clear()
+    broken = run(lo, HI, requests=1)
+    assert broken["status"] == "partial" and broken["completed_queries"] == 0
+    assert broken["pending_queries"] == 1 and broken["cached_pages_reused"] == 0
+    assert called == [(query, 0)]

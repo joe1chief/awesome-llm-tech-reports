@@ -373,6 +373,9 @@ def collect(root, output, since, until, *, max_requests, page_size=PAGE_SIZE, fe
                     pages = _complete_cached_root(memo, task, page_size, claimed_epoch)
                     if pages:
                         cached[i] = pages
+        # Settle all validated closed roots before any failing network request.
+        # Otherwise a new partial receipt can forget a previously completed later root.
+        tasks = deque(sorted(tasks, key=lambda task: task[0] not in cached))
         if output.is_file():
             for line in output.read_text(encoding="utf-8").splitlines():
                 if line.strip():
@@ -401,7 +404,10 @@ def collect(root, output, since, until, *, max_requests, page_size=PAGE_SIZE, fe
                     _merge_record(index, row)
                 next_pages = _next_pages(domain, phrases, lo, hi, offset, data)
                 pending[i] += len(next_pages) - 1
-                tasks.extend((i, *page) for page in next_pages)
+                if i in cached:
+                    tasks.extendleft((i, *page) for page in reversed(next_pages))
+                else:
+                    tasks.extend((i, *page) for page in next_pages)
                 if len(next_pages) == 2:
                     counters["split"] += 1
                 if not next_pages:
