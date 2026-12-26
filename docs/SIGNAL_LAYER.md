@@ -8,7 +8,10 @@ into the Core facts.
 - arXiv scans six categories, with queries generated from the seed taxonomy,
   explicit request and date bounds, one connection and at least three seconds
   between requests. Cached query pages retain v1 dates separately from the
-  actual retrieved abstract revision and observation time.
+  actual retrieved abstract revision and observation time. Completed configured
+  query batches are counted by original root, not pagination leaves. When a
+  network error or request cap interrupts a root, its pages are queried anew;
+  only fully closed roots with a consistent collection identity are reusable.
 - OpenAlex performs DOI, arXiv ID or unique exact-title alignment with
   conservative conflict checks. When a key is supplied, the collector checks
   free usage first and refuses paid prepaid accounts. The legacy
@@ -46,7 +49,14 @@ key or request containing the key is committed. GitHub Actions can provide its
 built-in `GITHUB_TOKEN`; a shared personal token is not required.
 
 The weekly workflow is on the default branch only. It uses a 14-day window and
-a repo-scoped cache for public raw metadata. By default it retains verified
+a repo-scoped cache for public raw metadata. If arXiv stops at a rate limit
+or request cap, the partial receipt and cache survive the failed run, and
+the same lookback mode resumes its exact date window. A changed taxonomy or
+lookback mode starts a separate window; corrupt or incomplete roots are
+re-read. The scheduled build and publish are blocked while any configured
+arXiv root remains incomplete. Successful builds also cache their point-in-time
+captures; coverage is still sampled, not an exhaustive research inventory.
+By default it retains verified
 outputs as an artifact; set `REPORTS_SIGNAL_AUTO_PUBLISH=true` to allow an
 automatic commit and Pages deployment after checks. Use manual 36-month collections
 to prime the cold cache; a weekly run refuses to replace broader published coverage

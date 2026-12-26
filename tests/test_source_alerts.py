@@ -311,3 +311,15 @@ def test_verified_clairic_pin_replaces_only_its_own_floating_card():
         )
         unrelated = {"id": root + "-other", "url": root + "-other", "kind": "model card"}
         assert not watch.verified_model_card_pin(unrelated, e["report"])
+
+
+def test_google_model_card_redirect_to_first_party_gemma_host():
+    import pytest
+    from report_sources import require_host, SourceValidationError
+
+    hosts = set(json.loads(watch.SOURCES.read_text())["google"]["hosts"])
+    require_host("https://gemma.ai/models/gemma-3n/model-card/", hosts)
+    with pytest.raises(SourceValidationError):
+        require_host("https://gemma.ai.example.org/models/gemma-3n/model-card/", hosts)
+    with pytest.raises(SourceValidationError):
+        require_host("http://gemma.ai/models/gemma-3n/model-card/", hosts)

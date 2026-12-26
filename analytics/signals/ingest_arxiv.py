@@ -12,6 +12,7 @@ from pathlib import Path
 import tempfile
 import time
 import unicodedata
+from uuid import uuid4
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -264,9 +265,75 @@ def _page_record(data, query, offset, page_size):
     return data
 
 
+def _query_token(query, offset, page_size):
+    return sha256(_canonical([2, query, offset, page_size]).encode()).hexdigest()
+
+
+def _next_pages(domain, phrases, lo, hi, offset, data):
+    if data["total"] > SPLIT_AT and lo < hi and offset == 0:
+        half = lo + (hi - lo) // 2
+        return [(domain, phrases, half + timedelta(days=1), hi, 0),
+                (domain, phrases, lo, half, 0)]
+    if offset + data["received"] < data["total"]:
+        if offset + data["received"] >= 30_000:
+            raise ArxivError("Single-day query exceeds the arXiv pagination cap")
+        return [(domain, phrases, lo, hi, offset + data["received"])]
+    return []
+
+
+def _prior_receipt(path):
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _scope(root, since, until, page_size, resume_key):
+    return {"since": since.isoformat(), "until": until.isoformat(),
+            "taxonomy_sha256": sha256((root / TAXONOMY).read_bytes()).hexdigest(),
+            "page_size": page_size, "resume_key": resume_key}
+
+
+def resumed_window(root, output, since, until, page_size, resume_key):
+    """Resume the exact incomplete window of the same workflow scope, not today's offsets."""
+    prior = _prior_receipt(output.with_suffix(".receipt.json"))
+    if not resume_key or prior.get("schema_version") != 2 or prior.get("status") != "partial":
+        return since, until
+    try:
+        lo, hi = date.fromisoformat(prior["since"]), date.fromisoformat(prior["until"])
+    except (KeyError, TypeError, ValueError):
+        return since, until
+    if (lo <= hi <= until and (hi - lo).days <= 1100 and
+            all(prior.get(k) == v for k, v in _scope(root, lo, hi, page_size, resume_key).items())):
+        return lo, hi
+    return since, until
+
+
+def _complete_cached_root(memo, task, page_size, epoch):
+    """A closed root is reusable only when every one of its pages belongs to its recorded collection."""
+    todo = deque([task])
+    pages = {}
+    totals = {}
+    try:
+        while todo:
+            domain, phrases, lo, hi, offset = todo.popleft()
+            query = search_expression(phrases, lo, hi)
+            token = _query_token(query, offset, page_size)
+            data = _page_record(json.loads((memo / f"{token}.json").read_text(encoding="utf-8")),
+                                query, offset, page_size)
+            if data.get("collection_id") != epoch or totals.setdefault(query, data["total"]) != data["total"]:
+                return {}
+            pages[token] = data
+            todo.extend(_next_pages(domain, phrases, lo, hi, offset, data))
+    except (OSError, ValueError, KeyError, TypeError, ArxivError):
+        return {}
+    return pages
+
+
 def collect(root, output, since, until, *, max_requests, page_size=PAGE_SIZE, fetch=_fetch,
-            clock=_now, sleep=time.sleep, wall=time.time):
-    """Bounded collector; per-query Atom pages are committed atomically before advancing offsets."""
+            clock=_now, sleep=time.sleep, wall=time.time, resume_key=None):
+    """Reuse closed query roots; restart incomplete roots to avoid mixing mutable pagination."""
     if since > until or until > clock().date() or (until - since).days > 1100:
         raise ValueError("Expected a past UTC date window of up to 36 months")
     if not 1 <= page_size <= 500 or not 1 <= max_requests <= 1000:
@@ -276,7 +343,8 @@ def collect(root, output, since, until, *, max_requests, page_size=PAGE_SIZE, fe
     cold = root / CACHE
     cold.mkdir(parents=True, exist_ok=True)
     batches = query_batches(load_taxonomy(root / TAXONOMY))
-    tasks = deque((d, q, since, until, 0) for d, q in batches)
+    scope = _scope(root, since, until, page_size, resume_key)
+    tasks = deque((i, d, q, since, until, 0) for i, (d, q) in enumerate(batches))
     memo = cold / "arxiv-pages"
     memo.mkdir(exist_ok=True)
     if not memo.resolve().is_relative_to(cold.resolve()):
@@ -285,61 +353,82 @@ def collect(root, output, since, until, *, max_requests, page_size=PAGE_SIZE, fe
     counters = Counter()
     error = None
     rq = Requester(max_requests, cold / "arxiv-last-request.txt", fetch=fetch, sleep=sleep, wall=wall)
+    epoch = uuid4().hex
+    pending = Counter(i for i, *_ in tasks)
+    finished = {}
+    cached = {}
+    totals = {}
     with (cold / "arxiv-single-connection.lock").open("a+") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             raise ArxivError("Another arXiv collector is already running") from None
+        prior = _prior_receipt(output.with_suffix(".receipt.json"))
+        prior_roots = prior.get("completed_root_batches")
+        if (isinstance(prior_roots, dict) and prior.get("schema_version") == 2 and
+                all(prior.get(k) == v for k, v in scope.items())):
+            for i, *task in tasks:
+                claimed_epoch = prior_roots.get(str(i))
+                if isinstance(claimed_epoch, str) and re.fullmatch(r"[0-9a-f]{32}", claimed_epoch):
+                    pages = _complete_cached_root(memo, task, page_size, claimed_epoch)
+                    if pages:
+                        cached[i] = pages
+        # Settle all validated closed roots before any failing network request.
+        # Otherwise a new partial receipt can forget a previously completed later root.
+        tasks = deque(sorted(tasks, key=lambda task: task[0] not in cached))
         if output.is_file():
             for line in output.read_text(encoding="utf-8").splitlines():
                 if line.strip():
                     _merge_record(index, json.loads(line))
         while tasks:
-            domain, phrases, lo, hi, offset = tasks.popleft()
+            i, domain, phrases, lo, hi, offset = tasks.popleft()
             query = search_expression(phrases, lo, hi)
-            token = sha256(_canonical([1, query, offset, page_size]).encode()).hexdigest()
+            token = _query_token(query, offset, page_size)
             receipt = memo / f"{token}.json"
             try:
-                if receipt.is_file():
-                    data = _page_record(json.loads(receipt.read_text(encoding="utf-8")),
-                                        query, offset, page_size)
+                if i in cached:
+                    data = cached[i][token]
                     counters["cache_hits"] += 1
                 else:
                     raw = rq.page(query, offset, page_size)
                     now = clock()
                     data = {"schema_version": 1, "query": query, "retrieved_at": _stamp(now),
-                            **parse_feed(raw, now, lo, hi)}
+                            "collection_id": epoch, **parse_feed(raw, now, lo, hi)}
                     _page_record(data, query, offset, page_size)
+                    if totals.setdefault(query, data["total"]) != data["total"]:
+                        raise ArxivError("arXiv result count changed during pagination; restart this query")
                     _write(receipt, _canonical(data) + "\n")
                 counters["received"] += data["received"]
                 counters["rejected"] += data["received"] - len(data["rows"])
                 for row in data["rows"]:
                     _merge_record(index, row)
-                if data["total"] > SPLIT_AT and lo < hi and offset == 0:
-                    half = lo + (hi - lo) // 2
-                    tasks.extend(((domain, phrases, half + timedelta(days=1), hi, 0),
-                                  (domain, phrases, lo, half, 0)))
-                    counters["split"] += 1
-                elif offset + data["received"] < data["total"]:
-                    if offset + data["received"] >= 30_000:
-                        raise ArxivError("Single-day query exceeds the arXiv pagination cap")
-                    tasks.append((domain, phrases, lo, hi, offset + data["received"]))
+                next_pages = _next_pages(domain, phrases, lo, hi, offset, data)
+                pending[i] += len(next_pages) - 1
+                if i in cached:
+                    tasks.extendleft((i, *page) for page in reversed(next_pages))
                 else:
-                    counters["completed"] += 1
+                    tasks.extend((i, *page) for page in next_pages)
+                if len(next_pages) == 2:
+                    counters["split"] += 1
+                if not next_pages:
+                    counters["completed_leaves"] += 1
+                if pending[i] == 0:
+                    finished[str(i)] = data["collection_id"]
             except RequestLimit:
-                tasks.appendleft((domain, phrases, lo, hi, offset))
+                tasks.appendleft((i, domain, phrases, lo, hi, offset))
                 break
             except ArxivError as exc:
-                tasks.appendleft((domain, phrases, lo, hi, offset))
+                tasks.appendleft((i, domain, phrases, lo, hi, offset))
                 error = str(exc)
                 break
         _write(output, "".join(_canonical(index[key]) + "\n" for key in sorted(index)))
         run = {
-            "schema_version": 1, "status": "partial" if tasks else "complete", "error": error,
-            "since": since.isoformat(), "until": until.isoformat(), "observed_at": _stamp(clock()),
-            "taxonomy_sha256": sha256((root / TAXONOMY).read_bytes()).hexdigest(),
+            "schema_version": 2, "status": "partial" if tasks else "complete", "error": error,
+            **scope, "observed_at": _stamp(clock()),
             "requests": rq.attempts, "phrase_batches": len(batches),
-            "completed_queries": counters["completed"], "pending_queries": len(tasks),
+            "completed_queries": len(finished), "pending_queries": len(batches) - len(finished),
+            "completed_root_batches": finished, "pending_tasks": len(tasks),
+            "completed_leaf_queries": counters["completed_leaves"],
             "split_queries": counters["split"], "results_received": counters["received"],
             "results_rejected": counters["rejected"], "cached_pages_reused": counters["cache_hits"],
             "papers_in_window": sum(since.isoformat() <= row["published_v1_date"] <= until.isoformat()
@@ -364,18 +453,23 @@ def main():
     parser.add_argument("--max-requests", type=int, default=96)
     parser.add_argument("--page-size", type=int, default=PAGE_SIZE)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--resume-key", choices=("14d", "36m"))
+    parser.add_argument("--require-complete", action="store_true")
     args = parser.parse_args()
     root = args.catalog_root.resolve()
     output = args.output or CACHE / "arxiv.jsonl"
     if not output.is_absolute():
         output = root / output
     try:
-        run = collect(root, output, args.since or _months_before(args.until, 36), args.until,
-                      max_requests=args.max_requests, page_size=args.page_size)
+        since, until = resumed_window(root, _cold_path(root, output),
+                                      args.since or _months_before(args.until, 36), args.until,
+                                      args.page_size, args.resume_key)
+        run = collect(root, output, since, until, max_requests=args.max_requests,
+                      page_size=args.page_size, resume_key=args.resume_key)
     except (ValueError, ArxivError) as exc:
         parser.exit(2, str(exc) + "\n")
     print(_canonical(run))
-    if run["error"]:
+    if run["error"] or (args.require_complete and run["status"] != "complete"):
         raise SystemExit(2)
 
 

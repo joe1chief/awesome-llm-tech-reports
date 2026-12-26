@@ -44,13 +44,17 @@ jobs:
       - name: Verify existing published material without provider calls
         run: uv run python -m analytics.signals.build_signal_layer --check
       - name: Restore raw public signals and point-in-time records
+        id: restore
         if: github.event_name == 'schedule' || inputs.mode == 'collect'
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: .cache/signal_layer/
-          key: phase6-public-signals-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: phase6-public-signals-v1-
+          key: phase6-public-signals-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            phase6-public-signals-v2-
+            phase6-public-signals-v1-
       - name: Collect bounded public metadata only
+        id: collect
         if: github.event_name == 'schedule' || inputs.mode == 'collect'
         env:
           OPENALEX_MAILTO: ${{ secrets.OPENALEX_MAILTO }}
@@ -61,10 +65,23 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          [[ "$LOOKBACK" == 14d || "$LOOKBACK" == 36m ]]
           [[ "$ARXIV_REQUESTS" =~ ^[0-9]+$ ]] && (( ARXIV_REQUESTS >= 1 && ARXIV_REQUESTS <= 96 ))
           if [[ "$LOOKBACK" == 36m ]]; then since=$(date -u -d '36 months ago' +%F); else since=$(date -u -d '13 days ago' +%F); fi
           until=$(date -u +%F)
-          uv run python -m analytics.signals.ingest_arxiv --since "$since" --until "$until" --max-requests "$ARXIV_REQUESTS"
+          uv run python -m analytics.signals.ingest_arxiv --since "$since" --until "$until" --max-requests "$ARXIV_REQUESTS" --resume-key "$LOOKBACK" --require-complete
+          # Read the exact completed window, including a prior run's resumed interval.
+          read -r since until < <(python - <<'PYWINDOW'
+          import json
+          from datetime import date
+          from pathlib import Path
+          data = json.loads(Path(".cache/signal_layer/arxiv.receipt.json").read_text())
+          if (data["schema_version"] != 2 or data["status"] != "complete"
+                  or data["completed_queries"] != data["phrase_batches"] or data["pending_queries"] != 0):
+              raise SystemExit("Incomplete arXiv query scope; retain current publication")
+          print(date.fromisoformat(data["since"]), date.fromisoformat(data["until"]))
+          PYWINDOW
+          )
           uv run --no-sync python -m analytics.signals.ingest_openalex --since "$since" --until "$until" --max-requests 65
           uv run --no-sync python -m analytics.signals.ingest_infra_releases --since "$since" --until "$until" --max-pages 2 --max-requests 18
       - name: Build and validate the compact result
@@ -85,6 +102,12 @@ jobs:
           cp docs/observatory/atlas/signals/{crossing_watchlist,concept_trajectories}.json "$report/docs/observatory/atlas/signals/"
           cp reports/phase6_crossing_backtest.md "$report/reports/"
           echo 'collected=true' >> "$GITHUB_OUTPUT"
+      - name: Save completed and partial public collection receipts
+        if: ${{ !cancelled() && steps.restore.outcome == 'success' && (steps.build.outcome == 'success' || steps.collect.outcome == 'failure') && hashFiles('.cache/signal_layer/arxiv.receipt.json') != '' }}
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/signal_layer/
+          key: phase6-public-signals-v2-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Retain only derived publish candidates
         if: steps.build.outputs.collected == 'true'
         uses: actions/upload-artifact@v4
