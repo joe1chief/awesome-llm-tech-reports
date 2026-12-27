@@ -2,7 +2,7 @@
   "audit": {
     "all": {
       "local_pdf_paths": 111,
-      "releases": 428,
+      "releases": 429,
       "report_kinds": {
         "archive": 111,
         "model card": 200,
@@ -12,8 +12,8 @@
       },
       "unique_catalog_document_ids": 396,
       "with_document": 422,
-      "with_total_parameters": 209,
-      "without_document": 6
+      "with_total_parameters": 210,
+      "without_document": 7
     },
     "by_release_year": {
       "2025": {
@@ -30,7 +30,7 @@
       },
       "2026": {
         "local_pdf_paths": 46,
-        "releases": 362,
+        "releases": 363,
         "report_kinds": {
           "archive": 46,
           "model card": 200,
@@ -40,11 +40,11 @@
         },
         "unique_catalog_document_ids": 332,
         "with_document": 356,
-        "with_total_parameters": 205,
-        "without_document": 6
+        "with_total_parameters": 206,
+        "without_document": 7
       }
     },
-    "catalog_sha256": "e856f667ff9b8a719df944018b03a3311cf0f48933e42b3c133dd0c32845eb95",
+    "catalog_sha256": "6b14242b75ebd5bd570a55498628c152969a0ea93ef58c88cd8193352224a22d",
     "interpretation": "Metadata coverage only; no inference about adoption, live URL health, or unobserved models.",
     "unit": "catalog release row; secondary release events excluded",
     "version": 1
@@ -827,28 +827,28 @@
       "checked": 7,
       "mentioned": 0,
       "uncertain": 0,
-      "unknown": 421
+      "unknown": 422
     },
     "data": {
       "candidate": 0,
       "checked": 5,
       "mentioned": 0,
       "uncertain": 0,
-      "unknown": 423
+      "unknown": 424
     },
     "evaluation": {
       "candidate": 0,
       "checked": 5,
       "mentioned": 0,
       "uncertain": 0,
-      "unknown": 423
+      "unknown": 424
     },
     "infrastructure": {
       "candidate": 2,
       "checked": 6,
       "mentioned": 0,
       "uncertain": 0,
-      "unknown": 422
+      "unknown": 423
     }
   },
   "facts": [
