@@ -34,9 +34,9 @@ Run an offline preview with `make phase5-preview`.
 
 ## Catalog at a Glance
 
-**428 model releases** · **422 with a source document** · **6 awaiting documentation** · **111 archived PDFs**
+**429 model releases** · **422 with a source document** · **7 awaiting documentation** · **111 archived PDFs**
 
-Latest recorded release event: `2026-12-24`. This date describes catalog coverage, not the last refresh.
+Latest recorded release event: `2026-12-27`. This date describes catalog coverage, not the last refresh.
 
 ## Latest Documents by Publisher
 
@@ -50,7 +50,7 @@ One entry per publisher, ordered by document date when available and release dat
 
 ## Release Timeline
 
-The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 435 events, including follow-up release stages and releases awaiting documentation.
+The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 436 events, including follow-up release stages and releases awaiting documentation.
 
 ![2026 model release overview](assets/diagrams/release-timeline-2026.svg)
 

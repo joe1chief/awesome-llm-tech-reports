@@ -7131,6 +7131,17 @@
         "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/dc830a57e4d00d675978946b7a48f33115a6af6c/README.md"
       },
       "total_parameters": 564465283888
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "inclusionai--uni-merge-qwen4-35b-a3b-general-10in1",
+      "key": "inclusionai/uni-merge-qwen4-35b-a3b-general-10in1",
+      "model": "Uni-Merge-Qwen4-35B-A3B-General-10in1",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+      "released_on": "2026-12-27",
+      "report": null,
+      "total_parameters": 35000000000
     }
   ],
   "version": 1
