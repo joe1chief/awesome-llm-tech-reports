@@ -76,7 +76,7 @@
   "terms": {
     "Reasoning": 225,
     "Long Context": 173,
-    "Multimodal": 165,
+    "Multimodal": 166,
     "Training Data": 153,
     "Fine-tuning": 130,
     "Pre-training": 129,
@@ -88,7 +88,7 @@
     "Agentic Coding": 101,
     "Distillation": 99,
     "Instruction Tuning": 89,
-    "Quantization": 79,
+    "Quantization": 81,
     "Retrieval": 73,
     "Chain of Thought": 68,
     "Computer Use": 62,

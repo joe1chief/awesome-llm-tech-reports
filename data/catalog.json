@@ -6655,8 +6655,8 @@
         "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-9B-General-10in1 fuses 10 open-source general specialists (5 LLM + 5 MLLM) built on Qwen/Qwen3.5-9B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 51.2 → 87.4 (+36.2), GSM8K 69.8 → 96.1 (+26.3), LiveCodeBench 26.9 → 48.6 (+21.7), MMLU 67.2 → 86.5 (+19.3).",
         "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1/README.md",
         "kind": "model card",
-        "revision": "84ead1db4aef4de610d28b672efc064045816c63",
-        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1/blob/84ead1db4aef4de610d28b672efc064045816c63/README.md"
+        "revision": "b2b9c265a9034365c81190e0c43576ea1c7bf69e",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1/blob/b2b9c265a9034365c81190e0c43576ea1c7bf69e/README.md"
       },
       "total_parameters": 9653104368
     },
@@ -6689,8 +6689,8 @@
         "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-9B-DomainMix-16in1 fuses 16 open-source specialists (10 General + 6 Vertical) built on Qwen/Qwen3.5-9B into a single bfloat16 model via CalibFlow (λ_gen=1.0, 2-Pass) — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 51.2 → 81.0 (+29.8), GSM8K 69.8 → 95.4 (+25.6), MMLU 67.2 → 84.6 (+17.4), LiveCodeBench 26.9 → 38.3 (+11.4).",
         "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1/README.md",
         "kind": "model card",
-        "revision": "6c0c31ddae55f740830950fbd1ec57f3d6f0252c",
-        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1/blob/6c0c31ddae55f740830950fbd1ec57f3d6f0252c/README.md"
+        "revision": "81b8bf7ce2e0209c85886283d9d655c3374d04cd",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1/blob/81b8bf7ce2e0209c85886283d9d655c3374d04cd/README.md"
       },
       "total_parameters": 9653104368
     },

@@ -471,16 +471,6 @@
         "Text Generation"
       ]
     },
-    "18ea85a59d45ffe1b3e2d0f6c630ee72637b3f8402a54e3a258f2928f771ac35": {
-      "check_on": "2036-12-21",
-      "revision": "b1c3ef8d03cab19c767be0f1b58266b1d6d6d032d0c79bdd47a1929696cfe11f",
-      "source": "model card",
-      "terms": [
-        "GRPO",
-        "Instruction Tuning",
-        "Reasoning"
-      ]
-    },
     "19553f10d2c5555bbbf8d43e2c3d6eee7a78b2fb4de78b7315e7886e8d5f547e": {
       "check_on": "2027-01-14",
       "revision": "4629beabf5a3687c1d1e8676905f8f24601e0bfeac761367ad2e8b6148888399",
@@ -3227,17 +3217,6 @@
         "Vision-Language"
       ]
     },
-    "826d51b006ff7c6b32ff93fe20cc8d065f9e8242f4c1076664f909fba69c13b1": {
-      "check_on": "2036-12-22",
-      "revision": "868aefe30ea92adb37b11c888b3b0651bd5d2a763dab076ec967256d7b2b466f",
-      "source": "model card",
-      "terms": [
-        "GRPO",
-        "Instruction Tuning",
-        "Multimodal",
-        "Reasoning"
-      ]
-    },
     "826dbad86846bb80ae72b9cfbfc9cab8decbd2a0e78bdc26d236697fc1a78d5e": {
       "check_on": "2036-11-19",
       "revision": "f1a0251101c7c5066f55c09d8e9843c5ed33c654d22e8761e6c24992462f5734",
@@ -4463,6 +4442,18 @@
         "Tool Use",
         "Training Data",
         "Vision-Language"
+      ]
+    },
+    "b4218541a93859a0418928c1db1d281949b92c46775d8fc4fd35658de68f23a0": {
+      "check_on": "2036-12-24",
+      "revision": "061e546e4aaec5630a44ce38d01693e834662b16caee0919a0a3160158a9f64e",
+      "source": "model card",
+      "terms": [
+        "GRPO",
+        "Instruction Tuning",
+        "Multimodal",
+        "Quantization",
+        "Reasoning"
       ]
     },
     "b47311b9529f614f678d1e2b73ddcabe9ce1f8a9d0cf1034bf783e66652dc5a7": {
@@ -6019,6 +6010,18 @@
         "Token Embedding",
         "Token Prediction",
         "Tokenizer"
+      ]
+    },
+    "e8e1b508764efcc75b0f9b14174b84e7d95440c09b20036a03598d00ceca8dcf": {
+      "check_on": "2036-12-24",
+      "revision": "88314233fc4c9ab65af58340c561b485ba3ce2766f4dadb0bfbc3095da54e80a",
+      "source": "model card",
+      "terms": [
+        "GRPO",
+        "Instruction Tuning",
+        "Multimodal",
+        "Quantization",
+        "Reasoning"
       ]
     },
     "e8fb7b0a93b3beb4bd9bcc85452ef40468707068d6e6bf76dae4e915dedcdf55": {
