@@ -6,7 +6,7 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 422,
+    "total_models": 423,
     "total_orgs": 36,
     "milestones_count": 62,
     "date_range": {
@@ -14,14 +14,14 @@
       "end": "2026-12"
     },
     "camp_breakdown": {
-      "China-based Labs": 222,
+      "China-based Labs": 223,
       "OpenAI": 20,
       "Anthropic": 18,
       "Other Global": 121,
       "Google": 41
     },
     "org_breakdown": {
-      "InclusionAI (Ant Group)": 55,
+      "InclusionAI (Ant Group)": 56,
       "InternLM": 35,
       "Moonshot AI": 4,
       "Tencent": 33,
@@ -59,9 +59,9 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
+      "MoE": 88,
       "Vision & Multimodal": 174,
       "Video": 43,
-      "MoE": 87,
       "Reasoning / CoT": 148,
       "Agent & Coding": 153,
       "Medical & Science": 63,
@@ -163,11 +163,30 @@
       },
       {
         "month": "2026-12",
-        "count": 57
+        "count": 58
       }
     ]
   },
   "models": [
+    {
+      "id": "inclusionai--uni-merge-qwen4-35b-a3b-general-10in1",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "InclusionAI (Ant Group)",
+      "model": "Uni-Merge-Qwen4-35B-A3B-General-10in1",
+      "highlights": "Standing on the shoulders of giants, Uni-Merge-Qwen4-35B-A3B-General-10in1 fuses 10 Apache-2.0 open-source specialists (3 Full BF16 + 7 PEFT LoRA / surgical adapters across LLM & MLLM) built on Qwen/Qwen4-35B-A3B into a single Sparse-MoE bfloat16 checkpoint via CalibFlow (Base-Anchored Sparse-MoE Hybrid Merging) — zero retraining, zero inference overhead. Both full-precision BF16 weights (repository root) and official imatrix GGUF (Q8_0, Q4_K_M, mmproj-F16.gguf) weights (gguf/) are included in this repository. Headline gains over Base: SecEval 60.6 →",
+      "link": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/blob/4b7be7d3232236fc74177df93c1250bb34fa6d34/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "MoE"
+      ],
+      "released_on": "2026-12-27",
+      "report_kind": "model card",
+      "total_parameters": 35000000000
+    },
     {
       "id": "inclusionai--ling-3-3-flash",
       "date": "2026-12",
@@ -216,7 +235,7 @@
       "org": "InclusionAI (Ant Group)",
       "model": "Uni-Merge-Qwen3.5-4B-DomainMix-16in1",
       "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-4B-DomainMix-16in1 fuses 16 open-source specialists (10 General + 6 Vertical) built on Qwen/Qwen3.5-4B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 50.4 → 79.0 (+28.6), MMLU 57.0 → 83.0 (+26.0), GSM8K 75.4 → 94.0 (+18.7), MMMU 40.4 → 56.3 (+15.9).",
-      "link": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/blob/d53fea4c685308c459007f3f4c2764968a87ce8a/README.md",
+      "link": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/blob/67684961d2ed3e977af9ec9b3ff0a914e90ccb3d/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": true,
@@ -311,7 +330,7 @@
       "org": "InclusionAI (Ant Group)",
       "model": "Uni-Merge-Qwen3.5-4B-General-10in1",
       "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-4B-General-10in1 fuses 10 open-source general specialists (5 LLM + 5 MLLM) built on Qwen/Qwen3.5-4B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 50.4 → 80.4 (+30.0), MMLU 57.0 → 80.3 (+23.4), MMMU 40.4 → 60.7 (+20.2), GSM8K 75.4 → 94.2 (+18.9).",
-      "link": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/blob/d48c0ed866cfcefd2c4dbce4ec35f17d4764fe75/README.md",
+      "link": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/blob/daafabe9c0475d0a6b4592c85a5f5e9e46159b77/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": true,
