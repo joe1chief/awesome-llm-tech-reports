@@ -5,15 +5,15 @@
       "releases": 429,
       "report_kinds": {
         "archive": 111,
-        "model card": 200,
+        "model card": 201,
         "official technical page": 22,
         "system card": 19,
         "technical report": 70
       },
-      "unique_catalog_document_ids": 396,
-      "with_document": 422,
+      "unique_catalog_document_ids": 397,
+      "with_document": 423,
       "with_total_parameters": 210,
-      "without_document": 7
+      "without_document": 6
     },
     "by_release_year": {
       "2025": {
@@ -33,18 +33,18 @@
         "releases": 363,
         "report_kinds": {
           "archive": 46,
-          "model card": 200,
+          "model card": 201,
           "official technical page": 21,
           "system card": 19,
           "technical report": 70
         },
-        "unique_catalog_document_ids": 332,
-        "with_document": 356,
+        "unique_catalog_document_ids": 333,
+        "with_document": 357,
         "with_total_parameters": 206,
-        "without_document": 7
+        "without_document": 6
       }
     },
-    "catalog_sha256": "6b14242b75ebd5bd570a55498628c152969a0ea93ef58c88cd8193352224a22d",
+    "catalog_sha256": "8882b980f26c581b8d814a6187dcda677d30285b44b9a65c28bf18b3145dc67a",
     "interpretation": "Metadata coverage only; no inference about adoption, live URL health, or unobserved models.",
     "unit": "catalog release row; secondary release events excluded",
     "version": 1
