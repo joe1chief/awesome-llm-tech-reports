@@ -4659,7 +4659,6 @@
       "forms": [
         "Open weights"
       ],
-      "hub_task": "any-to-any",
       "id": "inclusionai--duo-1-2-causal-base",
       "key": "inclusionai/duo-1-2-causal-base",
       "model": "Duo-1.2-causal-base",
@@ -5346,7 +5345,7 @@
       "release_url": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
       "released_on": "2026-11-02",
       "report": {
-        "highlights": "Deep Principle describes a scientific reasoning checkpoint produced by post-training GLM-5.3. The official release describes methodology, evaluations and availability.",
+        "highlights": "Today, we are introducing Hydrogen-1.0, a scientific model built by post-training GLM-5.3 on domain data from chemistry, materials science, and life sciences, together with records and agent trajectories from our own laboratories.",
         "id": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
         "kind": "official technical page",
         "revision": "cca8fc0071f8d040144fe6588c729e42efa1b8bedc8d63315ee6a022897511e2",
@@ -6638,8 +6637,8 @@
         "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-4B-General-10in1 fuses 10 open-source general specialists (5 LLM + 5 MLLM) built on Qwen/Qwen3.5-4B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 50.4 → 80.4 (+30.0), MMLU 57.0 → 80.3 (+23.4), MMMU 40.4 → 60.7 (+20.2), GSM8K 75.4 → 94.2 (+18.9).",
         "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/README.md",
         "kind": "model card",
-        "revision": "daafabe9c0475d0a6b4592c85a5f5e9e46159b77",
-        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/blob/daafabe9c0475d0a6b4592c85a5f5e9e46159b77/README.md"
+        "revision": "3ce7b9aa5ace5ae358beca6095903429c71f2eb9",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/blob/3ce7b9aa5ace5ae358beca6095903429c71f2eb9/README.md"
       },
       "total_parameters": 4659865088
     },
@@ -6655,8 +6654,8 @@
         "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-9B-General-10in1 fuses 10 open-source general specialists (5 LLM + 5 MLLM) built on Qwen/Qwen3.5-9B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 51.2 → 87.4 (+36.2), GSM8K 69.8 → 96.1 (+26.3), LiveCodeBench 26.9 → 48.6 (+21.7), MMLU 67.2 → 86.5 (+19.3).",
         "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1/README.md",
         "kind": "model card",
-        "revision": "b2b9c265a9034365c81190e0c43576ea1c7bf69e",
-        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1/blob/b2b9c265a9034365c81190e0c43576ea1c7bf69e/README.md"
+        "revision": "25fb3b925905189b846ce5277aa18844768a7712",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1/blob/25fb3b925905189b846ce5277aa18844768a7712/README.md"
       },
       "total_parameters": 9653104368
     },
@@ -6672,8 +6671,8 @@
         "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-4B-DomainMix-16in1 fuses 16 open-source specialists (10 General + 6 Vertical) built on Qwen/Qwen3.5-4B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 50.4 → 79.0 (+28.6), MMLU 57.0 → 83.0 (+26.0), GSM8K 75.4 → 94.0 (+18.7), MMMU 40.4 → 56.3 (+15.9).",
         "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/README.md",
         "kind": "model card",
-        "revision": "67684961d2ed3e977af9ec9b3ff0a914e90ccb3d",
-        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/blob/67684961d2ed3e977af9ec9b3ff0a914e90ccb3d/README.md"
+        "revision": "f7984bd51186555b5d9b3d4d5e51eeb36e83bc48",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/blob/f7984bd51186555b5d9b3d4d5e51eeb36e83bc48/README.md"
       },
       "total_parameters": 4659865088
     },
@@ -6689,8 +6688,8 @@
         "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-9B-DomainMix-16in1 fuses 16 open-source specialists (10 General + 6 Vertical) built on Qwen/Qwen3.5-9B into a single bfloat16 model via CalibFlow (λ_gen=1.0, 2-Pass) — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 51.2 → 81.0 (+29.8), GSM8K 69.8 → 95.4 (+25.6), MMLU 67.2 → 84.6 (+17.4), LiveCodeBench 26.9 → 38.3 (+11.4).",
         "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1/README.md",
         "kind": "model card",
-        "revision": "81b8bf7ce2e0209c85886283d9d655c3374d04cd",
-        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1/blob/81b8bf7ce2e0209c85886283d9d655c3374d04cd/README.md"
+        "revision": "1a1982b9ded9c205fb7b44168044992ee32642ae",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1/blob/1a1982b9ded9c205fb7b44168044992ee32642ae/README.md"
       },
       "total_parameters": 9653104368
     },
@@ -7144,8 +7143,8 @@
         "highlights": "Standing on the shoulders of giants, Uni-Merge-Qwen4-35B-A3B-General-10in1 fuses 10 Apache-2.0 open-source specialists (3 Full BF16 + 7 PEFT LoRA / surgical adapters across LLM & MLLM) built on Qwen/Qwen4-35B-A3B into a single Sparse-MoE bfloat16 checkpoint via CalibFlow (Base-Anchored Sparse-MoE Hybrid Merging) — zero retraining, zero inference overhead. Both full-precision BF16 weights (repository root) and official imatrix GGUF (Q8_0, Q4_K_M, mmproj-F16.gguf) weights (gguf/) are included in this repository. Headline gains over Base: SecEval 60.6 →",
         "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/README.md",
         "kind": "model card",
-        "revision": "4b7be7d3232236fc74177df93c1250bb34fa6d34",
-        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/blob/4b7be7d3232236fc74177df93c1250bb34fa6d34/README.md"
+        "revision": "dbb21dab7bfef8c159dc3b583974fdd417f1847f",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/blob/dbb21dab7bfef8c159dc3b583974fdd417f1847f/README.md"
       },
       "total_parameters": 35000000000
     }
