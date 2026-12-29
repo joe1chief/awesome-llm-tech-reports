@@ -6,6 +6,8 @@
 
 The refresh scans the Hugging Face organizations and vendor indexes in [configs/report-sources.json](configs/report-sources.json). Each source has its own cursor. Failed or deferred items can be retried without discarding work from other sources.
 
+Beipo, Cloudflare, Deep Principle, KRAFTON, Nex-AGI, Nous Research, Preferred Networks, Ricursive, Sber and SenseTime now have Hub feeds alongside their reviewed backfills. The watcher checks the owner and applies `hub_model_pattern` to the entire repository name, ignoring case. A new untagged model must identify itself as a generative model in its pinned card. Existing release IDs and announcement dates survive Hub updates.
+
 ZCode is a separate dated release source. Only explicit Coding Plan availability notices count; app updates that merely mention a model do not. For configured Hugging Face families without a recognized task tag, the watcher requires the revision-pinned card to identify the model and its generative purpose. A missing card can be retried without treating the revision as collected.
 
 Eligible candidates that hit a request failure or a scan budget are stored as small records in that source's existing cursor. They can still be checked after a feed rotates, without saving page bodies. A new observation supersedes an older candidate. Transient item failures back off by 1, 2, 4, then at most 7 days; hitting a budget does not count as an error. A failed or deferred scan does not advance its watermark.
@@ -24,6 +26,16 @@ The site links an archived copy when present, otherwise a direct official or arX
 
 The resolver checks report links in revision-pinned Hugging Face model cards, then matches arXiv papers and checks official vendor sources. A model card or official technical page can serve as the source when a standalone report is unavailable. Releases that still need a stronger source are checked daily for their first 30 days and weekly through day 90.
 
+### Late reports
+
+After day 90, the watcher groups public releases with missing documents, technical pages or cards by publisher and model family. It skips local archives and releases with an active retry. Each run checks up to three due families or reviewed GitHub repositories after the normal retry queues. `--late-limit N` changes this budget, capped by `--limit`. Set it to zero to disable these polls. `--backfill-only` skips live discovery. A successful group waits seven days before its next poll. Failures back off for 1, 2, 4 and then 7 days.
+
+The arXiv search includes the publisher and report titles because paper metadata sometimes omits the affiliation. The watcher checks the six most recently updated results. A paper needs a matching affiliation or a verified byline, such as the configured `arxiv_authors` entry for [Qwen Team](https://arxiv.org/html/2505.09388v1). The title must name the exact model or its family. A family report also needs the full variant in an architecture or model configuration table. Benchmark comparisons and passing mentions are insufficient. The search uses the revision date for discovery and keeps the paper's original publication date.
+
+New Hub revisions and official report notices can still enrich an older release. A document notice for a known model preserves its launch date. For reviewed GitHub mappings the watcher checks the repository head first and verifies the pinned README and approved PDF on change. Unchanged paper revisions and repository heads skip repeat document downloads. The `late-reports` source state shares the existing database with the regular queues.
+
+Read `sources[].targets`, `events`, `updated`, `review` and `warnings` in the `late-reports` preview entry. The Actions summary links to papers that need manual review. A review item leaves the existing document in place. Reuse a local SQLite file to observe rotation and deduplication across previews.
+
 The public catalog covers language, vision-language, and generative multimodal models. Task metadata, tags, and known model families help exclude releases such as embeddings, classifiers, robot controllers, and standalone draft models. Quantized packages are grouped with the base model when their relationship is known.
 
 The [parameter policy](configs/report-parameters.json) currently requires at least 3 billion total parameters when the count can be established. MoE models use total parameters. Models with an unknown count remain eligible. The same rules apply when previously collected releases are published again.
@@ -41,6 +53,7 @@ Use Python 3.11 or later, Node.js, and uv. Run these commands from the repositor
 ```sh
 make check
 uv run python scripts/report_watch.py --vendor meituan --strict
+uv run python scripts/report_watch.py --vendor alibaba_qwen --late-limit 3 --sqlite .report-state/preview.sqlite3
 uv run python scripts/report_catalog.py build
 ```
 

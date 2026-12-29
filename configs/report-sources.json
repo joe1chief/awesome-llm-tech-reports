@@ -2,6 +2,7 @@
   "alibaba_qwen": {
     "org": "Alibaba",
     "hub": "Qwen",
+    "arxiv_authors": ["Qwen Team"],
     "official": [
       "https://qwenlm.github.io/blog/",
       "https://www.alibabacloud.com/help/en/model-studio/model-release-notes"
@@ -94,6 +95,8 @@
     ]
   },
   "beipo": {
+    "hub": "beipo-ai",
+    "hub_model_pattern": "NorthCUA[0-9]*(?:[-_.][a-z0-9]+)*",
     "org": "Beipo",
     "hosts": [
       "github.com"
@@ -118,12 +121,16 @@
     ]
   },
   "cloudflare": {
+    "hub": "Cloudflare",
+    "hub_model_pattern": "Clairic[0-9]*(?:[-_.][a-z0-9]+)*",
     "org": "Cloudflare",
     "hosts": [
       "blog.cloudflare.com"
     ]
   },
   "deep_principle": {
+    "hub": "deep-principle",
+    "hub_model_pattern": "Hydrogen[0-9]*(?:[-_.][a-z0-9]+)*",
     "org": "Deep Principle",
     "hosts": [
       "blog.deepprinciple.com"
@@ -209,6 +216,8 @@
     ]
   },
   "krafton": {
+    "hub": "KRAFTON",
+    "hub_model_pattern": "Raon[0-9]*(?:[-_.][a-z0-9]+)*",
     "org": "KRAFTON",
     "hosts": [
       "raon-mini.krafton.ai"
@@ -306,6 +315,8 @@
     ]
   },
   "nex_agi": {
+    "hub": "nex-agi",
+    "hub_model_pattern": "Nex[0-9]*(?:[-_.][a-z0-9]+)*",
     "org": "Nex-AGI",
     "hosts": [
       "www.sii.edu.cn"
@@ -372,18 +383,24 @@
     ]
   },
   "nous": {
+    "hub": "NousResearch",
+    "hub_model_pattern": "(?:Arete|Hermes)[0-9]*(?:[-_.][a-z0-9]+)*",
     "org": "Nous Research",
     "hosts": [
       "nousresearch.com"
     ]
   },
   "preferred_networks": {
+    "hub": "pfnet",
+    "hub_model_pattern": "PLaMo[0-9]*(?:[-_.][a-z0-9]+)*",
     "org": "Preferred Networks",
     "hosts": [
       "www.preferred.jp"
     ]
   },
   "ricursive": {
+    "hub": "ricursiveAI",
+    "hub_model_pattern": "Ripple[0-9]*(?:[-_.][a-z0-9]+)*",
     "org": "Ricursive Intelligence",
     "hosts": [
       "ricursive-news.beehiiv.com",
@@ -391,6 +408,8 @@
     ]
   },
   "sber": {
+    "hub": "ai-sage",
+    "hub_model_pattern": "GigaChat[0-9]*(?:[-_.][a-z0-9]+)*",
     "publisher_documents": {
       "GigaChat4-708B-A41B": {
         "github_repo": "salute-developers/gigachat4",
@@ -406,6 +425,8 @@
     ]
   },
   "sensetime": {
+    "hub": "sensenova",
+    "hub_model_pattern": "SenseNova[0-9]*(?:[-_.][a-z0-9]+)*",
     "org": "SenseTime",
     "hosts": [
       "www.sensetime.com"

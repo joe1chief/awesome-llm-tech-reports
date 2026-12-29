@@ -310,7 +310,18 @@ def linked_report(candidates, release, hosts, errors, *, hub_url="", rank=0, pro
     return best
 
 
-def publisher_pdf(release, settings):
+def publisher_commit(repo: str, commit: str | None = None) -> str:
+    if not re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+", repo):
+        raise ValueError("Invalid publisher repository or PDF path")
+    if commit is None:
+        api = f"https://api.github.com/repos/{repo}/commits/HEAD"
+        commit = json.loads(fetch(api, {"api.github.com"}, 1_000_000)[0]).get("sha", "")
+    if not re.fullmatch(r"[a-f0-9]{40}", commit):
+        raise ValueError("Publisher repository did not resolve to a full commit SHA")
+    return commit
+
+
+def publisher_pdf(release, settings, *, commit: str | None = None):
     """Follow reviewed publisher mappings, never search arbitrary GitHub repositories."""
     source = settings.get("publisher_documents", {}).get(release["model"])
     if not source:
@@ -318,14 +329,9 @@ def publisher_pdf(release, settings):
     subject = source.get("subject", release["model"])
     if repo := source.get("github_repo"):
         path = source["path"]
-        if not re.fullmatch(r"[A-Za-z0-9_-]+/[A-Za-z0-9_.-]+", repo) or not re.fullmatch(
-            r"(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+[.]pdf", path
-        ):
+        if not re.fullmatch(r"(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+[.]pdf", path):
             raise ValueError("Invalid publisher repository or PDF path")
-        api = f"https://api.github.com/repos/{repo}/commits/HEAD"
-        commit = json.loads(fetch(api, {"api.github.com"}, 1_000_000)[0]).get("sha", "")
-        if not re.fullmatch(r"[a-f0-9]{40}", commit):
-            raise ValueError("Publisher repository did not resolve to a full commit SHA")
+        commit = publisher_commit(repo, commit)
         base = f"https://raw.githubusercontent.com/{repo}/{commit}/"
         hosts = {"raw.githubusercontent.com"}
         readme = fetch(base + "README.md", hosts, 1_000_000)[0].decode("utf-8", errors="replace")
