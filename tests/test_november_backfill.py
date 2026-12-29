@@ -49,7 +49,8 @@ def test_november_evidence_replays_without_extra_packages_or_shifted_dates(tmp_p
     assert [(event["released_on"], event["forms"]) for event in inkling["release_events"]] == [
         ("2026-11-12", ["Open weights"])
     ]
-    assert {k for k in data if k.startswith("preferred_networks/")} == {
+    previous = {row["key"] for row in baseline if row["key"].startswith("preferred_networks/")}
+    assert {k for k in data if k.startswith("preferred_networks/")} == previous | {
         "preferred_networks/plamo-3-translate-8b", "preferred_networks/plamo-3-translate-31b",
     }
     portal_ids = {model["id"] for model in portal_models(list(data.values()))["models"]}
@@ -60,6 +61,38 @@ def test_november_evidence_replays_without_extra_packages_or_shifted_dates(tmp_p
         "preferred_networks/plamo-3-translate-8b", "preferred_networks/plamo-3-translate-31b", "nous/arete-27b",
     }
     assert {data[key]["id"] for key in expected} <= portal_ids
+
+
+def test_plamo_backfill_groups_quantized_weights_and_preserves_other_releases():
+    vendor = "preferred_networks"
+    config = json.loads(SOURCES.read_text())
+    configure_parameters(config, SOURCES.with_name("report-parameters.json"))
+    aliases = json.loads(ALIASES.read_text())
+    backfill = json.loads(SOURCES.with_name("report-backfill.json").read_text())
+    baseline = [
+        {
+            "key": f"{vendor}/{name.lower()}", "id": f"{vendor}--{name.lower()}", "model": name,
+            "org": config[vendor]["org"], "release_url": f"https://huggingface.co/pfnet/{name}",
+            "released_on": day, "report": None,
+        }
+        for name, day in [
+            ("plamo-3-translate-8b-W4AFP8", "2026-10-27"),
+            ("plamo-3-8b-fin-omni-exp1", "2026-12-09"),
+        ]
+    ]
+    baseline[0]["base_model"] = "pfnet/plamo-3-translate-8b"
+    with Store(":memory:").lock() as store:
+        rows, _ = scan_reports(
+            store, baseline, config, aliases, [vendor], "2026-11-01", "2026-12-01", 12,
+            backfill=backfill, backfill_only=True,
+        )
+    published = {row["key"]: row for row in project(rows, config)}
+    assert set(published) == {
+        "preferred_networks/plamo-3-translate-8b", "preferred_networks/plamo-3-translate-31b",
+        "preferred_networks/plamo-3-8b-fin-omni-exp1",
+    }
+    assert published["preferred_networks/plamo-3-translate-8b"]["released_on"] == "2026-11-05"
+    assert published["preferred_networks/plamo-3-8b-fin-omni-exp1"]["released_on"] == "2026-12-09"
 
 
 def test_november_followup_keeps_distinct_releases_and_preserves_the_catalog(tmp_path):

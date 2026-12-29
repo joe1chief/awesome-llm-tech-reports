@@ -63,7 +63,8 @@ def test_refresh_does_not_publish_when_new_snapshot_fails_validation(tmp_path):
     trace = tmp_path / "trace"
     output = tmp_path / "output"
     for command, body in {
-        "uv": """if [[ "$*" == *pytest* ]]; then exit 42; fi""",
+        "uv": "exit 0",
+        "make": """if [[ "$*" == check ]]; then exit 42; fi""",
         "git": "exit 81",
     }.items():
         executable = tmp_path / command
@@ -76,6 +77,6 @@ def test_refresh_does_not_publish_when_new_snapshot_fails_validation(tmp_path):
     assert trace.read_text().splitlines() == [
         "uv run --no-sync python -m analytics.operations.fast_track",
         "uv run --no-sync bash scripts/stage-report-snapshot.sh",
-        "uv run --no-sync pytest -q tests/test_report_excerpt.py",
+        "make check",
     ]
     assert not output.exists()
