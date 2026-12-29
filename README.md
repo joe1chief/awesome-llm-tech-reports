@@ -58,7 +58,7 @@ The 2026 preview shows up to 10 events per month. [Open the full timeline](https
 
 Terms from documents for models first released in 2026. Each term counts once per distinct document. Frequency of mention does not measure adoption.
 
-**361 distinct documents:** 352 with source text, 9 using a catalog excerpt, and 0 without usable text.
+**361 distinct documents:** 355 with source text, 6 using a catalog excerpt, and 0 without usable text.
 
 ![2026 technical terms sized by document frequency](assets/diagrams/technical-word-cloud-2026.svg)
 

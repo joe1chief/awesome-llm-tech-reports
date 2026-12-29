@@ -1036,16 +1036,6 @@
         "Training Data"
       ]
     },
-    "2b50f04eefb91ca8a5b979416aa5f84a04d269fcc5d1fb26bc07d2b019573de1": {
-      "check_on": "2036-12-26",
-      "revision": "dfcf4d346f17f43caa623a43f5066a5b318f5255024574b5a6d17e06f214c2e7",
-      "source": "model card",
-      "terms": [
-        "FP8",
-        "Quantization",
-        "Tokenizer"
-      ]
-    },
     "2c32588ad33e3d1e075d85e3dd94c4d7619b341ba40c327b638868bf54ac74cb": {
       "check_on": "2036-11-10",
       "revision": "5eef61ec44cf67100a209d0af5852a8eb5c52a442f8aa36dc3bf9d03dbe4458f",
@@ -6552,6 +6542,29 @@
         "Vision Generation"
       ]
     },
+    "e94b54928be9d27bcba93edd1332678cbbb7df56f337e138ed074ac35dfe747d": {
+      "check_on": "2036-12-26",
+      "revision": "a64bc9eceb08a1aed332de20928be2179ebb6a13301cafb4ac1c847555a682e3",
+      "source": "model card",
+      "terms": [
+        "Distillation",
+        "Fine-tuning",
+        "Function Calling",
+        "Instruction Tuning",
+        "Latent Attention",
+        "Linear Attention",
+        "Long Context",
+        "MLA",
+        "MoE",
+        "Multi-token Prediction",
+        "Policy Distillation",
+        "Post-training",
+        "Quantization",
+        "Reasoning",
+        "Speculative Decoding",
+        "Supervised Fine-tuning"
+      ]
+    },
     "e97548f537a6ab17cf701967d262c9722c7db326abcea3a8eb46e5f9f9b5979b": {
       "check_on": "2036-11-10",
       "revision": "20527833ccddd4bf5bcb1460abb1ffb7f072d9301ea858f0b8dcb4953d6f2bd2",
@@ -6765,6 +6778,47 @@
         "Tool Use",
         "Training Data",
         "Weight Reasoning"
+      ]
+    },
+    "f261fa29e11618d1a25d30b1d4cf2e441652ec490f1b2d2ef85b00eccc0e768f": {
+      "check_on": "2036-12-26",
+      "revision": "fc4f492fd156ce31e6d04ddbf82a214a40ea092366fd971de5d01ed83352cb63",
+      "source": "model card",
+      "terms": [
+        "Fine-tuning",
+        "FlashAttention",
+        "Image Generation",
+        "Instruction Tuning",
+        "Multimodal",
+        "Post-training",
+        "Supervised Fine-tuning"
+      ]
+    },
+    "f27fde9390e75aa3c55fc33e2f5abdfb92db838f9f5c212587ee32697891fb19": {
+      "check_on": "2036-12-26",
+      "revision": "c71ccd1d9c606b9424e758f39a74e856fcf5e8e9fc2d4130d28b5baec2eeed51",
+      "source": "model card",
+      "terms": [
+        "Autoregressive Generation",
+        "Distillation",
+        "Fine-tuning",
+        "FP8",
+        "Hybrid Attention",
+        "Latent Attention",
+        "Linear Attention",
+        "Long Context",
+        "MLA",
+        "MoE",
+        "Multi-token Prediction",
+        "Policy Distillation",
+        "Pre-training",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Retrieval",
+        "Sparse Attention",
+        "Speculative Decoding",
+        "Supervised Fine-tuning",
+        "Tool Use"
       ]
     },
     "f43eec34d3285968e3e8046823cfcab401497f91fce0f714569bcc9f48091c19": {
