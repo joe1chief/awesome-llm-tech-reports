@@ -5103,6 +5103,7 @@
       "forms": [
         "Open weights"
       ],
+      "hub_task": "translation",
       "id": "preferred_networks--plamo-3-translate-8b",
       "key": "preferred_networks/plamo-3-translate-8b",
       "model": "PLaMo 3 Translate 8B",
@@ -5110,10 +5111,11 @@
       "release_url": "https://www.preferred.jp/en/news/1820",
       "released_on": "2026-11-05",
       "report": {
-        "highlights": "The publisher documents its 8B translation model in a technical overview of multilingual training, supervised tuning, and preference optimization.",
-        "id": "https://www.preferred.jp/en/blog/tech/plamo-3-translate-weight-release",
-        "kind": "official technical page",
-        "url": "https://www.preferred.jp/en/blog/tech/plamo-3-translate-weight-release"
+        "highlights": "PLaMo 3 Translate 8B supports translation among 53 languages (see Supported Languages). It can also take surrounding context and a glossary into account, and lets you choose between plain and polite style for Japanese output. The maximum length during training was 32,768 tokens for the input and output combined. The model can translate long passages in one go, but split anything longer so that the input and output together stay within this limit.",
+        "id": "https://huggingface.co/pfnet/plamo-3-translate-8b/README.md",
+        "kind": "model card",
+        "revision": "b9cbd27457f21d0097a073e451df41964f6500d3",
+        "url": "https://huggingface.co/pfnet/plamo-3-translate-8b/blob/b9cbd27457f21d0097a073e451df41964f6500d3/README.md"
       },
       "total_parameters": 8000000000
     },
@@ -6720,8 +6722,8 @@
         "highlights": "The opening figure shows eight of the 20 benchmarks below. All scores are percentages (↑). Each benchmark has equal weight in the mean. Workspace-Bench-Lite uses the English split only.",
         "id": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/README.md",
         "kind": "model card",
-        "revision": "9a2d2b8b7ced6bb795341d32ec644393eb913ff1",
-        "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/blob/9a2d2b8b7ced6bb795341d32ec644393eb913ff1/README.md"
+        "revision": "828b875dd47e297239e270d345e760f31ff36b6c",
+        "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/blob/828b875dd47e297239e270d345e760f31ff36b6c/README.md"
       }
     },
     {
@@ -6736,8 +6738,8 @@
         "highlights": "The opening figure shows eight of the 20 benchmarks below. All scores are percentages (↑). Each benchmark has equal weight in the mean. Workspace-Bench-Lite uses the English split only.",
         "id": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/README.md",
         "kind": "model card",
-        "revision": "b462b7c093d38d35e2fb877cf90a160667fc4a34",
-        "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/blob/b462b7c093d38d35e2fb877cf90a160667fc4a34/README.md"
+        "revision": "f9604f120965577fa23fd3197cc1bd4ceaa011bd",
+        "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/blob/f9604f120965577fa23fd3197cc1bd4ceaa011bd/README.md"
       }
     },
     {
@@ -7627,6 +7629,157 @@
         "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview/blob/89d7970926e215f8da61726700cd026ccffbb6cb/README.md"
       },
       "total_parameters": 9656250480
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "preferred_networks--plamo-3-8b-fin-instruct",
+      "key": "preferred_networks/plamo-3-8b-fin-instruct",
+      "model": "plamo-3-8b-fin-instruct",
+      "org": "Preferred Networks",
+      "release_url": "https://huggingface.co/pfnet/plamo-3-8b-fin-instruct",
+      "released_on": "2026-11-08",
+      "report": {
+        "highlights": "PLaMo-3-8B-Fin-Instruct is a Japanese language model for the financial domain, developed by Preferred Networks, Inc. It is fine-tuned from a PLaMo-3 base model through continued pre-training on financial corpora followed by supervised fine-tuning and direct preference optimization. This is an instruction-tuned model for the financial domain. The model follows the PLaMo-3 chat format.",
+        "id": "https://huggingface.co/pfnet/plamo-3-8b-fin-instruct/README.md",
+        "kind": "model card",
+        "revision": "45cac94a8344e18f44bd8eb681919b5c155585ba",
+        "url": "https://huggingface.co/pfnet/plamo-3-8b-fin-instruct/blob/45cac94a8344e18f44bd8eb681919b5c155585ba/README.md"
+      },
+      "total_parameters": 8531750912
+    },
+    {
+      "base_model": "ai-sage/gigachat3.5-432b-a28b-reasoning-bf16",
+      "hub_task": "text-generation",
+      "id": "sber--gigachat3-5-432b-a28b-reasoning-gguf",
+      "key": "sber/gigachat3-5-432b-a28b-reasoning-gguf",
+      "model": "GigaChat3.5-432B-A28B-Reasoning-GGUF",
+      "org": "Sber / Salute",
+      "release_url": "https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-Reasoning-GGUF",
+      "released_on": "2026-09-07",
+      "report": {
+        "highlights": "GigaChat 3.5 Reasoning is the first GigaChat model with full reasoning trained with online RL. Compared with GigaChat 3.5 Ultra Instruct, the largest gains are in mathematics, code, instruction following, and structured output.",
+        "id": "https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-Reasoning-GGUF/README.md",
+        "kind": "model card",
+        "revision": "9f9e4f3e995054b50fcd8dc4e3f080e93ccc2a55",
+        "url": "https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-Reasoning-GGUF/blob/9f9e4f3e995054b50fcd8dc4e3f080e93ccc2a55/README.md"
+      },
+      "total_parameters": 432000000000
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "sber--gigachat3-1-audio-10b-a1-8b",
+      "key": "sber/gigachat3-1-audio-10b-a1-8b",
+      "model": "GigaChat3.1-Audio-10B-A1.8B",
+      "org": "Sber / Salute",
+      "release_url": "https://huggingface.co/ai-sage/GigaChat3.1-Audio-10B-A1.8B",
+      "released_on": "2026-07-13",
+      "report": null,
+      "total_parameters": 10000000000
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "sber--gigachat3-5-432b-a28b-checkpoints",
+      "key": "sber/gigachat3-5-432b-a28b-checkpoints",
+      "model": "GigaChat3.5-432B-A28B-checkpoints",
+      "org": "Sber / Salute",
+      "release_url": "https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-checkpoints",
+      "released_on": "2026-07-05",
+      "report": {
+        "highlights": "GigaChat 3.5 Ultra is the flagship instant model of the GigaChat family. It is a large-scale Mixture-of-Experts (MoE) model with 432B total parameters, built on a custom hybrid attention architecture that combines Multi-head Latent Attention (MLA) with GatedDeltaNet linear-attention layers. The model targets multilingual assistant workloads, reasoning, code, agentic/tool-use scenarios, and large-cluster deployment.",
+        "id": "https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-checkpoints/README.md",
+        "kind": "model card",
+        "revision": "088d6688ba1c98ca3e86b557cabbef3045144859",
+        "url": "https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-checkpoints/blob/088d6688ba1c98ca3e86b557cabbef3045144859/README.md"
+      },
+      "total_parameters": 432000000000
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "sber--gigachat3-5-432b-a28b-base",
+      "key": "sber/gigachat3-5-432b-a28b-base",
+      "model": "GigaChat3.5-432B-A28B-base",
+      "org": "Sber / Salute",
+      "release_url": "https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-base",
+      "released_on": "2026-07-05",
+      "report": {
+        "highlights": "GigaChat 3.5 Ultra is the flagship instant model of the GigaChat family. It is a large-scale Mixture-of-Experts (MoE) model with 432B total parameters, built on a custom hybrid attention architecture that combines Multi-head Latent Attention (MLA) with GatedDeltaNet linear-attention layers. The model targets multilingual assistant workloads, reasoning, code, agentic/tool-use scenarios, and large-cluster deployment.",
+        "id": "https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-base/README.md",
+        "kind": "model card",
+        "revision": "a23f6413f1cd824405edfee4220c44c253ae18b1",
+        "url": "https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-base/blob/a23f6413f1cd824405edfee4220c44c253ae18b1/README.md"
+      },
+      "total_parameters": 433086331648
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "sensetime--sensenova-6-8-code2video",
+      "key": "sensetime/sensenova-6-8-code2video",
+      "model": "SenseNova-6.8-Code2Video",
+      "org": "SenseTime",
+      "release_url": "https://huggingface.co/sensenova/SenseNova-6.8-Code2Video",
+      "released_on": "2026-10-24",
+      "report": {
+        "highlights": "Each line contains messages, tools, images, enable_thinking and metadata. The messages include reasoning, tool calls and results, retries and compaction summaries. Images appear as placeholders; the ordered images array gives their paths relative to trajectories/, and all 357 figures are in trajectories/figures/. Private paths and hosts are anonymized, so recorded commands are not directly replayable.",
+        "id": "https://huggingface.co/sensenova/SenseNova-6.8-Code2Video/README.md",
+        "kind": "model card",
+        "revision": "0f99ab03e0e2616155b0395199acfdc322a741eb",
+        "url": "https://huggingface.co/sensenova/SenseNova-6.8-Code2Video/blob/0f99ab03e0e2616155b0395199acfdc322a741eb/README.md"
+      },
+      "total_parameters": 27356728560
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "any-to-any",
+      "id": "sensetime--sensenova-u1-5-8b-mot-preview",
+      "key": "sensetime/sensenova-u1-5-8b-mot-preview",
+      "model": "SenseNova-U1.5-8B-MoT-Preview",
+      "org": "SenseTime",
+      "release_url": "https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT-Preview",
+      "released_on": "2026-07-28",
+      "report": {
+        "highlights": "SenseNova-U1.5 (Preview) is a natively unified multimodal model built on NEO-unify, featuring new patch encoding and decoding layers. We further expand and refine the text-to-image training corpus, while extensively filtering and synthesizing editing data for both single-image and multi-image reference settings. Hence, it shows a notable leap in native image generation and editing:",
+        "id": "https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT-Preview/README.md",
+        "kind": "model card",
+        "revision": "ddbebd45d62c080c4c781e03ccaee2ad682a5b5a",
+        "url": "https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT-Preview/blob/ddbebd45d62c080c4c781e03ccaee2ad682a5b5a/README.md"
+      },
+      "total_parameters": 17532854464
+    },
+    {
+      "hub_task": "any-to-any",
+      "id": "sensetime--sensenova-u1-5-8b-mot-sft",
+      "key": "sensetime/sensenova-u1-5-8b-mot-sft",
+      "model": "SenseNova-U1.5-8B-MoT-SFT",
+      "org": "SenseTime",
+      "release_url": "https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT-SFT",
+      "released_on": "2026-08-19",
+      "report": {
+        "highlights": "SenseNova-U1.5-8B-MoT is our latest native unified multimodal checkpoint for more accurate, consistent, reliable, and aesthetically compelling visual creation. Built on NEO-unify, it strengthens the patchify layers, data quality and distribution, task formulation, prompt enhancement, and post-training pipeline.",
+        "id": "https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT-SFT/README.md",
+        "kind": "model card",
+        "revision": "0d622584ecad3f92fead1b32fd88cf2545e14e9f",
+        "url": "https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT-SFT/blob/0d622584ecad3f92fead1b32fd88cf2545e14e9f/README.md"
+      },
+      "total_parameters": 17532854464
+    },
+    {
+      "hub_task": "any-to-any",
+      "id": "sensetime--sensenova-u1-8b-mot-infographic-v3",
+      "key": "sensetime/sensenova-u1-8b-mot-infographic-v3",
+      "model": "SenseNova-U1-8B-MoT-Infographic-V3",
+      "org": "SenseTime",
+      "release_url": "https://huggingface.co/sensenova/SenseNova-U1-8B-MoT-Infographic-V3",
+      "released_on": "2026-07-15",
+      "report": {
+        "highlights": "🚀 SenseNova U1 is a new series of native multimodal models that unifies multimodal understanding, reasoning, and generation within a monolithic architecture. It marks a fundamental paradigm shift in multimodal AI: from modality integration to true unification. Rather than relying on adapters to translate between modalities, SenseNova U1 models think-and-act across language and vision natively.",
+        "id": "https://huggingface.co/sensenova/SenseNova-U1-8B-MoT-Infographic-V3/README.md",
+        "kind": "model card",
+        "revision": "5489f9325e31a29793f8bac01400fb7f79b53b9e",
+        "url": "https://huggingface.co/sensenova/SenseNova-U1-8B-MoT-Infographic-V3/blob/5489f9325e31a29793f8bac01400fb7f79b53b9e/README.md"
+      },
+      "total_parameters": 17552340992
     }
   ],
   "version": 1
