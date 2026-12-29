@@ -5083,6 +5083,7 @@
       "forms": [
         "Open weights"
       ],
+      "hub_task": "text-generation",
       "id": "nous--arete-27b",
       "key": "nous/arete-27b",
       "model": "Arete-27B",
@@ -5090,10 +5091,11 @@
       "release_url": "https://nousresearch.com/releases",
       "released_on": "2026-11-06",
       "report": {
-        "highlights": "Nous Research documents supervised post-training of Qwen3.8-27B, its dataset design, and comparisons with the base model.",
-        "id": "https://nousresearch.com/arete",
-        "kind": "official technical page",
-        "url": "https://nousresearch.com/arete"
+        "highlights": "On our evaluation, Arete-27B raised its fact score from 2.32 to 2.98 out of 5 and cut answers containing propaganda from 22% to 0.9%. The improvement held in all seven value categories, without a meaningful regression on the general-capability and agentic benchmarks we ran.",
+        "id": "https://huggingface.co/NousResearch/Arete-27B/README.md",
+        "kind": "model card",
+        "revision": "108f0afbdcfaa1ceeda4a635004304dfff6d4da2",
+        "url": "https://huggingface.co/NousResearch/Arete-27B/blob/108f0afbdcfaa1ceeda4a635004304dfff6d4da2/README.md"
       },
       "total_parameters": 27000000000
     },
@@ -5119,6 +5121,7 @@
       "forms": [
         "Open weights"
       ],
+      "hub_task": "translation",
       "id": "preferred_networks--plamo-3-translate-31b",
       "key": "preferred_networks/plamo-3-translate-31b",
       "model": "PLaMo 3 Translate 31B",
@@ -5126,10 +5129,11 @@
       "release_url": "https://www.preferred.jp/en/news/1820",
       "released_on": "2026-11-05",
       "report": {
-        "highlights": "The publisher documents its 31B translation model in a technical overview of multilingual training, supervised tuning, and preference optimization.",
-        "id": "https://www.preferred.jp/en/blog/tech/plamo-3-translate-weight-release",
-        "kind": "official technical page",
-        "url": "https://www.preferred.jp/en/blog/tech/plamo-3-translate-weight-release"
+        "highlights": "PLaMo 3 Translate 31B supports translation among 53 languages (see Supported Languages). It can also take surrounding context and a glossary into account, and lets you choose between plain and polite style for Japanese output. The maximum length during training was 32,768 tokens for the input and output combined. The model can translate long passages in one go, but split anything longer so that the input and output together stay within this limit.",
+        "id": "https://huggingface.co/pfnet/plamo-3-translate-31b/README.md",
+        "kind": "model card",
+        "revision": "cc92b5b3ba84e6610864eadd9a8254f3229b649b",
+        "url": "https://huggingface.co/pfnet/plamo-3-translate-31b/blob/cc92b5b3ba84e6610864eadd9a8254f3229b649b/README.md"
       },
       "total_parameters": 31000000000
     },
@@ -5145,17 +5149,20 @@
       "release_url": "https://ricursive-news.beehiiv.com/p/ripple-65b-preview",
       "released_on": "2026-11-04",
       "report": {
-        "highlights": "A 65B dense language model with a 1M-token context. The publisher discusses a thin-and-deep architecture and post-training for long coding tasks.",
-        "id": "https://www.ricursive.com/ripple",
-        "kind": "official technical page",
-        "url": "https://www.ricursive.com/ripple"
+        "highlights": "Starting from an initial Olmo 3 baseline, we iteratively improved all aspects of the training recipe including pretraining scaling laws, model architecture, data, and posttraining stack. Our final Ripple v1 model ladder improves Compute Efficiency (CE) on code by 16x relative to the Olmo 3 ladder, with the advantage further increasing with scale up to 55x for the full hero run.",
+        "id": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/README.md",
+        "kind": "model card",
+        "revision": "d58dbcf43344e27494a40cec6727e180450f4a6b",
+        "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/blob/d58dbcf43344e27494a40cec6727e180450f4a6b/README.md"
       },
       "total_parameters": 65000000000
     },
     {
+      "base_model": "ai-sage/gigachat4-708b-a41b-bf16",
       "forms": [
         "Open weights"
       ],
+      "hub_task": "text-generation",
       "id": "sber--gigachat4-708b-a41b",
       "key": "sber/gigachat4-708b-a41b",
       "model": "GigaChat4-708B-A41B",
@@ -5172,9 +5179,11 @@
       "total_parameters": 708000000000
     },
     {
+      "base_model": "ai-sage/gigachat4-37b-a4b-bf16",
       "forms": [
         "Open weights"
       ],
+      "hub_task": "text-generation",
       "id": "sber--gigachat4-37b-a4b",
       "key": "sber/gigachat4-37b-a4b",
       "model": "GigaChat4-37B-A4B",
@@ -5194,6 +5203,7 @@
       "forms": [
         "Open weights"
       ],
+      "hub_task": "image-text-to-text",
       "id": "sensetime--sensenova-loop-9b",
       "key": "sensetime/sensenova-loop-9b",
       "model": "SenseNova-Loop-9B",
@@ -5201,11 +5211,11 @@
       "release_url": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
       "released_on": "2026-11-17",
       "report": {
-        "highlights": "A roughly 9B vision-language model with repeated shared decoder layers, dual-stream connections, and hybrid attention.",
-        "id": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435",
-        "kind": "official technical page",
-        "revision": "ba1a33d382d0b97570b2d9e97cfc9db8653c42307d9eada43e5204751d4938a4",
-        "url": "https://www.sensetime.com/en/news/sensenova-loop-9b-release-20261118-1435"
+        "highlights": "We officially release SenseNova-Loop-9B. Building on the Preview's exploration of parameter efficiency, the model reuses layer weights through a looped architecture and combines them with manifold-constrained hyper-connections (mHC) to expand computational depth within a compact parameter budget. It is designed for complex reasoning, coding, tool use, and multimodal tasks.",
+        "id": "https://huggingface.co/sensenova/SenseNova-Loop-9B/README.md",
+        "kind": "model card",
+        "revision": "ca05fa026b14e19a897afaa0c38d07809e84aabb",
+        "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B/blob/ca05fa026b14e19a897afaa0c38d07809e84aabb/README.md"
       },
       "total_parameters": 9000000000
     },
@@ -5280,6 +5290,7 @@
       "forms": [
         "Open weights"
       ],
+      "hub_task": "image-text-to-text",
       "id": "beipo--northcua-pro",
       "key": "beipo/northcua-pro",
       "model": "NorthCUA-Pro",
@@ -5299,6 +5310,7 @@
       "forms": [
         "Open weights"
       ],
+      "hub_task": "image-text-to-text",
       "id": "cloudflare--clairic",
       "key": "cloudflare/clairic",
       "model": "Clairic",
@@ -5318,6 +5330,7 @@
       "forms": [
         "Open weights"
       ],
+      "hub_task": "image-text-to-text",
       "id": "cloudflare--clairic-flash",
       "key": "cloudflare/clairic-flash",
       "model": "Clairic-flash",
@@ -5337,6 +5350,7 @@
       "forms": [
         "Open weights"
       ],
+      "hub_task": "text-generation",
       "id": "deep_principle--hydrogen-1-0",
       "key": "deep_principle/hydrogen-1-0",
       "model": "Hydrogen-1.0",
@@ -5375,6 +5389,7 @@
       "forms": [
         "Open weights"
       ],
+      "hub_task": "text-generation",
       "id": "krafton--raon-1-mini",
       "key": "krafton/raon-1-mini",
       "model": "Raon-1 mini",
@@ -5395,6 +5410,7 @@
         "Open weights",
         "General availability"
       ],
+      "hub_task": "image-text-to-text",
       "id": "nex_agi--nex-n2-6",
       "key": "nex_agi/nex-n2-6",
       "model": "Nex-N2.6",
@@ -6602,8 +6618,8 @@
         "highlights": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 is a 4B-parameter looped language model developed by NVIDIA. Built on a hybrid Gated DeltaProduct (GDP) and attention architecture and trained with Elastic Latent Recurrence, Dory2.0 scales inference compute by repeatedly applying a shared block of layers, increasing computation per token without adding parameters. The loop count can be adjusted during inference, allowing a single checkpoint to serve different compute budgets. In our evaluations, additional loops improve reasoning accuracy while reducing the number of",
         "id": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/README.md",
         "kind": "model card",
-        "revision": "d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be",
-        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/blob/d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be/README.md"
+        "revision": "9707c00c3ead134b9aa301a8ee568b03607e25a3",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/blob/9707c00c3ead134b9aa301a8ee568b03607e25a3/README.md"
       },
       "total_parameters": 4000000000
     },
@@ -7146,6 +7162,489 @@
         "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/blob/dbb21dab7bfef8c159dc3b583974fdd417f1847f/README.md"
       },
       "total_parameters": 35000000000
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "beipo--northcua-nano",
+      "key": "beipo/northcua-nano",
+      "model": "NorthCUA-Nano",
+      "org": "Beipo",
+      "release_url": "https://huggingface.co/beipo-ai/NorthCUA-Nano",
+      "released_on": "2026-11-01",
+      "report": {
+        "highlights": "NorthCUA-Nano is a 9B-parameter computer-use model with 9B active parameters, built on Qwen3.5. As the family's compact dense model, it takes user requests, screenshots, and interaction history and generates reasoning, responses, and tool calls for a desktop or browser runtime.",
+        "id": "https://huggingface.co/beipo-ai/NorthCUA-Nano/README.md",
+        "kind": "model card",
+        "revision": "317dd35f56527900d1c0fb4f344107f181598b07",
+        "url": "https://huggingface.co/beipo-ai/NorthCUA-Nano/blob/317dd35f56527900d1c0fb4f344107f181598b07/README.md"
+      },
+      "total_parameters": 9409813744
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "beipo--northcua-mini",
+      "key": "beipo/northcua-mini",
+      "model": "NorthCUA-Mini",
+      "org": "Beipo",
+      "release_url": "https://huggingface.co/beipo-ai/NorthCUA-Mini",
+      "released_on": "2026-11-01",
+      "report": {
+        "highlights": "NorthCUA-Mini is a 35B-parameter computer-use model with 3B active parameters, built on Qwen3.5. As the family's mid-size mixture-of-experts model, it takes user requests, screenshots, and interaction history and generates reasoning, responses, and tool calls for a desktop or browser runtime.",
+        "id": "https://huggingface.co/beipo-ai/NorthCUA-Mini/README.md",
+        "kind": "model card",
+        "revision": "ca2b95a4018a00c585cbef04d932fda3342ee32c",
+        "url": "https://huggingface.co/beipo-ai/NorthCUA-Mini/blob/ca2b95a4018a00c585cbef04d932fda3342ee32c/README.md"
+      },
+      "total_parameters": 35107181936
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "krafton--raon-1-nano",
+      "key": "krafton/raon-1-nano",
+      "model": "Raon-1-nano",
+      "org": "KRAFTON",
+      "release_url": "https://huggingface.co/KRAFTON/Raon-1-nano",
+      "released_on": "2026-10-29",
+      "report": {
+        "highlights": "Raon-1 nano is a dense language model with 1.5B effective parameters (3.1B total, including a 1.5B per-layer embedding table), developed by KRAFTON AI. It is designed to follow instructions, maintain conversational context, and call the right tools in both Korean and English. As part of the Raon open model family, it is released under the Apache 2.0 license.",
+        "id": "https://huggingface.co/KRAFTON/Raon-1-nano/README.md",
+        "kind": "model card",
+        "revision": "b2ad9e4ba2e3462e903b9b60cb2068c5ecd63bbb",
+        "url": "https://huggingface.co/KRAFTON/Raon-1-nano/blob/b2ad9e4ba2e3462e903b9b60cb2068c5ecd63bbb/README.md"
+      },
+      "total_parameters": 3529911376
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "text-generation",
+      "id": "krafton--raon-1-mini-preview",
+      "key": "krafton/raon-1-mini-preview",
+      "model": "Raon-1-mini-preview",
+      "org": "KRAFTON",
+      "release_url": "https://huggingface.co/KRAFTON/Raon-1-mini-preview",
+      "released_on": "2026-10-21",
+      "report": {
+        "highlights": "Raon-1 mini uses a hybrid Mixture-of-Experts (MoE) architecture, consisting of 18 linear attention layers and 7 full attention layers.",
+        "id": "https://huggingface.co/KRAFTON/Raon-1-mini-preview/README.md",
+        "kind": "model card",
+        "revision": "1397fd82fa2a526f3a7150c3728f72944c4e4269",
+        "url": "https://huggingface.co/KRAFTON/Raon-1-mini-preview/blob/1397fd82fa2a526f3a7150c3728f72944c4e4269/README.md"
+      },
+      "total_parameters": 28800000000
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "nex_agi--nex-ic",
+      "key": "nex_agi/nex-ic",
+      "model": "Nex-IC",
+      "org": "Nex-AGI",
+      "release_url": "https://huggingface.co/nex-agi/Nex-IC",
+      "released_on": "2026-12-14",
+      "report": {
+        "highlights": "1 Analog Design Bench: Codex harness, 4-hour limit per attempt, 32K output tokens per request, 200K context. Temperature 1.0, top_p 0.95, reasoning effort max ( xhigh for Qwen-based models). 2 AnalogPortBench: Pass rate over all 54 problems, simulated with ngspice-47 and the SKY130 PDK. GPT-6.1 Sol and Claude Opus 5.5 scores are from the upstream paper at medium reasoning effort. Other models use their highest reasoning effort with 96K output tokens. 3 CVDP Verified: From the ChipAgents open RTL benchmarks , evaluated with the Codex harness. 4 HWE-Bench",
+        "id": "https://huggingface.co/nex-agi/Nex-IC/README.md",
+        "kind": "model card",
+        "revision": "d59a72b05251cbc5533a788ce2bd6dd1dba428f8",
+        "url": "https://huggingface.co/nex-agi/Nex-IC/blob/d59a72b05251cbc5533a788ce2bd6dd1dba428f8/README.md"
+      },
+      "total_parameters": 748979953264
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "nex_agi--nex-ic-flash",
+      "key": "nex_agi/nex-ic-flash",
+      "model": "Nex-IC-Flash",
+      "org": "Nex-AGI",
+      "release_url": "https://huggingface.co/nex-agi/Nex-IC-Flash",
+      "released_on": "2026-12-14",
+      "report": {
+        "highlights": "1 Analog Design Bench: Codex harness, 4-hour limit per attempt, 32K output tokens per request, 200K context. Temperature 1.0, top_p 0.95, reasoning effort max ( xhigh for Qwen-based models). 2 AnalogPortBench: Pass rate over all 54 problems, simulated with ngspice-47 and the SKY130 PDK. GPT-6.1 Sol and Claude Opus 5.5 scores are from the upstream paper at medium reasoning effort. Other models use their highest reasoning effort with 96K output tokens. 3 CVDP Verified: From the ChipAgents open RTL benchmarks , evaluated with the Codex harness. 4 HWE-Bench",
+        "id": "https://huggingface.co/nex-agi/Nex-IC-Flash/README.md",
+        "kind": "model card",
+        "revision": "70ebbec752ece1b3c94b2e25b5fdde2acc588051",
+        "url": "https://huggingface.co/nex-agi/Nex-IC-Flash/blob/70ebbec752ece1b3c94b2e25b5fdde2acc588051/README.md"
+      }
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nex_agi--nex-n3-266b-phase3",
+      "key": "nex_agi/nex-n3-266b-phase3",
+      "model": "Nex-N3-266B-Phase3",
+      "org": "Nex-AGI",
+      "release_url": "https://huggingface.co/nex-agi/Nex-N3-266B-Phase3",
+      "released_on": "2026-12-06",
+      "report": {
+        "highlights": "Nex N3-266B-Phase3 is the pre-annealing base checkpoint of the Nex N3-266B-Base model family, captured at the end of Phase 3 after 15.4T tokens of constant-learning-rate pre-training (7.5T @ 64K + 4.9T @ 256K + 3.0T @ 1M context, 265.4B total / 13.8B active MoE).",
+        "id": "https://huggingface.co/nex-agi/Nex-N3-266B-Phase3/README.md",
+        "kind": "model card",
+        "revision": "606cb449a133287b5a0e4a7454ee39fadf67019a",
+        "url": "https://huggingface.co/nex-agi/Nex-N3-266B-Phase3/blob/606cb449a133287b5a0e4a7454ee39fadf67019a/README.md"
+      },
+      "total_parameters": 265432180897
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nex_agi--nex-n3-266b-base",
+      "key": "nex_agi/nex-n3-266b-base",
+      "model": "Nex-N3-266B-Base",
+      "org": "Nex-AGI",
+      "release_url": "https://huggingface.co/nex-agi/Nex-N3-266B-Base",
+      "released_on": "2026-12-06",
+      "report": {
+        "highlights": "We present N3-266B-Base, a pre-trained mixture-of-experts (MoE) model with 266B total and 13B active parameters, trained from scratch on 15.8T tokens in two months. Human supervision of pre-training data has so far been limited to filters and spot checks. We instead build it into the pipelines that produce the data: researchers define explicit quality standards for each family of pipelines, and agents test every pipeline against these standards and rebuild it wherever it fails. We apply these pipelines across all 4,000+ datasets in our corpus. We systema",
+        "id": "arxiv:2612.19608",
+        "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2612.19608v1",
+        "published_on": "2026-12-12",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2612.19608v1"
+      },
+      "total_parameters": 265432180897
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nex_agi--nex-n2-5-pro",
+      "key": "nex_agi/nex-n2-5-pro",
+      "model": "Nex-N2.5-Pro",
+      "org": "Nex-AGI",
+      "release_url": "https://huggingface.co/nex-agi/Nex-N2.5-Pro",
+      "released_on": "2026-09-08",
+      "report": {
+        "highlights": "Nex-N2.5 is available in three sizes: mini, Pro, and Max. Nex-N2.5-mini and Nex-N2.5-Pro continue to build on the multimodal foundations of Nex-N2, with focused improvements in computer use, web browsing, and visually grounded agentic capabilities. Nex-N2.5-Max is built on a 1.6-trillion-parameter, text-only Mixture-of-Experts (MoE) foundation model, marking our first complete post-training effort at trillion-parameter scale.",
+        "id": "https://huggingface.co/nex-agi/Nex-N2.5-Pro/README.md",
+        "kind": "model card",
+        "revision": "99842a1e9a40904a671c3cbabbf0530e2a88d002",
+        "url": "https://huggingface.co/nex-agi/Nex-N2.5-Pro/blob/99842a1e9a40904a671c3cbabbf0530e2a88d002/README.md"
+      },
+      "total_parameters": 396802360816
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nex_agi--nex-n2-5-mini",
+      "key": "nex_agi/nex-n2-5-mini",
+      "model": "Nex-N2.5-mini",
+      "org": "Nex-AGI",
+      "release_url": "https://huggingface.co/nex-agi/Nex-N2.5-mini",
+      "released_on": "2026-09-08",
+      "report": {
+        "highlights": "Nex-N2.5 is available in three sizes: mini, Pro, and Max. Nex-N2.5-mini and Nex-N2.5-Pro continue to build on the multimodal foundations of Nex-N2, with focused improvements in computer use, web browsing, and visually grounded agentic capabilities. Nex-N2.5-Max is built on a 1.6-trillion-parameter, text-only Mixture-of-Experts (MoE) foundation model, marking our first complete post-training effort at trillion-parameter scale.",
+        "id": "https://huggingface.co/nex-agi/Nex-N2.5-mini/README.md",
+        "kind": "model card",
+        "revision": "87420286149d9cce9bd46cd335ef9bda33c37c1b",
+        "url": "https://huggingface.co/nex-agi/Nex-N2.5-mini/blob/87420286149d9cce9bd46cd335ef9bda33c37c1b/README.md"
+      },
+      "total_parameters": 35107181936
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "nex_agi--nex-n2-5-max",
+      "key": "nex_agi/nex-n2-5-max",
+      "model": "Nex-N2.5-Max",
+      "org": "Nex-AGI",
+      "release_url": "https://huggingface.co/nex-agi/Nex-N2.5-Max",
+      "released_on": "2026-09-07",
+      "report": {
+        "highlights": "Nex-N2.5 is available in three sizes: mini, Pro, and Max. Nex-N2.5-mini and Nex-N2.5-Pro continue to build on the multimodal foundations of Nex-N2, with focused improvements in computer use, web browsing, and visually grounded agentic capabilities. Nex-N2.5-Max is built on a 1.6-trillion-parameter, text-only Mixture-of-Experts (MoE) foundation model, marking our first complete post-training effort at trillion-parameter scale.",
+        "id": "https://huggingface.co/nex-agi/Nex-N2.5-Max/README.md",
+        "kind": "model card",
+        "revision": "e45b5be454592dcd1ffa82640904747a6b11b7fa",
+        "url": "https://huggingface.co/nex-agi/Nex-N2.5-Max/blob/e45b5be454592dcd1ffa82640904747a6b11b7fa/README.md"
+      }
+    },
+    {
+      "base_model": "nex-agi/nex-n2-mini",
+      "hub_task": "text-generation",
+      "id": "nex_agi--nex-n2-mini-nvfp4",
+      "key": "nex_agi/nex-n2-mini-nvfp4",
+      "model": "Nex-N2-Mini-NVFP4",
+      "org": "Nex-AGI",
+      "release_url": "https://huggingface.co/nex-agi/Nex-N2-Mini-NVFP4",
+      "released_on": "2026-08-12",
+      "report": {
+        "highlights": "This repository contains a post-training-quantized checkpoint of nex-agi/Nex-N2-mini, produced with llm-compressor and stored in the compressed-tensors format. The MoE expert stack is quantized to NVFP4 (W4A4) and the attention / output projections to FP8 (W8A8), shrinking the checkpoint from 70.2 GB to 24.8 GB (~2.8×) so the model fits comfortably on a single GPU.",
+        "id": "https://huggingface.co/nex-agi/Nex-N2-Mini-NVFP4/README.md",
+        "kind": "model card",
+        "revision": "6659515167d20a1ce754004923cf7ff3aec98afe",
+        "url": "https://huggingface.co/nex-agi/Nex-N2-Mini-NVFP4/blob/6659515167d20a1ce754004923cf7ff3aec98afe/README.md"
+      }
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "preferred_networks--plamo-3-8b-fin-omni-exp1",
+      "key": "preferred_networks/plamo-3-8b-fin-omni-exp1",
+      "model": "plamo-3-8b-fin-omni-exp1",
+      "org": "Preferred Networks",
+      "release_url": "https://huggingface.co/pfnet/plamo-3-8b-fin-omni-exp1",
+      "released_on": "2026-12-09",
+      "report": {
+        "highlights": "With processor.apply_chat_template(messages, enable_thinking=True), the response contains a reasoning block delimited by and , followed by the answer, terminated by .",
+        "id": "https://huggingface.co/pfnet/plamo-3-8b-fin-omni-exp1/README.md",
+        "kind": "model card",
+        "revision": "d018688d3a3ef9ee7cf7d65a8405c187828b7352",
+        "url": "https://huggingface.co/pfnet/plamo-3-8b-fin-omni-exp1/blob/d018688d3a3ef9ee7cf7d65a8405c187828b7352/README.md"
+      },
+      "total_parameters": 9341451120
+    },
+    {
+      "base_model": "pfnet/plamo-3-translate-8b",
+      "hub_task": "translation",
+      "id": "preferred_networks--plamo-3-translate-8b-w4afp8",
+      "key": "preferred_networks/plamo-3-translate-8b-w4afp8",
+      "model": "plamo-3-translate-8b-W4AFP8",
+      "org": "Preferred Networks",
+      "release_url": "https://huggingface.co/pfnet/plamo-3-translate-8b-W4AFP8",
+      "released_on": "2026-10-27",
+      "report": {
+        "highlights": "PLaMo 3 Translate 8B supports translation among 53 languages (see Supported Languages). It can also take surrounding context and a glossary into account, and lets you choose between plain and polite style for Japanese output. The maximum length during training was 32,768 tokens for the input and output combined. The model can translate long passages in one go, but split anything longer so that the input and output together stay within this limit.",
+        "id": "https://huggingface.co/pfnet/plamo-3-translate-8b-W4AFP8/README.md",
+        "kind": "model card",
+        "revision": "aaf6d70272445cf103592095ecd62ff9f22f42f1",
+        "url": "https://huggingface.co/pfnet/plamo-3-translate-8b-W4AFP8/blob/aaf6d70272445cf103592095ecd62ff9f22f42f1/README.md"
+      },
+      "total_parameters": 8000000000
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "sber--gigachat4-37b-a4b-checkpoints",
+      "key": "sber/gigachat4-37b-a4b-checkpoints",
+      "model": "GigaChat4-37B-A4B-checkpoints",
+      "org": "Sber / Salute",
+      "release_url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B-checkpoints",
+      "released_on": "2026-11-16",
+      "report": {
+        "highlights": "GigaChat 4 37B-A4B is a compact hybrid model in the GigaChat 4 family. It combines a Mixture-of-Experts (MoE) architecture with DeepSeek Sparse Attention (DSA) and Gated DeltaNet (GDN) with 37B total parameters and 4B active parameters per token. The model supports multilingual conversation, multi-step agentic tasks, tool calling, structured outputs, mathematical reasoning, coding, and question answering over long documents.",
+        "id": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B-checkpoints/README.md",
+        "kind": "model card",
+        "revision": "6aaaa5a05e5057c212df44ff3811233dcf3b2713",
+        "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B-checkpoints/blob/6aaaa5a05e5057c212df44ff3811233dcf3b2713/README.md"
+      },
+      "total_parameters": 37000000000
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "sber--gigachat4-37b-a4b-base",
+      "key": "sber/gigachat4-37b-a4b-base",
+      "model": "GigaChat4-37B-A4B-base",
+      "org": "Sber / Salute",
+      "release_url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B-base",
+      "released_on": "2026-11-19",
+      "report": {
+        "highlights": "GigaChat 4 37B-A4B is a compact hybrid model in the GigaChat 4 family. It combines a Mixture-of-Experts (MoE) architecture with DeepSeek Sparse Attention (DSA) and Gated DeltaNet (GDN) with 37B total parameters and 4B active parameters per token. The model supports multilingual conversation, multi-step agentic tasks, tool calling, structured outputs, mathematical reasoning, coding, and question answering over long documents.",
+        "id": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B-base/README.md",
+        "kind": "model card",
+        "revision": "2aadb37ecd71a510feaf23fac69e331835673fee",
+        "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B-base/blob/2aadb37ecd71a510feaf23fac69e331835673fee/README.md"
+      },
+      "total_parameters": 38257903040
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "sber--gigachat4-37b-a4b-bf16",
+      "key": "sber/gigachat4-37b-a4b-bf16",
+      "model": "GigaChat4-37B-A4B-bf16",
+      "org": "Sber / Salute",
+      "release_url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16",
+      "released_on": "2026-11-20",
+      "report": {
+        "highlights": "GigaChat 4 37B-A4B is a compact hybrid model in the GigaChat 4 family. It combines a Mixture-of-Experts (MoE) architecture with DeepSeek Sparse Attention (DSA) and Gated DeltaNet (GDN) with 37B total parameters and 4B active parameters per token. The model supports multilingual conversation, multi-step agentic tasks, tool calling, structured outputs, mathematical reasoning, coding, and question answering over long documents.",
+        "id": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16/README.md",
+        "kind": "model card",
+        "revision": "1d0e8225215d3f23b889c3140a1cd0b1ddb52003",
+        "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16/blob/1d0e8225215d3f23b889c3140a1cd0b1ddb52003/README.md"
+      },
+      "total_parameters": 38257903040
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "sber--gigachat4-708b-a41b-bf16",
+      "key": "sber/gigachat4-708b-a41b-bf16",
+      "model": "GigaChat4-708B-A41B-bf16",
+      "org": "Sber / Salute",
+      "release_url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B-bf16",
+      "released_on": "2026-11-20",
+      "report": {
+        "highlights": "GigaChat 4 is the flagship hybrid model of the GigaChat family. It combines a Mixture-of-Experts (MoE) architecture with DeepSeek Sparse Attention (DSA) and Gated DeltaNet (GDN) with 708B total parameters and 41B active parameters per token. The model supports multilingual conversation, multi-step agentic tasks, tool calling, structured outputs, mathematical reasoning, coding, and question answering over long documents.",
+        "id": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B-bf16/README.md",
+        "kind": "model card",
+        "revision": "886d5f3827f3858155af5663bac10fa58417e5a7",
+        "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B-bf16/blob/886d5f3827f3858155af5663bac10fa58417e5a7/README.md"
+      },
+      "total_parameters": 710235315584
+    },
+    {
+      "hub_task": "any-to-any",
+      "id": "sber--gigachat3-5-omni-432b-a28b",
+      "key": "sber/gigachat3-5-omni-432b-a28b",
+      "model": "GigaChat3.5-Omni-432B-A28B",
+      "org": "Sber / Salute",
+      "release_url": "https://huggingface.co/ai-sage/GigaChat3.5-Omni-432B-A28B",
+      "released_on": "2026-11-20",
+      "report": {
+        "highlights": "This repository provides an FP8 checkpoint for inference with SGLang. The checkpoint uses 128 × 128 block quantization, with the vision and audio encoders and their projectors kept in BF16. See Usage with SGLang for setup instructions.",
+        "id": "https://huggingface.co/ai-sage/GigaChat3.5-Omni-432B-A28B/README.md",
+        "kind": "model card",
+        "revision": "1baee77b66864fe8eab909708ad217aba491c338",
+        "url": "https://huggingface.co/ai-sage/GigaChat3.5-Omni-432B-A28B/blob/1baee77b66864fe8eab909708ad217aba491c338/README.md"
+      },
+      "total_parameters": 433568418560
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "sber--gigachat4-708b-a41b-checkpoints",
+      "key": "sber/gigachat4-708b-a41b-checkpoints",
+      "model": "GigaChat4-708B-A41B-checkpoints",
+      "org": "Sber / Salute",
+      "release_url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B-checkpoints",
+      "released_on": "2026-11-25",
+      "report": {
+        "highlights": "GigaChat 4 is the flagship hybrid model of the GigaChat family. It combines a Mixture-of-Experts (MoE) architecture with DeepSeek Sparse Attention (DSA) and Gated DeltaNet (GDN) with 708B total parameters and 41B active parameters per token. The model supports multilingual conversation, multi-step agentic tasks, tool calling, structured outputs, mathematical reasoning, coding, and question answering over long documents.",
+        "id": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B-checkpoints/README.md",
+        "kind": "model card",
+        "revision": "723df193682ac1cd34f05a135f30a0800208f416",
+        "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B-checkpoints/blob/723df193682ac1cd34f05a135f30a0800208f416/README.md"
+      },
+      "total_parameters": 708000000000
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "sber--gigachat4-708b-a41b-base",
+      "key": "sber/gigachat4-708b-a41b-base",
+      "model": "GigaChat4-708B-A41B-base",
+      "org": "Sber / Salute",
+      "release_url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B-base",
+      "released_on": "2026-11-18",
+      "report": {
+        "highlights": "GigaChat 4 is the flagship hybrid model of the GigaChat family. It combines a Mixture-of-Experts (MoE) architecture with DeepSeek Sparse Attention (DSA) and Gated DeltaNet (GDN) with 708B total parameters and 41B active parameters per token. The model supports multilingual conversation, multi-step agentic tasks, tool calling, structured outputs, mathematical reasoning, coding, and question answering over long documents.",
+        "id": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B-base/README.md",
+        "kind": "model card",
+        "revision": "c1c3f6869b8fdefd0f3cb1f7bee2eb0416703f2a",
+        "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B-base/blob/c1c3f6869b8fdefd0f3cb1f7bee2eb0416703f2a/README.md"
+      },
+      "total_parameters": 710235315584
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "sber--gigachat3-5-432b-a28b-reasoning-bf16",
+      "key": "sber/gigachat3-5-432b-a28b-reasoning-bf16",
+      "model": "GigaChat3.5-432B-A28B-Reasoning-bf16",
+      "org": "Sber / Salute",
+      "release_url": "https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-Reasoning-bf16",
+      "released_on": "2026-09-03",
+      "report": {
+        "highlights": "GigaChat 3.5 Reasoning is the first GigaChat model with full reasoning trained with online RL. Compared with GigaChat 3.5 Ultra Instruct, the largest gains are in mathematics, code, instruction following, and structured output.",
+        "id": "https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-Reasoning-bf16/README.md",
+        "kind": "model card",
+        "revision": "4eb25526cd741a86401f0746b92c5ddaac6f54f6",
+        "url": "https://huggingface.co/ai-sage/GigaChat3.5-432B-A28B-Reasoning-bf16/blob/4eb25526cd741a86401f0746b92c5ddaac6f54f6/README.md"
+      },
+      "total_parameters": 438085063424
+    },
+    {
+      "hub_task": "image-text-to-video",
+      "id": "sensetime--sensenova-realita-v1-0",
+      "key": "sensetime/sensenova-realita-v1-0",
+      "model": "SenseNova-Realita-V1.0",
+      "org": "SenseTime",
+      "release_url": "https://huggingface.co/sensenova/SenseNova-Realita-V1.0",
+      "released_on": "2026-12-02",
+      "report": {
+        "highlights": "Built on MiniMax-H3, Realita generates audio and video one chunk at a time. Each chunk builds on the stream so far and follows the current motion prompt. Four denoising steps per chunk enable streaming inference.",
+        "id": "https://huggingface.co/sensenova/SenseNova-Realita-V1.0/README.md",
+        "kind": "model card",
+        "revision": "c251b63131951406d0febb6c307eba453ef234eb",
+        "url": "https://huggingface.co/sensenova/SenseNova-Realita-V1.0/blob/c251b63131951406d0febb6c307eba453ef234eb/README.md"
+      }
+    },
+    {
+      "hub_task": "any-to-any",
+      "id": "sensetime--sensenova-u1-5-8b-mot-tailsteer",
+      "key": "sensetime/sensenova-u1-5-8b-mot-tailsteer",
+      "model": "SenseNova-U1.5-8B-MoT-TailSteer",
+      "org": "SenseTime",
+      "release_url": "https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT-TailSteer",
+      "released_on": "2026-11-04",
+      "report": {
+        "highlights": "In the SenseNova-U1 inference checkout, set --model_path to the TailSteer ID or the directory containing the downloaded checkpoint.",
+        "id": "https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT-TailSteer/README.md",
+        "kind": "model card",
+        "revision": "fb6c29908a1a205a91b9333f842b465a2211f355",
+        "url": "https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT-TailSteer/blob/fb6c29908a1a205a91b9333f842b465a2211f355/README.md"
+      },
+      "total_parameters": 17532854464
+    },
+    {
+      "hub_task": "any-to-any",
+      "id": "sensetime--sensenova-u1-5-8b-mot",
+      "key": "sensetime/sensenova-u1-5-8b-mot",
+      "model": "SenseNova-U1.5-8B-MoT",
+      "org": "SenseTime",
+      "release_url": "https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT",
+      "released_on": "2026-08-19",
+      "report": {
+        "highlights": "SenseNova-U1.5-8B-MoT is our latest native unified multimodal checkpoint for more accurate, consistent, reliable, and aesthetically compelling visual creation. Built on NEO-unify, it strengthens the patchify layers, data quality and distribution, task formulation, prompt enhancement, and post-training pipeline.",
+        "id": "https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT/README.md",
+        "kind": "model card",
+        "revision": "4bc5fb9bcaebd7d47985c65c1312fd83f674966f",
+        "url": "https://huggingface.co/sensenova/SenseNova-U1.5-8B-MoT/blob/4bc5fb9bcaebd7d47985c65c1312fd83f674966f/README.md"
+      },
+      "total_parameters": 17532854464
+    },
+    {
+      "base_model": "sensenova/sensenova-roborsi-9b",
+      "hub_task": "image-text-to-text",
+      "id": "sensetime--sensenova-roborsi-9b-gguf",
+      "key": "sensetime/sensenova-roborsi-9b-gguf",
+      "model": "SenseNova-RoboRSI-9B-GGUF",
+      "org": "SenseTime",
+      "release_url": "https://huggingface.co/sensenova/SenseNova-RoboRSI-9B-GGUF",
+      "released_on": "2026-12-02",
+      "report": {
+        "highlights": "Run SenseNova-RoboRSI-9B with llama.cpp. The model uses camera observations to plan robot manipulation and predict gripper targets. The original model card includes the RoboDojo evaluation and a demonstration.",
+        "id": "https://huggingface.co/sensenova/SenseNova-RoboRSI-9B-GGUF/README.md",
+        "kind": "model card",
+        "revision": "bbae94caeb5560961cb96e067609e14741c9a3c9",
+        "url": "https://huggingface.co/sensenova/SenseNova-RoboRSI-9B-GGUF/blob/bbae94caeb5560961cb96e067609e14741c9a3c9/README.md"
+      },
+      "total_parameters": 9000000000
+    },
+    {
+      "hub_task": "text-to-image",
+      "id": "sensetime--sensenova-u1-6-8b-mot",
+      "key": "sensetime/sensenova-u1-6-8b-mot",
+      "model": "SenseNova-U1.6-8B-MoT",
+      "org": "SenseTime",
+      "release_url": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT",
+      "released_on": "2026-11-16",
+      "report": {
+        "highlights": "The model implementation and inference code are in the SenseNova-U1 GitHub repository. Use the latest code from that repository; the commands below clone its main branch.",
+        "id": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT/README.md",
+        "kind": "model card",
+        "revision": "e90ed88a9645ce5a416f70c1322103db70377dfe",
+        "url": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT/blob/e90ed88a9645ce5a416f70c1322103db70377dfe/README.md"
+      },
+      "total_parameters": 17532854464
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "image-text-to-text",
+      "id": "sensetime--sensenova-loop-9b-preview",
+      "key": "sensetime/sensenova-loop-9b-preview",
+      "model": "SenseNova-Loop-9B-Preview",
+      "org": "SenseTime",
+      "release_url": "https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview",
+      "released_on": "2026-10-28",
+      "report": {
+        "highlights": "The model combines a looped decoder with two-stream manifold-constrained hyper-connections (mHC). A contiguous block of decoder layers is executed twice with shared weights, while learned mappings manage information flow between two residual streams in the looped section. Together, these components provide a deeper execution path without duplicating the repeated block's parameters.",
+        "id": "https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview/README.md",
+        "kind": "model card",
+        "revision": "89d7970926e215f8da61726700cd026ccffbb6cb",
+        "url": "https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview/blob/89d7970926e215f8da61726700cd026ccffbb6cb/README.md"
+      },
+      "total_parameters": 9656250480
     }
   ],
   "version": 1

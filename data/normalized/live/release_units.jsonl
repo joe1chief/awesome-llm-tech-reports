@@ -51,6 +51,8 @@
 {"first_catalog_date":"2026-11-11","name":"ERNIE 5.5 Flash Preview","publisher":"Baidu","release_unit_id":"ru:baidu/ernie-5-5-flash-preview","variant_ids":["baidu--ernie-5-5-flash-preview"]}
 {"first_catalog_date":"2026-10-27","name":"Unlimited-OCR-2","publisher":"Baidu","release_unit_id":"ru:baidu/unlimited-ocr-2","variant_ids":["baidu--unlimited-ocr-2"]}
 {"first_catalog_date":"2026-11-25","name":"Unlimited-SVG","publisher":"Baidu","release_unit_id":"ru:baidu/unlimited-svg","variant_ids":["baidu--unlimited-svg"]}
+{"first_catalog_date":"2026-11-01","name":"NorthCUA-Mini","publisher":"Beipo","release_unit_id":"ru:beipo/northcua-mini","variant_ids":["beipo--northcua-mini"]}
+{"first_catalog_date":"2026-11-01","name":"NorthCUA-Nano","publisher":"Beipo","release_unit_id":"ru:beipo/northcua-nano","variant_ids":["beipo--northcua-nano"]}
 {"first_catalog_date":"2026-11-03","name":"NorthCUA-Pro","publisher":"Beipo","release_unit_id":"ru:beipo/northcua-pro","variant_ids":["beipo--northcua-pro"]}
 {"first_catalog_date":"2026-11-06","name":"Cola2","publisher":"ByteDance","release_unit_id":"ru:bytedance/cola2","variant_ids":["bytedance--cola2"]}
 {"first_catalog_date":"2026-06-23","name":"Doubao Seed 2.1","publisher":"ByteDance","release_unit_id":"ru:bytedance/doubao-seed-2-1","variant_ids":["bytedance--doubao-seed-2-1"]}
@@ -199,6 +201,8 @@
 {"first_catalog_date":"2026-12-22","name":"Sage-NCP-Preview-9B-PretrainMerge","publisher":"InternLM","release_unit_id":"ru:internlm/sage-ncp-preview-9b-pretrainmerge","variant_ids":["internlm--sage-ncp-preview-9b-pretrainmerge"]}
 {"first_catalog_date":"2026-11-16","name":"Sage-S2.1-Flash","publisher":"InternLM","release_unit_id":"ru:internlm/sage-s2-1-flash","variant_ids":["internlm--sage-s2-1-flash"]}
 {"first_catalog_date":"2026-11-25","name":"Raon-1 mini","publisher":"KRAFTON","release_unit_id":"ru:krafton/raon-1-mini","variant_ids":["krafton--raon-1-mini"]}
+{"first_catalog_date":"2026-10-21","name":"Raon-1-mini-preview","publisher":"KRAFTON","release_unit_id":"ru:krafton/raon-1-mini-preview","variant_ids":["krafton--raon-1-mini-preview"]}
+{"first_catalog_date":"2026-10-29","name":"Raon-1-nano","publisher":"KRAFTON","release_unit_id":"ru:krafton/raon-1-nano","variant_ids":["krafton--raon-1-nano"]}
 {"first_catalog_date":"2026-07","name":"LongCat-2.0","publisher":"Meituan","release_unit_id":"ru:meituan/longcat-2-0","variant_ids":["2026-07_longcat_2_0"]}
 {"first_catalog_date":"2026-11-04","name":"LongCat-2.5","publisher":"Meituan","release_unit_id":"ru:meituan/longcat-2-5","variant_ids":["meituan--longcat-2-5"]}
 {"first_catalog_date":"2026-12-09","name":"LongCat-AudioDiT2-NAR","publisher":"Meituan","release_unit_id":"ru:meituan/longcat-audiodit2-nar","variant_ids":["meituan--longcat-audiodit2-nar"]}
@@ -240,7 +244,15 @@
 {"first_catalog_date":"2025-07","name":"Kimi K2: Open Agentic Intelligence","publisher":"Moonshot AI","release_unit_id":"ru:moonshot/kimi-k2-open-agentic-intelligence","variant_ids":["2025-07_kimi_k2__open_agentic_intelligence"]}
 {"first_catalog_date":"2026-10-23","name":"Kimi-K3.1-Pro","publisher":"Moonshot AI","release_unit_id":"ru:moonshot/kimi-k3-1-pro","variant_ids":["moonshot--kimi-k3-1-pro"]}
 {"first_catalog_date":"2026-12-22","name":"Kimi K3.2 Flash","publisher":"Moonshot AI","release_unit_id":"ru:moonshot/kimi-k3-2-flash","variant_ids":["moonshot--kimi-k3-2-flash"]}
+{"first_catalog_date":"2026-12-14","name":"Nex-IC","publisher":"Nex-AGI","release_unit_id":"ru:nex_agi/nex-ic","variant_ids":["nex_agi--nex-ic"]}
+{"first_catalog_date":"2026-12-14","name":"Nex-IC-Flash","publisher":"Nex-AGI","release_unit_id":"ru:nex_agi/nex-ic-flash","variant_ids":["nex_agi--nex-ic-flash"]}
+{"first_catalog_date":"2026-09-07","name":"Nex-N2.5-Max","publisher":"Nex-AGI","release_unit_id":"ru:nex_agi/nex-n2-5-max","variant_ids":["nex_agi--nex-n2-5-max"]}
+{"first_catalog_date":"2026-09-08","name":"Nex-N2.5-mini","publisher":"Nex-AGI","release_unit_id":"ru:nex_agi/nex-n2-5-mini","variant_ids":["nex_agi--nex-n2-5-mini"]}
+{"first_catalog_date":"2026-09-08","name":"Nex-N2.5-Pro","publisher":"Nex-AGI","release_unit_id":"ru:nex_agi/nex-n2-5-pro","variant_ids":["nex_agi--nex-n2-5-pro"]}
 {"first_catalog_date":"2026-11-11","name":"Nex-N2.6","publisher":"Nex-AGI","release_unit_id":"ru:nex_agi/nex-n2-6","variant_ids":["nex_agi--nex-n2-6"]}
+{"first_catalog_date":"2026-08-12","name":"Nex-N2-Mini-NVFP4","publisher":"Nex-AGI","release_unit_id":"ru:nex_agi/nex-n2-mini-nvfp4","variant_ids":["nex_agi--nex-n2-mini-nvfp4"]}
+{"first_catalog_date":"2026-12-06","name":"Nex-N3-266B-Base","publisher":"Nex-AGI","release_unit_id":"ru:nex_agi/nex-n3-266b-base","variant_ids":["nex_agi--nex-n3-266b-base"]}
+{"first_catalog_date":"2026-12-06","name":"Nex-N3-266B-Phase3","publisher":"Nex-AGI","release_unit_id":"ru:nex_agi/nex-n3-266b-phase3","variant_ids":["nex_agi--nex-n3-266b-phase3"]}
 {"first_catalog_date":"2026-11-06","name":"Arete-27B","publisher":"Nous Research","release_unit_id":"ru:nous/arete-27b","variant_ids":["nous--arete-27b"]}
 {"first_catalog_date":"2026-12-11","name":"Amazon-FMR-Ergo-NVFP4","publisher":"NVIDIA","release_unit_id":"ru:nvidia/amazon-fmr-ergo-nvfp4","variant_ids":["nvidia--amazon-fmr-ergo-nvfp4"]}
 {"first_catalog_date":"2026-12-02","name":"asenavln-4b","publisher":"NVIDIA","release_unit_id":"ru:nvidia/asenavln-4b","variant_ids":["nvidia--asenavln-4b"]}
@@ -313,13 +325,28 @@
 {"first_catalog_date":"2026-10-12","name":"MiniCPM-V 4.7","publisher":"OpenBMB","release_unit_id":"ru:openbmb/minicpm-v-4-7","variant_ids":["openbmb--minicpm-v-4-7"]}
 {"first_catalog_date":"2026-10-07","name":"MiniCPM-V-4.7-35B-A3B","publisher":"OpenBMB","release_unit_id":"ru:openbmb/minicpm-v-4-7-35b-a3b","variant_ids":["openbmb--minicpm-v-4-7-35b-a3b"]}
 {"first_catalog_date":"2026-11-18","name":"MiniCPM5-15B-A2.5B","publisher":"OpenBMB","release_unit_id":"ru:openbmb/minicpm5-15b-a2-5b","variant_ids":["openbmb--minicpm5-15b-a2-5b","openbmb--minicpm5-15b-a2-5b-base","openbmb--minicpm5-15b-a2-5b-litert","openbmb--minicpm5-15b-a2-5b-midtrain","openbmb--minicpm5-15b-a2-5b-q3-gud-lco-gguf","openbmb--minicpm5-15b-a2-5b-q4-k-m-lco-gguf","openbmb--minicpm5-15b-a2-5b-sft"]}
-{"first_catalog_date":"2026-11-05","name":"plamo-3-translate","publisher":"Preferred Networks","release_unit_id":"ru:preferred_networks/plamo-3-translate@4383a77c19460194","variant_ids":["preferred_networks--plamo-3-translate-31b","preferred_networks--plamo-3-translate-8b"]}
+{"first_catalog_date":"2026-12-09","name":"plamo-3-8b-fin-omni-exp1","publisher":"Preferred Networks","release_unit_id":"ru:preferred_networks/plamo-3-8b-fin-omni-exp1","variant_ids":["preferred_networks--plamo-3-8b-fin-omni-exp1"]}
+{"first_catalog_date":"2026-11-05","name":"PLaMo 3 Translate 31B","publisher":"Preferred Networks","release_unit_id":"ru:preferred_networks/plamo-3-translate-31b","variant_ids":["preferred_networks--plamo-3-translate-31b"]}
+{"first_catalog_date":"2026-11-05","name":"PLaMo 3 Translate 8B","publisher":"Preferred Networks","release_unit_id":"ru:preferred_networks/plamo-3-translate-8b","variant_ids":["preferred_networks--plamo-3-translate-8b"]}
+{"first_catalog_date":"2026-10-27","name":"plamo-3-translate-8b-W4AFP8","publisher":"Preferred Networks","release_unit_id":"ru:preferred_networks/plamo-3-translate-8b-w4afp8","variant_ids":["preferred_networks--plamo-3-translate-8b-w4afp8"]}
 {"first_catalog_date":"2025-08","name":"QuarkMed Medical Foundation Model","publisher":"Quark (Alibaba)","release_unit_id":"ru:quark/quarkmed-medical-foundation-model","variant_ids":["2025-08_quarkmed_medical_foundation_model"]}
 {"first_catalog_date":"2026-11-04","name":"Ripple-65B Preview","publisher":"Ricursive Intelligence","release_unit_id":"ru:ricursive/ripple-65b-preview","variant_ids":["ricursive--ripple-65b-preview"]}
-{"first_catalog_date":"2026-11-26","name":"GigaChat4-37B-A4B","publisher":"Sber / Salute","release_unit_id":"ru:sber/gigachat4-37b-a4b","variant_ids":["sber--gigachat4-37b-a4b"]}
-{"first_catalog_date":"2026-11-26","name":"GigaChat4-708B-A41B","publisher":"Sber / Salute","release_unit_id":"ru:sber/gigachat4-708b-a41b","variant_ids":["sber--gigachat4-708b-a41b"]}
+{"first_catalog_date":"2026-09-03","name":"GigaChat3.5-432B-A28B-Reasoning-bf16","publisher":"Sber / Salute","release_unit_id":"ru:sber/gigachat3-5-432b-a28b-reasoning-bf16","variant_ids":["sber--gigachat3-5-432b-a28b-reasoning-bf16"]}
+{"first_catalog_date":"2026-11-20","name":"GigaChat3.5-Omni-432B-A28B","publisher":"Sber / Salute","release_unit_id":"ru:sber/gigachat3-5-omni-432b-a28b","variant_ids":["sber--gigachat3-5-omni-432b-a28b"]}
+{"first_catalog_date":"2026-11-19","name":"GigaChat4-37B-A4B","publisher":"Sber / Salute","release_unit_id":"ru:sber/gigachat4-37b-a4b","variant_ids":["sber--gigachat4-37b-a4b","sber--gigachat4-37b-a4b-base"]}
+{"first_catalog_date":"2026-11-20","name":"GigaChat4-37B-A4B-bf16","publisher":"Sber / Salute","release_unit_id":"ru:sber/gigachat4-37b-a4b-bf16","variant_ids":["sber--gigachat4-37b-a4b-bf16"]}
+{"first_catalog_date":"2026-11-16","name":"GigaChat4-37B-A4B-checkpoints","publisher":"Sber / Salute","release_unit_id":"ru:sber/gigachat4-37b-a4b-checkpoints","variant_ids":["sber--gigachat4-37b-a4b-checkpoints"]}
+{"first_catalog_date":"2026-11-18","name":"GigaChat4-708B-A41B","publisher":"Sber / Salute","release_unit_id":"ru:sber/gigachat4-708b-a41b","variant_ids":["sber--gigachat4-708b-a41b","sber--gigachat4-708b-a41b-base"]}
+{"first_catalog_date":"2026-11-20","name":"GigaChat4-708B-A41B-bf16","publisher":"Sber / Salute","release_unit_id":"ru:sber/gigachat4-708b-a41b-bf16","variant_ids":["sber--gigachat4-708b-a41b-bf16"]}
+{"first_catalog_date":"2026-11-25","name":"GigaChat4-708B-A41B-checkpoints","publisher":"Sber / Salute","release_unit_id":"ru:sber/gigachat4-708b-a41b-checkpoints","variant_ids":["sber--gigachat4-708b-a41b-checkpoints"]}
 {"first_catalog_date":"2026-11-17","name":"SenseNova-Loop-9B","publisher":"SenseTime","release_unit_id":"ru:sensetime/sensenova-loop-9b","variant_ids":["sensetime--sensenova-loop-9b"]}
+{"first_catalog_date":"2026-10-28","name":"SenseNova-Loop-9B-Preview","publisher":"SenseTime","release_unit_id":"ru:sensetime/sensenova-loop-9b-preview","variant_ids":["sensetime--sensenova-loop-9b-preview"]}
+{"first_catalog_date":"2026-12-02","name":"SenseNova-Realita-V1.0","publisher":"SenseTime","release_unit_id":"ru:sensetime/sensenova-realita-v1-0","variant_ids":["sensetime--sensenova-realita-v1-0"]}
+{"first_catalog_date":"2026-12-02","name":"SenseNova-RoboRSI-9B-GGUF","publisher":"SenseTime","release_unit_id":"ru:sensetime/sensenova-roborsi-9b-gguf","variant_ids":["sensetime--sensenova-roborsi-9b-gguf"]}
+{"first_catalog_date":"2026-08-19","name":"SenseNova-U1.5-8B-MoT","publisher":"SenseTime","release_unit_id":"ru:sensetime/sensenova-u1-5-8b-mot","variant_ids":["sensetime--sensenova-u1-5-8b-mot"]}
+{"first_catalog_date":"2026-11-04","name":"SenseNova-U1.5-8B-MoT-TailSteer","publisher":"SenseTime","release_unit_id":"ru:sensetime/sensenova-u1-5-8b-mot-tailsteer","variant_ids":["sensetime--sensenova-u1-5-8b-mot-tailsteer"]}
 {"first_catalog_date":"2026-11-24","name":"SenseNova U1.6","publisher":"SenseTime","release_unit_id":"ru:sensetime/sensenova-u1-6","variant_ids":["sensetime--sensenova-u1-6"]}
+{"first_catalog_date":"2026-11-16","name":"SenseNova-U1.6-8B-MoT","publisher":"SenseTime","release_unit_id":"ru:sensetime/sensenova-u1-6-8b-mot","variant_ids":["sensetime--sensenova-u1-6-8b-mot"]}
 {"first_catalog_date":"2026-02","name":"Arctic-AWM","publisher":"Snowflake","release_unit_id":"ru:snowflake/arctic-awm","variant_ids":["2026-02_arctic_awm"]}
 {"first_catalog_date":"2026-05-29","name":"Step 3.7 Flash","publisher":"StepFun","release_unit_id":"ru:stepfun/step-3-7-flash","variant_ids":["stepfun--step-3-7-flash"]}
 {"first_catalog_date":"2026-09-20","name":"Step-5-Preview","publisher":"StepFun","release_unit_id":"ru:stepfun/step-5-preview","variant_ids":["stepfun--step-5-preview"]}
