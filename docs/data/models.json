@@ -59,11 +59,11 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "MoE": 88,
-      "Vision & Multimodal": 174,
+      "MoE": 89,
+      "Vision & Multimodal": 175,
       "Video": 43,
-      "Reasoning / CoT": 147,
-      "Agent & Coding": 154,
+      "Reasoning / CoT": 148,
+      "Agent & Coding": 153,
       "Medical & Science": 63,
       "Audio & Speech": 48,
       "Open Weights": 39
@@ -1774,19 +1774,20 @@
       "month": 11,
       "org": "Thinking Machines Lab",
       "model": "Inkling 2 Mini",
-      "highlights": "Model card for Inkling 2 Mini, covering intended uses, model properties, distribution, training, evaluations, and safety.",
+      "highlights": "A 26.4B-total looped mixture-of-experts model accepting image and text input. It uses low-precision weights and repeats middle layers during inference.",
       "link": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
         "Reasoning / CoT",
+        "Vision & Multimodal",
+        "MoE",
         "Open Weights"
       ],
       "released_on": "2026-11-20",
       "report_kind": "model card",
-      "total_parameters": 26400000000,
-      "document_published_on": "2026-11-20"
+      "total_parameters": 26400000000
     },
     {
       "id": "inclusionai--lingsante-3-1-flash",
@@ -3046,13 +3047,13 @@
       "month": 11,
       "org": "Deep Principle",
       "model": "Hydrogen-1.0",
-      "highlights": "Today, we are introducing Hydrogen-1.0, a scientific model built by post-training GLM-5.3 on domain data from chemistry, materials science, and life sciences, together with records and agent trajectories from our own laboratories.",
+      "highlights": "Deep Principle describes a scientific reasoning checkpoint produced by post-training GLM-5.3. The official release describes methodology, evaluations and availability.",
       "link": "https://blog.deepprinciple.com/introducing-hydrogen-1.0/",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
-        "Agent & Coding",
+        "Reasoning / CoT",
         "Medical & Science",
         "Open Weights"
       ],
