@@ -4848,8 +4848,8 @@
         "highlights": "We introduce Ling-3.2-air, an open-weight model that shares the same native multimodal architecture as Ling-3.0-flash-VL. Compared with its predecessor, Ling-3.2-air shows stronger performance in workflow automation and reasoning over professional documents. Its AutomationBench-AA score rises from 15.7% to 61%, while its GDP.pdf all-pass rate increases from 8.4% to 16%. On AA-Briefcase v1.1, its Elo rating rises from 987 to 1340, a gain of 353 points. On Terminal-Bench 4.0, its pass rate on terminal-based tasks rises from 0% to 27%. Overall, Ling-3.2-air",
         "id": "https://huggingface.co/inclusionAI/Ling-3.2-air/README.md",
         "kind": "model card",
-        "revision": "3916830cb103f417b20d31ee4bec501627ea5385",
-        "url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/3916830cb103f417b20d31ee4bec501627ea5385/README.md"
+        "revision": "34edbe8dc354353e72129718c469d2caa268f3f2",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.2-air/blob/34edbe8dc354353e72129718c469d2caa268f3f2/README.md"
       },
       "total_parameters": 127920654544
     },
@@ -6224,8 +6224,8 @@
         "highlights": "We introduce Ling-3.2-flash, a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token. It supports text, image, and video inputs in a 1M-token context window. On DeepSWE, Ling-3.2-flash solves 72.1% of multi-step engineering tasks in existing codebases, up from 59.7% for Ling-3.1-flash-1019. It also completes 19.1% of the terminal-based scientific workflows on Terminal-Bench-Science 0.1, more than four times the earlier model’s 4.3% pass rate. Its overall Artificial Analysis Intelligence Index v5.0.2 score rises",
         "id": "https://huggingface.co/inclusionAI/Ling-3.2-flash/README.md",
         "kind": "model card",
-        "revision": "67f7b57f0e4b83cd4b73c895a00ff46dab21280c",
-        "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/blob/67f7b57f0e4b83cd4b73c895a00ff46dab21280c/README.md"
+        "revision": "33f3d5c19da71059753421f9381e88b49366343d",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/blob/33f3d5c19da71059753421f9381e88b49366343d/README.md"
       },
       "total_parameters": 572572234288
     },
@@ -7143,8 +7143,8 @@
         "highlights": "We introduce Ling-3.3-flash, a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token. It supports text, image, and video inputs in a 1M-token context window. At the same parameter scale as Ling-3.2-flash, Ling-3.3-flash scores 41 on the Artificial Analysis Intelligence Index v5.1.1, up 11 points from 30.",
         "id": "https://huggingface.co/inclusionAI/Ling-3.3-flash/README.md",
         "kind": "model card",
-        "revision": "dc830a57e4d00d675978946b7a48f33115a6af6c",
-        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/dc830a57e4d00d675978946b7a48f33115a6af6c/README.md"
+        "revision": "074dfaeb977591ddd9a86e813f3426e76ac070cc",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/074dfaeb977591ddd9a86e813f3426e76ac070cc/README.md"
       },
       "total_parameters": 564465283888
     },
@@ -7160,8 +7160,8 @@
         "highlights": "Standing on the shoulders of giants, Uni-Merge-Qwen4-35B-A3B-General-10in1 fuses 10 Apache-2.0 open-source specialists (3 Full BF16 + 7 PEFT LoRA / surgical adapters across LLM & MLLM) built on Qwen/Qwen4-35B-A3B into a single Sparse-MoE bfloat16 checkpoint via CalibFlow (Base-Anchored Sparse-MoE Hybrid Merging) — zero retraining, zero inference overhead. Both full-precision BF16 weights (repository root) and official imatrix GGUF (Q8_0, Q4_K_M, mmproj-F16.gguf) weights (gguf/) are included in this repository. Headline gains over Base: SecEval 60.6 →",
         "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/README.md",
         "kind": "model card",
-        "revision": "dbb21dab7bfef8c159dc3b583974fdd417f1847f",
-        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/blob/dbb21dab7bfef8c159dc3b583974fdd417f1847f/README.md"
+        "revision": "dcd169708c5bb1fe3708f09773571893fde85892",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/blob/dcd169708c5bb1fe3708f09773571893fde85892/README.md"
       },
       "total_parameters": 35000000000
     },
@@ -7780,6 +7780,41 @@
         "url": "https://huggingface.co/sensenova/SenseNova-U1-8B-MoT-Infographic-V3/blob/5489f9325e31a29793f8bac01400fb7f79b53b9e/README.md"
       },
       "total_parameters": 17552340992
+    },
+    {
+      "hub_task": "text-to-speech",
+      "id": "inclusionai--llada3-0-live",
+      "key": "inclusionai/llada3-0-live",
+      "model": "LLaDA3.0-Live",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+      "released_on": "2026-12-28",
+      "report": {
+        "highlights": "We introduce LLaDA3.0-Live, an open-source full-duplex speech-to-speech model integrating a streaming audio encoder, a 7.9B mixture-of-experts language backbone Thinker (1.3B active), and an expressive streaming audio decoder (Talker). Designed for real-time interaction, it aligns perception, generation, and delegation along a unified causal timeline to handle pauses, backchannels, and interruptions. For advanced delegation such as search and computer-use agents, it decouples dialogue from background execution and information integration. To reduce laten",
+        "id": "arxiv:2612.44721",
+        "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2612.44721v1",
+        "published_on": "2026-12-28",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2612.44721v1"
+      }
+    },
+    {
+      "base_model": "openbmb/minicpm-o-5_5",
+      "hub_task": "any-to-any",
+      "id": "openbmb--minicpm-o-5-5-awq",
+      "key": "openbmb/minicpm-o-5-5-awq",
+      "model": "MiniCPM-o-5_5-AWQ",
+      "org": "OpenBMB",
+      "release_url": "https://huggingface.co/openbmb/MiniCPM-o-5_5-AWQ",
+      "released_on": "2026-12-28",
+      "report": {
+        "highlights": "MiniCPM-o 5.5 is the world's first native full-duplex omni-modal agent model. Built on a 35B-A3B MoE architecture, it moves from full-duplex conversation to full-duplex action—listening, watching, and speaking while thinking and acting, even locally on an M4 iPad.",
+        "id": "https://huggingface.co/openbmb/MiniCPM-o-5_5-AWQ/README.md",
+        "kind": "model card",
+        "revision": "906a0d59733c53db9577c351bb09caa791cea53c",
+        "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5-AWQ/blob/906a0d59733c53db9577c351bb09caa791cea53c/README.md"
+      }
     }
   ],
   "version": 1

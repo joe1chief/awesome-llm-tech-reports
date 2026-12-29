@@ -147,6 +147,7 @@
 {"first_catalog_date":"2026-09-06","name":"LLaDA-UI","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/llada-ui","variant_ids":["inclusionai--llada-ui"]}
 {"first_catalog_date":"2026-07-16","name":"LLaDA2.2-flash","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/llada2-2-flash","variant_ids":["inclusionai--llada2-2-flash"]}
 {"first_catalog_date":"2026-09-05","name":"LLaDA2.2-mini","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/llada2-2-mini","variant_ids":["inclusionai--llada2-2-mini"]}
+{"first_catalog_date":"2026-12-28","name":"LLaDA3.0-Live","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/llada3-0-live","variant_ids":["inclusionai--llada3-0-live"]}
 {"first_catalog_date":"2026-09-03","name":"Ming-3.0-audio-flash","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/ming-3-0-audio-flash","variant_ids":["inclusionai--ming-3-0-audio-flash"]}
 {"first_catalog_date":"2026-09-03","name":"Ming-3.0-audio-tiny","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/ming-3-0-audio-tiny","variant_ids":["inclusionai--ming-3-0-audio-tiny"]}
 {"first_catalog_date":"2026-09-22","name":"Ming-3.0-tts-tiny","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/ming-3-0-tts-tiny","variant_ids":["inclusionai--ming-3-0-tts-tiny"]}
@@ -322,6 +323,7 @@
 {"first_catalog_date":"2025-04","name":"o3 / o4-mini","publisher":"OpenAI","release_unit_id":"ru:openai/o3-o4-mini","variant_ids":["2025-04_o3___o4_mini"]}
 {"first_catalog_date":"2026-08-14","name":"MathForm-8B","publisher":"OpenBMB","release_unit_id":"ru:openbmb/mathform-8b","variant_ids":["openbmb--mathform-8b"]}
 {"first_catalog_date":"2026-04","name":"MiniCPM-o 4.5","publisher":"OpenBMB","release_unit_id":"ru:openbmb/minicpm-o-4-5","variant_ids":["2026-04_minicpm_o_4_5"]}
+{"first_catalog_date":"2026-12-28","name":"MiniCPM-o-5_5-AWQ","publisher":"OpenBMB","release_unit_id":"ru:openbmb/minicpm-o-5-5-awq","variant_ids":["openbmb--minicpm-o-5-5-awq"]}
 {"first_catalog_date":"2026-10-12","name":"MiniCPM-V 4.7","publisher":"OpenBMB","release_unit_id":"ru:openbmb/minicpm-v-4-7","variant_ids":["openbmb--minicpm-v-4-7"]}
 {"first_catalog_date":"2026-10-07","name":"MiniCPM-V-4.7-35B-A3B","publisher":"OpenBMB","release_unit_id":"ru:openbmb/minicpm-v-4-7-35b-a3b","variant_ids":["openbmb--minicpm-v-4-7-35b-a3b"]}
 {"first_catalog_date":"2026-11-18","name":"MiniCPM5-15B-A2.5B","publisher":"OpenBMB","release_unit_id":"ru:openbmb/minicpm5-15b-a2-5b","variant_ids":["openbmb--minicpm5-15b-a2-5b","openbmb--minicpm5-15b-a2-5b-base","openbmb--minicpm5-15b-a2-5b-litert","openbmb--minicpm5-15b-a2-5b-midtrain","openbmb--minicpm5-15b-a2-5b-q3-gud-lco-gguf","openbmb--minicpm5-15b-a2-5b-q4-k-m-lco-gguf","openbmb--minicpm5-15b-a2-5b-sft"]}
