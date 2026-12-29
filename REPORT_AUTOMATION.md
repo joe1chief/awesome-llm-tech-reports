@@ -76,6 +76,8 @@ Each scheduled run processes up to 30 new or due sources. To process a larger ba
 
 [Refresh model technical reports](.github/workflows/refresh-reports.yml) runs every eight hours when the `REPORTS_AUTO_REFRESH` repository variable is `true`. Pushes to `main` on configured paths rebuild the snapshot from stored and verified evidence and deploy it. Use the workflow's `preview` mode to inspect source results, or `publish` to save and deploy a refresh. A failed Pages deployment can be rerun for the same published commit.
 
+The workflow runs `make check` on the incoming catalog and again on the newly generated snapshot before committing it. If the second check fails, the public catalog stays on the previous version. Inspect the failing test in **Publish verified changes**. The next run reuses the release records and source cursors already saved in the database.
+
 For a new deployment, apply the [Supabase migration](supabase/migrations/202611120001_llm_reports.sql) and provision a login for `reports_runtime` with access to the `llm_reports` schema. Store the session pooler connection in the `REPORTS_DATABASE_URL` Actions secret. Run a preview to confirm discovery, then publish and check the Pages deployment before enabling the schedule.
 
 If the shared `ai-research-radar` repository is resumed, review its workflow states and existing delivery drafts there before enabling live delivery.

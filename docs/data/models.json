@@ -6,7 +6,7 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 451,
+    "total_models": 450,
     "total_orgs": 36,
     "milestones_count": 62,
     "date_range": {
@@ -17,7 +17,7 @@
       "China-based Labs": 223,
       "OpenAI": 20,
       "Anthropic": 18,
-      "Other Global": 149,
+      "Other Global": 148,
       "Google": 41
     },
     "org_breakdown": {
@@ -31,7 +31,7 @@
       "ByteDance": 9,
       "Nex-AGI": 9,
       "DeepSeek": 7,
-      "Preferred Networks": 4,
+      "Preferred Networks": 3,
       "Meituan": 16,
       "Thinking Machines Lab": 6,
       "Google": 41,
@@ -65,7 +65,7 @@
       "Reasoning / CoT": 161,
       "Agent & Coding": 166,
       "Medical & Science": 65,
-      "Audio & Speech": 51,
+      "Audio & Speech": 50,
       "Open Weights": 39
     },
     "monthly_trend": [
@@ -155,7 +155,7 @@
       },
       {
         "month": "2026-10",
-        "count": 46
+        "count": 45
       },
       {
         "month": "2026-11",
@@ -3527,25 +3527,6 @@
       ],
       "released_on": "2026-10-28",
       "report_kind": "technical report"
-    },
-    {
-      "id": "preferred_networks--plamo-3-translate-8b-w4afp8",
-      "date": "2026-10",
-      "year": 2026,
-      "month": 10,
-      "org": "Preferred Networks",
-      "model": "plamo-3-translate-8b-W4AFP8",
-      "highlights": "PLaMo 3 Translate 8B supports translation among 53 languages (see Supported Languages). It can also take surrounding context and a glossary into account, and lets you choose between plain and polite style for Japanese output. The maximum length during training was 32,768 tokens for the input and output combined. The model can translate long passages in one go, but split anything longer so that the input and output together stay within this limit.",
-      "link": "https://huggingface.co/pfnet/plamo-3-translate-8b-W4AFP8/blob/aaf6d70272445cf103592095ecd62ff9f22f42f1/README.md",
-      "file": "",
-      "camp": "Other Global",
-      "is_milestone": false,
-      "tags": [
-        "Audio & Speech"
-      ],
-      "released_on": "2026-10-27",
-      "report_kind": "model card",
-      "total_parameters": 8000000000
     },
     {
       "id": "baidu--unlimited-ocr-2",

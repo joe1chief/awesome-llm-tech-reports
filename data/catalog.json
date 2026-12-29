@@ -7388,24 +7388,6 @@
       "total_parameters": 9341451120
     },
     {
-      "base_model": "pfnet/plamo-3-translate-8b",
-      "hub_task": "translation",
-      "id": "preferred_networks--plamo-3-translate-8b-w4afp8",
-      "key": "preferred_networks/plamo-3-translate-8b-w4afp8",
-      "model": "plamo-3-translate-8b-W4AFP8",
-      "org": "Preferred Networks",
-      "release_url": "https://huggingface.co/pfnet/plamo-3-translate-8b-W4AFP8",
-      "released_on": "2026-10-27",
-      "report": {
-        "highlights": "PLaMo 3 Translate 8B supports translation among 53 languages (see Supported Languages). It can also take surrounding context and a glossary into account, and lets you choose between plain and polite style for Japanese output. The maximum length during training was 32,768 tokens for the input and output combined. The model can translate long passages in one go, but split anything longer so that the input and output together stay within this limit.",
-        "id": "https://huggingface.co/pfnet/plamo-3-translate-8b-W4AFP8/README.md",
-        "kind": "model card",
-        "revision": "aaf6d70272445cf103592095ecd62ff9f22f42f1",
-        "url": "https://huggingface.co/pfnet/plamo-3-translate-8b-W4AFP8/blob/aaf6d70272445cf103592095ecd62ff9f22f42f1/README.md"
-      },
-      "total_parameters": 8000000000
-    },
-    {
       "hub_task": "text-generation",
       "id": "sber--gigachat4-37b-a4b-checkpoints",
       "key": "sber/gigachat4-37b-a4b-checkpoints",

@@ -1,5 +1,5 @@
 <a href="https://joe1chief.github.io/awesome-llm-tech-reports/#archive">
-  <img src="assets/diagrams/banner.svg?v=eb4f64d9096562a6" alt="Awesome LLM Technical Reports, a living technical almanac illustrated with Dürer’s northern sky chart" width="100%">
+  <img src="assets/diagrams/banner.svg?v=f01caff557a768a9" alt="Awesome LLM Technical Reports, a living technical almanac illustrated with Dürer’s northern sky chart" width="100%">
 </a>
 
 <p>
@@ -34,7 +34,7 @@ Run an offline preview with `make phase5-preview`.
 
 ## Catalog at a Glance
 
-**457 model releases** · **451 with a source document** · **6 awaiting documentation** · **111 archived PDFs**
+**456 model releases** · **450 with a source document** · **6 awaiting documentation** · **111 archived PDFs**
 
 Latest recorded release event: `2026-12-27`. This date describes catalog coverage, not the last refresh.
 
@@ -50,7 +50,7 @@ One entry per publisher, ordered by document date when available and release dat
 
 ## Release Timeline
 
-The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 464 events, including follow-up release stages and releases awaiting documentation.
+The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 463 events, including follow-up release stages and releases awaiting documentation.
 
 ![2026 model release overview](assets/diagrams/release-timeline-2026.svg)
 
@@ -58,7 +58,7 @@ The 2026 preview shows up to 10 events per month. [Open the full timeline](https
 
 Terms from documents for models first released in 2026. Each term counts once per distinct document. Frequency of mention does not measure adoption.
 
-**362 distinct documents:** 353 with source text, 9 using a catalog excerpt, and 0 without usable text.
+**361 distinct documents:** 352 with source text, 9 using a catalog excerpt, and 0 without usable text.
 
 ![2026 technical terms sized by document frequency](assets/diagrams/technical-word-cloud-2026.svg)
 
@@ -97,7 +97,7 @@ Browse archived PDFs by organization and year, or open the [flat PDF directory](
 Models with a source document, grouped by first release year. Month-only dates reflect the available date precision. Highlights are excerpts, not benchmark comparisons.
 
 <details>
-<summary><b>2026 (385 models)</b></summary>
+<summary><b>2026 (384 models)</b></summary>
 
 | Release Date | Organization | Model | Highlights | Source | Archived PDF or Document Type |
 | --- | --- | --- | --- | --- | --- |
@@ -277,7 +277,6 @@ Models with a source document, grouped by first release year. Month-only dates r
 | 2026-10-28 | SenseTime | SenseNova-Loop-9B-Preview | The model combines a looped decoder with two-stream manifold-constrained hyper-connections (mHC). A contiguous block of decoder layers is executed twice with shared weights, while learned mappings manage information flow between two residual streams in the looped section. Together, these components provide a deeper execution path without duplicating the repeated block's parameters. | https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview/blob/89d7970926e215f8da61726700cd026ccffbb6cb/README.md | Model card |
 | 2026-10-27 | InclusionAI (Ant Group) | Ling-3.1-flash-1019 | We introduce Ling-3.1-flash-1019, an upgraded version of Ling-3.1-flash, with 560B total parameters, 25B active parameters per token, and a 1M-token context window. With further post-training optimizations, Ling-3.1-flash-1019 demonstrates significant improvements in scientific and real-world agentic capabilities. Its AA-Briefcase score rises from 1397 to 1524, while performance on AutomationBench-AA increases from 62% to 68%. The model also makes gains on scientific benchmarks, including CritPt (18% → 26%) and SciCode (54% → 57%). Overall, it scores 44 | https://huggingface.co/inclusionAI/Ling-3.1-flash-1019/blob/2109a6863fb14361eecc346ef98b3db88b8cdaee/README.md | Model card |
 | 2026-10-27 | Baidu | Unlimited-OCR-2 | Sparse Reference Sliding Window Attention bounds the decoder's active reference tokens during document parsing. The report evaluates hundred-page decoding and long-document accuracy on MPDocBench and MarathonDocBench. | https://arxiv.org/abs/2610.39308v2 | Technical report |
-| 2026-10-27 | Preferred Networks | plamo-3-translate-8b-W4AFP8 | PLaMo 3 Translate 8B supports translation among 53 languages (see Supported Languages). It can also take surrounding context and a glossary into account, and lets you choose between plain and polite style for Japanese output. The maximum length during training was 32,768 tokens for the input and output combined. The model can translate long passages in one go, but split anything longer so that the input and output together stay within this limit. | https://huggingface.co/pfnet/plamo-3-translate-8b-W4AFP8/blob/aaf6d70272445cf103592095ecd62ff9f22f42f1/README.md | Model card |
 | 2026-10-26 | OpenAI | GPT-6.1 Terra | See source document. | https://deploymentsafety.openai.com/gpt-6-1-terra | System card |
 | 2026-10-26 | InclusionAI (Ant Group) | LBS-27B | Training uses only synthetic GUI grounding data, with no general-domain data or VQA questions: approximately 10K cold-start SFT examples, followed by 80 GRPO steps with a batch size of 64 and 8 rollouts per prompt. | https://huggingface.co/inclusionAI/LBS-27B/blob/e6ab883fa2b1d2579bf2616d38b6989b4af0333d/README.md | Model card |
 | 2026-10-25 | InclusionAI (Ant Group) | Ling-3.1-flash-base | We introduce Ling-3.1-flash-base, the base checkpoint of Ling-3.1-flash, released to support research and community-driven innovation. With 560B total parameters and 25B active parameters per token, the model provides a foundation for continued pretraining, domain adaptation, and post-training research. | https://huggingface.co/inclusionAI/Ling-3.1-flash-base/blob/c2cad79e46fcb7b46d96f9cf876ce1f2418b6e64/README.md | Model card |
