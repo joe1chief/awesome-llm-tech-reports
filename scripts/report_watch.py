@@ -14,6 +14,7 @@ from zoneinfo import ZoneInfo
 
 from report_catalog import ROOT, build, read_catalog, slug
 from report_identity import collapse_distributions, document_priority, hub_relation, hub_repository
+from report_late import LATE_SOURCE, scan_late_reports
 from report_parameters import below_parameter_floor, configure_parameters, declared_total, total_parameters
 from report_resolution import (
     MAX_PDF,
@@ -287,7 +288,10 @@ def try_report(row, settings, arxiv, until, *, card=None, official_body=None, so
         for key in ("retry_failures", "retry_failed_on"):
             row.pop(key, None)
     tracked_pdf = row.get("model") in settings.get("publisher_documents", {})
-    if (not report or report["kind"] in {"model card", "official technical page"} or tracked_pdf or errors) and age < REPORT_RETRY_DAYS:
+    recent = row.get("released_on", row["first_seen"]) > after_days(until, -REPORT_RETRY_DAYS)
+    if recent and age < REPORT_RETRY_DAYS and (
+        not report or report["kind"] in {"model card", "official technical page"} or tracked_pdf or errors
+    ):
         minimum = HEALTHY_UPGRADE_RECHECK_DAYS if previous and not errors else (1 if age < 30 else 7)
         delay = max(minimum, retry_delay(row.get("retry_failures", 0)))
         row["retry_on"] = after_days(until, delay)
@@ -329,6 +333,9 @@ def scan_hub(vendor, settings, aliases, existing, cursor, since, until, limit, a
             "id", "modified", "createdAt", "sha", "pipeline_tag", "tags", "safetensors", "gated"
         ) if key in model}
         name = model_id.split("/", 1)[1]
+        family = settings.get("hub_model_pattern")
+        if family and not re.fullmatch(family, name, re.I):
+            continue
         task = model.get("pipeline_tag") or ""
         tags = set(model.get("tags") or [])
         relation, base_model = hub_relation(tags)
@@ -352,7 +359,8 @@ def scan_hub(vendor, settings, aliases, existing, cursor, since, until, limit, a
                 seen.pop(model_id)
             continue
         needs_card = task not in GENERATIVE_HUB_TASKS and card_only_model(name, settings)
-        if task not in GENERATIVE_HUB_TASKS and not needs_card and not official_model(name, settings):
+        recognized = settings.get("model_pattern") and official_model(name, settings)
+        if task not in GENERATIVE_HUB_TASKS and not (needs_card or recognized or family):
             continue
         revision = model.get("sha") or ""
         published = date_value(model.get("createdAt"))
@@ -394,6 +402,8 @@ def scan_hub(vendor, settings, aliases, existing, cursor, since, until, limit, a
         row["hub_task"] = task
         row["hub_tags"] = []
         known = row["key"] in existing or row["key"] in changed
+        if family and not known and task not in GENERATIVE_HUB_TASKS:
+            needs_card = True
         if published < settings.get("release_since", since) and not known:
             seen[model_id] = revision
             continue
@@ -414,12 +424,14 @@ def scan_hub(vendor, settings, aliases, existing, cursor, since, until, limit, a
                 remember_candidate(seen, model_id, revision, until, candidate, "missing model card")
                 deferred += 1
                 continue
-            if known or official_model(name, settings):
+            if known or recognized:
                 if parameters is not None:
                     row.setdefault("total_parameters", parameters)
                 row.setdefault("first_seen", until)
-                if not row.get("report"):
-                    row.setdefault("retry_on", (date.fromisoformat(until) + timedelta(days=1)).isoformat())
+                if row["released_on"] > after_days(until, -REPORT_RETRY_DAYS):
+                    kind = (row.get("report") or {}).get("kind")
+                    if kind in {None, "model card", "official technical page"}:
+                        row.setdefault("retry_on", after_days(until, HEALTHY_UPGRADE_RECHECK_DAYS if kind else 1))
                 changed[row["key"]] = row
                 seen[model_id] = revision
             else:
@@ -429,7 +441,7 @@ def scan_hub(vendor, settings, aliases, existing, cursor, since, until, limit, a
         if needs_card and not generative_card(name, card):
             seen[model_id] = revision
             continue
-        if not (matches_model(row["model"], card[:18000]) or official_model(name, settings)):
+        if not (matches_model(row["model"], card[:18000]) or recognized):
             seen[model_id] = revision
             continue
         if purpose := auxiliary_purpose(name, card):
@@ -596,6 +608,8 @@ def scan_official(vendor, settings, aliases, existing, cursor, since, until, lim
         hint = entry.get("lastmod") or entry.get("date") or ""
         stamp = hint or (seen[link]["stamp"] if queued else until[:7])
         rejected_stamp = f"{stamp}:below-{settings.get('minimum_total_parameters', 0)}"
+        if hint and hint > until:
+            continue
         if hint and hint < replay_floor:
             if queued:
                 seen.pop(link)
@@ -636,10 +650,11 @@ def scan_official(vendor, settings, aliases, existing, cursor, since, until, lim
         name = max(aligned, key=len) if aligned else next(iter(matches), "")
         subject = " ".join([*titles, path.replace("-", " ")])
         bare_title = any(words(name) == words(title) for title in titles) if name else False
+        document_notice = any(REPORT_WORDS.search(title) for title in titles)
         if (
-            name and published and published <= until
+            name and (published or (document_notice and hint)) and published <= until
             and not NOISE.search(" ".join(titles))
-            and (bare_title or MODEL_RELEASE.search(subject))
+            and (bare_title or MODEL_RELEASE.search(subject) or document_notice)
             and model_in_scope(name, settings)
         ):
             description = "\n".join([page.summary, *page.paragraphs])
@@ -647,8 +662,14 @@ def scan_official(vendor, settings, aliases, existing, cursor, since, until, lim
             forms = [form for form, pattern in OFFICIAL_FORMS if pattern.search(subject)]
             prior_rows = {**existing, **changed}
             row = record(
-                vendor, name, published, link, settings, aliases, prior_rows, forms=forms
+                vendor, name, published or hint, link, settings, aliases, prior_rows, forms=forms
             )
+            if document_notice and row["key"] in prior_rows:
+                row = {**prior_rows[row["key"]], "official_url": link}
+            elif not published:
+                if body:
+                    seen[link] = stamp
+                continue
             if below_parameter_floor(parameters, settings):
                 save_small_variant(changed, prior_rows.get(row["key"]), name, link, parameters)
                 seen[link] = rejected_stamp
@@ -931,7 +952,7 @@ def retry_hub_card(row):
 
 def scan_reports(
     store, baseline, settings, aliases, vendors, since, until, limit,
-    replay=False, arxiv=None, backfill=None, backfill_only=False, repairs=None,
+    replay=False, arxiv=None, backfill=None, backfill_only=False, repairs=None, late_limit=3,
 ):
     arxiv = arxiv or Arxiv()
     rows = {row["key"]: row for row in baseline}
@@ -1039,6 +1060,7 @@ def scan_reports(
     if backfill_only:
         return list(rows.values()), summaries
     due = []
+    late = []
     recent = (date.fromisoformat(until) - timedelta(days=REPORT_RETRY_DAYS)).isoformat()
     for row in rows.values():
         if row["key"] not in visible or row["key"].split("/", 1)[0] not in vendors:
@@ -1055,6 +1077,8 @@ def scan_reports(
                 retry = row["released_on"]
         if retry and retry <= until:
             due.append((retry, row))
+        elif not retry and row["released_on"] < recent and row.get("report_checked_on", "") < until:
+            late.append(row)
     deferred_retries = max(0, len(due) - limit)
     queue = {
         name: {
@@ -1107,6 +1131,8 @@ def scan_reports(
         rows[row["key"]] = row
     if due:
         summaries.append({"source": RETRY_SOURCE, "deferred": deferred_retries, "queues": queue})
+    if result := scan_late_reports(store, rows, late, settings, arxiv, until, min(limit, late_limit)):
+        summaries.append(result)
     return list(rows.values()), summaries
 
 
@@ -1167,6 +1193,7 @@ def main():
     parser.add_argument("--backfill-only", action="store_true", help="Rebuild the catalog from stored and verified evidence")
     parser.add_argument("--until", default=datetime.now(ZoneInfo("Asia/Shanghai")).date().isoformat())
     parser.add_argument("--limit", type=int, default=12, help="New revisions or pages to inspect per source")
+    parser.add_argument("--late-limit", type=int, default=3, help="Old report families or repositories to poll (0 disables)")
     parser.add_argument("--sqlite", type=Path)
     parser.add_argument("--strict", action="store_true")
     parser.add_argument(
@@ -1178,6 +1205,8 @@ def main():
     since = args.since or BASELINE
     if date.fromisoformat(since) > date.fromisoformat(args.until) or args.limit < 1:
         parser.error("Expected a valid collection window and a positive limit")
+    if args.late_limit < 0:
+        parser.error("Expected a non-negative late limit")
     settings = json.loads(SOURCES.read_text())
     configure_parameters(settings, SOURCES.with_name("report-parameters.json"))
     aliases = json.loads(ALIASES.read_text())
@@ -1211,6 +1240,7 @@ def main():
             backfill=backfill,
             backfill_only=args.backfill_only,
             repairs=repairs,
+            late_limit=args.late_limit,
         )
         original = {row["key"]: row for row in baseline}
         manifest = set(args.pdf_manifest.read_text().splitlines()) if args.pdf_manifest else None
@@ -1246,6 +1276,13 @@ def main():
                     f"- Deferred items: {deferred}\n"
                     f"- Document lookup warnings: {lookups}\n"
                 )
+                if late := next((item for item in summaries if item["source"] == LATE_SOURCE), None):
+                    summary.write(
+                        f"- Late reports: {late['checked']}/{late['due']} due groups checked, "
+                        f"{late['events']} events, {len(late['updated'])} upgrades, {len(late['review'])} for review\n"
+                    )
+                    for item in late["review"]:
+                        summary.write(f"  - [{item['key']}]({item['url']}) needs {item['missing']} evidence\n")
                 if health:
                     incomplete = sum(item["status"] != "complete" for item in health)
                     summary.write(f"\nSource coverage: **{len(health) - incomplete}/{len(health)} clean**. ")
@@ -1268,6 +1305,7 @@ def main():
                         )
         if not args.backfill_only and not any(
             ("records" in item and "report_lookup_errors" in item)
+            or (item["source"] == LATE_SOURCE and item["checked"] > item["report_lookup_errors"])
             or any(q["attempted"] for q in item.get("queues", {}).values())
             for item in summaries
         ):

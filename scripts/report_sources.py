@@ -307,7 +307,7 @@ def xml_entries(text):
             "date": date_value(published),
             "summary": fields["summary"].text or "" if "summary" in fields else "",
             "affiliations": " ".join(node.text or "" for node in item.findall(".//{*}affiliation")),
-            "lastmod": date_value(fields["lastmod"].text) if "lastmod" in fields else "",
+            "lastmod": date_value(next((fields[k].text for k in ("lastmod", "updated") if k in fields), "")),
         }
 
 
