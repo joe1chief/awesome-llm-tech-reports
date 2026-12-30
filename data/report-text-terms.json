@@ -1506,6 +1506,35 @@
         "Speculative Decoding"
       ]
     },
+    "362620d6bd7ab1badedf862d61fdd9b6df3e2e8a87c63d3678702e3337defd45": {
+      "check_on": "2036-12-27",
+      "revision": "b850f9a96c1cb0c39a0429fbd79a1e6dec4a42ff7946b9db476113fab832cd79",
+      "source": "model card",
+      "terms": [
+        "Agentic Coding",
+        "Agentic Reasoning",
+        "Chain of Thought",
+        "Distillation",
+        "Fine-tuning",
+        "FP8",
+        "Function Calling",
+        "GRPO",
+        "Instruction Tuning",
+        "Long Context",
+        "Policy Distillation",
+        "Policy Optimization",
+        "Post-training",
+        "Pre-training",
+        "Reasoning",
+        "Retrieval",
+        "Supervised Fine-tuning",
+        "Synthetic Data",
+        "Token Latency",
+        "Token Reasoning",
+        "Tool Use",
+        "Training Data"
+      ]
+    },
     "3697b0567278f609c969cd36b3645ee3eee2d5893ed3761209167431922ce7a8": {
       "check_on": "2036-12-04",
       "revision": "6dbe30c10a15d7caa5ea7e89376340d4ceff1e6b6eea3b83e8e6a81618673e49",
@@ -2772,35 +2801,6 @@
         "Agentic Coding",
         "Reasoning",
         "Supervised Fine-tuning"
-      ]
-    },
-    "66d970916072f956bb8d1e850bddc4dd1c6630e1d9e943017534fb8c20522cb2": {
-      "check_on": "2036-12-01",
-      "revision": "b464f557a2a303b65293d8af0d58d1e8972f9e238c93b41143ccb386481ed00f",
-      "source": "model card",
-      "terms": [
-        "Agentic Coding",
-        "Agentic Reasoning",
-        "Chain of Thought",
-        "Distillation",
-        "Fine-tuning",
-        "FP8",
-        "Function Calling",
-        "GRPO",
-        "Instruction Tuning",
-        "Long Context",
-        "Policy Distillation",
-        "Policy Optimization",
-        "Post-training",
-        "Pre-training",
-        "Reasoning",
-        "Retrieval",
-        "Supervised Fine-tuning",
-        "Synthetic Data",
-        "Token Latency",
-        "Token Reasoning",
-        "Tool Use",
-        "Training Data"
       ]
     },
     "672b99333e3ae92bb18fb244a5cabcddb6eb2ee8559beae6fcfd810317668318": {

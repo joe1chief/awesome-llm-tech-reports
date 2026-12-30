@@ -2325,7 +2325,7 @@
       "org": "NVIDIA",
       "model": "NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
       "highlights": "NVIDIA Nemotron™ is a family of open models with open weights, training data, and recipes, delivering leading efficiency and accuracy for building specialized AI agents.",
-      "link": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB/blob/2d9e14bfc11f514814d65fd3c1f7126ded6cc524/README.md",
+      "link": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB/blob/e665aaf067ff0afb75a3501ed94d9350432632fd/README.md",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
