@@ -89,6 +89,162 @@ def test_minimum_rate_and_retry_after_are_observed_across_calls(tmp_path):
         requester.page("query", 1, 1)
 
 
+def test_429_without_header_backs_off_and_carries_over_between_runs(tmp_path):
+    f = FakeTime()
+    calls = []
+
+    def limited(*args):
+        calls.append(f.now())
+        raise HTTPError(arxiv.API, 429, "limited", {}, None)
+
+    rate = tmp_path / "rate"
+    with pytest.raises(arxiv.ArxivError, match="429"):
+        arxiv.Requester(3, rate, wall=f.now, sleep=f.sleep, fetch=limited).page("q", 0, 1)
+    assert calls == [100, 130, 190]
+    client = arxiv.Requester(1, rate, wall=f.now, sleep=f.sleep, fetch=lambda *_: b"ok")
+    assert client.page("q", 0, 1) == b"ok"
+    assert f.now() == 310
+
+
+def test_retry_after_date_survives_runner_restart_and_blocks_early_request(tmp_path):
+    f = FakeTime()
+    rate = tmp_path / "rate"
+
+    def limited(*args):
+        header = {"Retry-After": "Thu, 01 Jan 1970 00:06:40 GMT"}
+        raise HTTPError(arxiv.API, 429, "limited", header, None)
+
+    with pytest.raises(arxiv.ArxivError, match="429"):
+        arxiv.Requester(4, rate, wall=f.now, sleep=f.sleep, fetch=limited).page("q", 0, 1)
+    assert f.now() == 100
+    client = arxiv.Requester(1, rate, wall=f.now, sleep=f.sleep, fetch=lambda *_: b"ok")
+    with pytest.raises(arxiv.ArxivError, match="defer"):
+        client.page("q", 0, 1)
+    assert client.attempts == 0
+    f.t = 400
+    assert client.page("q", 0, 1) == b"ok"
+
+
+def test_weekly_and_long_window_keep_independent_v2_progress(tmp_path, monkeypatch):
+    f = FakeTime()
+    p = tmp_path / arxiv.TAXONOMY
+    p.parent.mkdir(parents=True)
+    p.write_text("fake")
+    monkeypatch.setattr(arxiv, "load_taxonomy", lambda _: {})
+    monkeypatch.setattr(arxiv, "query_batches", lambda _: [("data", "A"), ("data", "B")])
+    output = tmp_path / arxiv.CACHE / "arxiv.jsonl"
+    calls = []
+
+    def fetch(q, offset, size):
+        calls.append(q)
+        return feed([], 0)
+
+    def run(key, since):
+        return arxiv.collect(tmp_path, output, since, HI, max_requests=1, resume_key=key,
+                             fetch=fetch, clock=lambda: ON, wall=f.now, sleep=f.sleep)
+
+    weekly_start = date(2026, 11, 26)
+    assert run("14d", weekly_start)["status"] == "partial"
+    output.with_suffix(".14d.receipt.json").unlink(missing_ok=True)
+    assert run("36m", LO)["status"] == "partial"
+    assert arxiv.resumed_window(tmp_path, output, HI, HI, arxiv.PAGE_SIZE, "14d") == (weekly_start, HI)
+    assert run("14d", weekly_start)["cached_pages_reused"] == 1
+    assert run("36m", LO)["status"] == "complete"
+    assert len(set(calls)) == len(calls) == 4
+
+
+def test_closed_root_is_checkpointed_before_an_interruption(tmp_path, monkeypatch):
+    f = FakeTime()
+    p = tmp_path / arxiv.TAXONOMY
+    p.parent.mkdir(parents=True)
+    p.write_text("fake")
+    monkeypatch.setattr(arxiv, "load_taxonomy", lambda _: {})
+    monkeypatch.setattr(arxiv, "query_batches", lambda _: [("data", "A"), ("data", "B")])
+    output = tmp_path / arxiv.CACHE / "arxiv.jsonl"
+
+    def fetch(q, offset, size):
+        if "AND (B)" in q:
+            raise KeyboardInterrupt
+        return feed([entry()], 1)
+
+    def run(source):
+        return arxiv.collect(tmp_path, output, LO, HI, max_requests=2, resume_key="14d",
+                             fetch=source, clock=lambda: ON, wall=f.now, sleep=f.sleep)
+
+    with pytest.raises(KeyboardInterrupt):
+        run(fetch)
+    done = run(lambda *_: feed([], 0))
+    assert done["cached_pages_reused"] == done["requests"] == 1
+    assert done["status"] == "complete"
+    assert json.loads(output.read_text())["arxiv_id"] == "2401.01234"
+
+
+def test_restore_history_resumes_without_replacing_current_window(tmp_path, monkeypatch):
+    f = FakeTime()
+    p = tmp_path / arxiv.TAXONOMY
+    p.parent.mkdir(parents=True)
+    p.write_text("fake")
+    monkeypatch.setattr(arxiv, "load_taxonomy", lambda _: {})
+    monkeypatch.setattr(arxiv, "query_batches", lambda _: [("data", "A"), ("data", "B"), ("data", "C")])
+    output = tmp_path / arxiv.CACHE / "arxiv.jsonl"
+    output.parent.mkdir(parents=True)
+    new = entry("2612.01234v1", "2026-12-01T00:00:00Z", "2026-12-01T00:00:00Z")
+    recent = arxiv.parse_feed(feed([new], 1), ON, LO, HI)["rows"][0]
+    output.write_text(json.dumps(recent) + "\n")
+    weekly = output.with_suffix(".receipt.json")
+    weekly.write_text('{"resume_key":"14d","status":"partial","schema_version":2}')
+    original = weekly.read_bytes()
+    target = arxiv.HistoryTarget(LO, date(2024, 1, 31), date(2024, 1, 2), 2)
+    calls = []
+
+    def fetch(q, offset, size):
+        calls.append(q)
+        return feed([entry("2401.01234v1" if "AND (A)" in q else "2401.01235v1")], 1)
+
+    def run():
+        return arxiv.collect(tmp_path, output, LO, target.until, max_requests=1, history=target,
+                             resume_key="history", fetch=fetch, clock=lambda: ON, wall=f.now, sleep=f.sleep)
+
+    partial = run()
+    assert partial["total_cached_papers"] == 2 and not partial["history"]["ready"]
+    restored = run()
+    assert restored["history"]["ready"] and restored["total_cached_papers"] == 3
+    assert restored["history"]["historical_papers"] == 2
+    assert restored["status"] == "partial" and restored["pending_queries"] == 1
+    assert run()["requests"] == 0
+    assert len(set(calls)) == len(calls) == 2
+    assert weekly.read_bytes() == original
+    assert json.loads(output.read_text().splitlines()[-1]) == recent
+
+
+def test_cli_repairs_missing_corpus_from_parquet_before_network(tmp_path, monkeypatch, capsys):
+    from analytics.signals.build_signal_layer import cold_parquet
+
+    p = tmp_path / arxiv.TAXONOMY
+    p.parent.mkdir(parents=True)
+    p.write_bytes((arxiv.ROOT / arxiv.TAXONOMY).read_bytes())
+    watch = tmp_path / "data/signals/crossing_watchlist.json"
+    watch.parent.mkdir(parents=True)
+    coverage = {"since": "2024-01-01", "until": "2024-01-31", "oldest_v1": "2024-01-02", "arxiv_papers": 1}
+    watch.write_text(json.dumps({"coverage": coverage}))
+    output = tmp_path / arxiv.CACHE / "arxiv.jsonl"
+    output.parent.mkdir(parents=True)
+    original = arxiv.parse_feed(feed([entry()], 1), ON, LO, HI)["rows"][0]
+    output.write_text(json.dumps(original) + "\n")
+    cold_parquet(output.parent)
+    output.unlink()
+    monkeypatch.setattr("sys.argv", ["ingest_arxiv", "--catalog-root", str(tmp_path),
+                                    "--recover-history", "--max-requests", "0"])
+    arxiv.main()
+    result = json.loads(capsys.readouterr().out)
+    assert result["requests"] == 0 and result["history"]["restored_from_table"] == 1
+    assert result["history"]["ready"] and json.loads(output.read_text()) == original
+    coverage["oldest_v1"] = "2024-01-01"
+    watch.write_text(json.dumps({"coverage": coverage}))
+    arxiv.main()
+    assert not json.loads(capsys.readouterr().out)["history"]["ready"]
+
+
 def test_incomplete_root_restarts_without_mixing_mutable_pages(tmp_path, monkeypatch):
     f = FakeTime()
     p = tmp_path / arxiv.TAXONOMY
@@ -231,6 +387,23 @@ def test_cli_require_complete_rejects_clean_request_cap(tmp_path, monkeypatch, c
         arxiv.main()
     assert result.value.code == 2
     assert json.loads(capsys.readouterr().out)["status"] == "partial"
+
+
+def test_weekly_cli_selects_14_utc_dates_and_never_skips_an_incomplete_scope(tmp_path, monkeypatch, capsys):
+    p = tmp_path / arxiv.TAXONOMY
+    p.parent.mkdir(parents=True)
+    p.write_bytes((arxiv.ROOT / arxiv.TAXONOMY).read_bytes())
+    cold = tmp_path / arxiv.CACHE
+    cold.mkdir(parents=True)
+    (cold / "arxiv-last-request.retry").write_text(str(arxiv.time.time() + 3600))
+    monkeypatch.setattr("sys.argv", ["ingest_arxiv", "--catalog-root", str(tmp_path), "--resume-key", "14d",
+                                    "--until", "2024-03-01", "--require-complete"])
+    with pytest.raises(SystemExit) as result:
+        arxiv.main()
+    report = json.loads(capsys.readouterr().out)
+    assert result.value.code == 2 and report["requests"] == 0 and report["retry_at"] is not None
+    assert (report["since"], report["until"]) == ("2024-02-17", "2024-03-01")
+    assert report["pending_queries"] == report["phrase_batches"] > 0
 
 
 def test_later_closed_root_survives_repeated_early_failure(tmp_path, monkeypatch):

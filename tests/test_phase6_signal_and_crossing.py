@@ -7,8 +7,16 @@ import subprocess
 import pytest
 
 from analytics.extraction.taxonomy import load_taxonomy
-from analytics.signals.build_signal_layer import FILES, HOT, MAX_HOT, ROOT, WEB, verify_hot
+from analytics.signals.build_signal_layer import FILES, HOT, MAX_HOT, ROOT, WEB, compact_coverage, verify_hot
 from analytics.signals.map_concepts import citation_velocity_pit, match_concepts
+
+
+def test_coverage_counts_the_restored_index_and_keeps_the_actual_weekly_window():
+    prior = {"since": "2026-12-17", "until": "2026-12-30", "total_cached_papers": 1, "papers_in_window": 1}
+    papers = [{"published_v1_date": d} for d in ("2023-12-12", "2026-12-17", "2026-12-30")]
+    coverage = compact_coverage(prior, papers, [], [])
+    assert coverage["total_cached_papers"] == coverage["arxiv_papers"] == 3
+    assert coverage["papers_in_window"] == 2
 
 
 def test_short_dsa_requires_technical_context():
