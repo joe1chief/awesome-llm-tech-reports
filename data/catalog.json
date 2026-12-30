@@ -7831,6 +7831,92 @@
         "revision": "2602f28186087a1f5569ed9ff3ddf270ee051013",
         "url": "https://huggingface.co/tencent/Joi-C1-Avatar/blob/2602f28186087a1f5569ed9ff3ddf270ee051013/README.md"
       }
+    },
+    {
+      "hub_task": "text-to-audio",
+      "id": "inclusionai--groovamusic",
+      "key": "inclusionai/groovamusic",
+      "model": "GroovaMusic",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/GroovaMusic",
+      "released_on": "2026-12-17",
+      "report": {
+        "highlights": "We release the inference code and pretrained weights for Producer, an autoregressive model that operates on continuous music representations to generate complete 48 kHz stereo songs from style prompts and structured lyrics.",
+        "id": "https://huggingface.co/inclusionAI/GroovaMusic/README.md",
+        "kind": "model card",
+        "revision": "e8be8feaf4056f5411bed72fd510f0a5ba0390f0",
+        "url": "https://huggingface.co/inclusionAI/GroovaMusic/blob/e8be8feaf4056f5411bed72fd510f0a5ba0390f0/README.md"
+      }
+    },
+    {
+      "forms": [
+        "Preview"
+      ],
+      "hub_task": "image-text-to-text",
+      "id": "inclusionai--llada3-0-air-preview",
+      "key": "inclusionai/llada3-0-air-preview",
+      "model": "LLaDA3.0-Air-Preview",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
+      "released_on": "2026-12-30",
+      "report": {
+        "highlights": "LLaDA3.0-Air-Preview is a vision-language model with over 100 billion parameters. Its self-speculative decoding (Self-Spec) uses block diffusion (BD) to draft tokens in parallel and a single autoregressive (AR) pass to verify them. No separate draft model is required.",
+        "id": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/README.md",
+        "kind": "model card",
+        "revision": "153b6250295304060e8cd0087d092165ed7e0101",
+        "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/blob/153b6250295304060e8cd0087d092165ed7e0101/README.md"
+      },
+      "total_parameters": 124868107953
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "inclusionai--uni-merge-qwen3-5-9b-embodied-9in1",
+      "key": "inclusionai/uni-merge-qwen3-5-9b-embodied-9in1",
+      "model": "Uni-Merge-Qwen3.5-9B-Embodied-9in1",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1",
+      "released_on": "2026-12-30",
+      "report": {
+        "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-9B-Embodied-9in1 fuses 9 screened open-source multimodal perception specialists (4 Core Embodied + 5 External Perception; 8 Full BF16 + 1 PEFT LoRA) built on Qwen/Qwen3.5-9B into a single bfloat16 model via CalibFlow (λ_gen=1.0, with-vision, exclude_text_only) — zero retraining, zero inference overhead. Across all 18 unified benchmarks, it lifts overall accuracy from 65.90% → 71.92% (+6.03 pp) with 102.87% general benchmark retention. Headline gains over Base: RefSpatial-Bench 47.3 → 66.4",
+        "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1/README.md",
+        "kind": "model card",
+        "revision": "851571d29b613d009429e1a3a25fcab59dac11f1",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1/blob/851571d29b613d009429e1a3a25fcab59dac11f1/README.md"
+      },
+      "total_parameters": 9653104368
+    },
+    {
+      "id": "moonshot--kimi-k2-instruct-0905",
+      "key": "moonshot/kimi-k2-instruct-0905",
+      "model": "Kimi K2-Instruct-0905",
+      "org": "Moonshot AI",
+      "release_url": "https://www.kimi.com/en/blog/kimi-k2-instruct-0905",
+      "released_on": "2026-12-30",
+      "report": {
+        "highlights": "Kimi K2-Instruct-0905 is the latest, most capable version of Kimi K2. It is a state-of-the-art mixture-of-experts (MoE) language model, featuring 32 billion activated parameters and a total of 1 trillion parameters.",
+        "id": "https://www.kimi.com/en/blog/kimi-k2-instruct-0905",
+        "kind": "official technical page",
+        "published_on": "2026-12-30",
+        "revision": "d0f0ef9c55341bd43418c6e1c18f97a64639ffd9aff15bd6425abc8139bf1c95",
+        "url": "https://www.kimi.com/en/blog/kimi-k2-instruct-0905"
+      }
+    },
+    {
+      "id": "moonshot--kimi-vl",
+      "key": "moonshot/kimi-vl",
+      "model": "Kimi-VL",
+      "org": "Moonshot AI",
+      "release_url": "https://www.kimi.com/en/blog/kimi-vl",
+      "released_on": "2026-12-30",
+      "report": {
+        "highlights": "We present Kimi-VL, an efficient open-source Mixture-of-Experts (MoE) vision-language model (VLM) that offers advanced multimodal reasoning, long-context understanding, and strong agent capabilities - all while activating only 2.8B parameters in its language decoder (Kimi-VL-A3B). Kimi-VL demonstrates strong performance across challenging domains: as a general-purpose VLM, Kimi-VL excels in multi-turn agent tasks (e.g., OSWorld), matching flagship models. Furthermore, it exhibits remarkable capabilities across diverse challenging vision language tasks, i",
+        "id": "arxiv:2504.07491",
+        "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2504.07491v3",
+        "published_on": "2025-04-10",
+        "revision": "3",
+        "url": "https://arxiv.org/abs/2504.07491v3"
+      }
     }
   ],
   "version": 1

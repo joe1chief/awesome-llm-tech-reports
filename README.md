@@ -1,5 +1,5 @@
 <a href="https://joe1chief.github.io/awesome-llm-tech-reports/#archive">
-  <img src="assets/diagrams/banner.svg?v=23a9bb5beb20906e" alt="Awesome LLM Technical Reports, a living technical almanac illustrated with Dürer’s northern sky chart" width="100%">
+  <img src="assets/diagrams/banner.svg?v=4c0cd3f261cb0b40" alt="Awesome LLM Technical Reports, a living technical almanac illustrated with Dürer’s northern sky chart" width="100%">
 </a>
 
 <p>
@@ -34,9 +34,9 @@ Run an offline preview with `make phase5-preview`.
 
 ## Catalog at a Glance
 
-**468 model releases** · **461 with a source document** · **7 awaiting documentation** · **111 archived PDFs**
+**473 model releases** · **466 with a source document** · **7 awaiting documentation** · **111 archived PDFs**
 
-Latest recorded release event: `2026-12-28`. This date describes catalog coverage, not the last refresh.
+Latest recorded release event: `2026-12-30`. This date describes catalog coverage, not the last refresh.
 
 ## Latest Documents by Publisher
 
@@ -44,13 +44,13 @@ One entry per publisher, ordered by document date when available and release dat
 
 | Date | Publisher | Model | Source |
 | --- | --- | --- | --- |
-| `2026-12-28` | InclusionAI (Ant Group) | LLaDA3.0-Live | [Technical report](<https://arxiv.org/abs/2612.44721v2>) |
+| `2026-12-30` | InclusionAI (Ant Group) | LLaDA3.0-Air-Preview | [Model card](<https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/blob/153b6250295304060e8cd0087d092165ed7e0101/README.md>) |
+| `2026-12-30` | Moonshot AI | Kimi K2-Instruct-0905 | [Official technical page](<https://www.kimi.com/en/blog/kimi-k2-instruct-0905>) |
 | `2026-12-28` | OpenBMB | MiniCPM-o-5\_5 | [Model card](<https://huggingface.co/openbmb/MiniCPM-o-5_5/blob/360ce87c6f5b6d88a0744d1cf1c5e267f2ca91be/README.md>) |
-| `2026-12-23` | InternLM | Sage-NCP-Preview-9B-Instruct | [Model card](<https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct/blob/f0e1098a4e23dda6a0d7ad326cb4bd994b79cf5a/README.md>) |
 
 ## Release Timeline
 
-The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 475 events, including follow-up release stages and releases awaiting documentation.
+The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 480 events, including follow-up release stages and releases awaiting documentation.
 
 ![2026 model release overview](assets/diagrams/release-timeline-2026.svg)
 
@@ -58,7 +58,7 @@ The 2026 preview shows up to 10 events per month. [Open the full timeline](https
 
 Terms from documents for models first released in 2026. Each term counts once per distinct document. Frequency of mention does not measure adoption.
 
-**372 distinct documents:** 366 with source text, 6 using a catalog excerpt, and 0 without usable text.
+**377 distinct documents:** 371 with source text, 6 using a catalog excerpt, and 0 without usable text.
 
 ![2026 technical terms sized by document frequency](assets/diagrams/technical-word-cloud-2026.svg)
 
@@ -97,10 +97,14 @@ Browse archived PDFs by organization and year, or open the [flat PDF directory](
 Models with a source document, grouped by first release year. Month-only dates reflect the available date precision. Highlights are excerpts, not benchmark comparisons.
 
 <details>
-<summary><b>2026 (395 models)</b></summary>
+<summary><b>2026 (400 models)</b></summary>
 
 | Release Date | Organization | Model | Highlights | Source | Archived PDF or Document Type |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-30 | InclusionAI (Ant Group) | LLaDA3.0-Air-Preview | LLaDA3.0-Air-Preview is a vision-language model with over 100 billion parameters. Its self-speculative decoding (Self-Spec) uses block diffusion (BD) to draft tokens in parallel and a single autoregressive (AR) pass to verify them. No separate draft model is required. | https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/blob/153b6250295304060e8cd0087d092165ed7e0101/README.md | Model card |
+| 2026-12-30 | InclusionAI (Ant Group) | Uni-Merge-Qwen3.5-9B-Embodied-9in1 | Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-9B-Embodied-9in1 fuses 9 screened open-source multimodal perception specialists (4 Core Embodied + 5 External Perception; 8 Full BF16 + 1 PEFT LoRA) built on Qwen/Qwen3.5-9B into a single bfloat16 model via CalibFlow (λ\_gen=1.0, with-vision, exclude\_text\_only) — zero retraining, zero inference overhead. Across all 18 unified benchmarks, it lifts overall accuracy from 65.90% → 71.92% (+6.03 pp) with 102.87% general benchmark retention. Headline gains over Base: RefSpatial-Bench 47.3 → 66.4 | https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1/blob/851571d29b613d009429e1a3a25fcab59dac11f1/README.md | Model card |
+| 2026-12-30 | Moonshot AI | Kimi K2-Instruct-0905 | Kimi K2-Instruct-0905 is the latest, most capable version of Kimi K2. It is a state-of-the-art mixture-of-experts (MoE) language model, featuring 32 billion activated parameters and a total of 1 trillion parameters. | https://www.kimi.com/en/blog/kimi-k2-instruct-0905 | Official technical page |
+| 2026-12-30 | Moonshot AI | Kimi-VL | We present Kimi-VL, an efficient open-source Mixture-of-Experts (MoE) vision-language model (VLM) that offers advanced multimodal reasoning, long-context understanding, and strong agent capabilities - all while activating only 2.8B parameters in its language decoder (Kimi-VL-A3B). Kimi-VL demonstrates strong performance across challenging domains: as a general-purpose VLM, Kimi-VL excels in multi-turn agent tasks (e.g., OSWorld), matching flagship models. Furthermore, it exhibits remarkable capabilities across diverse challenging vision language tasks, i | https://arxiv.org/abs/2504.07491v3 | Technical report |
 | 2026-12-28 | InclusionAI (Ant Group) | LLaDA3.0-Live | We introduce LLaDA3.0-Live, an open-source full-duplex speech-to-speech model integrating a streaming audio encoder, a 7.9B mixture-of-experts language backbone Thinker (1.3B active), and an expressive streaming audio decoder (Talker). Designed for real-time interaction, it aligns perception, generation, and delegation along a unified causal timeline to handle pauses, backchannels, and interruptions. For advanced delegation such as search and computer-use agents, it decouples dialogue from background execution and information integration. To reduce laten | https://arxiv.org/abs/2612.44721v2 | Technical report |
 | 2026-12-28 | OpenBMB | MiniCPM-o-5\_5 | MiniCPM-o 5.5 is the world's first native full-duplex omni-modal agent model. Built on a 35B-A3B MoE architecture, it extends real-time full-duplex interaction from conversation to autonomous tool use, continuously processing live video and audio streams while concurrently speaking, reasoning, and executing actions. | https://huggingface.co/openbmb/MiniCPM-o-5_5/blob/360ce87c6f5b6d88a0744d1cf1c5e267f2ca91be/README.md | Model card |
 | 2026-12-27 | InclusionAI (Ant Group) | Uni-Merge-Qwen4-35B-A3B-General-10in1 | Standing on the shoulders of giants, Uni-Merge-Qwen4-35B-A3B-General-10in1 fuses 10 Apache-2.0 open-source specialists (3 Full BF16 + 7 PEFT LoRA / surgical adapters across LLM &amp; MLLM) built on Qwen/Qwen4-35B-A3B into a single Sparse-MoE bfloat16 checkpoint via CalibFlow (Base-Anchored Sparse-MoE Hybrid Merging) — zero retraining, zero inference overhead. Both full-precision BF16 weights (repository root) and official imatrix GGUF (Q8\_0, Q4\_K\_M, mmproj-F16.gguf) weights (gguf/) are included in this repository. Headline gains over Base: SecEval 60.6 → | https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/blob/9b5786bb4c5edfbf982b7cab5d3e2f7ae086ff9e/README.md | Model card |
@@ -139,6 +143,7 @@ Models with a source document, grouped by first release year. Month-only dates r
 | 2026-12-17 | InclusionAI (Ant Group) | finerich\_8B | FineRich uses HTML to make small visual details traceable. The synthesis pipeline identifies the elements that support an answer, edits their content, and renders the page again. This lets the training data pair a question with both an answer and its location. | https://huggingface.co/inclusionAI/finerich_8B/blob/ee0971d4932f17284582c1344064e80615fde97f/README.md | Model card |
 | 2026-12-17 | InclusionAI (Ant Group) | finerich\_4B | FineRich uses HTML to make small visual details traceable. The synthesis pipeline identifies the elements that support an answer, edits their content, and renders the page again. This lets the training data pair a question with both an answer and its location. | https://huggingface.co/inclusionAI/finerich_4B/blob/5e2a41b8a98e63b5c06a9314942c691e9c0a0aef/README.md | Model card |
 | 2026-12-17 | InclusionAI (Ant Group) | finerich\_27B | FineRich uses HTML to make small visual details traceable. The synthesis pipeline identifies the elements that support an answer, edits their content, and renders the page again. This lets the training data pair a question with both an answer and its location. | https://huggingface.co/inclusionAI/finerich_27B/blob/3935e863b1bd0f4c3822a194c966e5cbe5d6b1f3/README.md | Model card |
+| 2026-12-17 | InclusionAI (Ant Group) | GroovaMusic | We release the inference code and pretrained weights for Producer, an autoregressive model that operates on continuous music representations to generate complete 48 kHz stereo songs from style prompts and structured lyrics. | https://huggingface.co/inclusionAI/GroovaMusic/blob/e8be8feaf4056f5411bed72fd510f0a5ba0390f0/README.md | Model card |
 | 2026-12-15 | InternLM | Sage-Decision-1.5-27B | This API performs structured candidate scoring in one forward pass. It does not call generate() or sample free-form text. A request can contain multiple fields; no gold answers are inserted into the prompt. The inference compiler uses only state, questions, and optional images. | https://huggingface.co/internlm/Sage-Decision-1.5-27B/blob/455842e3e4e728536369920554037de8e3df6936/README.md | Model card |
 | 2026-12-15 | InternLM | Sage-Decision-1.5-9B | This API performs structured candidate scoring in one forward pass. It does not call generate() or sample free-form text. A request can contain multiple fields; no gold answers are inserted into the prompt. The inference compiler uses only state, questions, and optional images. | https://huggingface.co/internlm/Sage-Decision-1.5-9B/blob/0ff9435aca4c1bb4048224085e67606748a417b2/README.md | Model card |
 | 2026-12-15 | InternLM | Sage-Decision-1.5-4B | This API performs structured candidate scoring in one forward pass. It does not call generate() or sample free-form text. A request can contain multiple fields; no gold answers are inserted into the prompt. The inference compiler uses only state, questions, and optional images. | https://huggingface.co/internlm/Sage-Decision-1.5-4B/blob/a430ce69a3fc0147ab24e6bbb17aa3e38e015485/README.md | Model card |

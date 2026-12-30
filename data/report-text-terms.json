@@ -1989,6 +1989,18 @@
         "Training Data"
       ]
     },
+    "4d6cb8f13c9502625ffe1923371d67924ea012f0ca963e6fef253d7bce6935e9": {
+      "check_on": "2036-12-27",
+      "revision": "9ae8a939a69df0b1ec7c1f1272ccee5aa62294a0f6ce28e662bcd4a2e825cec5",
+      "source": "model card",
+      "terms": [
+        "LoRA",
+        "Multimodal",
+        "Precision Grounding",
+        "Quantization",
+        "Reasoning"
+      ]
+    },
     "4f770cad2bc6738b99867360818c14dc9da47ff1c354f498b356f2c577421af1": {
       "check_on": "2036-11-10",
       "revision": "b5617f1f24c39a2ea899bac2b927496076e701e7a69ac6f7c83f3d5fa265513e",
@@ -3624,6 +3636,27 @@
         "Vision-Language"
       ]
     },
+    "81f9cc8245209bb51df96dc9fcbf010fc02b75f5365ff4db868fab3ad343ba13": {
+      "check_on": "2036-12-27",
+      "revision": "ee129bb51e61e04a6704c6e561a1d4d2bfee9b1fabf91e9ab7021a33be56048f",
+      "source": "model card",
+      "terms": [
+        "Diffusion",
+        "FlashAttention",
+        "Hybrid Attention",
+        "KV Cache",
+        "MLA",
+        "MoE",
+        "Multimodal",
+        "Reasoning",
+        "Self Speculative Decoding",
+        "Speculative Decoding",
+        "Tensor Parallelism",
+        "Token Prediction",
+        "Tool Use",
+        "Vision-Language"
+      ]
+    },
     "826dbad86846bb80ae72b9cfbfc9cab8decbd2a0e78bdc26d236697fc1a78d5e": {
       "check_on": "2036-11-19",
       "revision": "f1a0251101c7c5066f55c09d8e9843c5ed33c654d22e8761e6c24992462f5734",
@@ -4875,6 +4908,20 @@
         "Tokenizer"
       ]
     },
+    "affda8b767f0cf8c20cba3032d4aa9c43f4728323ac9c3250c549bcfbd2737dc": {
+      "check_on": "2027-01-29",
+      "revision": "2a27cec519c040c41e20ebe0f7d219cedb4fadd5cd4eeb125d74038178781116",
+      "source": "source page",
+      "terms": [
+        "Agentic Coding",
+        "FP8",
+        "Long Context",
+        "MoE",
+        "Native Tool Parsing",
+        "Tool Parsing",
+        "Tool Use"
+      ]
+    },
     "b0191c9d47f8ebae6b2db63433ae334da9e02262232febb245f2c6412eccde3a": {
       "check_on": "2036-12-04",
       "revision": "97682c53b8b5dd12d9ec49ba7a16226f0c85fc3d6f575a7357645cc52beb379a",
@@ -5195,6 +5242,59 @@
         "Video Understanding",
         "Vision-Language",
         "Weight Gradients"
+      ]
+    },
+    "b4ed240e59d1b72009de13b3a5f5439a078ce94dce3657efb61ed83990569e58": {
+      "check_on": "2036-12-27",
+      "revision": "4cba580c5ae53c33a4e45137a5ad67ae90a8a66936c2f26fe6a0fba8fea131bf",
+      "source": "source PDF",
+      "terms": [
+        "Autoregressive Sequence Generation",
+        "Chain of Thought",
+        "Chain Reasoning",
+        "Code Generation",
+        "Computer Use",
+        "Context Parallelism",
+        "Curriculum Sampling",
+        "Data Parallelism",
+        "Dense Grounding",
+        "Embeddings",
+        "Expert Parallelism",
+        "Fine-tuning",
+        "FlashAttention",
+        "Image Reasoning",
+        "Instruction Optimization",
+        "Instruction Tuning",
+        "Long Chain Reasoning",
+        "Long Context",
+        "Long Sequence Training",
+        "MoE",
+        "Multi Image Reasoning",
+        "Multimodal",
+        "Multimodal Context",
+        "Multimodal Reasoning",
+        "Pipeline Parallelism",
+        "Positional Embedding",
+        "Post-training",
+        "Pre-training",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Retrieval",
+        "Reward Model",
+        "Sequence Attention",
+        "Sequence Generation",
+        "Sequence Training",
+        "Supervised Fine-tuning",
+        "Synthetic Data",
+        "Test-time Scaling",
+        "Token Prediction",
+        "Tokenizer",
+        "Training Data",
+        "Video Grounding",
+        "Video Inference",
+        "Video Reasoning",
+        "Video Understanding",
+        "Vision-Language"
       ]
     },
     "b50d57f3ac0ad8c62cfbe3188d83c4616eab7aa4984289070cbb7709c5ddb8cc": {
@@ -7051,6 +7151,16 @@
         "Speculative Decoding",
         "Supervised Fine-tuning",
         "Tool Use"
+      ]
+    },
+    "f381e182a45e67a2e92cf23f97f6a88957311201a54d5ded3a10e011b8979502": {
+      "check_on": "2036-12-27",
+      "revision": "f36b5598c463ccc36e0921836d3636921da20d62d806f3de27c769f4d27a9246",
+      "source": "model card",
+      "terms": [
+        "Multimodal",
+        "Text Alignment",
+        "Tokenizer"
       ]
     },
     "f43eec34d3285968e3e8046823cfcab401497f91fce0f714569bcc9f48091c19": {

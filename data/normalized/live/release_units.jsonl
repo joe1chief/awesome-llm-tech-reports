@@ -125,6 +125,7 @@
 {"first_catalog_date":"2026-12-17","name":"finerich_27B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/finerich-27b","variant_ids":["inclusionai--finerich-27b"]}
 {"first_catalog_date":"2026-12-17","name":"finerich_4B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/finerich-4b","variant_ids":["inclusionai--finerich-4b"]}
 {"first_catalog_date":"2026-12-17","name":"finerich_8B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/finerich-8b","variant_ids":["inclusionai--finerich-8b"]}
+{"first_catalog_date":"2026-12-17","name":"GroovaMusic","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/groovamusic","variant_ids":["inclusionai--groovamusic"]}
 {"first_catalog_date":"2026-11-18","name":"Invoker-Render 1.0","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/invoker-render-1-0","variant_ids":["inclusionai--invoker-render-1-0"]}
 {"first_catalog_date":"2026-10-26","name":"LBS-27B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/lbs-27b","variant_ids":["inclusionai--lbs-27b"]}
 {"first_catalog_date":"2026-02","name":"Ling 2.5","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/ling-2-5","variant_ids":["2026-02_ling_2_5"]}
@@ -147,6 +148,7 @@
 {"first_catalog_date":"2026-09-06","name":"LLaDA-UI","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/llada-ui","variant_ids":["inclusionai--llada-ui"]}
 {"first_catalog_date":"2026-07-16","name":"LLaDA2.2-flash","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/llada2-2-flash","variant_ids":["inclusionai--llada2-2-flash"]}
 {"first_catalog_date":"2026-09-05","name":"LLaDA2.2-mini","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/llada2-2-mini","variant_ids":["inclusionai--llada2-2-mini"]}
+{"first_catalog_date":"2026-12-30","name":"LLaDA3.0-Air-Preview","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/llada3-0-air-preview","variant_ids":["inclusionai--llada3-0-air-preview"]}
 {"first_catalog_date":"2026-12-28","name":"LLaDA3.0-Live","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/llada3-0-live","variant_ids":["inclusionai--llada3-0-live"]}
 {"first_catalog_date":"2026-09-03","name":"Ming-3.0-audio-flash","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/ming-3-0-audio-flash","variant_ids":["inclusionai--ming-3-0-audio-flash"]}
 {"first_catalog_date":"2026-09-03","name":"Ming-3.0-audio-tiny","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/ming-3-0-audio-tiny","variant_ids":["inclusionai--ming-3-0-audio-tiny"]}
@@ -161,6 +163,7 @@
 {"first_catalog_date":"2026-12-23","name":"Uni-Merge-Qwen3.5-4B-DomainMix-16in1","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/uni-merge-qwen3-5-4b-domainmix-16in1","variant_ids":["inclusionai--uni-merge-qwen3-5-4b-domainmix-16in1"]}
 {"first_catalog_date":"2026-12-22","name":"Uni-Merge-Qwen3.5-4B-General-10in1","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/uni-merge-qwen3-5-4b-general-10in1","variant_ids":["inclusionai--uni-merge-qwen3-5-4b-general-10in1"]}
 {"first_catalog_date":"2026-12-23","name":"Uni-Merge-Qwen3.5-9B-DomainMix-16in1","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/uni-merge-qwen3-5-9b-domainmix-16in1","variant_ids":["inclusionai--uni-merge-qwen3-5-9b-domainmix-16in1"]}
+{"first_catalog_date":"2026-12-30","name":"Uni-Merge-Qwen3.5-9B-Embodied-9in1","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/uni-merge-qwen3-5-9b-embodied-9in1","variant_ids":["inclusionai--uni-merge-qwen3-5-9b-embodied-9in1"]}
 {"first_catalog_date":"2026-12-22","name":"Uni-Merge-Qwen3.5-9B-General-10in1","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/uni-merge-qwen3-5-9b-general-10in1","variant_ids":["inclusionai--uni-merge-qwen3-5-9b-general-10in1"]}
 {"first_catalog_date":"2026-12-27","name":"Uni-Merge-Qwen4-35B-A3B-General-10in1","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/uni-merge-qwen4-35b-a3b-general-10in1","variant_ids":["inclusionai--uni-merge-qwen4-35b-a3b-general-10in1"]}
 {"first_catalog_date":"2026-11-10","name":"zoomgain","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/zoomgain@9413ac40f47c7145","variant_ids":["inclusionai--zoomgain-4b","inclusionai--zoomgain-9b"]}
@@ -242,9 +245,11 @@
 {"first_catalog_date":"2026-10-19","name":"MiniMax-M3.1-Flash","publisher":"MiniMax","release_unit_id":"ru:minimax/minimax-m3-1-flash","variant_ids":["minimax--minimax-m3-1-flash"]}
 {"first_catalog_date":"2026-12-04","name":"MiniMax M4","publisher":"MiniMax","release_unit_id":"ru:minimax/minimax-m4","variant_ids":["minimax--minimax-m4"]}
 {"first_catalog_date":"2026-01","name":"Kimi K2.5","publisher":"Moonshot AI","release_unit_id":"ru:moonshot/kimi-k2-5","variant_ids":["2026-01_kimi_k2_5"]}
+{"first_catalog_date":"2026-12-30","name":"Kimi K2-Instruct-0905","publisher":"Moonshot AI","release_unit_id":"ru:moonshot/kimi-k2-instruct-0905","variant_ids":["moonshot--kimi-k2-instruct-0905"]}
 {"first_catalog_date":"2025-07","name":"Kimi K2: Open Agentic Intelligence","publisher":"Moonshot AI","release_unit_id":"ru:moonshot/kimi-k2-open-agentic-intelligence","variant_ids":["2025-07_kimi_k2__open_agentic_intelligence"]}
 {"first_catalog_date":"2026-10-23","name":"Kimi-K3.1-Pro","publisher":"Moonshot AI","release_unit_id":"ru:moonshot/kimi-k3-1-pro","variant_ids":["moonshot--kimi-k3-1-pro"]}
 {"first_catalog_date":"2026-12-22","name":"Kimi K3.2 Flash","publisher":"Moonshot AI","release_unit_id":"ru:moonshot/kimi-k3-2-flash","variant_ids":["moonshot--kimi-k3-2-flash"]}
+{"first_catalog_date":"2026-12-30","name":"Kimi-VL","publisher":"Moonshot AI","release_unit_id":"ru:moonshot/kimi-vl","variant_ids":["moonshot--kimi-vl"]}
 {"first_catalog_date":"2026-12-14","name":"Nex-IC","publisher":"Nex-AGI","release_unit_id":"ru:nex_agi/nex-ic","variant_ids":["nex_agi--nex-ic"]}
 {"first_catalog_date":"2026-12-14","name":"Nex-IC-Flash","publisher":"Nex-AGI","release_unit_id":"ru:nex_agi/nex-ic-flash","variant_ids":["nex_agi--nex-ic-flash"]}
 {"first_catalog_date":"2026-09-07","name":"Nex-N2.5-Max","publisher":"Nex-AGI","release_unit_id":"ru:nex_agi/nex-n2-5-max","variant_ids":["nex_agi--nex-n2-5-max"]}
