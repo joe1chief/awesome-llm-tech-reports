@@ -170,9 +170,12 @@ def trajectories(rows, names, milestones, date_stamp, receipt):
 def compact_coverage(raw, papers, enriched, infra):
     # Do not copy arbitrary request URLs, provider credentials, or response payloads.
     keys = ("completed_queries", "pending_queries", "requests", "status", "since", "until",
-            "split_queries", "papers_in_window", "total_cached_papers", "phrase_batches")
+            "split_queries", "phrase_batches")
     fields = {k: raw[k] for k in keys if k in raw and isinstance(raw[k],(str,int,bool))}
     dates = sorted(r["published_v1_date"] for r in papers if isinstance(r.get("published_v1_date"),str))
+    if "since" in fields and "until" in fields:
+        fields["papers_in_window"] = sum(fields["since"] <= d <= fields["until"] for d in dates)
+        fields["total_cached_papers"] = len(papers)
     fields.update(arxiv_papers=len(papers), openalex_matches=len({r["arxiv_id"] for r in enriched}),
                   infra_releases=len({(r["repo"],r["release_id"]) for r in infra}),
                   oldest_v1=dates[0] if dates else None, latest_v1=dates[-1] if dates else None)

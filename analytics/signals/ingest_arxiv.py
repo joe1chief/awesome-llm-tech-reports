@@ -4,6 +4,7 @@ from argparse import ArgumentParser
 from calendar import monthrange
 from collections import Counter, deque
 from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 import fcntl
 from hashlib import sha256
 import json
@@ -11,6 +12,7 @@ import re
 from pathlib import Path
 import tempfile
 import time
+from typing import NamedTuple
 import unicodedata
 from uuid import uuid4
 from urllib.error import HTTPError, URLError
@@ -29,6 +31,7 @@ PAGE_SIZE = 180
 SPLIT_AT = 950
 MAX_BODY = 12_000_000
 MIN_INTERVAL = 3.0
+MAX_PAUSE = 120
 NS = {"a": "http://www.w3.org/2005/Atom", "o": "http://a9.com/-/spec/opensearch/1.1/",
       "arxiv": "http://arxiv.org/schemas/atom"}
 PAPER_ID = re.compile(r"(?P<id>\d{4}\.\d{4,5}|[a-zA-Z][a-zA-Z.\-]*/\d{7})v(?P<version>[1-9]\d*)")
@@ -186,26 +189,61 @@ def _fetch(expression, offset, page_size):
         return response.read(MAX_BODY + 1)
 
 
+def _retry_delay(value: str, now: float, fallback: float) -> float:
+    if not value:
+        return fallback
+    try:
+        if value.isascii() and value.isdigit():
+            return int(value)
+        stamp = parsedate_to_datetime(value)
+        if stamp.tzinfo is not None and stamp.timestamp() > now:
+            return stamp.timestamp() - now
+    except (ValueError, TypeError, OverflowError):
+        pass
+    return fallback
+
+
 class Requester:
-    def __init__(self, maximum, rate_file, *, fetch=_fetch, sleep=time.sleep, wall=time.time):
+    def __init__(self, maximum, rate_file, *, fetch=_fetch, sleep=time.sleep, wall=time.time,
+                 interval=MIN_INTERVAL, deadline=None):
         self.maximum = maximum
         self.rate_file = rate_file
+        self.cooldown = rate_file.with_suffix(".retry")
+        self.interval = max(MIN_INTERVAL, interval)
+        self.deadline = deadline
         self.fetch, self.sleep, self.wall = fetch, sleep, wall
         self.attempts = 0
+        self.limited = 0
+        self.retry_at = 0.0
+
+    def _wait(self) -> None:
+        now = self.wall()
+        delay = 0.0
+        try:
+            if self.rate_file.is_file():
+                elapsed = now - float(self.rate_file.read_text(encoding="utf-8"))
+                if not -60 <= elapsed < float("inf"):
+                    raise ValueError
+                delay = max(0, self.interval - elapsed)
+            if self.cooldown.is_file():
+                self.retry_at = float(self.cooldown.read_text(encoding="utf-8"))
+                if not 0 <= self.retry_at < float("inf"):
+                    raise ValueError
+                delay = max(delay, self.retry_at - now)
+        except ValueError:
+            raise ArxivError("Invalid or future arXiv rate-limit receipt") from None
+        if delay > MAX_PAUSE:
+            raise ArxivError("arXiv retry deferred by server")
+        if self.deadline is not None and now + delay >= self.deadline:
+            raise RequestLimit("Collection time budget reached")
+        if delay:
+            self.sleep(delay)
 
     def page(self, expression, offset, size):
         for retry in range(4):
             if self.attempts >= self.maximum:
                 raise RequestLimit("Request cap reached")
-            if self.rate_file.is_file():
-                try:
-                    previous = float(self.rate_file.read_text(encoding="utf-8"))
-                    elapsed = self.wall() - previous
-                    if not -60 <= elapsed < float("inf"):
-                        raise ValueError
-                except ValueError:
-                    raise ArxivError("Invalid or future arXiv rate-limit receipt") from None
-                self.sleep(max(0, MIN_INTERVAL - elapsed))
+            self._wait()
             _write(self.rate_file, str(self.wall()))
             self.attempts += 1
             pause = MIN_INTERVAL * (2 ** retry)
@@ -215,17 +253,21 @@ class Requester:
                 code = exc.code
                 retry_after = exc.headers.get("Retry-After", "") if exc.headers else ""
                 exc.close()
-                if code not in {408, 429, 500, 502, 503, 504} or retry == 3:
+                if code not in {408, 429, 500, 502, 503, 504}:
                     raise ArxivError(f"arXiv HTTP {code}") from None
-                if retry_after:
-                    if not retry_after.isdigit() or int(retry_after) > 120:
-                        raise ArxivError(f"arXiv HTTP {code}; retry deferred by server") from None
-                    pause = max(pause, int(retry_after))
+                if code == 429:
+                    self.limited += 1
+                fallback = min(MAX_PAUSE, 30 * 2**retry) if code == 429 else pause
+                pause = max(pause, _retry_delay(retry_after, self.wall(), fallback))
+                self.retry_at = self.wall() + pause
+                _write(self.cooldown, str(self.retry_at))
+                if pause > MAX_PAUSE or retry == 3 or self.attempts >= self.maximum:
+                    raise ArxivError(f"arXiv HTTP {code}") from None
             except (URLError, TimeoutError, OSError):
                 if retry == 3:
                     raise ArxivError("arXiv transport retry limit reached") from None
-            if self.attempts < self.maximum:
-                self.sleep(pause)
+                if self.attempts < self.maximum:
+                    self.sleep(pause)
         raise AssertionError("Unreachable retry state")
 
 
@@ -289,6 +331,18 @@ def _prior_receipt(path):
         return {}
 
 
+def _checkpoint(output: Path, key: str | None) -> Path:
+    if key is None:
+        return output.with_suffix(".receipt.json")
+    if key not in {"14d", "36m", "history"}:
+        raise ValueError("Unexpected arXiv resume key")
+    return output.with_suffix(f".{key}.receipt.json")
+
+
+def _resume_receipt(output: Path, key: str | None) -> dict:
+    return _prior_receipt(_checkpoint(output, key)) or _prior_receipt(_checkpoint(output, None))
+
+
 def _scope(root, since, until, page_size, resume_key):
     return {"since": since.isoformat(), "until": until.isoformat(),
             "taxonomy_sha256": sha256((root / TAXONOMY).read_bytes()).hexdigest(),
@@ -297,7 +351,7 @@ def _scope(root, since, until, page_size, resume_key):
 
 def resumed_window(root, output, since, until, page_size, resume_key):
     """Resume the exact incomplete window of the same workflow scope, not today's offsets."""
-    prior = _prior_receipt(output.with_suffix(".receipt.json"))
+    prior = _resume_receipt(output, resume_key)
     if not resume_key or prior.get("schema_version") != 2 or prior.get("status") != "partial":
         return since, until
     try:
@@ -331,20 +385,75 @@ def _complete_cached_root(memo, task, page_size, epoch):
     return pages
 
 
+class HistoryTarget(NamedTuple):
+    since: date
+    until: date
+    oldest: date
+    papers: int
+
+    @classmethod
+    def published(cls, root: Path) -> "HistoryTarget":
+        coverage = json.loads((root / "data/signals/crossing_watchlist.json").read_bytes())["coverage"]
+        oldest = date.fromisoformat(coverage["oldest_v1"])
+        since = min(oldest, date.fromisoformat(coverage["since"]))
+        until = date.fromisoformat(coverage["until"])
+        if not since <= oldest <= until or type(coverage["arxiv_papers"]) is not int or coverage["arxiv_papers"] < 1:
+            raise ValueError("Invalid published arXiv coverage")
+        return cls(since, until, oldest, coverage["arxiv_papers"])
+
+    def coverage(self, index: dict) -> dict:
+        dates = [row["published_v1_date"] for row in index.values()]
+        oldest = min(dates, default=None)
+        cutoff = self.until.isoformat()
+        count = sum(d <= cutoff for d in dates)
+        return {"required_papers": self.papers, "required_oldest": self.oldest.isoformat(),
+                "historical_papers": count, "oldest_v1": oldest,
+                "ready": count >= self.papers and oldest is not None and oldest <= self.oldest.isoformat()}
+
+
+def _history_queries(batches: list, since: date, until: date) -> list:
+    spans = []
+    while since <= until:
+        end = min(since + timedelta(days=182), until)
+        spans.append((since, end))
+        since = end + timedelta(days=1)
+    return [(domain, phrase, *spans[(i + shift) % len(spans)], 0)
+            for shift in range(len(spans)) for i, (domain, phrase) in enumerate(batches)]
+
+
+def _restore_table(output: Path, index: dict) -> int:
+    table = output.with_suffix(".parquet")
+    if not table.is_file():
+        return 0
+    import polars as pl
+
+    count = len(index)
+    for key, stamp, payload in pl.read_parquet(table, columns=["source_id", "observed_at", "payload_json"]).iter_rows():
+        row = json.loads(payload)
+        if row["arxiv_id"] != key or row["observed_at"] != stamp:
+            raise ArxivError("Inconsistent arXiv backup record")
+        _merge_record(index, row)
+    return len(index) - count
+
+
 def collect(root, output, since, until, *, max_requests, page_size=PAGE_SIZE, fetch=_fetch,
-            clock=_now, sleep=time.sleep, wall=time.time, resume_key=None):
+            clock=_now, sleep=time.sleep, wall=time.time, resume_key=None, history: HistoryTarget | None = None):
     """Reuse closed query roots; restart incomplete roots to avoid mixing mutable pagination."""
-    if since > until or until > clock().date() or (until - since).days > 1100:
+    if since > until or until > clock().date() or (not history and (until - since).days > 1100):
         raise ValueError("Expected a past UTC date window of up to 36 months")
-    if not 1 <= page_size <= 500 or not 1 <= max_requests <= 1000:
+    if not 1 <= page_size <= 500 or not (0 if history else 1) <= max_requests <= 1000:
         raise ValueError("Invalid arXiv request or page limits")
+    if (resume_key == "history") != bool(history) or (history and (since, until) != (history.since, history.until)):
+        raise ValueError("Expected the published window for history recovery")
     root = Path(root).resolve()
     output = _cold_path(root, Path(output))
     cold = root / CACHE
     cold.mkdir(parents=True, exist_ok=True)
     batches = query_batches(load_taxonomy(root / TAXONOMY))
     scope = _scope(root, since, until, page_size, resume_key)
-    tasks = deque((i, d, q, since, until, 0) for i, (d, q) in enumerate(batches))
+    queries = (_history_queries(batches, since, until) if history else
+               [(d, q, since, until, 0) for d, q in batches])
+    tasks = deque((i, *q) for i, q in enumerate(queries))
     memo = cold / "arxiv-pages"
     memo.mkdir(exist_ok=True)
     if not memo.resolve().is_relative_to(cold.resolve()):
@@ -352,7 +461,8 @@ def collect(root, output, since, until, *, max_requests, page_size=PAGE_SIZE, fe
     index = {}
     counters = Counter()
     error = None
-    rq = Requester(max_requests, cold / "arxiv-last-request.txt", fetch=fetch, sleep=sleep, wall=wall)
+    rq = Requester(max_requests, cold / "arxiv-last-request.txt", fetch=fetch, sleep=sleep, wall=wall,
+                   interval=6 if resume_key else MIN_INTERVAL, deadline=wall() + 600 if resume_key else None)
     epoch = uuid4().hex
     pending = Counter(i for i, *_ in tasks)
     finished = {}
@@ -363,7 +473,14 @@ def collect(root, output, since, until, *, max_requests, page_size=PAGE_SIZE, fe
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             raise ArxivError("Another arXiv collector is already running") from None
-        prior = _prior_receipt(output.with_suffix(".receipt.json"))
+        checkpoint = _checkpoint(output, resume_key)
+        latest = _checkpoint(output, None)
+        previous = _prior_receipt(latest)
+        if previous.get("schema_version") == 2 and previous.get("resume_key") in ("14d", "36m"):
+            legacy = _checkpoint(output, previous["resume_key"])
+            if not legacy.exists():
+                _write(legacy, _canonical(previous) + "\n")
+        prior = _resume_receipt(output, resume_key)
         prior_roots = prior.get("completed_root_batches")
         if (isinstance(prior_roots, dict) and prior.get("schema_version") == 2 and
                 all(prior.get(k) == v for k, v in scope.items())):
@@ -380,7 +497,12 @@ def collect(root, output, since, until, *, max_requests, page_size=PAGE_SIZE, fe
             for line in output.read_text(encoding="utf-8").splitlines():
                 if line.strip():
                     _merge_record(index, json.loads(line))
+        restored = _restore_table(output, index) if history and not history.coverage(index)["ready"] else 0
+        stop = None
         while tasks:
+            if history and tasks[0][0] not in cached and history.coverage(index)["ready"]:
+                stop = "coverage_restored"
+                break
             i, domain, phrases, lo, hi, offset = tasks.popleft()
             query = search_expression(phrases, lo, hi)
             token = _query_token(query, offset, page_size)
@@ -404,7 +526,7 @@ def collect(root, output, since, until, *, max_requests, page_size=PAGE_SIZE, fe
                     _merge_record(index, row)
                 next_pages = _next_pages(domain, phrases, lo, hi, offset, data)
                 pending[i] += len(next_pages) - 1
-                if i in cached:
+                if i in cached or resume_key in ("history", "36m"):
                     tasks.extendleft((i, *page) for page in reversed(next_pages))
                 else:
                     tasks.extend((i, *page) for page in next_pages)
@@ -414,8 +536,12 @@ def collect(root, output, since, until, *, max_requests, page_size=PAGE_SIZE, fe
                     counters["completed_leaves"] += 1
                 if pending[i] == 0:
                     finished[str(i)] = data["collection_id"]
-            except RequestLimit:
+                    if resume_key and i not in cached:
+                        _write(checkpoint, _canonical({"schema_version": 2, **scope, "status": "partial",
+                                                       "completed_root_batches": finished}) + "\n")
+            except RequestLimit as exc:
                 tasks.appendleft((i, domain, phrases, lo, hi, offset))
+                stop = str(exc)
                 break
             except ArxivError as exc:
                 tasks.appendleft((i, domain, phrases, lo, hi, offset))
@@ -425,8 +551,10 @@ def collect(root, output, since, until, *, max_requests, page_size=PAGE_SIZE, fe
         run = {
             "schema_version": 2, "status": "partial" if tasks else "complete", "error": error,
             **scope, "observed_at": _stamp(clock()),
-            "requests": rq.attempts, "phrase_batches": len(batches),
-            "completed_queries": len(finished), "pending_queries": len(batches) - len(finished),
+            "requests": rq.attempts, "phrase_batches": len(queries),
+            "completed_queries": len(finished), "pending_queries": len(queries) - len(finished),
+            "rate_limited": rq.limited, "stop": stop,
+            "retry_at": rq.retry_at if rq.retry_at > wall() else None,
             "completed_root_batches": finished, "pending_tasks": len(tasks),
             "completed_leaf_queries": counters["completed_leaves"],
             "split_queries": counters["split"], "results_received": counters["received"],
@@ -435,7 +563,11 @@ def collect(root, output, since, until, *, max_requests, page_size=PAGE_SIZE, fe
                                      for row in index.values()),
             "total_cached_papers": len(index), "categories": list(CATEGORIES),
         }
-        _write(output.with_suffix(".receipt.json"), _canonical(run) + "\n")
+        if history:
+            run["history"] = {**history.coverage(index), "restored_from_table": restored}
+        _write(checkpoint, _canonical(run) + "\n")
+        if not history and checkpoint != latest:
+            _write(latest, _canonical(run) + "\n")
         return run
 
 
@@ -454,6 +586,7 @@ def main():
     parser.add_argument("--page-size", type=int, default=PAGE_SIZE)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--resume-key", choices=("14d", "36m"))
+    parser.add_argument("--recover-history", action="store_true")
     parser.add_argument("--require-complete", action="store_true")
     args = parser.parse_args()
     root = args.catalog_root.resolve()
@@ -461,15 +594,25 @@ def main():
     if not output.is_absolute():
         output = root / output
     try:
-        since, until = resumed_window(root, _cold_path(root, output),
-                                      args.since or _months_before(args.until, 36), args.until,
-                                      args.page_size, args.resume_key)
+        history = None
+        if args.recover_history:
+            if args.resume_key or args.require_complete or args.since or args.output:
+                parser.error("History recovery uses the published window and the shared arXiv cache")
+            history = HistoryTarget.published(root)
+            since, until = history.since, history.until
+            args.resume_key = "history"
+        else:
+            start = args.until - timedelta(days=13) if args.resume_key == "14d" else _months_before(args.until, 36)
+            since, until = resumed_window(root, _cold_path(root, output),
+                                          args.since or start, args.until,
+                                          args.page_size, args.resume_key)
         run = collect(root, output, since, until, max_requests=args.max_requests,
-                      page_size=args.page_size, resume_key=args.resume_key)
+                      page_size=args.page_size, resume_key=args.resume_key, history=history)
     except (ValueError, ArxivError) as exc:
         parser.exit(2, str(exc) + "\n")
     print(_canonical(run))
-    if run["error"] or (args.require_complete and run["status"] != "complete"):
+    if (run["error"] or (args.require_complete and run["status"] != "complete")
+            or (history and not run["history"]["ready"] and run["status"] == "complete")):
         raise SystemExit(2)
 
 

@@ -48,19 +48,47 @@ Only set credentials as process environment or GitHub Actions Secrets. No API
 key or request containing the key is committed. GitHub Actions can provide its
 built-in `GITHUB_TOKEN`; a shared personal token is not required.
 
-The weekly workflow is on the default branch only. It uses a 14-day window and
-a repo-scoped cache for public raw metadata. If arXiv stops at a rate limit
-or request cap, the partial receipt and cache survive the failed run, and
-the same lookback mode resumes its exact date window. A changed taxonomy or
-lookback mode starts a separate window; corrupt or incomplete roots are
-re-read. The scheduled build and publish are blocked while any configured
-arXiv root remains incomplete. Successful builds also cache their point-in-time
-captures; coverage is still sampled, not an exhaustive research inventory.
-By default it retains verified
-outputs as an artifact; set `REPORTS_SIGNAL_AUTO_PUBLISH=true` to allow an
-automatic commit and Pages deployment after checks. Use manual 36-month collections
-to prime the cold cache; a weekly run refuses to replace broader published coverage
-with a cold-start sample. A concurrent change to main stops publication rather than force-pushing.
+### Resume a weekly collection
+
+Run **Observatory public research signals** on the default branch with
+`mode=collect` and `lookback=14d`. The Tuesday 19:17 UTC run uses these settings.
+Thursday at 07:17 UTC it checks for unfinished weekly queries or a missing
+historical sample. If neither needs work, it makes no provider calls.
+Use `mode=check` to verify the published files offline.
+
+The default budget is 45 sequential arXiv requests per run, including retries
+and history repairs. The maximum is 96. Requests start at least six seconds
+apart. A 429 without a valid `Retry-After` triggers waits of 30, 60 and 120
+seconds. Both HTTP dates and delay seconds are supported. A longer cooldown
+is saved for the next run. Each arXiv phase stops starting requests after ten
+minutes. An incomplete primary scan fails its completeness check and blocks
+the build. Inspect `pending_queries`, `rate_limited`, `retry_at` (Unix time),
+and `cached_pages_reused` in its log.
+
+The 14-day, manual 36-month and history scans keep separate checkpoints in
+`.cache/signal_layer/`. Repeating a lookback resumes the same dates. A closed
+query is reused only if its taxonomy, pagination and collection identity still
+match. An incomplete query restarts at its first page. The collector accepts the
+previous shared v2 receipt and saves each newly closed query before moving on.
+
+### Recover lost history
+
+Select `mode=restore` for a cache-only batch. It cannot publish. The collector
+first merges available `arxiv.parquet` records into the index by paper ID.
+It then samples the published date range in intervals of up to 183 days across
+the taxonomy. The weekly job uses its remaining requests for the same repair.
+If the summary says `Ready = False`, the cache is saved and no candidate is built.
+Repeat `restore` to continue. Once ready, this mode also requests bounded
+OpenAlex and release-note enrichment over the historical window.
+
+Recovery requires the published number of distinct papers by the old cutoff
+and a first publication date at least as early as the published one. New
+observations keep their actual retrieval times. Meeting those two thresholds
+does not reconstruct the original paper list or complete all historical queries.
+The history receipt reports the sample threshold and query completion separately.
+Use `collect` to build a verified candidate after recovery. By default it remains
+an artifact. Automatic commits and Pages deployment require
+`REPORTS_SIGNAL_AUTO_PUBLISH=true`, a current base and the existing coverage checks.
 
 Raw acquisitions and point-in-time capture tables stay under
 `.cache/signal_layer/`. Only compact watchlist and trajectory JSON, dated

@@ -3,11 +3,12 @@ name: Observatory public research signals
 on:
   schedule:
     - cron: '17 19 * * 2'
+    - cron: '17 7 * * 4'
   workflow_dispatch:
     inputs:
       mode:
         type: choice
-        options: [check, collect]
+        options: [check, collect, restore]
         default: check
       lookback:
         type: choice
@@ -45,33 +46,59 @@ jobs:
         run: uv run python -m analytics.signals.build_signal_layer --check
       - name: Restore raw public signals and point-in-time records
         id: restore
-        if: github.event_name == 'schedule' || inputs.mode == 'collect'
+        if: github.event_name == 'schedule' || inputs.mode == 'collect' || inputs.mode == 'restore'
         uses: actions/cache/restore@v4
         with:
           path: .cache/signal_layer/
-          key: phase6-public-signals-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          key: phase6-public-signals-v3-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
+            phase6-public-signals-v3-
             phase6-public-signals-v2-
             phase6-public-signals-v1-
       - name: Collect bounded public metadata only
         id: collect
-        if: github.event_name == 'schedule' || inputs.mode == 'collect'
+        if: steps.restore.outcome == 'success'
         env:
           OPENALEX_MAILTO: ${{ secrets.OPENALEX_MAILTO }}
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
           ARXIV_REQUESTS: ${{ inputs.arxiv_requests || '45' }}
           LOOKBACK: ${{ inputs.lookback || '14d' }}
+          MODE: ${{ inputs.mode || 'collect' }}
+          FOLLOW_UP: ${{ github.event.schedule == '17 7 * * 4' }}
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$LOOKBACK" == 14d || "$LOOKBACK" == 36m ]]
-          [[ "$ARXIV_REQUESTS" =~ ^[0-9]+$ ]] && (( ARXIV_REQUESTS >= 1 && ARXIV_REQUESTS <= 96 ))
-          if [[ "$LOOKBACK" == 36m ]]; then since=$(date -u -d '36 months ago' +%F); else since=$(date -u -d '13 days ago' +%F); fi
-          until=$(date -u +%F)
-          uv run python -m analytics.signals.ingest_arxiv --since "$since" --until "$until" --max-requests "$ARXIV_REQUESTS" --resume-key "$LOOKBACK" --require-complete
-          # Read the exact completed window, including a prior run's resumed interval.
-          read -r since until < <(python - <<'PYWINDOW'
+          [[ "$LOOKBACK" == 14d || "$LOOKBACK" == 36m ]] || exit 1
+          [[ "$ARXIV_REQUESTS" =~ ^[1-9][0-9]?$ ]] && (( ARXIV_REQUESTS <= 96 )) || exit 1
+          if [[ "$FOLLOW_UP" == true ]]; then
+            MODE=$(python - <<'PYMODE'
+          import json
+          from pathlib import Path
+          cold = Path(".cache/signal_layer")
+          def receipt(name):
+              path = cold / f"arxiv{name}.receipt.json"
+              return json.loads(path.read_bytes()) if path.exists() else {}
+          week = receipt(".14d") or receipt("")
+          if week.get("resume_key") == "14d" and week.get("status") == "partial":
+              print("collect")
+          elif receipt(".history").get("history", {}).get("ready") is False:
+              print("restore")
+          else:
+              print("idle")
+          PYMODE
+            )
+            if [[ "$MODE" == idle ]]; then
+              echo "No pending weekly queries or history repairs." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
+          echo "started=true" >> "$GITHUB_OUTPUT"
+          remaining=$ARXIV_REQUESTS
+          if [[ "$MODE" == collect ]]; then
+            uv run python -m analytics.signals.ingest_arxiv --max-requests "$ARXIV_REQUESTS" --resume-key "$LOOKBACK" --require-complete
+            # Read the exact completed window, including a prior run's resumed interval.
+            read -r since until used < <(python - <<'PYWINDOW'
           import json
           from datetime import date
           from pathlib import Path
@@ -79,13 +106,40 @@ jobs:
           if (data["schema_version"] != 2 or data["status"] != "complete"
                   or data["completed_queries"] != data["phrase_batches"] or data["pending_queries"] != 0):
               raise SystemExit("Incomplete arXiv query scope; retain current publication")
-          print(date.fromisoformat(data["since"]), date.fromisoformat(data["until"]))
+          print(date.fromisoformat(data["since"]), date.fromisoformat(data["until"]), data["requests"])
           PYWINDOW
+            )
+            echo "arXiv completed $since through $until in $used requests." >> "$GITHUB_STEP_SUMMARY"
+            remaining=$(( ARXIV_REQUESTS - used ))
+          fi
+          uv run --no-sync python -m analytics.signals.ingest_arxiv --recover-history --page-size 500 --max-requests "$remaining"
+          read -r ready first last < <(python - <<'PYHISTORY'
+          import json
+          import os
+          from datetime import date
+          from pathlib import Path
+          report = json.loads(Path(".cache/signal_layer/arxiv.history.receipt.json").read_bytes())
+          h = report["history"]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"Historical sample {h['historical_papers']}/{h['required_papers']} papers, "
+                    f"oldest {h['oldest_v1']} (required by {h['required_oldest']}). "
+                    f"Used {report['requests']} requests. Ready = {h['ready']}.", file=summary)
+          print(int(h["ready"]), date.fromisoformat(report["since"]), date.fromisoformat(report["until"]))
+          PYHISTORY
           )
+          if [[ "$ready" != 1 ]]; then
+            echo "::warning::History recovery is still in progress. Keeping the published baseline."
+            exit 0
+          fi
+          if [[ "$MODE" == restore ]]; then
+            since=$first
+            until=$last
+          fi
           uv run --no-sync python -m analytics.signals.ingest_openalex --since "$since" --until "$until" --max-requests 65
           uv run --no-sync python -m analytics.signals.ingest_infra_releases --since "$since" --until "$until" --max-pages 2 --max-requests 18
+          if [[ "$MODE" == collect ]]; then echo 'ready=true' >> "$GITHUB_OUTPUT"; fi
       - name: Build and validate the compact result
-        if: github.event_name == 'schedule' || inputs.mode == 'collect'
+        if: steps.collect.outputs.ready == 'true'
         id: build
         shell: bash
         run: |
@@ -103,11 +157,11 @@ jobs:
           cp reports/phase6_crossing_backtest.md "$report/reports/"
           echo 'collected=true' >> "$GITHUB_OUTPUT"
       - name: Save completed and partial public collection receipts
-        if: ${{ !cancelled() && steps.restore.outcome == 'success' && (steps.build.outcome == 'success' || steps.collect.outcome == 'failure') && hashFiles('.cache/signal_layer/arxiv.receipt.json') != '' }}
+        if: ${{ !cancelled() && steps.restore.outcome == 'success' && (steps.build.outcome == 'success' || steps.collect.outcome == 'failure' || steps.collect.outputs.started == 'true') && hashFiles('.cache/signal_layer/arxiv*.receipt.json') != '' }}
         uses: actions/cache/save@v4
         with:
           path: .cache/signal_layer/
-          key: phase6-public-signals-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          key: phase6-public-signals-v3-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Retain only derived publish candidates
         if: steps.build.outputs.collected == 'true'
         uses: actions/upload-artifact@v4
