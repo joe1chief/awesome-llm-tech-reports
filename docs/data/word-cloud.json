@@ -3,7 +3,7 @@
   "coverage": {
     "archive PDF": 46,
     "catalog excerpt": 6,
-    "model card": 225,
+    "model card": 226,
     "source PDF": 59,
     "source page": 35
   },
@@ -76,7 +76,7 @@
   "terms": {
     "Reasoning": 254,
     "Long Context": 202,
-    "Multimodal": 182,
+    "Multimodal": 183,
     "Training Data": 158,
     "Fine-tuning": 146,
     "Pre-training": 140,
@@ -99,7 +99,7 @@
     "FP8": 59,
     "Speculative Decoding": 59,
     "Embeddings": 58,
-    "KV Cache": 55,
+    "KV Cache": 56,
     "Multi-token Prediction": 55,
     "Synthetic Data": 50,
     "GRPO": 48,
@@ -203,6 +203,7 @@
     "Curriculum Learning": 4,
     "Image Reasoning": 4,
     "Iterative Prompt Optimization": 4,
+    "Multimodal Context": 4,
     "Multimodal Generation": 4,
     "Native Speculative Decoding": 4,
     "Pipeline Parallelism": 4,
@@ -229,7 +230,6 @@
     "Mixed Training": 3,
     "Model Post Training": 3,
     "Multi Image Reasoning": 3,
-    "Multimodal Context": 3,
     "Multimodal Position Encoding": 3,
     "Multimodal Retrieval": 3,
     "Native Hybrid Reasoning": 3,

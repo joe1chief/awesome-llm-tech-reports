@@ -6,7 +6,7 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 460,
+    "total_models": 461,
     "total_orgs": 36,
     "milestones_count": 62,
     "date_range": {
@@ -14,7 +14,7 @@
       "end": "2026-12"
     },
     "camp_breakdown": {
-      "China-based Labs": 225,
+      "China-based Labs": 226,
       "OpenAI": 20,
       "Anthropic": 18,
       "Other Global": 156,
@@ -25,7 +25,7 @@
       "InclusionAI (Ant Group)": 57,
       "InternLM": 35,
       "Moonshot AI": 4,
-      "Tencent": 33,
+      "Tencent": 34,
       "OpenAI": 20,
       "Anthropic": 18,
       "NVIDIA": 62,
@@ -62,9 +62,9 @@
       "Reasoning / CoT": 168,
       "Agent & Coding": 171,
       "Vision & Multimodal": 187,
+      "Audio & Speech": 53,
+      "Video": 47,
       "MoE": 108,
-      "Audio & Speech": 52,
-      "Video": 45,
       "Medical & Science": 65,
       "Open Weights": 39
     },
@@ -163,20 +163,20 @@
       },
       {
         "month": "2026-12",
-        "count": 67
+        "count": 68
       }
     ]
   },
   "models": [
     {
-      "id": "openbmb--minicpm-o-5-5-awq",
+      "id": "openbmb--minicpm-o-5-5",
       "date": "2026-12",
       "year": 2026,
       "month": 12,
       "org": "OpenBMB",
-      "model": "MiniCPM-o-5_5-AWQ",
-      "highlights": "MiniCPM-o 5.5 is the world's first native full-duplex omni-modal agent model. Built on a 35B-A3B MoE architecture, it moves from full-duplex conversation to full-duplex action—listening, watching, and speaking while thinking and acting, even locally on an M4 iPad.",
-      "link": "https://huggingface.co/openbmb/MiniCPM-o-5_5-AWQ/blob/906a0d59733c53db9577c351bb09caa791cea53c/README.md",
+      "model": "MiniCPM-o-5_5",
+      "highlights": "MiniCPM-o 5.5 is the world's first native full-duplex omni-modal agent model. Built on a 35B-A3B MoE architecture, it extends real-time full-duplex interaction from conversation to autonomous tool use, continuously processing live video and audio streams while concurrently speaking, reasoning, and executing actions.",
+      "link": "https://huggingface.co/openbmb/MiniCPM-o-5_5/blob/360ce87c6f5b6d88a0744d1cf1c5e267f2ca91be/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -184,10 +184,13 @@
         "Reasoning / CoT",
         "Agent & Coding",
         "Vision & Multimodal",
+        "Audio & Speech",
+        "Video",
         "MoE"
       ],
       "released_on": "2026-12-28",
-      "report_kind": "model card"
+      "report_kind": "model card",
+      "total_parameters": 35944829138
     },
     {
       "id": "inclusionai--llada3-0-live",
@@ -197,7 +200,7 @@
       "org": "InclusionAI (Ant Group)",
       "model": "LLaDA3.0-Live",
       "highlights": "We introduce LLaDA3.0-Live, an open-source full-duplex speech-to-speech model integrating a streaming audio encoder, a 7.9B mixture-of-experts language backbone Thinker (1.3B active), and an expressive streaming audio decoder (Talker). Designed for real-time interaction, it aligns perception, generation, and delegation along a unified causal timeline to handle pauses, backchannels, and interruptions. For advanced delegation such as search and computer-use agents, it decouples dialogue from background execution and information integration. To reduce laten",
-      "link": "https://arxiv.org/abs/2612.44721v1",
+      "link": "https://arxiv.org/abs/2612.44721v2",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -207,7 +210,7 @@
         "Audio & Speech",
         "MoE"
       ],
-      "pdf_url": "https://arxiv.org/pdf/2612.44721v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.44721v2",
       "released_on": "2026-12-28",
       "report_kind": "technical report",
       "document_published_on": "2026-12-28"
@@ -220,7 +223,7 @@
       "org": "InclusionAI (Ant Group)",
       "model": "Uni-Merge-Qwen4-35B-A3B-General-10in1",
       "highlights": "Standing on the shoulders of giants, Uni-Merge-Qwen4-35B-A3B-General-10in1 fuses 10 Apache-2.0 open-source specialists (3 Full BF16 + 7 PEFT LoRA / surgical adapters across LLM & MLLM) built on Qwen/Qwen4-35B-A3B into a single Sparse-MoE bfloat16 checkpoint via CalibFlow (Base-Anchored Sparse-MoE Hybrid Merging) — zero retraining, zero inference overhead. Both full-precision BF16 weights (repository root) and official imatrix GGUF (Q8_0, Q4_K_M, mmproj-F16.gguf) weights (gguf/) are included in this repository. Headline gains over Base: SecEval 60.6 →",
-      "link": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/blob/dcd169708c5bb1fe3708f09773571893fde85892/README.md",
+      "link": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/blob/9b5786bb4c5edfbf982b7cab5d3e2f7ae086ff9e/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -260,7 +263,7 @@
       "org": "InclusionAI (Ant Group)",
       "model": "Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
       "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-9B-DomainMix-16in1 fuses 16 open-source specialists (10 General + 6 Vertical) built on Qwen/Qwen3.5-9B into a single bfloat16 model via CalibFlow (λ_gen=1.0, 2-Pass) — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 51.2 → 81.0 (+29.8), GSM8K 69.8 → 95.4 (+25.6), MMLU 67.2 → 84.6 (+17.4), LiveCodeBench 26.9 → 38.3 (+11.4).",
-      "link": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1/blob/1a1982b9ded9c205fb7b44168044992ee32642ae/README.md",
+      "link": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1/blob/a2b2072492233a459be65f279351bd1110470a0f/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": true,
@@ -279,7 +282,7 @@
       "org": "InclusionAI (Ant Group)",
       "model": "Uni-Merge-Qwen3.5-4B-DomainMix-16in1",
       "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-4B-DomainMix-16in1 fuses 16 open-source specialists (10 General + 6 Vertical) built on Qwen/Qwen3.5-4B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 50.4 → 79.0 (+28.6), MMLU 57.0 → 83.0 (+26.0), GSM8K 75.4 → 94.0 (+18.7), MMMU 40.4 → 56.3 (+15.9).",
-      "link": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/blob/f7984bd51186555b5d9b3d4d5e51eeb36e83bc48/README.md",
+      "link": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/blob/4daa1875255fea66a713e01956c96be894805769/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": true,
@@ -355,7 +358,7 @@
       "org": "InclusionAI (Ant Group)",
       "model": "Uni-Merge-Qwen3.5-9B-General-10in1",
       "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-9B-General-10in1 fuses 10 open-source general specialists (5 LLM + 5 MLLM) built on Qwen/Qwen3.5-9B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 51.2 → 87.4 (+36.2), GSM8K 69.8 → 96.1 (+26.3), LiveCodeBench 26.9 → 48.6 (+21.7), MMLU 67.2 → 86.5 (+19.3).",
-      "link": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1/blob/25fb3b925905189b846ce5277aa18844768a7712/README.md",
+      "link": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1/blob/4333adf66573d4010a9ef2e5d5f164a947b1a7d5/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": true,
@@ -374,7 +377,7 @@
       "org": "InclusionAI (Ant Group)",
       "model": "Uni-Merge-Qwen3.5-4B-General-10in1",
       "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-4B-General-10in1 fuses 10 open-source general specialists (5 LLM + 5 MLLM) built on Qwen/Qwen3.5-4B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 50.4 → 80.4 (+30.0), MMLU 57.0 → 80.3 (+23.4), MMMU 40.4 → 60.7 (+20.2), GSM8K 75.4 → 94.2 (+18.9).",
-      "link": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/blob/3ce7b9aa5ace5ae358beca6095903429c71f2eb9/README.md",
+      "link": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/blob/4a22c8c76a981751ef3ceb3e7531321d3a0744f2/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": true,
@@ -664,6 +667,24 @@
       "released_on": "2026-12-22",
       "report_kind": "official technical page",
       "document_published_on": "2026-12-22"
+    },
+    {
+      "id": "tencent--joi-c1-avatar",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "Tencent",
+      "model": "Joi-C1-Avatar",
+      "highlights": "Joi C1-Avatar: Real-Time Streaming Avatars on a Single Consumer GPU Project page · Video gallery · Inference code · arXiv:2612.35768 · SHA-256 manifest · License",
+      "link": "https://huggingface.co/tencent/Joi-C1-Avatar/blob/2602f28186087a1f5569ed9ff3ddf270ee051013/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Video"
+      ],
+      "released_on": "2026-12-22",
+      "report_kind": "model card"
     },
     {
       "id": "tencent--hy4-1-flash",
