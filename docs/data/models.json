@@ -59,7 +59,7 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Vision & Multimodal": 191,
+      "Vision & Multimodal": 190,
       "Agent & Coding": 174,
       "Reasoning / CoT": 169,
       "MoE": 110,
@@ -274,7 +274,7 @@
       "org": "OpenBMB",
       "model": "MiniCPM-o-5_5",
       "highlights": "MiniCPM-o 5.5 is the world's first native full-duplex omni-modal agent model. Built on a 35B-A3B MoE architecture, it extends real-time full-duplex interaction from conversation to autonomous tool use, continuously processing live video and audio streams while concurrently speaking, reasoning, and executing actions.",
-      "link": "https://huggingface.co/openbmb/MiniCPM-o-5_5/blob/18ef3e5c94ad00c99fe984c8c111eda0d83c0152/README.md",
+      "link": "https://huggingface.co/openbmb/MiniCPM-o-5_5/blob/22e33b1e4e59ae15bf1ea925605e6c79917dfd32/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -298,7 +298,7 @@
       "org": "InclusionAI (Ant Group)",
       "model": "LLaDA3.0-Live",
       "highlights": "We introduce LLaDA3.0-Live, an open-source full-duplex speech-to-speech model integrating a streaming audio encoder, a 7.9B mixture-of-experts language backbone Thinker (1.3B active), and an expressive streaming audio decoder (Talker). Designed for real-time interaction, it aligns perception, generation, and delegation along a unified causal timeline to handle pauses, backchannels, and interruptions. For advanced delegation such as search and computer-use agents, it decouples dialogue from background execution and information integration. To reduce laten",
-      "link": "https://arxiv.org/abs/2612.44721v2",
+      "link": "https://arxiv.org/abs/2612.44721v3",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -308,7 +308,7 @@
         "Audio & Speech",
         "MoE"
       ],
-      "pdf_url": "https://arxiv.org/pdf/2612.44721v2",
+      "pdf_url": "https://arxiv.org/pdf/2612.44721v3",
       "released_on": "2026-12-28",
       "report_kind": "technical report",
       "document_published_on": "2026-12-28"
@@ -774,7 +774,7 @@
       "org": "Tencent",
       "model": "Joi-C1-Avatar",
       "highlights": "Joi C1-Avatar: Real-Time Streaming Avatars on a Single Consumer GPU Project page · Video gallery · Inference code · arXiv:2612.35768 · SHA-256 manifest · License",
-      "link": "https://huggingface.co/tencent/Joi-C1-Avatar/blob/2602f28186087a1f5569ed9ff3ddf270ee051013/README.md",
+      "link": "https://huggingface.co/tencent/Joi-C1-Avatar/blob/93d166b1be2cd90b73fcf139abe3c671f55fad52/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -2097,19 +2097,19 @@
       "month": 11,
       "org": "Thinking Machines Lab",
       "model": "TML-d24-varloop-research",
-      "highlights": "A 26.4B-total, 3.4B-active multimodal research model with an adjustable number of loop passes at inference, released separately from the fixed-loop Inkling 2 Mini.",
+      "highlights": "Model card for TML-d24-varloop-research, covering intended uses, model properties, distribution, training, evaluations, and safety.",
       "link": "https://thinkingmachines.ai/model-card/tml-d24-varloop-research/",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
       "tags": [
         "Reasoning / CoT",
-        "Vision & Multimodal",
         "Open Weights"
       ],
       "released_on": "2026-11-20",
       "report_kind": "model card",
-      "total_parameters": 26400000000
+      "total_parameters": 26400000000,
+      "document_published_on": "2026-11-20"
     },
     {
       "id": "thinking_machines--inkling-2-mini",
@@ -3001,26 +3001,6 @@
       "total_parameters": 321000000000
     },
     {
-      "id": "minimax--minimax-h3-image",
-      "date": "2026-11",
-      "year": 2026,
-      "month": 11,
-      "org": "MiniMax",
-      "model": "MiniMax-H3-Image",
-      "highlights": "It generates images of about 16 megapixels at every aspect ratio, from 4096x4096 (1:1) to 6272x2688 (21:9), directly and without an upscaler (see Sizes). The checkpoint is distilled to 6 sampling steps (6 NFEs) with no classifier-free guidance. Its diffusion transformer (DiT) has the H3 architecture without the audio layers, and it uses the MiniMax-H3 text encoder unchanged.",
-      "link": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/8ced60068623def5b74b4d10558117cb61d6482d/README.md",
-      "file": "",
-      "camp": "China-based Labs",
-      "is_milestone": false,
-      "tags": [
-        "Vision & Multimodal",
-        "Audio & Speech",
-        "Open Weights"
-      ],
-      "released_on": "2026-11-11",
-      "report_kind": "model card"
-    },
-    {
       "id": "baidu--ernie-5-5-flash-preview",
       "date": "2026-11",
       "year": 2026,
@@ -3075,6 +3055,26 @@
       ],
       "released_on": "2026-11-10",
       "report_kind": "technical report"
+    },
+    {
+      "id": "minimax--minimax-h3-image",
+      "date": "2026-11",
+      "year": 2026,
+      "month": 11,
+      "org": "MiniMax",
+      "model": "MiniMax-H3-Image",
+      "highlights": "It generates images of about 16 megapixels at every aspect ratio, from 4096x4096 (1:1) to 6272x2688 (21:9), directly and without an upscaler (see Sizes). The checkpoint is distilled to 6 sampling steps (6 NFEs) with no classifier-free guidance. Its diffusion transformer (DiT) has the H3 architecture without the audio layers, and it uses the MiniMax-H3 text encoder unchanged.",
+      "link": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/8ced60068623def5b74b4d10558117cb61d6482d/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Vision & Multimodal",
+        "Audio & Speech",
+        "Open Weights"
+      ],
+      "released_on": "2026-11-10",
+      "report_kind": "model card"
     },
     {
       "id": "bytedance--seedream-5-5",
@@ -7766,6 +7766,26 @@
       ]
     },
     {
+      "id": "2026-01_kimi_k2_5",
+      "date": "2026-01",
+      "year": 2026,
+      "month": 1,
+      "org": "Moonshot AI",
+      "model": "Kimi K2.5",
+      "highlights": "Kimi K2.5 is an open-source, native multimodal agentic model built through continual pretraining on approximately 15 trillion mixed visual and text tokens atop Kimi-K2-Base Key Features Native Multimodality : Pre-trained on vision–language tokens, K2.5 excels in visual knowledge, cross-modal reasoning, and agentic tool use grounded in visual inputs",
+      "link": "https://github.com/MoonshotAI/Kimi-K2.5",
+      "file": "2026/moonshot/2026-01_kimi-k2.5.pdf",
+      "camp": "China-based Labs",
+      "is_milestone": true,
+      "tags": [
+        "Reasoning / CoT",
+        "Agent & Coding",
+        "Vision & Multimodal"
+      ],
+      "released_on": "2026-01-27",
+      "total_parameters": 1000000000000
+    },
+    {
       "id": "2026-01_medgemma_1_5",
       "date": "2026-01",
       "year": 2026,
@@ -7818,25 +7838,6 @@
         "Vision & Multimodal",
         "MoE"
       ]
-    },
-    {
-      "id": "2026-01_kimi_k2_5",
-      "date": "2026-01",
-      "year": 2026,
-      "month": 1,
-      "org": "Moonshot AI",
-      "model": "Kimi K2.5",
-      "highlights": "Kimi K2.5 is an open-source, native multimodal agentic model built through continual pretraining on approximately 15 trillion mixed visual and text tokens atop Kimi-K2-Base Key Features Native Multimodality : Pre-trained on vision–language tokens, K2.5 excels in visual knowledge, cross-modal reasoning, and agentic tool use grounded in visual inputs",
-      "link": "https://github.com/MoonshotAI/Kimi-K2.5",
-      "file": "2026/moonshot/2026-01_kimi-k2.5.pdf",
-      "camp": "China-based Labs",
-      "is_milestone": true,
-      "tags": [
-        "Reasoning / CoT",
-        "Agent & Coding",
-        "Vision & Multimodal"
-      ],
-      "total_parameters": 1000000000000
     },
     {
       "id": "2026-01_glm_4_7_flash",

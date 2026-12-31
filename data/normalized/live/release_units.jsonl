@@ -237,7 +237,7 @@
 {"first_catalog_date":"2026-03","name":"Phi-4-reasoning-vision-15B","publisher":"Microsoft","release_unit_id":"ru:microsoft/phi-4-reasoning-vision-15b","variant_ids":["2026-03_phi_4_reasoning_vision_15b"]}
 {"first_catalog_date":"2026-12-04","name":"sico-gui","publisher":"Microsoft","release_unit_id":"ru:microsoft/sico-gui@87738398d6cdf370","variant_ids":["microsoft--sico-gui-4b","microsoft--sico-gui-9b"]}
 {"first_catalog_date":"2026-07-31","name":"MiniMax-H3","publisher":"MiniMax","release_unit_id":"ru:minimax/minimax-h3","variant_ids":["minimax--minimax-h3"]}
-{"first_catalog_date":"2026-11-11","name":"MiniMax-H3-Image","publisher":"MiniMax","release_unit_id":"ru:minimax/minimax-h3-image","variant_ids":["minimax--minimax-h3-image"]}
+{"first_catalog_date":"2026-11-10","name":"MiniMax-H3-Image","publisher":"MiniMax","release_unit_id":"ru:minimax/minimax-h3-image","variant_ids":["minimax--minimax-h3-image"]}
 {"first_catalog_date":"2025-10","name":"MiniMax M2","publisher":"MiniMax","release_unit_id":"ru:minimax/minimax-m2","variant_ids":["2025-10_minimax_m2"]}
 {"first_catalog_date":"2025-12","name":"MiniMax M2.1","publisher":"MiniMax","release_unit_id":"ru:minimax/minimax-m2-1","variant_ids":["2025-12_minimax_m2_1"]}
 {"first_catalog_date":"2026-02-12","name":"MiniMax M2.5","publisher":"MiniMax","release_unit_id":"ru:minimax/minimax-m2-5","variant_ids":["2026-02_minimax_m2_5"]}
@@ -245,7 +245,7 @@
 {"first_catalog_date":"2026-05-31","name":"MiniMax M3","publisher":"MiniMax","release_unit_id":"ru:minimax/minimax-m3","variant_ids":["minimax--minimax-m3"]}
 {"first_catalog_date":"2026-10-19","name":"MiniMax-M3.1-Flash","publisher":"MiniMax","release_unit_id":"ru:minimax/minimax-m3-1-flash","variant_ids":["minimax--minimax-m3-1-flash"]}
 {"first_catalog_date":"2026-12-04","name":"MiniMax M4","publisher":"MiniMax","release_unit_id":"ru:minimax/minimax-m4","variant_ids":["minimax--minimax-m4"]}
-{"first_catalog_date":"2026-01","name":"Kimi K2.5","publisher":"Moonshot AI","release_unit_id":"ru:moonshot/kimi-k2-5","variant_ids":["2026-01_kimi_k2_5"]}
+{"first_catalog_date":"2026-01-27","name":"Kimi K2.5","publisher":"Moonshot AI","release_unit_id":"ru:moonshot/kimi-k2-5","variant_ids":["2026-01_kimi_k2_5"]}
 {"first_catalog_date":"2026-12-30","name":"Kimi K2-Instruct-0905","publisher":"Moonshot AI","release_unit_id":"ru:moonshot/kimi-k2-instruct-0905","variant_ids":["moonshot--kimi-k2-instruct-0905"]}
 {"first_catalog_date":"2025-07","name":"Kimi K2: Open Agentic Intelligence","publisher":"Moonshot AI","release_unit_id":"ru:moonshot/kimi-k2-open-agentic-intelligence","variant_ids":["2025-07_kimi_k2__open_agentic_intelligence"]}
 {"first_catalog_date":"2026-10-23","name":"Kimi-K3.1-Pro","publisher":"Moonshot AI","release_unit_id":"ru:moonshot/kimi-k3-1-pro","variant_ids":["moonshot--kimi-k3-1-pro"]}

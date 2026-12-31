@@ -377,8 +377,8 @@
       ]
     },
     "0d5a75ca64d7c3c023a8b6534deb0993d3a7f9955cab9a34371b1ca6bf3f819f": {
-      "check_on": "2036-12-27",
-      "revision": "b0dee7d5b12f203665b249423e2d0294307d3b16a24bdfbc3be3fb76a52c1e91",
+      "check_on": "2036-12-28",
+      "revision": "80c7e0447498cf571333d43fb626fe8dead17d9e3a5b19861ccd3e7e4eca3431",
       "source": "source PDF",
       "terms": [
         "Audio Understanding",
@@ -1890,6 +1890,15 @@
         "Post-training",
         "Reasoning",
         "Vision-Language"
+      ]
+    },
+    "4a8229436b392f4b4920c351223a29dbb690f480d84b26e4cc8cb90d4f339892": {
+      "check_on": "2036-12-28",
+      "revision": "8bb0fde1bfa4f2d613b14bf5e2c06f35b6d86f31d3e3ffa2a4ce783b1118bf5a",
+      "source": "model card",
+      "terms": [
+        "KV Cache",
+        "Layer Cache"
       ]
     },
     "4aa1fef9d88fcd03a3343785300b9d3abb21cfe22e139ec780ef97cdc1a85aeb": {
@@ -3845,15 +3854,6 @@
         "Text Generation"
       ]
     },
-    "874055fef2aa72fe550ddb4a016d9ea194a0cc16ef1b51d7b18e691c16e0d641": {
-      "check_on": "2036-12-27",
-      "revision": "525f6277ba8042f46c93fac2e2060b72352ff61fcf322aabad7df7ff0ec3c0a8",
-      "source": "model card",
-      "terms": [
-        "KV Cache",
-        "Layer Cache"
-      ]
-    },
     "87d1d67c31b1022741194e33b66b05b4d1b7c22cb8fe9db282b6b5a4405d13f4": {
       "check_on": "2036-12-14",
       "revision": "b12e421bea46ae5d18ae6b2d799eb2b8e44d7646d287504aa5e7bc72bf9dfb6a",
@@ -4061,27 +4061,6 @@
         "Training Data",
         "Value Cache",
         "Video Training"
-      ]
-    },
-    "8ece481885b41a48ba3c64cbe09ae1f070d4789f0936f2590cd25d04116a7367": {
-      "check_on": "2036-12-28",
-      "revision": "76b5037b78b95e3d63224d41236cc32a2c34bedba1822b0abd5734d0ee0032af",
-      "source": "model card",
-      "terms": [
-        "Audio Understanding",
-        "Flash Linear Attention",
-        "Function Calling",
-        "Linear Attention",
-        "MoE",
-        "Multimodal",
-        "Multimodal Context",
-        "Quantization",
-        "Reasoning",
-        "Speculative Decoding",
-        "Streaming Inference",
-        "Tool Use",
-        "Video Generation",
-        "Vision-Language"
       ]
     },
     "8f4d1bd23623e48e33a5bd22648e96c35e6c2998a7e304fd7e145362cb8a6469": {
@@ -5473,6 +5452,27 @@
         "Supervised Fine-tuning",
         "Tensor Pipeline Context",
         "Tokenizer"
+      ]
+    },
+    "b971b148dbc4f54132c40961afc814c79c1a34fa5ee4b6b3e7e4d6702290771e": {
+      "check_on": "2036-12-28",
+      "revision": "32c8650f5645c1fa7e99d9ed49b625f1b65e31d288be5b9dda0c2257ff4af86a",
+      "source": "model card",
+      "terms": [
+        "Audio Understanding",
+        "Flash Linear Attention",
+        "Function Calling",
+        "Linear Attention",
+        "MoE",
+        "Multimodal",
+        "Multimodal Context",
+        "Quantization",
+        "Reasoning",
+        "Speculative Decoding",
+        "Streaming Inference",
+        "Tool Use",
+        "Video Generation",
+        "Vision-Language"
       ]
     },
     "ba02465852e25b081c3098023ff7f79622cb3df1a84673d8d828e0a68087ded9": {
