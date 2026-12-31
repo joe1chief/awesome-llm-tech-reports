@@ -6,7 +6,7 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 466,
+    "total_models": 467,
     "total_orgs": 36,
     "milestones_count": 64,
     "date_range": {
@@ -14,14 +14,14 @@
       "end": "2026-12"
     },
     "camp_breakdown": {
-      "China-based Labs": 231,
+      "China-based Labs": 232,
       "OpenAI": 20,
       "Anthropic": 18,
       "Other Global": 156,
       "Google": 41
     },
     "org_breakdown": {
-      "InclusionAI (Ant Group)": 60,
+      "InclusionAI (Ant Group)": 61,
       "Moonshot AI": 6,
       "OpenBMB": 12,
       "InternLM": 35,
@@ -59,8 +59,8 @@
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Vision & Multimodal": 190,
-      "Agent & Coding": 173,
+      "Vision & Multimodal": 191,
+      "Agent & Coding": 174,
       "Reasoning / CoT": 169,
       "MoE": 110,
       "Audio & Speech": 53,
@@ -163,7 +163,7 @@
       },
       {
         "month": "2026-12",
-        "count": 73
+        "count": 74
       }
     ]
   },
@@ -250,6 +250,23 @@
       "document_published_on": "2026-12-30"
     },
     {
+      "id": "inclusionai--singguard-rsi-4b",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "InclusionAI (Ant Group)",
+      "model": "SingGuard-RSI-4B",
+      "highlights": "This release provides SingGuard-RSI-Base, the System-1 decision backbone of the SingGuard-RSI framework, together with a self-contained inference/ wrapper supporting built-in safety presets, dynamic custom policies, and general structured choice questions.",
+      "link": "https://huggingface.co/inclusionAI/SingGuard-RSI-4B/blob/a0b65c4900196e1779ba1e43a08c941ef6489fc6/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [],
+      "released_on": "2026-12-29",
+      "report_kind": "model card",
+      "total_parameters": 5174964736
+    },
+    {
       "id": "openbmb--minicpm-o-5-5",
       "date": "2026-12",
       "year": 2026,
@@ -257,7 +274,7 @@
       "org": "OpenBMB",
       "model": "MiniCPM-o-5_5",
       "highlights": "MiniCPM-o 5.5 is the world's first native full-duplex omni-modal agent model. Built on a 35B-A3B MoE architecture, it extends real-time full-duplex interaction from conversation to autonomous tool use, continuously processing live video and audio streams while concurrently speaking, reasoning, and executing actions.",
-      "link": "https://huggingface.co/openbmb/MiniCPM-o-5_5/blob/360ce87c6f5b6d88a0744d1cf1c5e267f2ca91be/README.md",
+      "link": "https://huggingface.co/openbmb/MiniCPM-o-5_5/blob/18ef3e5c94ad00c99fe984c8c111eda0d83c0152/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
@@ -863,7 +880,7 @@
       "org": "NVIDIA",
       "model": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
       "highlights": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 is a 4B-parameter looped language model developed by NVIDIA. Built on a hybrid Gated DeltaProduct (GDP) and attention architecture and trained with Elastic Latent Recurrence, Dory2.0 scales inference compute by repeatedly applying a shared block of layers, increasing computation per token without adding parameters. The loop count can be adjusted during inference, allowing a single checkpoint to serve different compute budgets. In our evaluations, additional loops improve reasoning accuracy while reducing the number of",
-      "link": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/blob/9707c00c3ead134b9aa301a8ee568b03607e25a3/README.md",
+      "link": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/blob/ce8aed8438f7c3a6987c39e6fe1f75744dbc2d36/README.md",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
@@ -958,14 +975,19 @@
       "month": 12,
       "org": "InclusionAI (Ant Group)",
       "model": "GroovaMusic",
-      "highlights": "We release the inference code and pretrained weights for Producer, an autoregressive model that operates on continuous music representations to generate complete 48 kHz stereo songs from style prompts and structured lyrics.",
-      "link": "https://huggingface.co/inclusionAI/GroovaMusic/blob/e8be8feaf4056f5411bed72fd510f0a5ba0390f0/README.md",
+      "highlights": "In this report, we introduce GroovaMusic, an end-to-end music generation agent comprising two components: Composer and Producer. Composer, an automated inference harness, converts multimodal user requests into model-specific style prompts and structured lyrics, and optionally generates, verifies, and corrects ABC scores for melodic refinement. Producer is an autoregressive text-to-music model that uses continuous music representations to avoid quantization-induced loss of fine-grained acoustic details. Autoregression can promote long-term musical coheren",
+      "link": "https://arxiv.org/abs/2612.48515v1",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": false,
-      "tags": [],
+      "tags": [
+        "Agent & Coding",
+        "Vision & Multimodal"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.48515v1",
       "released_on": "2026-12-17",
-      "report_kind": "model card"
+      "report_kind": "technical report",
+      "document_published_on": "2026-12-30"
     },
     {
       "id": "internlm--sage-decision-1-5-9b",
@@ -2059,7 +2081,7 @@
       "org": "Zhipu AI",
       "model": "GLM-5.4",
       "highlights": "GLM-5.4 is our first flagship model built on the Loop Transformer architecture, reaching intelligence levels comparable to 2T-3T parameter models.",
-      "link": "https://huggingface.co/zai-org/GLM-5.4/blob/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/README.md",
+      "link": "https://huggingface.co/zai-org/GLM-5.4/blob/76230bee7e48092fc83695c3eace8090793b94c8/README.md",
       "file": "",
       "camp": "China-based Labs",
       "is_milestone": true,
@@ -5166,7 +5188,7 @@
       "org": "NVIDIA",
       "model": "Nemotron-3.5-Parse",
       "highlights": "One H200, BF16, 2,078 pages, median of three runs, using the best tested native draft length at each concurrency. See the benchmark protocol and data. This direct-engine, greedy benchmark is separate from the HTTP pass-mode timings.",
-      "link": "https://huggingface.co/nvidia/Nemotron-3.5-Parse/blob/c06ae3d0360b0c7ad02dd2c8ca678eb8d379f423/README.md",
+      "link": "https://huggingface.co/nvidia/Nemotron-3.5-Parse/blob/ea4498684b9dcd862e3b5a38275ba9532b73ca8f/README.md",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,

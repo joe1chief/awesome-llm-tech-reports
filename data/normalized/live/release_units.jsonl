@@ -157,6 +157,7 @@
 {"first_catalog_date":"2026-11-25","name":"Ming-Image-0.2-Design","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/ming-image-0-2-design","variant_ids":["inclusionai--ming-image-0-2-design"]}
 {"first_catalog_date":"2026-09-16","name":"Realtime-Venus","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/realtime-venus","variant_ids":["inclusionai--realtime-venus"]}
 {"first_catalog_date":"2026-07-10","name":"SingGuard-NSFA-9B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/singguard-nsfa-9b","variant_ids":["inclusionai--singguard-nsfa-9b"]}
+{"first_catalog_date":"2026-12-29","name":"SingGuard-RSI-4B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/singguard-rsi-4b","variant_ids":["inclusionai--singguard-rsi-4b"]}
 {"first_catalog_date":"2026-12-01","name":"SingVL_S1_27B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/singvl-s1-27b","variant_ids":["inclusionai--singvl-s1-27b"]}
 {"first_catalog_date":"2026-11-11","name":"SingVL_S1_4B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/singvl-s1-4b","variant_ids":["inclusionai--singvl-s1-4b"]}
 {"first_catalog_date":"2026-08-26","name":"UI-Venus-2-9B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/ui-venus-2-9b","variant_ids":["inclusionai--ui-venus-2-9b"]}

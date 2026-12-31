@@ -3294,8 +3294,8 @@
         "highlights": "One H200, BF16, 2,078 pages, median of three runs, using the best tested native draft length at each concurrency. See the benchmark protocol and data. This direct-engine, greedy benchmark is separate from the HTTP pass-mode timings.",
         "id": "https://huggingface.co/nvidia/Nemotron-3.5-Parse/README.md",
         "kind": "model card",
-        "revision": "c06ae3d0360b0c7ad02dd2c8ca678eb8d379f423",
-        "url": "https://huggingface.co/nvidia/Nemotron-3.5-Parse/blob/c06ae3d0360b0c7ad02dd2c8ca678eb8d379f423/README.md"
+        "revision": "ea4498684b9dcd862e3b5a38275ba9532b73ca8f",
+        "url": "https://huggingface.co/nvidia/Nemotron-3.5-Parse/blob/ea4498684b9dcd862e3b5a38275ba9532b73ca8f/README.md"
       }
     },
     {
@@ -5063,7 +5063,7 @@
       "total_parameters": 321323031390
     },
     {
-      "hub_task": "text-generation",
+      "hub_task": "image-text-to-text",
       "id": "zhipu--glm-5-4",
       "key": "zhipu/glm-5-4",
       "model": "GLM-5.4",
@@ -5074,8 +5074,8 @@
         "highlights": "GLM-5.4 is our first flagship model built on the Loop Transformer architecture, reaching intelligence levels comparable to 2T-3T parameter models.",
         "id": "https://huggingface.co/zai-org/GLM-5.4/README.md",
         "kind": "model card",
-        "revision": "e123c583d8cea643b7fec941d9b4b925a4ca4c2b",
-        "url": "https://huggingface.co/zai-org/GLM-5.4/blob/e123c583d8cea643b7fec941d9b4b925a4ca4c2b/README.md"
+        "revision": "76230bee7e48092fc83695c3eace8090793b94c8",
+        "url": "https://huggingface.co/zai-org/GLM-5.4/blob/76230bee7e48092fc83695c3eace8090793b94c8/README.md"
       },
       "total_parameters": 753985860610
     },
@@ -6620,8 +6620,8 @@
         "highlights": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16 is a 4B-parameter looped language model developed by NVIDIA. Built on a hybrid Gated DeltaProduct (GDP) and attention architecture and trained with Elastic Latent Recurrence, Dory2.0 scales inference compute by repeatedly applying a shared block of layers, increasing computation per token without adding parameters. The loop count can be adjusted during inference, allowing a single checkpoint to serve different compute budgets. In our evaluations, additional loops improve reasoning accuracy while reducing the number of",
         "id": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/README.md",
         "kind": "model card",
-        "revision": "9707c00c3ead134b9aa301a8ee568b03607e25a3",
-        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/blob/9707c00c3ead134b9aa301a8ee568b03607e25a3/README.md"
+        "revision": "ce8aed8438f7c3a6987c39e6fe1f75744dbc2d36",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16/blob/ce8aed8438f7c3a6987c39e6fe1f75744dbc2d36/README.md"
       },
       "total_parameters": 4000000000
     },
@@ -7811,8 +7811,8 @@
         "highlights": "MiniCPM-o 5.5 is the world's first native full-duplex omni-modal agent model. Built on a 35B-A3B MoE architecture, it extends real-time full-duplex interaction from conversation to autonomous tool use, continuously processing live video and audio streams while concurrently speaking, reasoning, and executing actions.",
         "id": "https://huggingface.co/openbmb/MiniCPM-o-5_5/README.md",
         "kind": "model card",
-        "revision": "360ce87c6f5b6d88a0744d1cf1c5e267f2ca91be",
-        "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5/blob/360ce87c6f5b6d88a0744d1cf1c5e267f2ca91be/README.md"
+        "revision": "18ef3e5c94ad00c99fe984c8c111eda0d83c0152",
+        "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5/blob/18ef3e5c94ad00c99fe984c8c111eda0d83c0152/README.md"
       },
       "total_parameters": 35944829138
     },
@@ -7841,11 +7841,13 @@
       "release_url": "https://huggingface.co/inclusionAI/GroovaMusic",
       "released_on": "2026-12-17",
       "report": {
-        "highlights": "We release the inference code and pretrained weights for Producer, an autoregressive model that operates on continuous music representations to generate complete 48 kHz stereo songs from style prompts and structured lyrics.",
-        "id": "https://huggingface.co/inclusionAI/GroovaMusic/README.md",
-        "kind": "model card",
-        "revision": "e8be8feaf4056f5411bed72fd510f0a5ba0390f0",
-        "url": "https://huggingface.co/inclusionAI/GroovaMusic/blob/e8be8feaf4056f5411bed72fd510f0a5ba0390f0/README.md"
+        "highlights": "In this report, we introduce GroovaMusic, an end-to-end music generation agent comprising two components: Composer and Producer. Composer, an automated inference harness, converts multimodal user requests into model-specific style prompts and structured lyrics, and optionally generates, verifies, and corrects ABC scores for melodic refinement. Producer is an autoregressive text-to-music model that uses continuous music representations to avoid quantization-induced loss of fine-grained acoustic details. Autoregression can promote long-term musical coheren",
+        "id": "arxiv:2612.48515",
+        "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2612.48515v1",
+        "published_on": "2026-12-30",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2612.48515v1"
       }
     },
     {
@@ -7917,6 +7919,23 @@
         "revision": "3",
         "url": "https://arxiv.org/abs/2504.07491v3"
       }
+    },
+    {
+      "hub_task": "text-generation",
+      "id": "inclusionai--singguard-rsi-4b",
+      "key": "inclusionai/singguard-rsi-4b",
+      "model": "SingGuard-RSI-4B",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/SingGuard-RSI-4B",
+      "released_on": "2026-12-29",
+      "report": {
+        "highlights": "This release provides SingGuard-RSI-Base, the System-1 decision backbone of the SingGuard-RSI framework, together with a self-contained inference/ wrapper supporting built-in safety presets, dynamic custom policies, and general structured choice questions.",
+        "id": "https://huggingface.co/inclusionAI/SingGuard-RSI-4B/README.md",
+        "kind": "model card",
+        "revision": "a0b65c4900196e1779ba1e43a08c941ef6489fc6",
+        "url": "https://huggingface.co/inclusionAI/SingGuard-RSI-4B/blob/a0b65c4900196e1779ba1e43a08c941ef6489fc6/README.md"
+      },
+      "total_parameters": 5174964736
     }
   ],
   "version": 1

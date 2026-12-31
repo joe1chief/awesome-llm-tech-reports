@@ -442,7 +442,7 @@
       ]
     },
     "0efbb984fb739dea5acd21cab78e2bc9e7186b76fb46e98d05087748d4005332": {
-      "check_on": "2026-12-31",
+      "check_on": "2027-01-30",
       "revision": "e95bb229e44a8d3aadc5a4342de7dcf5e5a48cf0508b25326425bd4e94bd058f",
       "source": "source page",
       "terms": [
@@ -504,27 +504,6 @@
         "Tokenizer",
         "Training Data",
         "Video Understanding",
-        "Vision-Language"
-      ]
-    },
-    "0f4708d7078453efcbdf5dc15396f20e361cff82aa8500cde6be7612eaccf6d8": {
-      "check_on": "2036-12-27",
-      "revision": "2b472d747cffcfb08458e9345ff7e4344c2365a54246816d4a4f5458d47ab16d",
-      "source": "model card",
-      "terms": [
-        "Audio Understanding",
-        "Flash Linear Attention",
-        "Function Calling",
-        "Linear Attention",
-        "MoE",
-        "Multimodal",
-        "Multimodal Context",
-        "Quantization",
-        "Reasoning",
-        "Speculative Decoding",
-        "Streaming Inference",
-        "Tool Use",
-        "Video Generation",
         "Vision-Language"
       ]
     },
@@ -610,6 +589,37 @@
         "Pre-training",
         "Reasoning",
         "Supervised Fine-tuning",
+        "Training Data"
+      ]
+    },
+    "1444081c0922d331950682db727964f0b3c18c6f7f1782d4717dde5a7d34a7c2": {
+      "check_on": "2036-12-28",
+      "revision": "4f3f444e7657331626365dfe67dabec607274020962432ecaf3ba7a79ef58bff",
+      "source": "model card",
+      "terms": [
+        "Agentic Coding",
+        "Chain of Thought",
+        "Elastic Inference",
+        "Fine-tuning",
+        "Function Calling",
+        "GRPO",
+        "Instruction Tuning",
+        "KV Cache",
+        "Long Context",
+        "Policy Optimization",
+        "Post-training",
+        "Pre-training",
+        "Prefix Caching",
+        "Reasoning",
+        "Recurrent Attention",
+        "Reinforcement Learning",
+        "Retrieval",
+        "RLHF",
+        "Self Speculative Decoding",
+        "Speculative Decoding",
+        "Supervised Fine-tuning",
+        "Synthetic Data",
+        "Tool Use",
         "Training Data"
       ]
     },
@@ -1792,7 +1802,7 @@
       ]
     },
     "45e40aaafa12cf5799a60cce88c1b284e9a283680b36cf97ba56d5b6b15ff6ce": {
-      "check_on": "2026-12-31",
+      "check_on": "2027-01-30",
       "revision": "0caebf35bae5e31d00920a39dc6ddb4af795ce0998a68e6e991fd5d2b48751aa",
       "source": "source page",
       "terms": [
@@ -2285,6 +2295,44 @@
         "Token Embedding",
         "Tokenizer",
         "Tool Use"
+      ]
+    },
+    "5694e7eaa9b41fbda15fd11c84864b861ddcdd096504e8110aca7e2d82349263": {
+      "check_on": "2036-12-28",
+      "revision": "38d92729742589b9a904776de703db0fa77913ee320862ad890c8fce1526087c",
+      "source": "source PDF",
+      "terms": [
+        "Audio Understanding",
+        "Autoregressive Context",
+        "Chain of Thought",
+        "Continuous Generation",
+        "Curriculum Learning",
+        "Diffusion",
+        "DPO",
+        "Embeddings",
+        "Fine-tuning",
+        "Flow Matching",
+        "Multi-token Prediction",
+        "Multimodal",
+        "Online Optimization",
+        "Post-training",
+        "Pre-training",
+        "Preference Alignment",
+        "Preference Optimization",
+        "Prompt Generation",
+        "Quantization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Retrieval",
+        "Reward Model",
+        "Speech Recognition",
+        "Streaming Generation",
+        "Streaming Inference",
+        "Supervised Fine-tuning",
+        "Token Prediction",
+        "Tokenizer",
+        "Training Data",
+        "Vision-Language"
       ]
     },
     "56f9dadd63b1dcff3da46753646868ce2fba0e8099ff85ed7b248688ec676919": {
@@ -3548,7 +3596,7 @@
       ]
     },
     "7ebd05a029938b05305cdeae7e5195fca25e528b470a58166c4bedc70bda261d": {
-      "check_on": "2026-12-31",
+      "check_on": "2027-01-30",
       "revision": "ea253496ccae03d31580dd5d99806b2e5954604668bb260466327f3ae105a046",
       "source": "source page",
       "terms": [
@@ -3744,6 +3792,19 @@
         "Post-training",
         "Reasoning",
         "Vision-Language"
+      ]
+    },
+    "83c1e754b05fbe8b5e510a0f77bd31381046bf38b5b830893ac97c1e4e2302a7": {
+      "check_on": "2036-12-28",
+      "revision": "3618b7782c5adcaab37be0a66897529a7a0bb79abdac7a6c16f93bba2c24d6a8",
+      "source": "model card",
+      "terms": [
+        "Chain of Thought",
+        "Inference Context",
+        "Online Inference",
+        "Prefix Caching",
+        "RLHF",
+        "Training Data"
       ]
     },
     "83d0d68e0753b489749e45048fd9382b01619f01f7647f67a46dbce63752fe3f": {
@@ -4000,6 +4061,27 @@
         "Training Data",
         "Value Cache",
         "Video Training"
+      ]
+    },
+    "8ece481885b41a48ba3c64cbe09ae1f070d4789f0936f2590cd25d04116a7367": {
+      "check_on": "2036-12-28",
+      "revision": "76b5037b78b95e3d63224d41236cc32a2c34bedba1822b0abd5734d0ee0032af",
+      "source": "model card",
+      "terms": [
+        "Audio Understanding",
+        "Flash Linear Attention",
+        "Function Calling",
+        "Linear Attention",
+        "MoE",
+        "Multimodal",
+        "Multimodal Context",
+        "Quantization",
+        "Reasoning",
+        "Speculative Decoding",
+        "Streaming Inference",
+        "Tool Use",
+        "Video Generation",
+        "Vision-Language"
       ]
     },
     "8f4d1bd23623e48e33a5bd22648e96c35e6c2998a7e304fd7e145362cb8a6469": {
@@ -4532,12 +4614,6 @@
         "Vision Position Embedding"
       ]
     },
-    "a593e83b48b0ed28cc4e98c6528a25f74ad85b38322b8d685f5e5cecc6dad74d": {
-      "check_on": "2036-12-20",
-      "revision": "d1a842f1a3167f158fa98111b407437e9895da00930ce6a513f0b133254d269d",
-      "source": "model card",
-      "terms": []
-    },
     "a5bb1ae59208a120fe14cb07723437a0114da1d20eefac09c77b012f50397545": {
       "check_on": "2036-12-13",
       "revision": "8746c0da541e2497791cce2fd444edb876b5d4f1af3dd7eb33020887d7bb5ca9",
@@ -4588,26 +4664,6 @@
         "Token Prediction",
         "Tokenizer",
         "Tool Use"
-      ]
-    },
-    "a7f5cf37e14eb7b9db10ec098f62a8e33377486feafa2b1da0517522465d612c": {
-      "check_on": "2036-12-09",
-      "revision": "d7db025a48ba6f21477b9a48f311e418e70d36e3f25856a564a36e04a3b39bf1",
-      "source": "model card",
-      "terms": [
-        "Image Training",
-        "Multi-token Prediction",
-        "Multimodal",
-        "Query Self Attention",
-        "Retrieval",
-        "Self Attention",
-        "Speculative Decoding",
-        "Text Training",
-        "Token Generation",
-        "Token Prediction",
-        "Token Speculative Decoding",
-        "Tokenizer",
-        "Training Data"
       ]
     },
     "a940fa328d8539a516934f7698e71bf793ec3c5901d66ece5a0be103f1b57889": {
@@ -5318,6 +5374,12 @@
         "Tool Use"
       ]
     },
+    "b6c4b8f71b024feeb20c70bf900d39e3ffbfe4baf06ef745463ea0b9c5b691ca": {
+      "check_on": "2036-12-28",
+      "revision": "3decd8b44c5a42a73b21761ddad15024c9a0b0d4815c4db716ba3badd980b130",
+      "source": "model card",
+      "terms": []
+    },
     "b7f2af45406fdc916cc1742d1aae3678995dc7fe34436020bff1f74d0517e7ac": {
       "check_on": "2027-01-05",
       "revision": "9a97aa4e62da4c20614ade3ab5b5e327d50dc716153646bb5623d8ce70cded1a"
@@ -5937,37 +5999,6 @@
         "Reinforcement Learning",
         "Safety Evaluation",
         "Supervised Fine-tuning",
-        "Tool Use",
-        "Training Data"
-      ]
-    },
-    "c997da33d79ff8ff1afa972d6d2c7ce0aced0b822d8d02e5d4c260e232583647": {
-      "check_on": "2036-12-26",
-      "revision": "8eb4974cef927375f8ba05ce35a677ac6bc5d5dad7035af4eae3fb1f8e701e5a",
-      "source": "model card",
-      "terms": [
-        "Agentic Coding",
-        "Chain of Thought",
-        "Elastic Inference",
-        "Fine-tuning",
-        "Function Calling",
-        "GRPO",
-        "Instruction Tuning",
-        "KV Cache",
-        "Long Context",
-        "Policy Optimization",
-        "Post-training",
-        "Pre-training",
-        "Prefix Caching",
-        "Reasoning",
-        "Recurrent Attention",
-        "Reinforcement Learning",
-        "Retrieval",
-        "RLHF",
-        "Self Speculative Decoding",
-        "Speculative Decoding",
-        "Supervised Fine-tuning",
-        "Synthetic Data",
         "Tool Use",
         "Training Data"
       ]
@@ -7153,16 +7184,6 @@
         "Tool Use"
       ]
     },
-    "f381e182a45e67a2e92cf23f97f6a88957311201a54d5ded3a10e011b8979502": {
-      "check_on": "2036-12-27",
-      "revision": "f36b5598c463ccc36e0921836d3636921da20d62d806f3de27c769f4d27a9246",
-      "source": "model card",
-      "terms": [
-        "Multimodal",
-        "Text Alignment",
-        "Tokenizer"
-      ]
-    },
     "f43eec34d3285968e3e8046823cfcab401497f91fce0f714569bcc9f48091c19": {
       "check_on": "2036-11-10",
       "revision": "8cde0a567836749747d78a4f79c9c7108099c773e3c8c13eb03e2072371aaf87",
@@ -7397,6 +7418,26 @@
         "Prompt Encoding",
         "Reasoning",
         "Tool Use"
+      ]
+    },
+    "fd8b75b4426606c4ae98bc7e40963633cd3fea30af2e3fb2fe669b2eb1926014": {
+      "check_on": "2036-12-28",
+      "revision": "6d02d9e5e053576ff346bf9cadf0163ddfa56e27ea3519a8086b3da28cc2eca8",
+      "source": "model card",
+      "terms": [
+        "Image Training",
+        "Multi-token Prediction",
+        "Multimodal",
+        "Query Self Attention",
+        "Retrieval",
+        "Self Attention",
+        "Speculative Decoding",
+        "Text Training",
+        "Token Generation",
+        "Token Prediction",
+        "Token Speculative Decoding",
+        "Tokenizer",
+        "Training Data"
       ]
     },
     "fd96ec64ba7f0d9e88fd1dc4fde56ab3a0bbb063de9830444739a92eb71e2d71": {
