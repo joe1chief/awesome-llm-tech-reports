@@ -71,32 +71,22 @@ jobs:
           set -euo pipefail
           [[ "$LOOKBACK" == 14d || "$LOOKBACK" == 36m ]] || exit 1
           [[ "$ARXIV_REQUESTS" =~ ^[1-9][0-9]?$ ]] && (( ARXIV_REQUESTS <= 96 )) || exit 1
-          if [[ "$FOLLOW_UP" == true ]]; then
-            MODE=$(python - <<'PYMODE'
-          import json
-          from pathlib import Path
-          cold = Path(".cache/signal_layer")
-          def receipt(name):
-              path = cold / f"arxiv{name}.receipt.json"
-              return json.loads(path.read_bytes()) if path.exists() else {}
-          week = receipt(".14d") or receipt("")
-          if week.get("resume_key") == "14d" and week.get("status") == "partial":
-              print("collect")
-          elif receipt(".history").get("history", {}).get("ready") is False:
-              print("restore")
-          else:
-              print("idle")
-          PYMODE
-            )
-            if [[ "$MODE" == idle ]]; then
-              echo "No pending weekly queries or history repairs." >> "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
+          # Revalidate a completed but unpublished window on this run's current base.
+          read -r MODE window_since window_until reason < <(
+            python -m analytics.signals.publication --mode "$MODE" --lookback "$LOOKBACK" --follow-up "$FOLLOW_UP"
+          )
+          echo "Collection decision: $MODE ($reason)." >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$MODE" == idle ]]; then
+            exit 0
+          fi
+          window=()
+          if [[ "$window_since" != "-" ]]; then
+            window=(--since "$window_since" --until "$window_until")
           fi
           echo "started=true" >> "$GITHUB_OUTPUT"
           remaining=$ARXIV_REQUESTS
           if [[ "$MODE" == collect ]]; then
-            uv run python -m analytics.signals.ingest_arxiv --max-requests "$ARXIV_REQUESTS" --resume-key "$LOOKBACK" --require-complete
+            uv run python -m analytics.signals.ingest_arxiv --max-requests "$ARXIV_REQUESTS" --resume-key "$LOOKBACK" --require-complete "${window[@]}"
             # Read the exact completed window, including a prior run's resumed interval.
             read -r since until used < <(python - <<'PYWINDOW'
           import json
