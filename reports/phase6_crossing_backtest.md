@@ -6,18 +6,22 @@ Frozen feature inputs and explicitly covered outcome scopes are required. Intra-
 
 ## 6-month horizon
 
-Frozen snapshots: **1**; evaluated target folds: **0**.
+Frozen snapshots: **3**; evaluated target folds: **0**.
 
 **Not evaluable.** Precision@5/10, Recall@10, PR-AUC and mean lead time are N/A. No authentic historical lead-time or false-positive results are available.
 
 Exclusions:
-- 2026-12-09 · both targets · no_matching_outcome_or_vocabulary_changed
+- 2026-12-16 · both targets · no_matching_outcome_or_vocabulary_changed
+- 2026-12-30 · both targets · no_matching_outcome_or_vocabulary_changed
+- 2026-12-31 · both targets · no_matching_outcome_or_vocabulary_changed
 
 ## 12-month horizon
 
-Frozen snapshots: **1**; evaluated target folds: **0**.
+Frozen snapshots: **3**; evaluated target folds: **0**.
 
 **Not evaluable.** Precision@5/10, Recall@10, PR-AUC and mean lead time are N/A. No authentic historical lead-time or false-positive results are available.
 
 Exclusions:
-- 2026-12-09 · both targets · no_matching_outcome_or_vocabulary_changed
+- 2026-12-16 · both targets · no_matching_outcome_or_vocabulary_changed
+- 2026-12-30 · both targets · no_matching_outcome_or_vocabulary_changed
+- 2026-12-31 · both targets · no_matching_outcome_or_vocabulary_changed
