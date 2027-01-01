@@ -999,6 +999,19 @@
         "Tokenizer"
       ]
     },
+    "22ab2de74ecbda3816305bcb74ae4d38865d3958c7f5a1d56ea7fa5403de8e54": {
+      "check_on": "2036-12-29",
+      "revision": "72a30d45883e5ec6fdc340b543ce507a15f677a0fca2e67219f205f626d4a927",
+      "source": "model card",
+      "terms": [
+        "Multi-token Prediction",
+        "Multimodal",
+        "Quantization",
+        "Reasoning",
+        "Supervised Fine-tuning",
+        "Tool Use"
+      ]
+    },
     "25258e9bbe36c26e06dd6cb162dac689196d9a4f1e4c01134be7d123841a53cf": {
       "check_on": "2027-01-24",
       "revision": "027033102ad47d450320edf8170985f4a4f97cb9126d9197522e3b2af546948c",
@@ -1175,6 +1188,35 @@
         "KV Cache",
         "Quantization",
         "Speech Recognition"
+      ]
+    },
+    "2d4d44ee4254f36110cbfc9643d5f8d425c9285c283bb65109379e3d828d52f8": {
+      "check_on": "2036-12-29",
+      "revision": "d4996bc30ea0d2351213229b93bb2fc7df8d68e0345ccf6a8bdc88374ff8e067",
+      "source": "source PDF",
+      "terms": [
+        "Activation Checkpointing",
+        "Audio Understanding",
+        "Embeddings",
+        "Fine-tuning",
+        "FlashAttention",
+        "Flow Matching",
+        "Function Calling",
+        "Long Context",
+        "LoRA",
+        "Multimodal",
+        "Post-training",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Retrieval",
+        "Speech Recognition",
+        "Streaming Inference",
+        "Supervised Fine-tuning",
+        "Text Generation",
+        "Tool Use",
+        "Training Data",
+        "Video Understanding",
+        "Vision-Language"
       ]
     },
     "2d8a643762c5182862cdf1cb3063c72e259b28b04e249f5b09bc942c6c838548": {
@@ -3343,7 +3385,7 @@
       ]
     },
     "737d50c2c12bee602e1d707e7d3b4023dd63d9b525a0b276680042b80c45e90c": {
-      "check_on": "2027-01-01",
+      "check_on": "2027-01-08",
       "revision": "cf25df53a4f01f51e420c2aabb21498692d0419962fe8d2f531f0c17e51b7179"
     },
     "738c010e08696ce004958b1ca65064348d1b06bd0f5a17f0cbb915f46b840853": {
@@ -4725,8 +4767,26 @@
         "Tool Use"
       ]
     },
+    "a9bb8718d103af4c394370db3d35a47fc8bc4beb0cf85b82825eeea6a10feba5": {
+      "check_on": "2027-01-31",
+      "revision": "e273e289f4e7139f29ec4efdc444f443f338c9cf9fa14d781961ad4092ce70db",
+      "source": "source page",
+      "terms": [
+        "Computer Use",
+        "Fine-tuning",
+        "Long Context",
+        "MoE",
+        "Prefix Caching",
+        "Quantization",
+        "Reasoning",
+        "Reinforcement Learning",
+        "Safety Evaluation",
+        "Supervised Fine-tuning",
+        "Training Data"
+      ]
+    },
     "aa10380f648c4f36b933a32605136304d73bb5c568e2f395112158ed3e159017": {
-      "check_on": "2027-01-01",
+      "check_on": "2027-01-08",
       "revision": "3e90476f8b9c3e07c4a7ffa6a6f8799da6d153ff951089bced0c8cf5b67beef6"
     },
     "aa446eb4aa9e9fadca3e5be11a4a5cef2a5f24238a62b4affd7b58489bb530cc": {
@@ -6705,7 +6765,7 @@
       ]
     },
     "e45291d44ea421d46db9a7a7f20414aaa7dfc6304f21dc9ba9ac77d528eac607": {
-      "check_on": "2027-01-01",
+      "check_on": "2027-01-08",
       "revision": "d21e5e853ee13e1479372ff5f46b8299ac54e7aefbf79617c1ce591a5f8f3d2c"
     },
     "e47c50567feed68fd45e76d0afc9b555c698a79daf963804754db7ea09110ceb": {
@@ -6838,6 +6898,10 @@
         "Token Prediction",
         "Tokenizer"
       ]
+    },
+    "e78804fe7b6254d07bec6fd2814355c010b73b396bac23080fe778ebbd5339f3": {
+      "check_on": "2027-01-08",
+      "revision": "83a5efe086b7b1c9f9a31175236a728fa56d897dccfd1ad73b5397c3996ef3c5"
     },
     "e887acfb807e825c1ff4056f8ff05f1c19e765a0863f3c4dabf6bd7871a7cf11": {
       "check_on": "2036-12-26",

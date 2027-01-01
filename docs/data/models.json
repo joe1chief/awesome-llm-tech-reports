@@ -6,22 +6,23 @@
     "pdf_base_url": "https://raw.githubusercontent.com/joe1chief/awesome-llm-tech-reports/main/"
   },
   "stats": {
-    "total_models": 467,
+    "total_models": 470,
     "total_orgs": 36,
-    "milestones_count": 64,
+    "milestones_count": 65,
     "date_range": {
       "start": "2025-01",
       "end": "2026-12"
     },
     "camp_breakdown": {
-      "China-based Labs": 232,
+      "China-based Labs": 234,
+      "Other Global": 157,
       "OpenAI": 20,
       "Anthropic": 18,
-      "Other Global": 156,
       "Google": 41
     },
     "org_breakdown": {
-      "InclusionAI (Ant Group)": 61,
+      "InclusionAI (Ant Group)": 63,
+      "xAI": 6,
       "Moonshot AI": 6,
       "OpenBMB": 12,
       "InternLM": 35,
@@ -52,19 +53,18 @@
       "Ricursive Intelligence": 1,
       "Beipo": 3,
       "Deep Principle": 1,
-      "xAI": 5,
       "StepFun": 3,
       "Snowflake": 1,
       "Hugging Face": 1,
       "Quark (Alibaba)": 1
     },
     "tag_breakdown": {
-      "Vision & Multimodal": 190,
+      "Reasoning / CoT": 170,
+      "Vision & Multimodal": 191,
       "Agent & Coding": 174,
-      "Reasoning / CoT": 169,
       "MoE": 110,
-      "Audio & Speech": 53,
-      "Video": 47,
+      "Audio & Speech": 54,
+      "Video": 48,
       "Medical & Science": 65,
       "Open Weights": 39
     },
@@ -147,11 +147,11 @@
       },
       {
         "month": "2026-08",
-        "count": 48
+        "count": 49
       },
       {
         "month": "2026-09",
-        "count": 46
+        "count": 45
       },
       {
         "month": "2026-10",
@@ -163,11 +163,47 @@
       },
       {
         "month": "2026-12",
-        "count": 74
+        "count": 77
       }
     ]
   },
   "models": [
+    {
+      "id": "inclusionai--uni-merge-qwen3-8-27b-general-10in1",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "InclusionAI (Ant Group)",
+      "model": "Uni-Merge-Qwen3.8-27B-General-10in1",
+      "highlights": "Standing on the shoulders of giants, Uni-Merge-Qwen3.8-27B-General-10in1 fuses 10 open-source Full-BF16 specialists (5 LLM + 5 MLLM) built on Qwen/Qwen3.8-27B into a single bfloat16 checkpoint via TR-CalibFlow (Base-Anchored Trust-Region CalibFlow) — zero retraining, zero inference overhead. Across 24 unified benchmarks, it improves 23 / 24 benchmarks and lifts overall average accuracy from 66.25 → 71.06 (+4.81) with 105.15% general benchmark retention. Headline gains over Base: GPQA-Diamond 48.0 → 72.2 (+24.2), AIME-2026 67.5 → 84.2 (+16.7),",
+      "link": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/blob/0503bfca9f43710273b894d70b075db6393f03f7/README.md",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": true,
+      "tags": [
+        "Reasoning / CoT"
+      ],
+      "released_on": "2026-12-31",
+      "report_kind": "model card",
+      "total_parameters": 27781427952
+    },
+    {
+      "id": "xai--grok-5",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "xAI",
+      "model": "Grok 5",
+      "highlights": "In addition to offline evals, we measure user satisfaction in Bot through online signals. This is our primary way to understand how different models perform on real tasks. Grok 5 is on par with other frontier models in user satisfaction. This improvement comes from training Grok 5 to better understand the Bot harness and learn from places where users were dissatisfied with Bot results in the past.",
+      "link": "https://spacexsi.com/news/grok-5",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [],
+      "released_on": "2026-12-31",
+      "report_kind": "official technical page",
+      "document_published_on": "2026-12-31"
+    },
     {
       "id": "inclusionai--uni-merge-qwen3-5-9b-embodied-9in1",
       "date": "2026-12",
@@ -447,6 +483,29 @@
       "released_on": "2026-12-23",
       "report_kind": "model card",
       "total_parameters": 8896602394
+    },
+    {
+      "id": "inclusionai--realtime-venus-omni-1-5",
+      "date": "2026-12",
+      "year": 2026,
+      "month": 12,
+      "org": "InclusionAI (Ant Group)",
+      "model": "Realtime-Venus-Omni-1.5",
+      "highlights": "Full-duplex multimodal models allow users and assistants to speak and listen concurrently. Our previous model, Realtime-Venus-Omni, could sustain a conversation during task execution, yet its performance was limited by interaction latency and gaps in streaming audiovisual understanding. Interaction latency arose from one-second input chunks, natural-language delegation of every tool request to the backend, and delays between video frame arrival and sampling. Streaming audiovisual understanding remained challenging when recalling earlier sounds, timing al",
+      "link": "https://arxiv.org/abs/2612.45903v1",
+      "file": "",
+      "camp": "China-based Labs",
+      "is_milestone": false,
+      "tags": [
+        "Vision & Multimodal",
+        "Audio & Speech",
+        "Video"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.45903v1",
+      "released_on": "2026-12-23",
+      "report_kind": "technical report",
+      "total_parameters": 9736298036,
+      "document_published_on": "2026-12-29"
     },
     {
       "id": "inclusionai--uni-merge-qwen3-5-9b-general-10in1",
@@ -1303,7 +1362,7 @@
       "org": "Microsoft",
       "model": "Sico-GUI-9B",
       "highlights": "We introduce Sico-GUI1, a framework for training graphical user interface (GUI) agents through data and model co-evolution. In each round, the current model helps shape the examples used to fine-tune it and the tasks it will attempt in the next round. We record the pages and transitions observed during task attempts in a graph for each application. We use the same graphs to write questions about the interface and design coverage tasks for newly identified functions. We pair questions the model cannot answer reliably with checked answers for fine-tuning.",
-      "link": "https://raw.githubusercontent.com/microsoft/Sico/10b3805cc757ef19731e23f92840a13665e3ce9e/docs/papers/sico-gui.pdf",
+      "link": "https://raw.githubusercontent.com/microsoft/Sico/15d5e4612028b252925aea1bc9c58ea6e98c7950/docs/papers/sico-gui.pdf",
       "file": "",
       "camp": "Other Global",
       "is_milestone": false,
@@ -4677,23 +4736,6 @@
       "report_kind": "system card"
     },
     {
-      "id": "xai--grok-4-7",
-      "date": "2026-09",
-      "year": 2026,
-      "month": 9,
-      "org": "xAI",
-      "model": "Grok 4.7",
-      "highlights": "Grok 4.7 was built with an entirely new safeguard stack. It is the strongest model we’ve tested on refusals and jailbreak resistance. In dual-use domains like cybersecurity and biological work, it leads on both utility for benign tasks and safe refusal on dangerous ones, topping LatchBio’s biosafety benchmark at 62.4%.",
-      "link": "https://x.ai/news/grok-4-7",
-      "file": "",
-      "camp": "Other Global",
-      "is_milestone": false,
-      "tags": [],
-      "released_on": "2026-09-21",
-      "report_kind": "official technical page",
-      "document_published_on": "2026-09-21"
-    },
-    {
       "id": "stepfun--step-5-preview",
       "date": "2026-09",
       "year": 2026,
@@ -5766,6 +5808,23 @@
       ],
       "released_on": "2026-08-18",
       "report_kind": "model card"
+    },
+    {
+      "id": "xai--grok-4-7",
+      "date": "2026-08",
+      "year": 2026,
+      "month": 8,
+      "org": "xAI",
+      "model": "Grok 4.7",
+      "highlights": "Grok 4.7 was built with an entirely new safeguard stack. It is the strongest model we’ve tested on refusals and jailbreak resistance. In dual-use domains like cybersecurity and biological work, it leads on both utility for benign tasks and safe refusal on dangerous ones, topping LatchBio’s biosafety benchmark at 62.4%.",
+      "link": "https://x.ai/news/grok-4-7",
+      "file": "",
+      "camp": "Other Global",
+      "is_milestone": false,
+      "tags": [],
+      "released_on": "2026-08-17",
+      "report_kind": "official technical page",
+      "document_published_on": "2026-09-21"
     },
     {
       "id": "tencent--ui-mate-democua-27b",

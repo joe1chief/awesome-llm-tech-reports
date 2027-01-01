@@ -2491,8 +2491,8 @@
       "key": "xai/grok-4-7",
       "model": "Grok 4.7",
       "org": "xAI",
-      "release_url": "https://x.ai/news/grok-4-7",
-      "released_on": "2026-09-21",
+      "release_url": "https://docs.grok.com/developers/models/grok-4.7",
+      "released_on": "2026-08-17",
       "report": {
         "highlights": "Grok 4.7 was built with an entirely new safeguard stack. It is the strongest model we’ve tested on refusals and jailbreak resistance. In dual-use domains like cybersecurity and biological work, it leads on both utility for benign tasks and safe refusal on dangerous ones, topping LatchBio’s biosafety benchmark at 62.4%.",
         "id": "https://x.ai/news/grok-4-7",
@@ -5937,8 +5937,8 @@
         "highlights": "We introduce Sico-GUI1, a framework for training graphical user interface (GUI) agents through data and model co-evolution. In each round, the current model helps shape the examples used to fine-tune it and the tasks it will attempt in the next round. We record the pages and transitions observed during task attempts in a graph for each application. We use the same graphs to write questions about the interface and design coverage tasks for newly identified functions. We pair questions the model cannot answer reliably with checked answers for fine-tuning.",
         "id": "https://github.com/microsoft/Sico/document/docs/papers/sico-gui.pdf",
         "kind": "technical report",
-        "revision": "92fe1b02905115c89327ad8d3e42317dd1a7c9f7d60b0cae9ea05c386838acf9",
-        "url": "https://raw.githubusercontent.com/microsoft/Sico/10b3805cc757ef19731e23f92840a13665e3ce9e/docs/papers/sico-gui.pdf"
+        "revision": "a258669b2aebd30d635a46a50a9ca178072f7a5e154b36f6439b89822dd9f0d5",
+        "url": "https://raw.githubusercontent.com/microsoft/Sico/15d5e4612028b252925aea1bc9c58ea6e98c7950/docs/papers/sico-gui.pdf"
       },
       "total_parameters": 9409813744
     },
@@ -7943,6 +7943,58 @@
         "url": "https://huggingface.co/inclusionAI/SingGuard-RSI-4B/blob/a0b65c4900196e1779ba1e43a08c941ef6489fc6/README.md"
       },
       "total_parameters": 5174964736
+    },
+    {
+      "hub_task": "image-text-to-text",
+      "id": "inclusionai--uni-merge-qwen3-8-27b-general-10in1",
+      "key": "inclusionai/uni-merge-qwen3-8-27b-general-10in1",
+      "model": "Uni-Merge-Qwen3.8-27B-General-10in1",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1",
+      "released_on": "2026-12-31",
+      "report": {
+        "highlights": "Standing on the shoulders of giants, Uni-Merge-Qwen3.8-27B-General-10in1 fuses 10 open-source Full-BF16 specialists (5 LLM + 5 MLLM) built on Qwen/Qwen3.8-27B into a single bfloat16 checkpoint via TR-CalibFlow (Base-Anchored Trust-Region CalibFlow) — zero retraining, zero inference overhead. Across 24 unified benchmarks, it improves 23 / 24 benchmarks and lifts overall average accuracy from 66.25 → 71.06 (+4.81) with 105.15% general benchmark retention. Headline gains over Base: GPQA-Diamond 48.0 → 72.2 (+24.2), AIME-2026 67.5 → 84.2 (+16.7),",
+        "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/README.md",
+        "kind": "model card",
+        "revision": "0503bfca9f43710273b894d70b075db6393f03f7",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/blob/0503bfca9f43710273b894d70b075db6393f03f7/README.md"
+      },
+      "total_parameters": 27781427952
+    },
+    {
+      "hub_task": "any-to-any",
+      "id": "inclusionai--realtime-venus-omni-1-5",
+      "key": "inclusionai/realtime-venus-omni-1-5",
+      "model": "Realtime-Venus-Omni-1.5",
+      "org": "InclusionAI (Ant Group)",
+      "release_url": "https://huggingface.co/inclusionAI/Realtime-Venus-Omni-1.5",
+      "released_on": "2026-12-23",
+      "report": {
+        "highlights": "Full-duplex multimodal models allow users and assistants to speak and listen concurrently. Our previous model, Realtime-Venus-Omni, could sustain a conversation during task execution, yet its performance was limited by interaction latency and gaps in streaming audiovisual understanding. Interaction latency arose from one-second input chunks, natural-language delegation of every tool request to the backend, and delays between video frame arrival and sampling. Streaming audiovisual understanding remained challenging when recalling earlier sounds, timing al",
+        "id": "arxiv:2612.45903",
+        "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2612.45903v1",
+        "published_on": "2026-12-29",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2612.45903v1"
+      },
+      "total_parameters": 9736298036
+    },
+    {
+      "id": "xai--grok-5",
+      "key": "xai/grok-5",
+      "model": "Grok 5",
+      "org": "xAI",
+      "release_url": "https://spacexsi.com/news/grok-5",
+      "released_on": "2026-12-31",
+      "report": {
+        "highlights": "In addition to offline evals, we measure user satisfaction in Bot through online signals. This is our primary way to understand how different models perform on real tasks. Grok 5 is on par with other frontier models in user satisfaction. This improvement comes from training Grok 5 to better understand the Bot harness and learn from places where users were dissatisfied with Bot results in the past.",
+        "id": "https://spacexsi.com/news/grok-5",
+        "kind": "official technical page",
+        "published_on": "2026-12-31",
+        "revision": "fd214a239817fdf8d117aa98c2b99e09742b7a824a442ce6a28e9050c07db704",
+        "url": "https://spacexsi.com/news/grok-5"
+      }
     }
   ],
   "version": 1

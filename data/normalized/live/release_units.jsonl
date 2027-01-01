@@ -156,6 +156,7 @@
 {"first_catalog_date":"2026-09-17","name":"Ming-Image-0.1-Design","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/ming-image-0-1-design","variant_ids":["inclusionai--ming-image-0-1-design"]}
 {"first_catalog_date":"2026-11-25","name":"Ming-Image-0.2-Design","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/ming-image-0-2-design","variant_ids":["inclusionai--ming-image-0-2-design"]}
 {"first_catalog_date":"2026-09-16","name":"Realtime-Venus","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/realtime-venus","variant_ids":["inclusionai--realtime-venus"]}
+{"first_catalog_date":"2026-12-23","name":"Realtime-Venus-Omni-1.5","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/realtime-venus-omni-1-5","variant_ids":["inclusionai--realtime-venus-omni-1-5"]}
 {"first_catalog_date":"2026-07-10","name":"SingGuard-NSFA-9B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/singguard-nsfa-9b","variant_ids":["inclusionai--singguard-nsfa-9b"]}
 {"first_catalog_date":"2026-12-29","name":"SingGuard-RSI-4B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/singguard-rsi-4b","variant_ids":["inclusionai--singguard-rsi-4b"]}
 {"first_catalog_date":"2026-12-01","name":"SingVL_S1_27B","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/singvl-s1-27b","variant_ids":["inclusionai--singvl-s1-27b"]}
@@ -166,6 +167,7 @@
 {"first_catalog_date":"2026-12-23","name":"Uni-Merge-Qwen3.5-9B-DomainMix-16in1","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/uni-merge-qwen3-5-9b-domainmix-16in1","variant_ids":["inclusionai--uni-merge-qwen3-5-9b-domainmix-16in1"]}
 {"first_catalog_date":"2026-12-30","name":"Uni-Merge-Qwen3.5-9B-Embodied-9in1","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/uni-merge-qwen3-5-9b-embodied-9in1","variant_ids":["inclusionai--uni-merge-qwen3-5-9b-embodied-9in1"]}
 {"first_catalog_date":"2026-12-22","name":"Uni-Merge-Qwen3.5-9B-General-10in1","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/uni-merge-qwen3-5-9b-general-10in1","variant_ids":["inclusionai--uni-merge-qwen3-5-9b-general-10in1"]}
+{"first_catalog_date":"2026-12-31","name":"Uni-Merge-Qwen3.8-27B-General-10in1","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/uni-merge-qwen3-8-27b-general-10in1","variant_ids":["inclusionai--uni-merge-qwen3-8-27b-general-10in1"]}
 {"first_catalog_date":"2026-12-27","name":"Uni-Merge-Qwen4-35B-A3B-General-10in1","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/uni-merge-qwen4-35b-a3b-general-10in1","variant_ids":["inclusionai--uni-merge-qwen4-35b-a3b-general-10in1"]}
 {"first_catalog_date":"2026-11-10","name":"zoomgain","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/zoomgain@9413ac40f47c7145","variant_ids":["inclusionai--zoomgain-4b","inclusionai--zoomgain-9b"]}
 {"first_catalog_date":"2026-11-30","name":"ZwZ2-27B-Qwen3.8","publisher":"InclusionAI (Ant Group)","release_unit_id":"ru:inclusionai/zwz2-27b-qwen3-8","variant_ids":["inclusionai--zwz2-27b-qwen3-8"]}
@@ -235,7 +237,8 @@
 {"first_catalog_date":"2026-07-25","name":"Mage-VL","publisher":"Microsoft","release_unit_id":"ru:microsoft/mage-vl","variant_ids":["microsoft--mage-vl"]}
 {"first_catalog_date":"2026-10-30","name":"Mage-VL-Cowork","publisher":"Microsoft","release_unit_id":"ru:microsoft/mage-vl-cowork","variant_ids":["microsoft--mage-vl-cowork"]}
 {"first_catalog_date":"2026-03","name":"Phi-4-reasoning-vision-15B","publisher":"Microsoft","release_unit_id":"ru:microsoft/phi-4-reasoning-vision-15b","variant_ids":["2026-03_phi_4_reasoning_vision_15b"]}
-{"first_catalog_date":"2026-12-04","name":"sico-gui","publisher":"Microsoft","release_unit_id":"ru:microsoft/sico-gui@87738398d6cdf370","variant_ids":["microsoft--sico-gui-4b","microsoft--sico-gui-9b"]}
+{"first_catalog_date":"2026-12-04","name":"Sico-GUI-4B","publisher":"Microsoft","release_unit_id":"ru:microsoft/sico-gui-4b","variant_ids":["microsoft--sico-gui-4b"]}
+{"first_catalog_date":"2026-12-04","name":"Sico-GUI-9B","publisher":"Microsoft","release_unit_id":"ru:microsoft/sico-gui-9b","variant_ids":["microsoft--sico-gui-9b"]}
 {"first_catalog_date":"2026-07-31","name":"MiniMax-H3","publisher":"MiniMax","release_unit_id":"ru:minimax/minimax-h3","variant_ids":["minimax--minimax-h3"]}
 {"first_catalog_date":"2026-11-10","name":"MiniMax-H3-Image","publisher":"MiniMax","release_unit_id":"ru:minimax/minimax-h3-image","variant_ids":["minimax--minimax-h3-image"]}
 {"first_catalog_date":"2025-10","name":"MiniMax M2","publisher":"MiniMax","release_unit_id":"ru:minimax/minimax-m2","variant_ids":["2025-10_minimax_m2"]}
@@ -399,7 +402,8 @@
 {"first_catalog_date":"2025-11","name":"Grok 4.1 Fast","publisher":"xAI","release_unit_id":"ru:xai/grok-4-1-fast","variant_ids":["2025-11_grok_4_1_fast"]}
 {"first_catalog_date":"2026-07-16","name":"Grok 4.5","publisher":"xAI","release_unit_id":"ru:xai/grok-4-5","variant_ids":["xai--grok-4-5"]}
 {"first_catalog_date":"2026-08-12","name":"Grok 4.6","publisher":"xAI","release_unit_id":"ru:xai/grok-4-6","variant_ids":["xai--grok-4-6"]}
-{"first_catalog_date":"2026-09-21","name":"Grok 4.7","publisher":"xAI","release_unit_id":"ru:xai/grok-4-7","variant_ids":["xai--grok-4-7"]}
+{"first_catalog_date":"2026-08-17","name":"Grok 4.7","publisher":"xAI","release_unit_id":"ru:xai/grok-4-7","variant_ids":["xai--grok-4-7"]}
+{"first_catalog_date":"2026-12-31","name":"Grok 5","publisher":"xAI","release_unit_id":"ru:xai/grok-5","variant_ids":["xai--grok-5"]}
 {"first_catalog_date":"2025-07","name":"GLM-4.5","publisher":"Zhipu AI","release_unit_id":"ru:zhipu/glm-4-5","variant_ids":["2025-07_glm_4_5"]}
 {"first_catalog_date":"2025-08","name":"GLM-4.5V","publisher":"Zhipu AI","release_unit_id":"ru:zhipu/glm-4-5v","variant_ids":["2025-08_glm_4_5v"]}
 {"first_catalog_date":"2025-09","name":"GLM-4.6","publisher":"Zhipu AI","release_unit_id":"ru:zhipu/glm-4-6","variant_ids":["2025-09_glm_4_6"]}
