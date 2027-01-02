@@ -266,6 +266,7 @@
 {"first_catalog_date":"2026-11-06","name":"Arete-27B","publisher":"Nous Research","release_unit_id":"ru:nous/arete-27b","variant_ids":["nous--arete-27b"]}
 {"first_catalog_date":"2026-12-11","name":"Amazon-FMR-Ergo-NVFP4","publisher":"NVIDIA","release_unit_id":"ru:nvidia/amazon-fmr-ergo-nvfp4","variant_ids":["nvidia--amazon-fmr-ergo-nvfp4"]}
 {"first_catalog_date":"2026-12-02","name":"asenavln-4b","publisher":"NVIDIA","release_unit_id":"ru:nvidia/asenavln-4b","variant_ids":["nvidia--asenavln-4b"]}
+{"first_catalog_date":"2026-12-02","name":"ASTER","publisher":"NVIDIA","release_unit_id":"ru:nvidia/aster","variant_ids":["nvidia--aster"]}
 {"first_catalog_date":"2026-08-13","name":"cmd","publisher":"NVIDIA","release_unit_id":"ru:nvidia/cmd","variant_ids":["nvidia--cmd"]}
 {"first_catalog_date":"2026-07-07","name":"Cosmos3-Super-Image2Video-4Step","publisher":"NVIDIA","release_unit_id":"ru:nvidia/cosmos3-super-image2video-4step","variant_ids":["nvidia--cosmos3-super-image2video-4step"]}
 {"first_catalog_date":"2026-07-07","name":"Cosmos3-Super-Text2Image-4Step","publisher":"NVIDIA","release_unit_id":"ru:nvidia/cosmos3-super-text2image-4step","variant_ids":["nvidia--cosmos3-super-text2image-4step"]}

@@ -6661,8 +6661,8 @@
         "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-4B-General-10in1 fuses 10 open-source general specialists (5 LLM + 5 MLLM) built on Qwen/Qwen3.5-4B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 50.4 → 80.4 (+30.0), MMLU 57.0 → 80.3 (+23.4), MMMU 40.4 → 60.7 (+20.2), GSM8K 75.4 → 94.2 (+18.9).",
         "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/README.md",
         "kind": "model card",
-        "revision": "4a22c8c76a981751ef3ceb3e7531321d3a0744f2",
-        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/blob/4a22c8c76a981751ef3ceb3e7531321d3a0744f2/README.md"
+        "revision": "c6c2164a0a9d90fa4400b723308405d50d5d4128",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/blob/c6c2164a0a9d90fa4400b723308405d50d5d4128/README.md"
       },
       "total_parameters": 4659865088
     },
@@ -6695,8 +6695,8 @@
         "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-4B-DomainMix-16in1 fuses 16 open-source specialists (10 General + 6 Vertical) built on Qwen/Qwen3.5-4B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 50.4 → 79.0 (+28.6), MMLU 57.0 → 83.0 (+26.0), GSM8K 75.4 → 94.0 (+18.7), MMMU 40.4 → 56.3 (+15.9).",
         "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/README.md",
         "kind": "model card",
-        "revision": "4daa1875255fea66a713e01956c96be894805769",
-        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/blob/4daa1875255fea66a713e01956c96be894805769/README.md"
+        "revision": "b2eef7f8365836e406c727d3497809f32606ede7",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/blob/b2eef7f8365836e406c727d3497809f32606ede7/README.md"
       },
       "total_parameters": 4659865088
     },
@@ -7167,8 +7167,8 @@
         "highlights": "Standing on the shoulders of giants, Uni-Merge-Qwen4-35B-A3B-General-10in1 fuses 10 Apache-2.0 open-source specialists (3 Full BF16 + 7 PEFT LoRA / surgical adapters across LLM & MLLM) built on Qwen/Qwen4-35B-A3B into a single Sparse-MoE bfloat16 checkpoint via CalibFlow (Base-Anchored Sparse-MoE Hybrid Merging) — zero retraining, zero inference overhead. Both full-precision BF16 weights (repository root) and official imatrix GGUF (Q8_0, Q4_K_M, mmproj-F16.gguf) weights (gguf/) are included in this repository. Headline gains over Base: SecEval 60.6 →",
         "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/README.md",
         "kind": "model card",
-        "revision": "9b5786bb4c5edfbf982b7cab5d3e2f7ae086ff9e",
-        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/blob/9b5786bb4c5edfbf982b7cab5d3e2f7ae086ff9e/README.md"
+        "revision": "e6520339dac515fc99004f803bed948eb39b83e6",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/blob/e6520339dac515fc99004f803bed948eb39b83e6/README.md"
       },
       "total_parameters": 35000000000
     },
@@ -7889,8 +7889,8 @@
         "highlights": "Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-9B-Embodied-9in1 fuses 9 screened open-source multimodal perception specialists (4 Core Embodied + 5 External Perception; 8 Full BF16 + 1 PEFT LoRA) built on Qwen/Qwen3.5-9B into a single bfloat16 model via CalibFlow (λ_gen=1.0, with-vision, exclude_text_only) — zero retraining, zero inference overhead. Across all 18 unified benchmarks, it lifts overall accuracy from 65.90% → 71.92% (+6.03 pp) with 102.87% general benchmark retention. Headline gains over Base: RefSpatial-Bench 47.3 → 66.4",
         "id": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1/README.md",
         "kind": "model card",
-        "revision": "851571d29b613d009429e1a3a25fcab59dac11f1",
-        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1/blob/851571d29b613d009429e1a3a25fcab59dac11f1/README.md"
+        "revision": "28daf64d762b15cc402a33f307be86cfac0aca01",
+        "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-Embodied-9in1/blob/28daf64d762b15cc402a33f307be86cfac0aca01/README.md"
       },
       "total_parameters": 9653104368
     },
@@ -7995,6 +7995,25 @@
         "revision": "fd214a239817fdf8d117aa98c2b99e09742b7a824a442ce6a28e9050c07db704",
         "url": "https://spacexsi.com/news/grok-5"
       }
+    },
+    {
+      "hub_task": "image-to-video",
+      "id": "nvidia--aster",
+      "key": "nvidia/aster",
+      "model": "ASTER",
+      "org": "NVIDIA",
+      "release_url": "https://huggingface.co/nvidia/ASTER",
+      "released_on": "2026-12-02",
+      "report": {
+        "highlights": "A video world simulator should capture what an action alters across a scene, not merely how the acting body moves. While robot teleoperation, human video, and physics engines offer abundant physical interactions, their disparate action formats have hindered unified training. We present ASTER, an 8B video world simulator that trains jointly on 13 robot, human, and simulated datasets via a single morphology-agnostic action: the point-level 3D motion of the driving entity, the mover, paired with camera geometry. The action prescribes the mover; the model pr",
+        "id": "arxiv:2612.49319",
+        "kind": "technical report",
+        "pdf": "https://arxiv.org/pdf/2612.49319v1",
+        "published_on": "2026-12-30",
+        "revision": "1",
+        "url": "https://arxiv.org/abs/2612.49319v1"
+      },
+      "total_parameters": 14553912560
     }
   ],
   "version": 1

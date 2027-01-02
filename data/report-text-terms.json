@@ -182,17 +182,6 @@
         "Training Data"
       ]
     },
-    "06787335ef378f659b2de184bdbd582f788c4d8f76736cfbcd0e3ddf5c8af66f": {
-      "check_on": "2036-12-27",
-      "revision": "61c4f88b791e4cefdd8573d06b0e9a63d10b24f6554bc0ce02c32fa4c1aab688",
-      "source": "model card",
-      "terms": [
-        "Multimodal",
-        "Quantization",
-        "Reasoning",
-        "Tool Use"
-      ]
-    },
     "078f2b3a5e2a942c189a4a9cf569190c47072e94d8546009ca7739729ef5e1cd": {
       "check_on": "2027-01-07",
       "revision": "58d4245ae15c761fed815f6d7f599b914fd2dc82f9acc9ca21ea6bcff8c5a606",
@@ -846,6 +835,17 @@
         "Tool Use"
       ]
     },
+    "1d6cb4ccd9907f417cf8d8c5a74bf7070d562b7c34d97d6ec04e406e46d1a58c": {
+      "check_on": "2036-12-30",
+      "revision": "a92dc6043114bc9fc9ed97a63ee0686258bf20249d903152dac9783bb4d50f26",
+      "source": "model card",
+      "terms": [
+        "Multimodal",
+        "Quantization",
+        "Reasoning",
+        "Tool Use"
+      ]
+    },
     "1e31be6807c57cf01ce5d42362f8e9e3710ea7f1b6c6611a31e4784b486f7825": {
       "check_on": "2027-01-13",
       "revision": "93f79d1b5c9a07396613bfc50c89ff577076a605356f62514e6d62be9cd2f905",
@@ -1466,6 +1466,17 @@
         "Tool Use"
       ]
     },
+    "3308672378b9565e075509345e654b8ed6595bc9e2aa1b56146ddb3a4f27e1c5": {
+      "check_on": "2036-12-30",
+      "revision": "e6346939fc4d9fc620d2ffeff4d58cf7fe9e234bd75d63fb3057af69b94597e4",
+      "source": "model card",
+      "terms": [
+        "Multimodal",
+        "Quantization",
+        "Reasoning",
+        "Tool Use"
+      ]
+    },
     "330eb0a2f1cfe7e36ffdcbc20cb8fdeb0009ab4871af5cc98901cbb94795ada7": {
       "check_on": "2036-11-30",
       "revision": "28440558e1af7b924913e43fbd5f82a824cb4b8b6999db813fd7432e29edd54c",
@@ -2077,18 +2088,6 @@
         "Token Prediction",
         "Tool Use",
         "Training Data"
-      ]
-    },
-    "4d6cb8f13c9502625ffe1923371d67924ea012f0ca963e6fef253d7bce6935e9": {
-      "check_on": "2036-12-27",
-      "revision": "9ae8a939a69df0b1ec7c1f1272ccee5aa62294a0f6ce28e662bcd4a2e825cec5",
-      "source": "model card",
-      "terms": [
-        "LoRA",
-        "Multimodal",
-        "Precision Grounding",
-        "Quantization",
-        "Reasoning"
       ]
     },
     "4f770cad2bc6738b99867360818c14dc9da47ff1c354f498b356f2c577421af1": {
@@ -3696,24 +3695,6 @@
         "Tool Use"
       ]
     },
-    "7f7a73ac7868e44045ac330ae2680f105bb46d96e7b23cdbbd6dee52df42a07f": {
-      "check_on": "2036-12-27",
-      "revision": "2fd4c1c278d45df2ee1245092ce4f6b35cb08dfd7e66441ddc4fa3abedf68874",
-      "source": "model card",
-      "terms": [
-        "Code Generation",
-        "Computer Use",
-        "Distillation",
-        "Layer Embedding",
-        "LoRA",
-        "MoE",
-        "Multimodal",
-        "Quantization",
-        "Reasoning",
-        "Tool Use",
-        "Video Understanding"
-      ]
-    },
     "80b49f3e4683403469c21e4c876784d14f4b7649ded9b26ff3c8013479de2d5f": {
       "check_on": "2036-12-13",
       "revision": "d9a86a4da4bad50a22b2621501743ecdc095b458ff7419a682c1c48deb63ee94",
@@ -4077,6 +4058,18 @@
         "Reasoning"
       ]
     },
+    "8d9261d602def586390e449441accee7532666e268a0fa48f16aab7daa278fa7": {
+      "check_on": "2036-12-30",
+      "revision": "db3322b982d267d1c3a612a6c1e1561dd61ff209cefda777b13ba1d142feb105",
+      "source": "model card",
+      "terms": [
+        "LoRA",
+        "Multimodal",
+        "Precision Grounding",
+        "Quantization",
+        "Reasoning"
+      ]
+    },
     "8dd380e00061622962932283708e5ab0c0f54a194161ca28691ddc6582950e6e": {
       "check_on": "2036-11-10",
       "revision": "9910cdf109a518e035ba18e18011aeeed40e1b414191e01ae1417c316697f823",
@@ -4390,6 +4383,24 @@
         "Reasoning",
         "Speculative Decoding",
         "Tokenizer"
+      ]
+    },
+    "9e8b12c3bcfb4a357d0b6c5d3bd49cf04ad452b3a14c5ff3dced51e2a49fd36d": {
+      "check_on": "2036-12-30",
+      "revision": "86052b46f470dd4a164f78084b574433f7efb5a9e05a3db6f1d8b25899e29cc5",
+      "source": "model card",
+      "terms": [
+        "Code Generation",
+        "Computer Use",
+        "Distillation",
+        "Layer Embedding",
+        "LoRA",
+        "MoE",
+        "Multimodal",
+        "Quantization",
+        "Reasoning",
+        "Tool Use",
+        "Video Understanding"
       ]
     },
     "9f9711b37b0767c2990bbce8ce8f6379777feb9dd28a4ede334c5f1547912a76": {
@@ -5666,6 +5677,21 @@
         "Token Prediction",
         "Tool Use",
         "Training Data"
+      ]
+    },
+    "bc33209229ea894124b94409f64eb905005789c2b46c0be8cf68e36208dc7ee4": {
+      "check_on": "2036-12-30",
+      "revision": "fe082a509c64a61857e9498dc184134bfbbf70b015b70ab333830d5178cc5700",
+      "source": "source PDF",
+      "terms": [
+        "Diffusion",
+        "Distillation",
+        "Embeddings",
+        "Policy Evaluation",
+        "Post-training",
+        "Pre-training",
+        "Training Data",
+        "Video Prediction"
       ]
     },
     "bc52049e01561f87eba5eef7bf61faa0713002f3750423b1139e52b3bc016b5b": {
@@ -6979,17 +7005,6 @@
         "Reasoning",
         "Speculative Decoding",
         "Supervised Fine-tuning"
-      ]
-    },
-    "e974b700bc0d9a38ee01c9b5a5681fad346148c60574603f2c82296bacf9cfeb": {
-      "check_on": "2036-12-27",
-      "revision": "8796cb2138b668c11d9103e871f19b48d166c59a11e27fe92db5d380107de1d8",
-      "source": "model card",
-      "terms": [
-        "Multimodal",
-        "Quantization",
-        "Reasoning",
-        "Tool Use"
       ]
     },
     "e97548f537a6ab17cf701967d262c9722c7db326abcea3a8eb46e5f9f9b5979b": {
